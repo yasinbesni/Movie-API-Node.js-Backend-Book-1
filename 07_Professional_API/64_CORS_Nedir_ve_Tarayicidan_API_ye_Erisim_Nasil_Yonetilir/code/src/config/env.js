@@ -1,9 +1,12 @@
 import "dotenv/config";
 
-const getRequiredString = (name) => {
-  const value = process.env[name]?.trim();
+const getRequiredEnv = (name) => {
+  const value = process.env[name];
 
-  if (!value) {
+  if (
+    typeof value !== "string" ||
+    value.trim() === ""
+  ) {
     throw new Error(
       `${name} environment variable zorunludur.`,
     );
@@ -13,11 +16,7 @@ const getRequiredString = (name) => {
 };
 
 const parsePort = (value) => {
-  if (value === undefined) {
-    return 3000;
-  }
-
-  const port = Number(value);
+  const port = Number(value ?? 3000);
 
   if (
     !Number.isSafeInteger(port) ||
@@ -33,11 +32,11 @@ const parsePort = (value) => {
 };
 
 export const env = {
-  mongodbUrl: getRequiredString(
+  mongodbUrl: getRequiredEnv(
     "MONGODB_URL",
   ),
   port: parsePort(process.env.PORT),
-  corsOrigin: getRequiredString(
+  corsOrigin: getRequiredEnv(
     "CORS_ORIGIN",
   ),
 };

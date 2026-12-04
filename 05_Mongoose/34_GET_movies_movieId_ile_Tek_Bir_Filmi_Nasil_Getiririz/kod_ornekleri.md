@@ -1,100 +1,8 @@
-# Bölüm 34 — Kitaptaki örnekler
+# Bölüm 34 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# GET /movies/:movieId ile Tek Bir Filmi Nasıl Getiririz?
-
-## Dune'a Tıkladık. Neden Bütün Filmler Tekrar Geliyor?
-
-Bir önceki bölümde sonunda gerçek film listemizi aldık.
-
-Postman'den:
-
-```http
-GET /movies
-```
-
-## Örnek 2
-
-Request'ini gönderdiğimizde MongoDB'deki filmler Response içinde geliyordu:
-
-```text
-Interstellar
-Dune
-```
-
-## Örnek 3
-
-Bu, film listesini göstermek için tam istediğimiz şey.
-
-Ama şimdi kullanıcı listede:
-
-```text
-Dune
-```
-
-## Örnek 4
-
-filmine tıklasın.
-
-Detay sayfasında yalnızca Dune'ı göstermek istiyoruz.
-
-Başlığını.
-
-Yayın yılını.
-
-Puanını.
-
-İleride ekleyeceğimiz diğer film bilgilerini.
-
-Peki bunun için backend'e yine:
-
-```http
-GET /movies
-```
-
-## Örnek 5
-
-mi diyeceğiz?
-
-Bu durumda bütün filmleri tekrar getirip içlerinden Dune'ı seçmemiz gerekir.
-
-İki film varken çok büyük bir sorun gibi görünmeyebilir.
-
-Ama collection'da:
-
-```text
-10 film
-100 film
-10.000 film
-```
-
-## Örnek 6
-
-olduğunu düşünün.
-
-Kullanıcı tek bir filmi istiyor.
-
-Biz neden bütün collection'ı getirelim?
-
-Backend'e artık daha açık bir şey söylememiz gerekiyor:
-
-> Bana filmleri değil,
-> **şu filmi** getir.
-
-Peki "şu film" hangisi?
-
-İşte `_id` tam burada yeniden karşımıza çıkıyor.
-
----
-
-## Dune'ın Zaten Bir Kimliği Var
-
-33. bölümde filmleri getirirken Response'ta her film için `_id` alanını görmüştük.
-
-Dune kabaca şöyle görünüyordu:
+## Örnek 1 — Dune'ın `_id` Değerini Kullanmak
 
 ```json
 {
@@ -105,44 +13,26 @@ Dune kabaca şöyle görünüyordu:
 }
 ```
 
-## Örnek 7
-
-Buradaki `_id` sizde farklı bir değer olacaktır.
-
-Bu normal.
-
-25 ve 26. bölümlerde `_id` ve ObjectId'nin neden var olduğunu öğrenmiştik.
-
-O zaman soru şuydu:
+## Örnek 2 — Dune'ın `_id` Değerini Kullanmak
 
 ```text
 MongoDB bir document'ı
 diğerinden nasıl ayırıyor?
 ```
 
-## Örnek 8
-
-Şimdi o bilgi ilk kez Route tasarımımızın parçası olacak.
-
-Dune'ın `_id` değerini backend'e gönderirsek backend hangi filmi istediğimizi anlayabilir.
-
-Örneğin gerçek bir `_id` değerimizin şöyle olduğunu düşünelim:
+## Örnek 3 — Dune'ın `_id` Değerini Kullanmak
 
 ```text
 68ac1234abcd5678ef901234
 ```
 
-## Örnek 9
-
-O zaman Request şöyle olabilir:
+## Örnek 4 — Dune'ın `_id` Değerini Kullanmak
 
 ```http
 GET /movies/68ac1234abcd5678ef901234
 ```
 
-## Örnek 10
-
-Artık URL bize iki şey söylüyor:
+## Örnek 5 — Dune'ın `_id` Değerini Kullanmak
 
 ```text
 /movies
@@ -154,103 +44,51 @@ film kaynağıyla çalışıyoruz
 hangi filmi istediğimizi söylüyor
 ```
 
-## Örnek 11
-
-Bu kez Request:
-
-> Bana bütün filmleri getir.
-
-demiyor.
-
-Şunu diyor:
-
-> Bana bu kimliğe sahip filmi getir.
-
----
-
-## Her Film İçin Ayrı Route mu Yazacağız?
-
-Dune'ın `_id` değeri için şöyle bir Route yazdığımızı düşünün:
+## Örnek 6 — Farklı `_id` Değerleri İçin Route Şablonu
 
 ```js
 app.get("/movies/68ac1234abcd5678ef901234", (req, res) => {
 });
 ```
 
-## Örnek 12
-
-Peki Interstellar için?
-
-Başka bir Route mu?
+## Örnek 7 — Farklı `_id` Değerleri İçin Route Şablonu
 
 ```js
 app.get("/movies/baska-bir-id", (req, res) => {
 });
 ```
 
-## Örnek 13
-
-Yeni bir film eklediğimizde bir Route daha mı yazacağız?
-
-Elbette hayır.
-
-Bizim ihtiyacımız:
+## Örnek 8 — Farklı `_id` Değerleri İçin Route Şablonu
 
 ```text
 /movies/
 ```
 
-## Örnek 14
-
-kısmı sabit kalsın,
-
-sonundaki film kimliği ise Request'e göre değişsin.
-
-Yani şöyle bir Route'a ihtiyacımız var:
+## Örnek 9 — Farklı `_id` Değerleri İçin Route Şablonu
 
 ```http
 GET /movies/:movieId
 ```
 
-## Örnek 15
-
-Buradaki:
+## Örnek 10 — Farklı `_id` Değerleri İçin Route Şablonu
 
 ```text
 :movieId
 ```
 
-## Örnek 16
-
-gerçek film kimliği değildir.
-
-Değişebilen kısmın adıdır.
-
-Express'te buna **Route Parameter** diyebiliriz.
-
-Burada çok kolay karışabilecek bir nokta var.
+## Örnek 11 — Farklı `_id` Değerleri İçin Route Şablonu
 
 ```text
 /movies/:movieId
 ```
 
-## Örnek 17
-
-bir **Route şablonudur**.
-
-Postman veya frontend gerçek Request'i gönderirken URL'ye:
+## Örnek 12 — Farklı `_id` Değerleri İçin Route Şablonu
 
 ```text
 :movieId
 ```
 
-## Örnek 18
-
-yazmaz.
-
-Onun yerine gerçek değeri gönderir.
-
-Örneğin:
+## Örnek 13 — Farklı `_id` Değerleri İçin Route Şablonu
 
 ```text
 Route tanımı
@@ -268,38 +106,20 @@ req.params.movieId
 "68ac1234abcd5678ef901234"
 ```
 
-## Örnek 19
-
-Yani iki noktayı (`:`) yalnızca Express'e:
-
-> Buradaki bölüm sabit değil, değişebilir.
-
-demek için Route tanımında kullanıyoruz.
-
----
-
-## `:movieId` Ne Anlama Geliyor?
-
-Route'umuzu şöyle yazalım:
+## Örnek 14 — `:movieId` Ne Anlama Geliyor?
 
 ```js
 app.get("/movies/:movieId", (req, res) => {
 });
 ```
 
-## Örnek 20
-
-Buradaki iki nokta:
+## Örnek 15 — `:movieId` Ne Anlama Geliyor?
 
 ```text
 :
 ```
 
-## Örnek 21
-
-önemlidir.
-
-Şöyle okuyabiliriz:
+## Örnek 16 — `:movieId` Ne Anlama Geliyor?
 
 ```text
 /movies/
@@ -312,45 +132,31 @@ bu konumda gelecek değeri
 movieId adıyla yakala
 ```
 
-## Örnek 22
-
-Örneğin Request:
+## Örnek 17 — `:movieId` Ne Anlama Geliyor?
 
 ```http
 GET /movies/68ac1234abcd5678ef901234
 ```
 
-## Örnek 23
-
-olursa Express:
+## Örnek 18 — `:movieId` Ne Anlama Geliyor?
 
 ```text
 68ac1234abcd5678ef901234
 ```
 
-## Örnek 24
-
-değerini yakalar.
-
-Peki nereye koyar?
+## Örnek 19 — `:movieId` Ne Anlama Geliyor?
 
 ```js
 req.params
 ```
 
-## Örnek 25
-
-içine.
-
-Yani Route çalıştığında:
+## Örnek 20 — `:movieId` Ne Anlama Geliyor?
 
 ```js
 req.params
 ```
 
-## Örnek 26
-
-kabaca şöyle olabilir:
+## Örnek 21 — `:movieId` Ne Anlama Geliyor?
 
 ```js
 {
@@ -358,19 +164,7 @@ kabaca şöyle olabilir:
 }
 ```
 
-## Örnek 27
-
-Artık URL'nin içindeki film kimliği backend'imizin elinde.
-
----
-
-## Önce Gerçekten Görelim
-
-Hemen MongoDB sorgusuna geçmeyelim.
-
-Önce Express'in değeri gerçekten yakaladığını görelim.
-
-`index.js` içine geçici olarak şu Route'u ekleyelim:
+## Örnek 22 — Yol Parametresini Postman ile Gözlemlemek
 
 ```js
 app.get("/movies/:movieId", (req, res) => {
@@ -382,29 +176,19 @@ app.get("/movies/:movieId", (req, res) => {
 });
 ```
 
-## Örnek 28
-
-Şimdi Dune'ın gerçek `_id` değerini 33. bölümdeki Response'tan veya Atlas Data Explorer'dan kopyalayın.
-
-Örneğin sizin Dune `_id` değeriniz:
+## Örnek 23 — Yol Parametresini Postman ile Gözlemlemek
 
 ```text
 BURAYA_KENDI_DUNE_ID_DEGERINIZ
 ```
 
-## Örnek 29
-
-olsun.
-
-Postman'de şu Request'i gönderin:
+## Örnek 24 — Yol Parametresini Postman ile Gözlemlemek
 
 ```text
 GET http://localhost:3000/movies/BURAYA_KENDI_DUNE_ID_DEGERINIZ
 ```
 
-## Örnek 30
-
-`Send` düğmesine bastığınızda Response kabaca şöyle olur:
+## Örnek 25 — Yol Parametresini Postman ile Gözlemlemek
 
 ```json
 {
@@ -414,21 +198,13 @@ GET http://localhost:3000/movies/BURAYA_KENDI_DUNE_ID_DEGERINIZ
 }
 ```
 
-## Örnek 31
-
-Demek ki URL'nin sonundaki değer kaybolmadı.
-
-Express onu yakaladı ve:
+## Örnek 26 — Yol Parametresini Postman ile Gözlemlemek
 
 ```js
 req.params.movieId
 ```
 
-## Örnek 32
-
-üzerinden erişilebilir hâle getirdi.
-
-Akış:
+## Örnek 27 — Yol Parametresini Postman ile Gözlemlemek
 
 ```text
 GET /movies/GERCEK_ID
@@ -440,51 +216,31 @@ Express değeri yakalar
 req.params.movieId
 ```
 
-## Örnek 33
-
-Şimdi bu kimliği Mongoose'a verebiliriz.
-
----
-
-## req.params İçinden movieId'yi Alalım
-
-32. bölümde `req.body` içinden alanları destructuring ile almıştık:
+## Örnek 28 — req.params İçinden movieId'yi Alalım
 
 ```js
 const { title, releaseYear, voteAverage } = req.body;
 ```
 
-## Örnek 34
-
-Aynı JavaScript bilgisini burada da kullanabiliriz.
-
-Bu kez veri:
+## Örnek 29 — req.params İçinden movieId'yi Alalım
 
 ```js
 req.body
 ```
 
-## Örnek 35
-
-içinde değil,
+## Örnek 30 — req.params İçinden movieId'yi Alalım
 
 ```js
 req.params
 ```
 
-## Örnek 36
-
-içinde.
-
-Şöyle yazalım:
+## Örnek 31 — req.params İçinden movieId'yi Alalım
 
 ```js
 const { movieId } = req.params;
 ```
 
-## Örnek 37
-
-Bunu okuyalım:
+## Örnek 32 — req.params İçinden movieId'yi Alalım
 
 ```text
 req.params içindeki
@@ -493,77 +249,43 @@ movieId değerini al
 movieId değişkenine koy
 ```
 
-## Örnek 38
-
-Artık elimizde doğrudan:
+## Örnek 33 — req.params İçinden movieId'yi Alalım
 
 ```js
 movieId
 ```
 
-## Örnek 39
-
-var.
-
-Bu değer, kullanıcının URL içinde gönderdiği film kimliği.
-
-Ama burada bir soru daha var:
-
-> URL'nin sonunda gelen her şey gerçekten bir ObjectId olabilir mi?
-
-Hayır.
-
-Örneğin:
+## Örnek 34 — req.params İçinden movieId'yi Alalım
 
 ```http
 GET /movies/abc
 ```
 
-## Örnek 40
-
-Request'inde:
+## Örnek 35 — req.params İçinden movieId'yi Alalım
 
 ```text
 abc
 ```
 
-## Örnek 41
-
-değeri bir Route Parameter olarak yakalanabilir.
-
-Express açısından bunda sorun yoktur.
-
-Express yalnızca URL'deki parçayı alır:
+## Örnek 36 — req.params İçinden movieId'yi Alalım
 
 ```js
 req.params.movieId
 ```
 
-## Örnek 42
-
-içine koyar.
-
-Ama bizim MongoDB `_id` alanımız varsayılan olarak ObjectId kullandığı için Mongoose'a göndereceğimiz değerin uygun bir ObjectId gösterimi olup olmadığını kontrol etmek daha doğru olur.
-
-Bunun için Mongoose'un:
+## Örnek 37 — req.params İçinden movieId'yi Alalım
 
 ```js
 mongoose.isObjectIdOrHexString(movieId)
 ```
 
-## Örnek 43
-
-yardımcı metodunu kullanabiliriz.
-
-Bu kontrolün çalışabilmesi için `index.js` dosyamızda Mongoose'u da import edeceğiz:
+## Örnek 38 — req.params İçinden movieId'yi Alalım
 
 ```js
 import mongoose from "mongoose";
 ```
 
-## Örnek 44
-
-Ardından:
+## Örnek 39 — req.params İçinden movieId'yi Alalım
 
 ```js
 if (!mongoose.isObjectIdOrHexString(movieId)) {
@@ -573,24 +295,13 @@ if (!mongoose.isObjectIdOrHexString(movieId)) {
 }
 ```
 
-## Örnek 45
-
-yazabiliriz.
-
-Buradaki:
+## Örnek 40 — req.params İçinden movieId'yi Alalım
 
 ```text
 400 Bad Request
 ```
 
-## Örnek 46
-
-şunu anlatır:
-
-> Request sunucuya ulaştı,
-> ancak gönderilen değer beklenen biçime uygun değil.
-
-Yani üç farklı durumu birbirine karıştırmayacağız:
+## Örnek 41 — req.params İçinden movieId'yi Alalım
 
 ```text
 movieId biçimi geçersiz
@@ -606,49 +317,25 @@ film bulundu
 200 OK
 ```
 
-## Örnek 47
-
-Şimdi Mongoose'a güvenli biçimde:
-
-> Bu `_id` değerine sahip filmi bul.
-
-diyebiliriz.
-
----
-
-## Movie Model'e "Bu _id'yi Bul" Nasıl Deriz?
-
-33. bölümde bütün filmleri almak için:
+## Örnek 42 — Movie Model'e "Bu _id'yi Bul" Nasıl Deriz?
 
 ```js
 Movie.find({})
 ```
 
-## Örnek 48
-
-kullanmıştık.
-
-Ama şimdi bütün filmleri istemiyoruz.
-
-Tek bir document istiyoruz.
-
-Üstelik hangi document olduğunu biliyoruz:
+## Örnek 43 — Movie Model'e "Bu _id'yi Bul" Nasıl Deriz?
 
 ```text
 _id = movieId
 ```
 
-## Örnek 49
-
-Mongoose bunun için çok anlaşılır bir metoda sahip:
+## Örnek 44 — Movie Model'e "Bu _id'yi Bul" Nasıl Deriz?
 
 ```js
 findById()
 ```
 
-## Örnek 50
-
-Adını parçalayalım:
+## Örnek 45 — Movie Model'e "Bu _id'yi Bul" Nasıl Deriz?
 
 ```text
 find
@@ -664,33 +351,19 @@ Id
 _id değeri
 ```
 
-## Örnek 51
-
-Yani:
+## Örnek 46 — Movie Model'e "Bu _id'yi Bul" Nasıl Deriz?
 
 ```js
 Movie.findById(movieId)
 ```
 
-## Örnek 52
-
-satırını şöyle okuyabiliriz:
-
-> Movie kayıtları içinde
-> bu `_id` değerine sahip
-> tek filmi bul.
-
-Mongoose burada bize kullanışlı bir kısa yol sunar.
-
-Şu ifade:
+## Örnek 47 — Movie Model'e "Bu _id'yi Bul" Nasıl Deriz?
 
 ```js
 Movie.findById(movieId)
 ```
 
-## Örnek 53
-
-temelde şu aramayı anlatır:
+## Örnek 48 — Movie Model'e "Bu _id'yi Bul" Nasıl Deriz?
 
 ```js
 Movie.findOne({
@@ -698,37 +371,19 @@ Movie.findOne({
 });
 ```
 
-## Örnek 54
-
-Yani `findById()` sihirli, bambaşka bir arama değildir.
-
-Özellikle `_id` alanına göre **tek bir document** bulmak için hazırlanmış daha okunaklı bir yoldur.
-
-Tam ihtiyacımız olan şey.
-
----
-
-## Bütün Filmler Yerine Tek Bir Film
-
-Şimdi sorgumuzu yazalım:
+## Örnek 49 — Bütün Filmler Yerine Tek Bir Film
 
 ```js
 const movie = await Movie.findById(movieId);
 ```
 
-## Örnek 55
-
-33. bölümde:
+## Örnek 50 — Bütün Filmler Yerine Tek Bir Film
 
 ```js
 const movies = await Movie.find({});
 ```
 
-## Örnek 56
-
-yazmıştık.
-
-Dikkat edin:
+## Örnek 51 — Bütün Filmler Yerine Tek Bir Film
 
 ```text
 movies
@@ -740,9 +395,7 @@ birden fazla film
 dizi
 ```
 
-## Örnek 57
-
-Şimdi ise:
+## Örnek 52 — Bütün Filmler Yerine Tek Bir Film
 
 ```text
 movie
@@ -752,13 +405,7 @@ tekil
 tek film
 ```
 
-## Örnek 58
-
-kullanıyoruz.
-
-Bu küçük isim farkı kodun ne yaptığını okumayı kolaylaştırır.
-
-Karşılaştıralım:
+## Örnek 53 — Bütün Filmler Yerine Tek Bir Film
 
 ```text
 Movie.find({})
@@ -774,15 +421,7 @@ tek bir document
 movie
 ```
 
-## Örnek 59
-
-Eğer Dune bulunursa `movie`, Dune'ı temsil eden tek bir Mongoose Document olur.
-
----
-
-## Route Artık Dune'ı Bulabilir
-
-Şu ana kadar elimizde iki satır var:
+## Örnek 54 — `_id` Değeriyle Kayıt Sorgulamak
 
 ```js
 const { movieId } = req.params;
@@ -790,9 +429,7 @@ const { movieId } = req.params;
 const movie = await Movie.findById(movieId);
 ```
 
-## Örnek 60
-
-Bütün hikâye şimdilik:
+## Örnek 55 — `_id` Değeriyle Kayıt Sorgulamak
 
 ```text
 URL içindeki _id
@@ -806,9 +443,7 @@ Movie.findById(movieId)
 tek film
 ```
 
-## Örnek 61
-
-Şimdi Dune bulunduysa kullanıcıya gönderebiliriz:
+## Örnek 56 — `_id` Değeriyle Kayıt Sorgulamak
 
 ```js
 res.status(200).json({
@@ -817,9 +452,7 @@ res.status(200).json({
 });
 ```
 
-## Örnek 62
-
-Böylece:
+## Örnek 57 — `_id` Değeriyle Kayıt Sorgulamak
 
 ```text
 GET /movies/DUNE_ID
@@ -835,41 +468,13 @@ Dune bulunur
 Dune Response olarak gönderilir
 ```
 
-## Örnek 63
-
-Akış tamamlanmış gibi görünüyor.
-
-Ama küçük bir problemimiz var.
-
----
-
-## Ya Böyle Bir Film Yoksa?
-
-Kullanıcı URL'ye MongoDB'de hiçbir document'a ait olmayan bir `_id` gönderirse ne olacak?
-
-Örneğin biçim olarak geçerli bir ObjectId düşünelim ama collection'ımızda böyle bir kayıt bulunmasın.
-
-Mongoose:
+## Örnek 58 — Ya Böyle Bir Film Yoksa?
 
 ```js
 await Movie.findById(movieId);
 ```
 
-## Örnek 64
-
-sorgusunu çalıştırır.
-
-Ama eşleşen document yoksa sonuç:
-
-```js
-null
-```
-
-## Örnek 65
-
-olabilir.
-
-Yani:
+## Örnek 59 — Ya Böyle Bir Film Yoksa?
 
 ```text
 movie
@@ -877,9 +482,7 @@ movie
 null
 ```
 
-## Örnek 66
-
-Bu durumda:
+## Örnek 60 — Ya Böyle Bir Film Yoksa?
 
 ```js
 res.status(200).json({
@@ -888,63 +491,31 @@ res.status(200).json({
 });
 ```
 
-## Örnek 67
-
-göndermek garip olur.
-
-Çünkü aslında film bulunmadı.
-
-Kullanıcıya doğru şeyi söylemeliyiz.
-
----
-
-## 404 Not Found Burada Ne Anlama Geliyor?
-
-`404 Not Found` ifadesini muhtemelen web sitelerinde daha önce gördünüz.
-
-Genellikle:
+## Örnek 61 — 404 Not Found Burada Ne Anlama Geliyor?
 
 ```text
 Sayfa bulunamadı.
 ```
 
-## Örnek 68
-
-mesajıyla karşılaşırız.
-
-Ama `404` yalnızca HTML sayfaları için değildir.
-
-HTTP açısından anlamı daha geneldir:
+## Örnek 62 — 404 Not Found Burada Ne Anlama Geliyor?
 
 ```text
 İstenen kaynak bulunamadı.
 ```
 
-## Örnek 69
-
-Bizim kaynağımız bir film.
-
-Kullanıcı:
+## Örnek 63 — 404 Not Found Burada Ne Anlama Geliyor?
 
 ```text
 şu _id değerine sahip filmi getir
 ```
 
-## Örnek 70
-
-dedi.
-
-MongoDB'de böyle bir film yoksa:
+## Örnek 64 — 404 Not Found Burada Ne Anlama Geliyor?
 
 ```text
 404 Not Found
 ```
 
-## Örnek 71
-
-uygun bir Response olur.
-
-Buradaki anlam:
+## Örnek 65 — 404 Not Found Burada Ne Anlama Geliyor?
 
 ```text
 404
@@ -956,9 +527,7 @@ Not Found
 istenen kaynak bulunamadı
 ```
 
-## Örnek 72
-
-Bizim örneğimizde:
+## Örnek 66 — 404 Not Found Burada Ne Anlama Geliyor?
 
 ```text
 GET /movies/:movieId
@@ -970,13 +539,7 @@ film yok
 404 Not Found
 ```
 
-## Örnek 73
-
----
-
-## movie null ise Route'u Burada Bitirelim
-
-Şöyle kontrol edebiliriz:
+## Örnek 67 — movie null ise Route'u Burada Bitirelim
 
 ```js
 if (movie === null) {
@@ -986,38 +549,19 @@ if (movie === null) {
 }
 ```
 
-## Örnek 74
-
-Burada:
+## Örnek 68 — movie null ise Route'u Burada Bitirelim
 
 ```js
 movie === null
 ```
 
-## Örnek 75
-
-şunu sorar:
-
-> Mongoose bu `_id` ile eşleşen
-> hiçbir film bulamadı mı?
-
-Cevap evetse `404` gönderiyoruz.
-
-Peki neden başına:
+## Örnek 69 — movie null ise Route'u Burada Bitirelim
 
 ```js
 return
 ```
 
-## Örnek 76
-
-yazdık?
-
-Çünkü Response'u gönderdikten sonra Route fonksiyonunun devam etmesini istemiyoruz.
-
-Yoksa aşağıdaki başarılı Response satırına da ulaşmaya çalışabilir.
-
-Akışı düşünün:
+## Örnek 70 — movie null ise Route'u Burada Bitirelim
 
 ```text
 film yok
@@ -1027,17 +571,7 @@ film yok
 Route'u bitir
 ```
 
-## Örnek 77
-
-`return` burada tam olarak bu son adımı sağlar.
-
----
-
-## Film Varsa 200, Yoksa 404
-
-Artık iki olasılığımız var.
-
-Birinci olasılık:
+## Örnek 71 — Film Varsa 200, Yoksa 404
 
 ```text
 movie bulundu
@@ -1047,9 +581,7 @@ movie bulundu
 filmi gönder
 ```
 
-## Örnek 78
-
-İkinci olasılık:
+## Örnek 72 — Film Varsa 200, Yoksa 404
 
 ```text
 movie bulunamadı
@@ -1059,33 +591,19 @@ movie bulunamadı
 "Film bulunamadı."
 ```
 
-## Örnek 79
-
-Bu ayrım API'mizin daha anlamlı cevap vermesini sağlar.
-
-Çünkü:
+## Örnek 73 — Film Varsa 200, Yoksa 404
 
 ```text
 Sorgu çalıştı ama film yok.
 ```
 
-## Örnek 80
-
-ile:
+## Örnek 74 — Film Varsa 200, Yoksa 404
 
 ```text
 Film bulundu.
 ```
 
-## Örnek 81
-
-aynı sonuç değildir.
-
----
-
-## GET /movies/:movieId Route'unu Tamamlayalım
-
-Şimdi parçaları birleştirelim:
+## Örnek 75 — GET /movies/:movieId Route'unu Tamamlayalım
 
 ```js
 app.get("/movies/:movieId", async (req, res) => {
@@ -1120,11 +638,7 @@ app.get("/movies/:movieId", async (req, res) => {
 });
 ```
 
-## Örnek 82
-
-İlk bakışta birkaç parça var.
-
-Ama hikâyesi oldukça sade:
+## Örnek 76 — GET /movies/:movieId Route'unu Tamamlayalım
 
 ```text
 movieId'yi URL'den al
@@ -1140,9 +654,7 @@ film yoksa 404
 film varsa 200 + film
 ```
 
-## Örnek 83
-
-Bölümün merkezi artık üç adımdır:
+## Örnek 77 — GET /movies/:movieId Route'unu Tamamlayalım
 
 ```js
 const { movieId } = req.params;
@@ -1156,61 +668,31 @@ if (!mongoose.isObjectIdOrHexString(movieId)) {
 const movie = await Movie.findById(movieId);
 ```
 
-## Örnek 84
-
-İlk satır Express tarafıdır.
-
-Ortadaki kontrol, URL'den gelen değerin ObjectId biçimine uygun olup olmadığını denetler.
-
-Son satır Mongoose tarafıdır.
-
-Hepsinin ortasında aynı veri vardır:
+## Örnek 78 — GET /movies/:movieId Route'unu Tamamlayalım
 
 ```text
 movieId
 ```
 
-## Örnek 85
-
-Yani yine Express ile Mongoose'u küçük bir veri parçasıyla birbirine bağlıyoruz.
-
----
-
-## index.js Dosyamız Şimdi Nasıl Görünüyor?
-
-Dosya sürekliliğini yine kaybetmeyelim.
-
-33. bölümde:
+## Örnek 79 — index.js Dosyasının Güncel Hâli
 
 ```http
 GET /movies
 ```
 
-## Örnek 86
-
-ile bütün filmleri getiriyorduk.
-
-32. bölümde:
+## Örnek 80 — index.js Dosyasının Güncel Hâli
 
 ```http
 POST /movies
 ```
 
-## Örnek 87
-
-ile yeni film oluşturuyorduk.
-
-Şimdi bunların yanına:
+## Örnek 81 — index.js Dosyasının Güncel Hâli
 
 ```http
 GET /movies/:movieId
 ```
 
-## Örnek 88
-
-ekliyoruz.
-
-`index.js` dosyamızın ilgili hâli şöyle:
+## Örnek 82 — index.js Dosyasının Güncel Hâli
 
 ```js
 import "dotenv/config";
@@ -1278,6 +760,12 @@ app.get("/movies/:movieId", async (req, res) => {
 
 app.post("/movies", async (req, res) => {
   try {
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
+      });
+    }
+
     const { title, releaseYear, voteAverage } = req.body;
 
     const movie = new Movie({
@@ -1293,6 +781,12 @@ app.post("/movies", async (req, res) => {
       data: movie,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+      });
+    }
+
     console.error(error);
 
     res.status(500).json({
@@ -1309,16 +803,15 @@ const startServer = async () => {
       console.log("Server 3000 portunda çalışıyor.");
     });
   } catch (error) {
-    console.error("Uygulama başlatılamadı.");
+    console.error("Uygulama başlatılamadı:", error.message);
+    process.exitCode = 1;
   }
 };
 
 startServer();
 ```
 
-## Örnek 89
-
-Artık üç gerçek davranışımız var:
+## Örnek 83 — index.js Dosyasının Güncel Hâli
 
 ```text
 GET /movies
@@ -1334,39 +827,19 @@ POST /movies
 yeni film oluştur
 ```
 
-## Örnek 90
-
-Film API'mizin küçük ama gerçek bir omurgası oluşmaya başladı.
-
----
-
-## Dune'ın Gerçek _id Değerini Alalım
-
-Şimdi Route'u gerçekten deneyelim.
-
-Önce:
+## Örnek 84 — Dune'ın Gerçek _id Değerini Alalım
 
 ```bash
-npm start
+npm run dev
 ```
 
-## Örnek 91
-
-ile sunucuyu çalıştırın.
-
-Ardından Postman'de:
+## Örnek 85 — Dune'ın Gerçek _id Değerini Alalım
 
 ```http
 GET http://localhost:3000/movies
 ```
 
-## Örnek 92
-
-Request'ini gönderin.
-
-Response içindeki Dune kaydını bulun.
-
-Örneğin:
+## Örnek 86 — Dune'ın Gerçek _id Değerini Alalım
 
 ```json
 {
@@ -1377,39 +850,19 @@ Response içindeki Dune kaydını bulun.
 }
 ```
 
-## Örnek 93
-
-Buradaki gerçek `_id` değerini kopyalayın.
-
-Sonra yeni bir Request gönderin:
+## Örnek 87 — Dune'ın Gerçek _id Değerini Alalım
 
 ```text
 GET http://localhost:3000/movies/SIZIN_DUNE_ID_DEGERINIZ
 ```
 
-## Örnek 94
-
-Bu kez Body göndermiyoruz.
-
-Kimlik zaten URL'nin içinde.
-
-`Send` düğmesine basalım.
-
----
-
-## Bu Kez Dizi Değil, Tek Film Gelmeli
-
-İşlem başarılıysa:
+## Örnek 88 — Bu Kez Dizi Değil, Tek Film Gelmeli
 
 ```text
 200 OK
 ```
 
-## Örnek 95
-
-görmeliyiz.
-
-Response Body şuna benzer olabilir:
+## Örnek 89 — Bu Kez Dizi Değil, Tek Film Gelmeli
 
 ```json
 {
@@ -1423,36 +876,28 @@ Response Body şuna benzer olabilir:
 }
 ```
 
-## Örnek 96
-
-33. bölümde Response içindeki:
+## Örnek 90 — Bu Kez Dizi Değil, Tek Film Gelmeli
 
 ```js
 data
 ```
 
-## Örnek 97
+## Örnek 91 — Bu Kez Dizi Değil, Tek Film Gelmeli
 
-bir diziydi:
-
-```js
+```json
 [
-  { ...Interstellar },
-  { ...Dune }
+  { "title": "Interstellar" },
+  { "title": "Dune" }
 ]
 ```
 
-## Örnek 98
-
-Şimdi ise:
+## Örnek 92 — Bu Kez Dizi Değil, Tek Film Gelmeli
 
 ```js
 data
 ```
 
-## Örnek 99
-
-tek bir film.
+## Örnek 93 — Bu Kez Dizi Değil, Tek Film Gelmeli
 
 ```text
 GET /movies
@@ -1464,41 +909,19 @@ GET /movies/:movieId
 data = {}
 ```
 
-## Örnek 100
-
-Buradaki `{}` gösterimi tek bir nesneyi anlatmak için kullandığımız sade bir hatırlatmadır.
-
-Artık kullanıcı Dune'ın detay sayfasına gittiğinde bütün filmleri almak zorunda değil.
-
-Yalnızca Dune gelebilir.
-
----
-
-## Olmayan Bir Film İstersek Ne Olur?
-
-Şimdi ikinci yolu da düşünelim.
-
-MongoDB'de bulunmayan ama ObjectId biçiminde bir değer gönderdiğimizi varsayalım.
-
-Bu durumda:
+## Örnek 94 — Olmayan Bir Film İstersek Ne Olur?
 
 ```js
 const movie = await Movie.findById(movieId);
 ```
 
-## Örnek 101
-
-sonucunda:
+## Örnek 95 — Olmayan Bir Film İstersek Ne Olur?
 
 ```js
 movie === null
 ```
 
-## Örnek 102
-
-olabilir.
-
-Route şu bölüme girer:
+## Örnek 96 — Olmayan Bir Film İstersek Ne Olur?
 
 ```js
 if (movie === null) {
@@ -1508,17 +931,13 @@ if (movie === null) {
 }
 ```
 
-## Örnek 103
-
-Postman'de:
+## Örnek 97 — Olmayan Bir Film İstersek Ne Olur?
 
 ```text
 404 Not Found
 ```
 
-## Örnek 104
-
-ve:
+## Örnek 98 — Olmayan Bir Film İstersek Ne Olur?
 
 ```json
 {
@@ -1526,75 +945,43 @@ ve:
 }
 ```
 
-## Örnek 105
-
-Response'unu görürüz.
-
-Bu kez backend bize yalnızca:
+## Örnek 99 — Olmayan Bir Film İstersek Ne Olur?
 
 ```text
 bir şeyler ters gitti
 ```
 
-## Örnek 106
-
-demiyor.
-
-Daha anlamlı biçimde:
+## Örnek 100 — Olmayan Bir Film İstersek Ne Olur?
 
 ```text
 İstediğin film burada yok.
 ```
 
-## Örnek 107
-
-diyor.
-
----
-
-## Peki `abc` Gibi Bir movieId Gönderirsek?
-
-Şimdi biraz önce eklediğimiz kontrolün neden önemli olduğunu deneyelim.
-
-Postman'den:
+## Örnek 101 — `_id` İçin Geçersiz Bir Değer Göndermek
 
 ```http
 GET http://localhost:3000/movies/abc
 ```
 
-## Örnek 108
-
-Request'ini gönderelim.
-
-Express:
+## Örnek 102 — `_id` İçin Geçersiz Bir Değer Göndermek
 
 ```text
 abc
 ```
 
-## Örnek 109
-
-değerini yine başarıyla yakalar.
-
-Yani:
+## Örnek 103 — `_id` İçin Geçersiz Bir Değer Göndermek
 
 ```js
 req.params.movieId
 ```
 
-## Örnek 110
-
-değeri:
+## Örnek 104 — `_id` İçin Geçersiz Bir Değer Göndermek
 
 ```text
 abc
 ```
 
-## Örnek 111
-
-olur.
-
-Fakat Route'umuz hemen şu kontrolü yapar:
+## Örnek 105 — `_id` İçin Geçersiz Bir Değer Göndermek
 
 ```js
 if (!mongoose.isObjectIdOrHexString(movieId)) {
@@ -1604,19 +991,13 @@ if (!mongoose.isObjectIdOrHexString(movieId)) {
 }
 ```
 
-## Örnek 112
-
-`abc`, ObjectId'nin yaygın 24 karakterlik hexadecimal gösterimine uygun olmadığı için MongoDB sorgusuna geçmeden Response göndeririz.
-
-Postman'de:
+## Örnek 106 — `_id` İçin Geçersiz Bir Değer Göndermek
 
 ```text
 400 Bad Request
 ```
 
-## Örnek 113
-
-ve:
+## Örnek 107 — `_id` İçin Geçersiz Bir Değer Göndermek
 
 ```json
 {
@@ -1624,16 +1005,12 @@ ve:
 }
 ```
 
-## Örnek 114
-
-görürüz.
-
-Bu ayrımı net tutalım:
+## Örnek 108 — `_id` İçin Geçersiz Bir Değer Göndermek
 
 ```text
 abc
 ↓
-kimlik biçimi yanlış
+_id için gönderilen değer ObjectId biçimine uymuyor
 ↓
 400 Bad Request
 
@@ -1648,36 +1025,13 @@ ve film var
 200 OK
 ```
 
-## Örnek 115
-
-Böylece geçersiz bir kullanıcı girdisini yanlışlıkla:
+## Örnek 109 — `_id` İçin Geçersiz Bir Değer Göndermek
 
 ```text
 500 Internal Server Error
 ```
 
-## Örnek 116
-
-gibi bir sunucu hatasıymış gibi göstermemiş oluruz.
-
-Tam validation konusuna ileride ayrıca döneceğiz.
-
-Ama bu Route'un doğru davranması için gereken temel kimlik kontrolünü artık burada tamamlamış olduk.
-
----
-
-## Neden title ile Aramadık?
-
-Burada akla doğal bir soru gelebilir:
-
-> Dune'ı neden `_id` ile arıyoruz?
-> `title: "Dune"` desek olmaz mı?
-
-Elbette Mongoose ile başka field'lara göre de arama yapabiliriz.
-
-Ama 25. bölümde gördüğümüz problemi hatırlayın.
-
-Aynı isimde birden fazla film olabilir:
+## Örnek 110 — Neden title ile Aramadık?
 
 ```text
 Dune — 1984
@@ -1685,23 +1039,13 @@ Dune — 1984
 Dune — 2021
 ```
 
-## Örnek 117
-
-Başlık:
+## Örnek 111 — Neden title ile Aramadık?
 
 ```text
 film içeriğinin bir parçasıdır
 ```
 
-## Örnek 118
-
-ve değişebilir veya tekrar edebilir.
-
-`_id` ise document'ı ayırt etmek için vardır.
-
-Bu yüzden tek bir MongoDB document'ını hedefleyen Route'larda `_id` çok doğal bir seçimdir.
-
-Şu bağlantı artık daha anlamlı:
+## Örnek 112 — Neden title ile Aramadık?
 
 ```text
 MongoDB document
@@ -1717,58 +1061,38 @@ Movie.findById(movieId)
 o document bulunur
 ```
 
-## Örnek 119
-
-Daha önce öğrendiğimiz `_id` konusu artık API tasarımımızın içinde çalışıyor.
-
----
-
-## `find({})` ile `findById()` Arasındaki Fark
-
-İki bölümün en önemli farkını yan yana koyalım.
-
-33. bölüm:
+## Örnek 113 — `find({})` ile `findById()` Arasındaki Fark
 
 ```js
 const movies = await Movie.find({});
 ```
 
-## Örnek 120
-
-Amaç:
+## Örnek 114 — `find({})` ile `findById()` Arasındaki Fark
 
 ```text
 bütün filmleri getir
 ```
 
-## Örnek 121
-
-Sonuç:
+## Örnek 115 — `find({})` ile `findById()` Arasındaki Fark
 
 ```text
 dizi
 ```
 
-## Örnek 122
-
-34. bölüm:
+## Örnek 116 — `find({})` ile `findById()` Arasındaki Fark
 
 ```js
 const movie = await Movie.findById(movieId);
 ```
 
-## Örnek 123
-
-Amaç:
+## Örnek 117 — `find({})` ile `findById()` Arasındaki Fark
 
 ```text
 belirli _id değerine sahip
 tek filmi getir
 ```
 
-## Örnek 124
-
-Sonuç:
+## Örnek 118 — `find({})` ile `findById()` Arasındaki Fark
 
 ```text
 tek Document
@@ -1776,9 +1100,7 @@ veya
 null
 ```
 
-## Örnek 125
-
-Kısaca:
+## Örnek 119 — `find({})` ile `findById()` Arasındaki Fark
 
 ```text
 find({})
@@ -1790,11 +1112,7 @@ findById(id)
 tek sonuç
 ```
 
-## Örnek 126
-
-Mongoose Model'imizin neden önemli olduğunu artık daha fazla hissetmeye başlıyoruz.
-
-Aynı `Movie` Model'i:
+## Örnek 120 — `find({})` ile `findById()` Arasındaki Fark
 
 ```text
 bütün filmleri bulabiliyor
@@ -1804,205 +1122,67 @@ tek filmi bulabiliyor
 yeni film oluşturabiliyor
 ```
 
-## Örnek 127
-
----
-
-## 🧠 Akılda Kalsın
-
-Bu bölümün köprüsü:
-
-```text
-URL
-↓
-Route Parameter
-↓
-req.params
-↓
-movieId
-↓
-ObjectId biçim kontrolü
-↓
-Movie.findById(movieId)
-↓
-MongoDB
-```
-
-## Örnek 128
-
-Route:
-
-```js
-app.get("/movies/:movieId", ...)
-```
-
-## Örnek 129
-
-içindeki:
-
-```text
-:movieId
-```
-
-## Örnek 130
-
-değişebilen URL parçasını yakalar.
-
-Gerçek değer:
-
-```js
-req.params.movieId
-```
-
-## Örnek 131
-
-üzerinden alınır.
-
-Sonra:
-
-```js
-const movie = await Movie.findById(movieId);
-```
-
-## Örnek 132
-
-ile `_id` değeri eşleşen film aranır.
-
-Kimlik biçimi geçersizse:
-
-```text
-400 Bad Request
-```
-
-## Örnek 133
-
-Film bulunursa:
-
-```text
-200 OK
-```
-
-## Örnek 134
-
-Geçerli kimliğe rağmen film bulunamazsa:
-
-```text
-404 Not Found
-```
-
-## Örnek 135
-
-göndeririz.
-
----
-
-## Bölüm Özeti
-
-Bu bölüme Dune'ın detay sayfasına tıklayan bir kullanıcıyla başladık.
-
-`GET /movies` bütün filmleri getiriyordu.
-
-Ama bize yalnızca:
+## Örnek 121 — Bölüm Özeti
 
 ```text
 Dune
 ```
 
-## Örnek 136
-
-gerekiyordu.
-
-Filmi ayırt etmek için daha önce öğrendiğimiz:
+## Örnek 122 — Bölüm Özeti
 
 ```text
 _id
 ```
 
-## Örnek 137
-
-değerini kullandık.
-
-Route'umuzu:
+## Örnek 123 — Bölüm Özeti
 
 ```js
 app.get("/movies/:movieId", ...)
 ```
 
-## Örnek 138
-
-şeklinde oluşturduk.
-
-`:movieId` kısmının gerçek bir id olmadığını, URL'deki değişken değeri yakalayan bir Route Parameter olduğunu gördük.
-
-Express bu değeri:
+## Örnek 124 — Bölüm Özeti
 
 ```js
 req.params
 ```
 
-## Örnek 139
-
-içine koydu.
-
-Biz de:
+## Örnek 125 — Bölüm Özeti
 
 ```js
 const { movieId } = req.params;
 ```
 
-## Örnek 140
-
-ile aldık.
-
-Önce:
+## Örnek 126 — Bölüm Özeti
 
 ```js
 mongoose.isObjectIdOrHexString(movieId)
 ```
 
-## Örnek 141
-
-ile kimliğin ObjectId biçimine uygun olup olmadığını kontrol ettik.
-
-Biçim geçersizse:
+## Örnek 127 — Bölüm Özeti
 
 ```text
 400 Bad Request
 ```
 
-## Örnek 142
-
-gönderdik.
-
-Ardından:
+## Örnek 128 — Bölüm Özeti
 
 ```js
 const movie = await Movie.findById(movieId);
 ```
 
-## Örnek 143
-
-ile MongoDB'de tek bir film aradık.
-
-Film bulunduğunda:
+## Örnek 129 — Bölüm Özeti
 
 ```text
 200 OK
 ```
 
-## Örnek 144
-
-ile filmi gönderdik.
-
-Film bulunamadığında:
+## Örnek 130 — Bölüm Özeti
 
 ```text
 404 Not Found
 ```
 
-## Örnek 145
-
-ile:
+## Örnek 131 — Bölüm Özeti
 
 ```json
 {
@@ -2010,11 +1190,7 @@ ile:
 }
 ```
 
-## Örnek 146
-
-Response'unu gönderdik.
-
-Artık API'miz:
+## Örnek 132 — Bölüm Özeti
 
 ```text
 GET /movies
@@ -2028,42 +1204,4 @@ tek film
 POST /movies
 ↓
 yeni film
-```
-
-## Örnek 147
-
-işlemlerini yapabiliyor.
-
----
-
-## Sonraki Adım
-
-Dune'ı bulabiliyoruz.
-
-Peki Dune'ın puanı değişirse ne olacak?
-
-Şu anda MongoDB'de:
-
-```text
-voteAverage: 8
-```
-
-## Örnek 148
-
-olduğunu düşünün.
-
-Bunu:
-
-```text
-8.3
-```
-
-## Örnek 149
-
-yapmak istiyoruz.
-
-Filmi nasıl bulacağımızı artık biliyoruz:
-
-```text
-/movies/:movieId
 ```

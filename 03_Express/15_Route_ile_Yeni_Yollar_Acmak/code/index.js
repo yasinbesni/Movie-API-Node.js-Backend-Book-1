@@ -7,7 +7,7 @@ app.get("/", (req, res) => {
 });
 
 app.get("/movies", (req, res) => {
-  res.send("Filmler");
+  res.send("Filmler görüntüleniyor.");
 });
 
 app.get("/about", (req, res) => {

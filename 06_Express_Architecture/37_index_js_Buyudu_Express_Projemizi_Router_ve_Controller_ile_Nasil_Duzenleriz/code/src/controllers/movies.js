@@ -52,6 +52,12 @@ export const getMovieById = async (req, res) => {
 
 export const createMovie = async (req, res) => {
   try {
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
+      });
+    }
+
     const {
       title,
       releaseYear,
@@ -71,6 +77,12 @@ export const createMovie = async (req, res) => {
       data: movie,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+      });
+    }
+
     console.error(error);
 
     res.status(500).json({
@@ -86,6 +98,12 @@ export const updateMovieById = async (req, res) => {
     if (!mongoose.isObjectIdOrHexString(movieId)) {
       return res.status(400).json({
         message: "Geçersiz film kimliği.",
+      });
+    }
+
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
       });
     }
 
@@ -133,6 +151,12 @@ export const updateMovieById = async (req, res) => {
       data: movie,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+      });
+    }
+
     console.error(error);
 
     res.status(500).json({

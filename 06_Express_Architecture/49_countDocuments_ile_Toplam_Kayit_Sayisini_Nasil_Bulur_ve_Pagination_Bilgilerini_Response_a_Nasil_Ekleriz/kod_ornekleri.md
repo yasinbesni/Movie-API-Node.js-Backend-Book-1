@@ -1,36 +1,14 @@
-# Bölüm 49 — Kitaptaki örnekler
+# Bölüm 49 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# countDocuments() ile Toplam Kayıt Sayısını Nasıl Bulur ve Pagination Bilgilerini Response'a Nasıl Ekleriz?
-
-## Sonraki Sayfa Var mı?
-
-Artık kullanıcı Movie API'mizden istediği sayfayı isteyebiliyor:
+## Örnek 1 — Sonraki Sayfa Var mı?
 
 ```http
 GET /movies?page=3&limit=10
 ```
 
-## Örnek 2
-
-48. bölümde `req.query` içinden gelen bu değerleri `parsePaginationParams()` ile hazırlamıştık. Ardından `skip()` ve `limit()` ile o sayfanın filmlerini getiriyoruz.
-
-Ama listeyi kullanan kişinin bilmediği bir şey var: **Üçüncü sayfadan sonra başka film kaldı mı?**
-
-Diyelim ki ekranda on film görünüyor. Bu, veritabanında yalnızca on film olduğu anlamına gelmez. Belki onuncu filmin ardından onlarca film daha var; belki de listenin sonuna geldik.
-
-Sadece o sayfadaki filmleri göndermek, bu soruyu cevaplamıyor.
-
-Listeyi kullanışlı hâle getirmek için toplam kaç film olduğunu, buradan da kaç sayfa oluştuğunu bulmalıyız.
-
----
-
-## `movies.length` Neden Yeterli Değil?
-
-Şu sorguyu düşünelim:
+## Örnek 2 — `movies.length` Neden Yeterli Değil?
 
 ```js
 const movies = await Movie.find({})
@@ -43,77 +21,43 @@ const movies = await Movie.find({})
   .limit(limit);
 ```
 
-## Örnek 3
-
-`limit` değeri `10` ise `movies` dizisinde en fazla 10 film bulunur.
-
-Ama collection'da:
+## Örnek 3 — `movies.length` Neden Yeterli Değil?
 
 ```text
 93 film
 ```
 
-## Örnek 4
-
-olabilir.
-
-Bu nedenle:
+## Örnek 4 — `movies.length` Neden Yeterli Değil?
 
 ```js
 movies.length
 ```
 
-## Örnek 5
-
-yalnızca **o sayfada kaç kayıt geldiğini** söyler.
-
-Pagination için ihtiyacımız ise:
+## Örnek 5 — `movies.length` Neden Yeterli Değil?
 
 ```text
 bütün listenin toplam kayıt sayısı
 ```
 
-## Örnek 6
-
-bilgisidir.
-
-Bu nedenle ayrı bir sayım sorgusu gerekir.
-
----
-
-## `countDocuments()` Ne Yapar?
-
-Mongoose'taki:
+## Örnek 6 — `countDocuments()` Ne Yapar?
 
 ```js
 countDocuments()
 ```
 
-## Örnek 7
-
-belirlediğimiz koşula uyan Document'ların sayısını bulur.
-
-Şimdilik herhangi bir filtre kullanmadığımız için:
+## Örnek 7 — `countDocuments()` Ne Yapar?
 
 ```js
 Movie.countDocuments({});
 ```
 
-## Örnek 8
-
-yazabiliriz.
-
-Buradaki:
+## Örnek 8 — `countDocuments()` Ne Yapar?
 
 ```js
 {}
 ```
 
-## Örnek 9
-
-boş filtre nesnesidir.
-
-Yani:
+## Örnek 9 — `countDocuments()` Ne Yapar?
 
 ```text
 belirli bir koşul yok
@@ -121,35 +65,13 @@ belirli bir koşul yok
 bütün Movie Document'larını say
 ```
 
-## Örnek 10
-
-demektir.
-
-Collection'da 93 Movie Document varsa sonuç:
+## Örnek 10 — `countDocuments()` Ne Yapar?
 
 ```js
 93
 ```
 
-## Örnek 11
-
-olacaktır.
-
-Fakat burada önemli bir ayrıntı var.
-
-`Movie.countDocuments({})` yazdığımız anda elimizde henüz doğrudan `93` sayısı bulunmaz.
-
-Mongoose önce bir **Query** oluşturur.
-
-Peki neden?
-
----
-
-## Mongoose Query'ye Neden İhtiyaç Duyuyoruz?
-
-Bu kavramı tanımdan değil, ihtiyaçtan çıkaralım.
-
-Şu sorguyu daha önce kullanmıştık:
+## Örnek 11 — Mongoose Query'ye Neden İhtiyaç Duyuyoruz?
 
 ```js
 Movie.find({})
@@ -160,9 +82,7 @@ Movie.find({})
   .limit(10);
 ```
 
-## Örnek 12
-
-Burada tek bir işlem yazıyor gibi görünsek de sorguyu adım adım hazırlıyoruz:
+## Örnek 12 — Mongoose Query'ye Neden İhtiyaç Duyuyoruz?
 
 ```text
 Movie.find({})
@@ -182,53 +102,25 @@ kaç kayıt geçilecek?
 en fazla kaç kayıt getirilecek?
 ```
 
-## Örnek 13
-
-Mongoose'un bütün bu bilgileri, sorgu çalışmadan önce bir yerde tutması gerekir.
-
-İşte **Query nesnesi** bunun için vardır.
-
-Query'yi şöyle düşünebiliriz:
-
-> **Veritabanında yapılacak işlemi ve bu işlem çalışmadan önce eklediğimiz sorgu ayarlarını taşıyan Mongoose nesnesi.**
-
-Yani Query, sorgunun sonucu değildir.
-
-Query:
+## Örnek 13 — Mongoose Query'ye Neden İhtiyaç Duyuyoruz?
 
 ```text
 henüz çalıştırılmamış sorgunun hazırlanmış hâli
 ```
 
-## Örnek 14
-
-gibi düşünülebilir.
-
----
-
-## Query'yi Gerçekten Kullanalım
-
-Zincirleme yazmak yerine önce Query'yi bir değişkende tutalım:
+## Örnek 14 — Query'yi Gerçekten Kullanalım
 
 ```js
 const moviesQuery = Movie.find({});
 ```
 
-## Örnek 15
-
-Bu noktada:
+## Örnek 15 — Query'yi Gerçekten Kullanalım
 
 ```js
 moviesQuery
 ```
 
-## Örnek 16
-
-bir film dizisi değildir.
-
-Mongoose Query nesnesidir.
-
-Şimdi sorguya yeni ayarlar ekleyebiliriz:
+## Örnek 16 — Query'yi Gerçekten Kullanalım
 
 ```js
 moviesQuery.sort({
@@ -242,9 +134,7 @@ moviesQuery.skip(skip);
 moviesQuery.limit(limit);
 ```
 
-## Örnek 17
-
-Buradaki önemli fikir:
+## Örnek 17 — Query'yi Gerçekten Kullanalım
 
 ```text
 Query oluşturuldu
@@ -260,9 +150,7 @@ skip eklendi
 limit eklendi
 ```
 
-## Örnek 18
-
-İstersek aynı şeyi zincirleme biçimde de yazabiliriz:
+## Örnek 18 — Query'yi Gerçekten Kullanalım
 
 ```js
 const moviesQuery = Movie.find({})
@@ -275,45 +163,25 @@ const moviesQuery = Movie.find({})
   .limit(limit);
 ```
 
-## Örnek 19
-
-İki yazımın da oluşturduğu şey:
+## Örnek 19 — Query'yi Gerçekten Kullanalım
 
 ```text
 hazırlanmış bir Mongoose Query
 ```
 
-## Örnek 20
-
-olur.
-
----
-
-## Hazırladığımız Query Ne Zaman Çalışacak?
-
-Artık sorgumuz hazır.
-
-Sonucu almak için:
+## Örnek 20 — Hazırladığımız Query Ne Zaman Çalışacak?
 
 ```js
 const movies = await moviesQuery.exec();
 ```
 
-## Örnek 21
-
-yazabiliriz.
-
-Buradaki:
+## Örnek 21 — Hazırladığımız Query Ne Zaman Çalışacak?
 
 ```js
 .exec()
 ```
 
-## Örnek 22
-
-Mongoose Query'yi çalıştırır.
-
-Akış:
+## Örnek 22 — Hazırladığımız Query Ne Zaman Çalışacak?
 
 ```text
 Movie.find({})
@@ -339,85 +207,49 @@ movies
 gerçek sonuç
 ```
 
-## Örnek 23
-
-Bu bölümde `await` konusunu yeniden öğrenmiyoruz.
-
-Yeni olan nokta şudur:
-
-> **Önce Query'yi hazırlayabilir, sonra `exec()` ile çalıştırabiliriz.**
-
-Mongoose Query'leri `await` ile doğrudan da kullanılabilir. Ancak burada Query ile sonucu birbirinden daha net ayırmak için `exec()` kullanacağız.
-
----
-
-## `countDocuments()` da Query Oluşturur
-
-Aynı mantık:
+## Örnek 23 — `countDocuments()` da Query Oluşturur
 
 ```js
 Movie.countDocuments({});
 ```
 
-## Örnek 24
-
-için de geçerlidir.
-
-İki aşamada yazalım:
+## Örnek 24 — `countDocuments()` da Query Oluşturur
 
 ```js
 const countQuery = Movie.countDocuments({});
 ```
 
-## Örnek 25
-
-Buradaki:
+## Örnek 25 — `countDocuments()` da Query Oluşturur
 
 ```js
 countQuery
 ```
 
-## Örnek 26
-
-henüz sayı değildir.
-
-Şu sorguyu temsil eder:
+## Örnek 26 — `countDocuments()` da Query Oluşturur
 
 ```text
 Movie Document'larını say
 ```
 
-## Örnek 27
-
-Sonra:
+## Örnek 27 — `countDocuments()` da Query Oluşturur
 
 ```js
 const totalItems = await countQuery.exec();
 ```
 
-## Örnek 28
-
-ile Query'yi çalıştırırız.
-
-Artık:
+## Örnek 28 — `countDocuments()` da Query Oluşturur
 
 ```js
 totalItems
 ```
 
-## Örnek 29
-
-örneğin:
+## Örnek 29 — `countDocuments()` da Query Oluşturur
 
 ```js
 93
 ```
 
-## Örnek 30
-
-olabilir.
-
-Farkı netleştirelim:
+## Örnek 30 — `countDocuments()` da Query Oluşturur
 
 ```text
 countQuery
@@ -429,155 +261,29 @@ totalItems
 sayım tamamlandıktan sonra gelen gerçek sayı
 ```
 
-## Örnek 31
-
----
-
-## Neden Tek Query'yi Hem Saymak Hem Listelemek İçin Kullanmıyoruz?
-
-Pagination'da iki farklı veritabanı işlemi yapıyoruz:
-
-```text
-1. Toplam kaç kayıt var?
-
-2. Bu sayfada hangi kayıtlar var?
-```
-
-## Örnek 32
-
-Bunlar aynı şey değildir.
-
-Birincisi:
+## Örnek 31 — İki Sorguyu Aynı Sayfa İsteğinde Çalıştırmak
 
 ```js
-Movie.countDocuments({});
-```
+const page = 3;
+const limit = 10;
+const skip = (page - 1) * limit;
 
-## Örnek 33
+const countQuery = Movie.countDocuments({});
+const totalItems = await countQuery.exec();
 
-ikincisi:
-
-```js
-Movie.find({});
-```
-
-## Örnek 34
-
-ile başlar.
-
-Dolayısıyla iki ayrı Query oluşturmak doğaldır:
-
-```text
-countQuery
-↓
-sayım işlemi
-
-moviesQuery
-↓
-Document getirme işlemi
-```
-
-## Örnek 35
-
-Aynı Query'yi önce çalıştırıp sonra farklı bir işlem için tekrar kullanmaya çalışmak doğru yaklaşım değildir.
-
-Query'yi:
-
-```text
-bir kez hazırlanan
-ve belirli bir veritabanı işlemini temsil eden nesne
-```
-
-## Örnek 36
-
-olarak düşünmek daha sağlıklıdır.
-
----
-
-## Sayım ve Liste Sorgusu Neden Ayrı?
-
-Pagination yaparken aslında iki farklı soruya cevap veririz:
-
-```text
-toplam kaç film var?
-
-bu sayfada hangi filmler gösterilecek?
-```
-
-## Örnek 37
-
-Bu iki sorunun görevi farklı olduğu için iki ayrı sorgu kullanırız.
-
-Toplam kayıt sayısını bulmak için:
-
-```js
-const totalItems = await Movie
-  .countDocuments({})
-  .exec();
-```
-
-## Örnek 38
-
-Bu sorgu yalnızca **kaç kayıt olduğunu** hesaplar. Burada `sort`, `skip` veya `limit` kullanmayız; çünkü toplam sayıyı yalnızca o anki sayfaya göre daraltmak istemeyiz.
-
-Sayfada gösterilecek filmleri almak için ise ayrı bir sorgu çalıştırırız:
-
-```js
-const movies = await Movie
-  .find({})
+const moviesQuery = Movie.find({})
   .sort({
     voteAverage: -1,
+    releaseYear: -1,
+    _id: 1,
   })
   .skip(skip)
-  .limit(limit)
-  .exec();
+  .limit(limit);
+
+const movies = await moviesQuery.exec();
 ```
 
-## Örnek 39
-
-Bu ikinci sorgunun görevi farklıdır:
-
-```text
-find({})
-↓
-filmleri seç
-
-sort(...)
-↓
-sırala
-
-skip(skip)
-↓
-önceki sayfalardaki kayıtları geç
-
-limit(limit)
-↓
-bu sayfada dönecek kayıt sayısını sınırla
-```
-
-## Örnek 40
-
-Kısacası:
-
-```text
-countDocuments()
-↓
-toplam kayıt sayısı
-
-find() + sort() + skip() + limit()
-↓
-bu sayfada gösterilecek kayıtlar
-```
-
-## Örnek 41
-
-elde edilir.
-
----
-
-## Aynı Sorgu Koşullarını Tekrar Yazmadan Kullanmak: `.merge()`
-
-Buraya kadar iki ayrı sorgunun iki ayrı görevi olduğunu gördük:
+## Örnek 32 — Aynı Sorgu Koşullarını Tekrar Yazmadan Kullanmak: `.merge()`
 
 ```text
 countDocuments()
@@ -589,23 +295,13 @@ find()
 listeye girecek kayıtları getirir
 ```
 
-## Örnek 42
-
-Peki her iki sorgunun da **aynı filtre koşullarını** kullanması gerektiğinde ne yapacağız? Aynı koşulları iki farklı yerde yeniden yazabiliriz; ancak bu, sorgu büyüdükçe gereksiz tekrar oluşturur ve iki sorgunun zamanla birbirinden farklılaşmasına yol açabilir.
-
-Tam bu noktada `.merge()` işimize yarar. Bir Query üzerinde hazırladığımız ortak sorgu bilgilerini başka bir Query'ye aktararak aynı koşulları yeniden kullanabiliriz.
-
-Önce yalnızca ortak sorgu koşullarını taşıyan bir Query oluşturalım:
+## Örnek 33 — Aynı Sorgu Koşullarını Tekrar Yazmadan Kullanmak: `.merge()`
 
 ```js
 const moviesQuery = Movie.find({});
 ```
 
-## Örnek 43
-
-Buradaki `moviesQuery` henüz çalışmadı. Elimizde film listesi değil, **hangi kayıtların sorguya dahil olacağını tarif eden bir Query** var.
-
-Şimdi toplam kayıt sayısını hesaplarken bu Query'deki koşulları sayım sorgusuna aktarabiliriz:
+## Örnek 34 — Aynı Sorgu Koşullarını Tekrar Yazmadan Kullanmak: `.merge()`
 
 ```js
 const totalItems = await Movie
@@ -614,9 +310,7 @@ const totalItems = await Movie
   .exec();
 ```
 
-## Örnek 44
-
-Burada adım adım olan şudur:
+## Örnek 35 — Aynı Sorgu Koşullarını Tekrar Yazmadan Kullanmak: `.merge()`
 
 ```text
 Movie.countDocuments({})
@@ -637,27 +331,21 @@ sonuç
 totalItems
 ```
 
-## Örnek 45
-
-Önemli nokta şu:
-
-`.merge(moviesQuery)`, `moviesQuery` sonucundaki filmleri sayım sorgusuna eklemez ve `moviesQuery`'yi çalıştırmaz. Buradaki amaç, hazırlanmış Query'nin taşıdığı sorgu bilgilerini başka bir Query üzerinde yeniden kullanmaktır.
-
-Listeyi almak istediğimizde ise asıl `moviesQuery` üzerine yalnızca listelemeye ait ayarları ekleriz:
+## Örnek 36 — Aynı Sorgu Koşullarını Tekrar Yazmadan Kullanmak: `.merge()`
 
 ```js
 const movies = await moviesQuery
   .sort({
     voteAverage: -1,
+    releaseYear: -1,
+    _id: 1,
   })
   .skip(skip)
   .limit(limit)
   .exec();
 ```
 
-## Örnek 46
-
-Böylece görevler birbirinden ayrılır:
+## Örnek 37 — Aynı Sorgu Koşullarını Tekrar Yazmadan Kullanmak: `.merge()`
 
 ```text
 moviesQuery
@@ -673,13 +361,7 @@ moviesQuery.sort().skip().limit()
 aynı koşullardan yalnızca bu sayfada gösterilecek kayıtlar
 ```
 
-## Örnek 47
-
-Neden `sort`, `skip` ve `limit` işlemlerini `.merge()` işleminden **sonra** `moviesQuery` üzerine ekledik?
-
-Çünkü bunlar toplam kayıt sayısını belirleyen koşullar değildir. Bunlar yalnızca liste sonucunun hangi sırada ve hangi sayfa aralığında döneceğini belirler.
-
-Bu nedenle akışı şöyle düşünmek daha kolaydır:
+## Örnek 38 — Aynı Sorgu Koşullarını Tekrar Yazmadan Kullanmak: `.merge()`
 
 ```text
 önce ortak Query'yi hazırla
@@ -694,23 +376,13 @@ sort + skip + limit ekle
 bu sayfanın filmlerini getir
 ```
 
-## Örnek 48
-
-Şu anda filtre kullanmadığımız için `moviesQuery` içindeki koşul `{}`'dır. Bu nedenle `.merge()` kullanmak zorunlu değildir; burada amacı Query bilgisinin başka bir sorguda nasıl yeniden kullanılabildiğini göstermek için kullanıyoruz. Filtreleme eklendiğinde aynı yaklaşımın neden yararlı olduğu daha görünür hâle gelecektir.
-
----
-
-## Şimdiki Pagination Kodumuza Dönelim
-
-Bu bölümde henüz filtre yok. Bu yüzden önce ortak Query'yi oluşturabiliriz:
+## Örnek 39 — Şimdiki Pagination Kodumuza Dönelim
 
 ```js
 const moviesQuery = Movie.find({});
 ```
 
-## Örnek 49
-
-Toplam kayıt sayısı:
+## Örnek 40 — Şimdiki Pagination Kodumuza Dönelim
 
 ```js
 const totalItems = await Movie
@@ -719,11 +391,7 @@ const totalItems = await Movie
   .exec();
 ```
 
-## Örnek 50
-
-Bu satırdan sonra `totalItems` artık Query değildir; gerçek bir sayıdır.
-
-Ardından aynı `moviesQuery` üzerine yalnızca listeleme adımlarını ekleriz:
+## Örnek 41 — Şimdiki Pagination Kodumuza Dönelim
 
 ```js
 const movies = await moviesQuery
@@ -737,9 +405,7 @@ const movies = await moviesQuery
   .exec();
 ```
 
-## Örnek 51
-
-Bu kodu iki ayrı görev olarak okuyabiliriz:
+## Örnek 42 — Şimdiki Pagination Kodumuza Dönelim
 
 ```text
 1. görev
@@ -754,26 +420,14 @@ ve yalnızca istenen sayfayı getir
 movies
 ```
 
-## Örnek 52
-
-Bu ayrımı gördüğümüzde `.merge()` satırı da daha anlamlı hâle gelir: **ortak Query bilgisini sayım sorgusuna taşır; pagination işlemlerini ise liste sorgusunda bırakır.**
-
----
-
-## Toplam Sayfa Sayısını Hesaplayalım
-
-Elimizde:
+## Örnek 43 — Toplam Sayfa Sayısını Hesaplayalım
 
 ```text
 totalItems = 93
 limit = 10
 ```
 
-## Örnek 53
-
-olsun.
-
-Hesap:
+## Örnek 44 — Toplam Sayfa Sayısını Hesaplayalım
 
 ```text
 93 / 10
@@ -781,47 +435,25 @@ Hesap:
 9.3
 ```
 
-## Örnek 54
-
-çıkar.
-
-Ama kalan 3 film için bir sayfa daha gerekir.
-
-Bu nedenle:
+## Örnek 45 — Toplam Sayfa Sayısını Hesaplayalım
 
 ```js
 const totalPages = Math.ceil(totalItems / limit);
 ```
 
-## Örnek 55
-
-kullanırız.
-
-Sonuç:
+## Örnek 46 — Toplam Sayfa Sayısını Hesaplayalım
 
 ```text
 totalPages = 10
 ```
 
-## Örnek 56
-
-olur.
-
----
-
-## Sonraki ve Önceki Sayfa Bilgileri
-
-Sonraki sayfa için:
+## Örnek 47 — Sonraki ve Önceki Sayfa Bilgileri
 
 ```js
 const hasNext = page < totalPages;
 ```
 
-## Örnek 57
-
-kullanabiliriz.
-
-Örneğin:
+## Örnek 48 — Sonraki ve Önceki Sayfa Bilgileri
 
 ```text
 page = 3
@@ -830,9 +462,7 @@ totalPages = 10
 hasNext = true
 ```
 
-## Örnek 58
-
-Son sayfada:
+## Örnek 49 — Sonraki ve Önceki Sayfa Bilgileri
 
 ```text
 page = 10
@@ -841,9 +471,7 @@ totalPages = 10
 hasNext = false
 ```
 
-## Örnek 59
-
-Önceki sayfa için:
+## Örnek 50 — Sonraki ve Önceki Sayfa Bilgileri
 
 ```js
 const hasPrevious =
@@ -851,35 +479,19 @@ const hasPrevious =
   page <= totalPages;
 ```
 
-## Örnek 60
-
-kullanıyoruz.
-
-Bu kitapta liste aralığının dışındaki:
+## Örnek 51 — Sonraki ve Önceki Sayfa Bilgileri
 
 ```http
 GET /movies?page=999
 ```
 
-## Örnek 61
-
-gibi Request'lerde de tutarlı metadata üretmek istiyoruz.
-
----
-
-## Pagination Hesaplarını Yardımcı Fonksiyona Taşıyalım
-
-48. bölümde:
+## Örnek 52 — Pagination Hesaplarını Yardımcı Fonksiyona Taşıyalım
 
 ```js
 parsePaginationParams()
 ```
 
-## Örnek 62
-
-yardımcısıyla pagination girişlerini Controller'dan ayırmıştık.
-
-Şimdi:
+## Örnek 53 — Pagination Hesaplarını Yardımcı Fonksiyona Taşıyalım
 
 ```text
 totalPages
@@ -887,19 +499,13 @@ hasNext
 hasPrevious
 ```
 
-## Örnek 63
-
-hesaplarını da ayrı bir yardımcıya taşıyalım.
-
-Yeni dosyamız:
+## Örnek 54 — Pagination Hesaplarını Yardımcı Fonksiyona Taşıyalım
 
 ```text
 src/utils/calculatePaginationData.js
 ```
 
-## Örnek 64
-
-olsun.
+## Örnek 55 — Pagination Hesaplarını Yardımcı Fonksiyona Taşıyalım
 
 ```js
 export const calculatePaginationData = (totalItems, limit, page) => {
@@ -919,34 +525,20 @@ export const calculatePaginationData = (totalItems, limit, page) => {
 };
 ```
 
-## Örnek 65
-
-Bu fonksiyon MongoDB sorgusu yapmaz.
-
-Yalnızca aldığı sayılardan pagination metadata üretir.
-
----
-
-## Neden `Boolean(totalPages - page)` Kullanmıyoruz?
-
-Şöyle bir kullanım görebiliriz:
+## Örnek 56 — Neden `Boolean(totalPages - page)` Kullanmıyoruz?
 
 ```js
 const hasNext = Boolean(totalPages - page);
 ```
 
-## Örnek 66
-
-Ama:
+## Örnek 57 — Neden `Boolean(totalPages - page)` Kullanmıyoruz?
 
 ```text
 totalPages = 10
 page = 999
 ```
 
-## Örnek 67
-
-olursa:
+## Örnek 58 — Neden `Boolean(totalPages - page)` Kullanmıyoruz?
 
 ```text
 10 - 999
@@ -954,36 +546,20 @@ olursa:
 -989
 ```
 
-## Örnek 68
-
-çıkar.
-
-JavaScript'te sıfır dışındaki sayılar truthy olduğu için:
+## Örnek 59 — Neden `Boolean(totalPages - page)` Kullanmıyoruz?
 
 ```js
 Boolean(-989);
 // true
 ```
 
-## Örnek 69
-
-olur.
-
-Oysa geçerli bir sonraki sayfa yoktur.
-
-Bu nedenle:
+## Örnek 60 — Neden `Boolean(totalPages - page)` Kullanmıyoruz?
 
 ```js
 page < totalPages
 ```
 
-## Örnek 70
-
-ifadesi niyetimizi daha doğru anlatır.
-
----
-
-## `getMovies` Controller'ının Güncel Hâli
+## Örnek 61 — `getMovies` Controller'ının Güncel Hâli
 
 ```js
 import {
@@ -1036,9 +612,7 @@ export const getMovies = async (req, res) => {
 };
 ```
 
-## Örnek 71
-
-Artık Controller'daki Query akışı görünür durumda:
+## Örnek 62 — `getMovies` Controller'ının Güncel Hâli
 
 ```text
 countDocuments()
@@ -1060,56 +634,32 @@ exec()
 movies
 ```
 
-## Örnek 72
-
-Böylece Query yalnızca isim olarak kalmaz; `countDocuments()` ile toplam kayıt sayısının, `Movie.find()` ile sayfadaki kayıtların neden ayrı sorgularla üretildiği akış üzerinde açıkça görülür.
-
----
-
-## Bir Request'i Baştan Sona İzleyelim
-
-Kullanıcı:
+## Örnek 63 — Bir Request'i Baştan Sona İzleyelim
 
 ```http
 GET /movies?page=3&limit=10
 ```
 
-## Örnek 73
-
-göndersin.
-
-`parsePaginationParams()`:
+## Örnek 64 — Bir Request'i Baştan Sona İzleyelim
 
 ```text
 page = 3
 limit = 10
 ```
 
-## Örnek 74
-
-üretir.
-
-Controller:
+## Örnek 65 — Bir Request'i Baştan Sona İzleyelim
 
 ```text
 skip = 20
 ```
 
-## Örnek 75
-
-hesaplar.
-
-Sayım Query'si:
+## Örnek 66 — Bir Request'i Baştan Sona İzleyelim
 
 ```text
 totalItems = 93
 ```
 
-## Örnek 76
-
-sonucunu versin.
-
-`moviesQuery` ise:
+## Örnek 67 — Bir Request'i Baştan Sona İzleyelim
 
 ```text
 bütün Movie kayıtlarından başla
@@ -1121,13 +671,7 @@ sırala
 en fazla 10 kayıt getir
 ```
 
-## Örnek 77
-
-şeklinde hazırlanır.
-
-`exec()` çalıştıktan sonra üçüncü sayfanın filmlerini elde ederiz.
-
-Pagination yardımcısı da:
+## Örnek 68 — Bir Request'i Baştan Sona İzleyelim
 
 ```text
 totalPages = 10
@@ -1135,15 +679,7 @@ hasNext = true
 hasPrevious = true
 ```
 
-## Örnek 78
-
-hesaplar.
-
----
-
-## Hiç Film Yoksa
-
-Collection boşsa:
+## Örnek 69 — Hiç Film Yoksa
 
 ```text
 totalItems = 0
@@ -1153,17 +689,7 @@ hasPrevious = false
 data = []
 ```
 
-## Örnek 79
-
-olur.
-
-Geçerli bir liste Request'inin boş sonuç döndürmesi hata olmak zorunda değildir.
-
----
-
-## Küçük Bir Teknik Sınır
-
-Sayım ve listeleme için iki ayrı Query çalıştırıyoruz:
+## Örnek 70 — Küçük Bir Teknik Sınır
 
 ```js
 Movie.countDocuments({});
@@ -1171,19 +697,7 @@ Movie.countDocuments({});
 Movie.find({});
 ```
 
-## Örnek 80
-
-İlk sorgudan sonra başka bir işlem yeni film ekler veya film silerse ikinci sorgu farklı bir veritabanı durumunu görebilir.
-
-Bu bölümde standart pagination akışını kuruyoruz.
-
-Daha ileri düzey snapshot veya transaction ihtiyaçlarını burada ele almıyoruz.
-
----
-
-## 🧠 Akılda Kalsın
-
-Pagination için iki farklı sorguya ihtiyacımız vardır:
+## Örnek 71 — 🧠 Akılda Kalsın
 
 ```text
 kaç kayıt var?
@@ -1195,9 +709,7 @@ hangi kayıtlar bu sayfada?
 find()
 ```
 
-## Örnek 81
-
-Mongoose **Query** nesnesinin önemli tarafı şudur:
+## Örnek 72 — 🧠 Akılda Kalsın
 
 ```text
 sorguyu hemen sonuç olarak almak yerine
@@ -1213,21 +725,7 @@ limit ekleyebiliriz
 sonra exec() ile çalıştırabiliriz
 ```
 
-## Örnek 82
-
-Yani Query:
-
-> **Veritabanında yapılacak işlemi ve işlem çalışmadan önce eklediğimiz sorgu ayarlarını taşıyan Mongoose nesnesidir.**
-
-Pagination açısından önemli olan, toplam sayıyı hesaplayan sorgu ile sayfadaki kayıtları getiren sorgunun aynı filtre koşullarını kullanmasıdır.
-
-Mevcut akışta filtre olmadığı için her iki sorgu da `{}` ile çalışır. Filtreleme eklendiğinde aynı `filter` nesnesi iki sorguya da verilecektir.
-
----
-
-## Sonraki Adım
-
-Artık pagination akışımızda:
+## Örnek 73 — Sonraki Adım
 
 ```text
 Query oluşturma
@@ -1237,11 +735,7 @@ toplam kayıt sayısı
 pagination metadata
 ```
 
-## Örnek 83
-
-arasındaki ilişkiyi biliyoruz.
-
-Şimdi hâlâ:
+## Örnek 74 — Sonraki Adım
 
 ```js
 Movie.find({});

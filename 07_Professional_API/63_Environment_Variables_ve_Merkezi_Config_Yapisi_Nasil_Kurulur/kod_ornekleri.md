@@ -1,58 +1,32 @@
-# Bölüm 63 — Kitaptaki örnekler
+# Bölüm 63 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Environment Variables ve Merkezi Config Yapısı Nasıl Kurulur?
-
-## Aynı Kod Farklı Ortamlarda Çalıştığında Hangi Değerler Değişir?
-
-62. bölümde Controller ile uygulama iş akışını birbirinden ayırdık.
-
-Şimdi Movie API'nin **çalışma ayarlarına** bakalım.
-
-Şu anda server'ı kendi bilgisayarımızda çalıştırırken portu doğrudan kodun içinde tutabiliriz:
+## Örnek 1 — Aynı Kod Farklı Ortamlarda Çalıştığında Hangi Değerler Değişir?
 
 ```js
 app.listen(3000);
 ```
 
-## Örnek 2
-
-MongoDB bağlantı adresini ise daha önce `.env` dosyasına taşıdık:
+## Örnek 2 — Aynı Kod Farklı Ortamlarda Çalıştığında Hangi Değerler Değişir?
 
 ```env
 MONGODB_URL=mongodb+srv://...
 ```
 
-## Örnek 3
-
-ve uygulama içinde:
+## Örnek 3 — Aynı Kod Farklı Ortamlarda Çalıştığında Hangi Değerler Değişir?
 
 ```js
 process.env.MONGODB_URL
 ```
 
-## Örnek 4
-
-üzerinden okuyoruz.
-
-Kendi bilgisayarımızda bu yapı çalışabilir.
-
-Ama aynı API'yi başka bir bilgisayarda veya bir deployment platformunda çalıştırdığımızı düşünelim.
-
-O ortamda:
+## Örnek 4 — Aynı Kod Farklı Ortamlarda Çalıştığında Hangi Değerler Değişir?
 
 ```text
 PORT=8080
 ```
 
-## Örnek 5
-
-gerekebilir.
-
-MongoDB bağlantısı da geliştirme sırasında kullandığımız veritabanından farklı olabilir:
+## Örnek 5 — Aynı Kod Farklı Ortamlarda Çalıştığında Hangi Değerler Değişir?
 
 ```text
 kendi bilgisayarımız
@@ -66,11 +40,7 @@ PORT=8080
 MONGODB_URL=production veritabanı
 ```
 
-## Örnek 6
-
-Burada değişen şey Movie API'nin yaptığı iş değildir.
-
-API hâlâ:
+## Örnek 6 — Aynı Kod Farklı Ortamlarda Çalıştığında Hangi Değerler Değişir?
 
 ```text
 film oluşturur
@@ -79,106 +49,66 @@ filmleri günceller
 filmleri siler
 ```
 
-## Örnek 7
-
-Fakat uygulamanın **hangi portta çalışacağı** veya **hangi veritabanına bağlanacağı** bulunduğu ortama göre değişebilir.
-
-Bu yüzden şu tür değerleri JavaScript dosyalarının içine sabitlemek istemeyiz:
+## Örnek 7 — Aynı Kod Farklı Ortamlarda Çalıştığında Hangi Değerler Değişir?
 
 ```text
 port
-veritabanı bağlantı adresi
-izin verilen frontend adresi
+veritabanı bağlantı URL’si
+izin verilen frontend origin’i
 rate limit ayarları
 ```
 
-## Örnek 8
-
-Bu tür, uygulamanın çalıştığı ortama göre değişebilen değerlere **environment variable** üzerinden ulaşabiliriz.
-
-`environment` kelimesini burada şöyle düşünebiliriz:
+## Örnek 8 — Aynı Kod Farklı Ortamlarda Çalıştığında Hangi Değerler Değişir?
 
 ```text
 uygulamanın çalıştığı ortam
 ```
 
-## Örnek 9
-
-Örneğin kendi bilgisayarımızdaki geliştirme ortamına genellikle:
+## Örnek 9 — Aynı Kod Farklı Ortamlarda Çalıştığında Hangi Değerler Değişir?
 
 ```text
 development
 ```
 
-## Örnek 10
-
-yayınlanan gerçek çalışma ortamına ise:
+## Örnek 10 — Aynı Kod Farklı Ortamlarda Çalıştığında Hangi Değerler Değişir?
 
 ```text
 production
 ```
 
-## Örnek 11
-
-denir.
-
-Bu bölümde kuracağımız yapı sayesinde **kod aynı kalacak, çalışma ayarları dışarıdan değiştirilebilecek**.
-
----
-
-## `.env` Dosyasını Zaten Kullanıyoruz; Sorun Nerede?
-
-29. bölümde MongoDB bağlantı adresini `.env` dosyasına taşımıştık:
+## Örnek 11 — `.env` Dosyasını Zaten Kullanıyoruz; Sorun Nerede?
 
 ```env
 MONGODB_URL=mongodb+srv://...
 ```
 
-## Örnek 12
-
-ve:
+## Örnek 12 — `.env` Dosyasını Zaten Kullanıyoruz; Sorun Nerede?
 
 ```js
 import "dotenv/config";
 ```
 
-## Örnek 13
-
-ile değeri `process.env` içine yüklemiştik.
-
-Bu önemli bir adımdı.
-
-Çünkü bağlantı adresini artık doğrudan JavaScript kodunun içine yazmıyoruz.
-
-Fakat uygulama büyüdükçe yalnızca **değerleri dışarı almak** yeterli olmayabilir.
-
-Örneğin MongoDB bağlantı dosyamız şunu okuyabilir:
+## Örnek 13 — `.env` Dosyasını Zaten Kullanıyoruz; Sorun Nerede?
 
 ```js
 process.env.MONGODB_URL
 ```
 
-## Örnek 14
-
-Server başlangıç dosyamız da şunu okumaya başlayabilir:
+## Örnek 14 — `.env` Dosyasını Zaten Kullanıyoruz; Sorun Nerede?
 
 ```js
 process.env.PORT
 ```
 
-## Örnek 15
-
-Bir süre sonra başka ayarlar eklenebilir:
+## Örnek 15 — `.env` Dosyasını Zaten Kullanıyoruz; Sorun Nerede?
 
 ```text
-CLIENT_ORIGIN
-RATE_LIMIT_MAX
+CORS_ORIGIN
+RATE_LIMIT_LIMIT
 RATE_LIMIT_WINDOW_MS
 ```
 
-## Örnek 16
-
-Bu durumda farklı dosyalar yalnızca değeri kullanmakla kalmaz; aynı zamanda şu sorularla da ilgilenmeye başlar:
+## Örnek 16 — `.env` Dosyasını Zaten Kullanıyoruz; Sorun Nerede?
 
 ```text
 bu değer gerçekten var mı?
@@ -188,9 +118,7 @@ geçersiz bir değer verilmiş mi?
 değer verilmezse default kullanılacak mı?
 ```
 
-## Örnek 17
-
-Örneğin `index.js` içinde şuna benzer bir kod yazmak zorunda kalabiliriz:
+## Örnek 17 — `.env` Dosyasını Zaten Kullanıyoruz; Sorun Nerede?
 
 ```js
 const port = Number(process.env.PORT ?? 3000);
@@ -206,9 +134,7 @@ if (
 }
 ```
 
-## Örnek 18
-
-MongoDB bağlantı dosyasında da ayrıca:
+## Örnek 18 — `.env` Dosyasını Zaten Kullanıyoruz; Sorun Nerede?
 
 ```js
 if (!process.env.MONGODB_URL) {
@@ -218,32 +144,14 @@ if (!process.env.MONGODB_URL) {
 }
 ```
 
-## Örnek 19
-
-yazmamız gerekebilir.
-
-Kod çalışır.
-
-Ama artık environment ayarlarını **okuma, doğrulama ve dönüştürme işi farklı dosyalara dağılmış olur**.
-
-Asıl sorun burada başlıyor.
-
----
-
-## `.env` ile `config` Aynı Görevi Yapmaz
-
-Bu iki parçanın görevini ayıralım.
-
-`.env` dosyası bize ham değerleri sağlar:
+## Örnek 19 — `.env` ile `config` Aynı Görevi Yapmaz
 
 ```env
 MONGODB_URL=mongodb+srv://...
 PORT=3000
 ```
 
-## Örnek 20
-
-Merkezi config dosyası ise bu değerleri uygulamaya vermeden önce hazırlar:
+## Örnek 20 — `.env` ile `config` Aynı Görevi Yapmaz
 
 ```text
 process.env değerini oku
@@ -259,9 +167,7 @@ default gerekiyorsa uygula
 uygulamanın kullanacağı değeri export et
 ```
 
-## Örnek 21
-
-Yani:
+## Örnek 21 — `.env` ile `config` Aynı Görevi Yapmaz
 
 ```text
 .env
@@ -273,15 +179,7 @@ config/env.js
 uygulamaya hazır değer
 ```
 
-## Örnek 22
-
-Bu ayrım önemli.
-
-Ayrıca production ortamında her zaman fiziksel bir `.env` dosyası bulunmak zorunda değildir.
-
-Bir deployment platformu environment variable'ları doğrudan sisteme verebilir.
-
-Uygulamamız açısından önemli olan şudur:
+## Örnek 22 — `.env` ile `config` Aynı Görevi Yapmaz
 
 ```text
 değer hangi kaynaktan geldi?
@@ -293,36 +191,20 @@ uygulama ne okuyor?
 process.env
 ```
 
-## Örnek 23
-
-Bizim `config/env.js` dosyamız bu kaynağın ayrıntısıyla ilgilenmeyecek; yalnızca `process.env` içindeki değerleri hazırlayacak.
-
----
-
-## Önce `PORT` Değerini de Dışarı Alalım
-
-Proje kökündeki `.env` dosyamıza:
+## Örnek 23 — Önce `PORT` Değerini de Dışarı Alalım
 
 ```env
 MONGODB_URL=mongodb+srv://...
 PORT=3000
 ```
 
-## Örnek 24
-
-ekleyelim.
-
-Böylece port artık JavaScript dosyasının içine gömülü değildir.
-
-Fakat hemen şunu yazmak istemiyoruz:
+## Örnek 24 — Önce `PORT` Değerini de Dışarı Alalım
 
 ```js
 app.listen(process.env.PORT);
 ```
 
-## Örnek 25
-
-Çünkü henüz şu soruları çözmedik:
+## Örnek 25 — Önce `PORT` Değerini de Dışarı Alalım
 
 ```text
 PORT hiç verilmezse ne olacak?
@@ -331,41 +213,27 @@ PORT="abc" ise ne olacak?
 PORT JavaScript tarafında Number mı gelecek?
 ```
 
-## Örnek 26
-
-Bu sorular config yapısının neden gerekli olduğunu daha da netleştiriyor.
-
----
-
-## `process.env` Değerleri String Olarak Gelir
-
-`.env` içinde:
+## Örnek 26 — `process.env` Değerleri String Olarak Gelir
 
 ```env
 PORT=3000
 ```
 
-## Örnek 27
-
-yazsak bile:
+## Örnek 27 — `process.env` Değerleri String Olarak Gelir
 
 ```js
 console.log(process.env.PORT);
 console.log(typeof process.env.PORT);
 ```
 
-## Örnek 28
-
-çıktısı kavramsal olarak şöyledir:
+## Örnek 28 — `process.env` Değerleri String Olarak Gelir
 
 ```text
 3000
 string
 ```
 
-## Örnek 29
-
-Yani:
+## Örnek 29 — `process.env` Değerleri String Olarak Gelir
 
 ```text
 .env
@@ -377,37 +245,19 @@ process.env.PORT
 "3000"
 ```
 
-## Örnek 30
-
-`PORT` değerini uygulama içinde Number olarak kullanmak istiyorsak dönüşümü bizim yapmamız gerekir.
-
-Bu yalnızca `PORT` için geçerli bir ayrıntı değildir.
-
-Environment variable'lar dışarıdan text olarak gelir; uygulama içindeki gerçek tipe config aşamasında dönüştürmek daha güvenlidir.
-
----
-
-## Merkezi Config Dosyasını Oluşturalım
-
-Yeni dosyamız:
+## Örnek 30 — Merkezi Config Dosyasını Oluşturalım
 
 ```text
 src/config/env.js
 ```
 
-## Örnek 31
-
-olsun.
-
-İlk olarak `.env` içindeki değerlerin `process.env` içine yüklenmesini sağlayalım:
+## Örnek 31 — Merkezi Config Dosyasını Oluşturalım
 
 ```js
 import "dotenv/config";
 ```
 
-## Örnek 32
-
-Şimdi config dosyasının iki işi olacak:
+## Örnek 32 — Merkezi Config Dosyasını Oluşturalım
 
 ```text
 MONGODB_URL
@@ -419,17 +269,7 @@ PORT
 Number'a dönüştür ve geçerli aralıkta mı kontrol et
 ```
 
-## Örnek 33
-
-Bunları sırayla yapalım.
-
----
-
-### Zorunlu Değerleri Kontrol Edelim
-
-`MONGODB_URL` olmadan veritabanı bağlantısı kuramayız.
-
-Bu nedenle küçük bir yardımcı fonksiyon yazalım:
+## Örnek 33 — Zorunlu Değerleri Kontrol Edelim
 
 ```js
 const getRequiredEnv = (name) => {
@@ -448,9 +288,7 @@ const getRequiredEnv = (name) => {
 };
 ```
 
-## Örnek 34
-
-Fonksiyonun akışı şu:
+## Örnek 34 — Zorunlu Değerleri Kontrol Edelim
 
 ```text
 getRequiredEnv("MONGODB_URL")
@@ -462,35 +300,19 @@ yok mu veya boş mu?
 └─ hayır → değeri döndür
 ```
 
-## Örnek 35
-
-Örneğin:
+## Örnek 35 — Zorunlu Değerleri Kontrol Edelim
 
 ```env
 MONGODB_URL=
 ```
 
-## Örnek 36
-
-şeklinde boş bırakılırsa uygulama daha başlarken:
+## Örnek 36 — Zorunlu Değerleri Kontrol Edelim
 
 ```text
 MONGODB_URL environment variable zorunludur.
 ```
 
-## Örnek 37
-
-hatasını üretir.
-
-Bu davranış özellikle değerlidir; çünkü eksik config ile server'ın kısmen çalışmaya başlamasını istemeyiz.
-
----
-
-### `PORT` Değerini Number'a Çevirelim
-
-`PORT` için yalnızca “değer var mı?” kontrolü yeterli değildir.
-
-Şu değerler birbirinden farklıdır:
+## Örnek 37 — `PORT` Değerini Number'a Çevirelim
 
 ```text
 PORT=3000
@@ -498,13 +320,7 @@ PORT=abc
 PORT=70000
 ```
 
-## Örnek 38
-
-İlki geçerli olabilir.
-
-Diğer ikisini kabul etmek istemeyiz.
-
-Bu nedenle:
+## Örnek 38 — `PORT` Değerini Number'a Çevirelim
 
 ```js
 const parsePort = (value) => {
@@ -524,15 +340,7 @@ const parsePort = (value) => {
 };
 ```
 
-## Örnek 39
-
-kullanabiliriz.
-
-50. bölümde `Number.isSafeInteger()` ile bir değerin güvenli bir tam sayı olup olmadığını kontrol etmiştik.
-
-Burada aynı bilgiyi `PORT` için kullanıyoruz.
-
-Akış:
+## Örnek 39 — `PORT` Değerini Number'a Çevirelim
 
 ```text
 process.env.PORT
@@ -550,21 +358,13 @@ tam sayı mı?
 geçerliyse kullan
 ```
 
-## Örnek 40
-
----
-
-### `??` Burada Neden Kullanılıyor?
-
-Şu ifade:
+## Örnek 40 — `??` Burada Neden Kullanılıyor?
 
 ```js
 value ?? 3000
 ```
 
-## Örnek 41
-
-`value` yalnızca:
+## Örnek 41 — `??` Burada Neden Kullanılıyor?
 
 ```text
 null
@@ -572,11 +372,7 @@ veya
 undefined
 ```
 
-## Örnek 42
-
-ise `3000` değerini kullanır.
-
-Yani `PORT` hiç verilmemişse:
+## Örnek 42 — `??` Burada Neden Kullanılıyor?
 
 ```text
 undefined
@@ -584,25 +380,13 @@ undefined
 3000
 ```
 
-## Örnek 43
-
-olur.
-
-Bu sayede development ortamında port için mantıklı bir default değer kullanabiliyoruz.
-
-Ama:
+## Örnek 43 — `??` Burada Neden Kullanılıyor?
 
 ```env
 PORT=abc
 ```
 
-## Örnek 44
-
-gibi verilmiş fakat geçersiz bir değeri sessizce `3000`e çevirmiyoruz.
-
-`Number("abc")` sonucu `NaN` olur ve doğrulamadan geçemez.
-
-Bu ayrım önemlidir:
+## Örnek 44 — `??` Burada Neden Kullanılıyor?
 
 ```text
 değer verilmemiş
@@ -614,13 +398,7 @@ değer verilmiş ama hatalı
 hata üret
 ```
 
-## Örnek 45
-
----
-
-## Uygulamanın Kullanacağı `env` Nesnesini Oluşturalım
-
-Şimdi iki parçayı tek bir nesnede birleştirebiliriz:
+## Örnek 45 — Uygulamanın Kullanacağı `env` Nesnesini Oluşturalım
 
 ```js
 export const env = {
@@ -631,9 +409,7 @@ export const env = {
 };
 ```
 
-## Örnek 46
-
-Artık config dosyamızın tamamı şöyledir:
+## Örnek 46 — Uygulamanın Kullanacağı `env` Nesnesini Oluşturalım
 
 ```js
 import "dotenv/config";
@@ -677,11 +453,7 @@ export const env = {
 };
 ```
 
-## Örnek 47
-
-Buradaki önemli değişiklik şudur:
-
-Uygulamanın geri kalanı artık ham environment değerleriyle uğraşmayacak.
+## Örnek 47 — Uygulamanın Kullanacağı `env` Nesnesini Oluşturalım
 
 ```text
 process.env.MONGODB_URL
@@ -693,9 +465,7 @@ env.mongodbUrl
 varlığı kontrol edilmiş değer
 ```
 
-## Örnek 48
-
-ve:
+## Örnek 48 — Uygulamanın Kullanacağı `env` Nesnesini Oluşturalım
 
 ```text
 process.env.PORT
@@ -707,11 +477,7 @@ env.port
 3000
 ```
 
-## Örnek 49
-
-şeklinde bir ayrım oluştu.
-
-Tam akış artık şöyledir:
+## Örnek 49 — Uygulamanın Kullanacağı `env` Nesnesini Oluşturalım
 
 ```text
 .env veya deployment ortamı
@@ -725,13 +491,7 @@ doğrulanmış / dönüştürülmüş env nesnesi
 uygulamanın geri kalanı
 ```
 
-## Örnek 50
-
----
-
-## MongoDB Bağlantısını Merkezi Config'e Bağlayalım
-
-Daha önce `src/db/initMongoConnection.js` içinde:
+## Örnek 50 — MongoDB Bağlantısını Merkezi Config'e Bağlayalım
 
 ```js
 await mongoose.connect(
@@ -739,11 +499,7 @@ await mongoose.connect(
 );
 ```
 
-## Örnek 51
-
-kullanıyorduk.
-
-Şimdi:
+## Örnek 51 — MongoDB Bağlantısını Merkezi Config'e Bağlayalım
 
 ```js
 import mongoose from "mongoose";
@@ -755,11 +511,7 @@ export const initMongoConnection = async () => {
 };
 ```
 
-## Örnek 52
-
-kullanabiliriz.
-
-Bu dosyanın artık şunları bilmesine gerek yok:
+## Örnek 52 — MongoDB Bağlantısını Merkezi Config'e Bağlayalım
 
 ```text
 environment variable'ın adı ne?
@@ -767,9 +519,7 @@ değer boş olabilir mi?
 nereden yüklendi?
 ```
 
-## Örnek 53
-
-Onun ihtiyacı yalnızca şudur:
+## Örnek 53 — MongoDB Bağlantısını Merkezi Config'e Bağlayalım
 
 ```text
 MongoDB'ye bağlanacağım URL nedir?
@@ -777,15 +527,7 @@ MongoDB'ye bağlanacağım URL nedir?
 env.mongodbUrl
 ```
 
-## Örnek 54
-
-Bu, merkezi config yapısının asıl faydalarından biridir.
-
----
-
-## Server Portunu da `env` Üzerinden Kullanalım
-
-Daha önce:
+## Örnek 54 — Server Portunu da `env` Üzerinden Kullanalım
 
 ```js
 app.listen(3000, () => {
@@ -795,11 +537,7 @@ app.listen(3000, () => {
 });
 ```
 
-## Örnek 55
-
-kullanıyorduk.
-
-Şimdi `index.js` içinde:
+## Örnek 55 — Server Portunu da `env` Üzerinden Kullanalım
 
 ```js
 import { env } from "./config/env.js";
@@ -828,19 +566,13 @@ const startServer = async () => {
 startServer();
 ```
 
-## Örnek 56
-
-Artık port değiştirmek için JavaScript dosyasını değiştirmiyoruz.
-
-Sadece çalışma ortamındaki değeri değiştiriyoruz:
+## Örnek 56 — Server Portunu da `env` Üzerinden Kullanalım
 
 ```env
 PORT=4000
 ```
 
-## Örnek 57
-
-Uygulama yeniden başladığında:
+## Örnek 57 — Server Portunu da `env` Üzerinden Kullanalım
 
 ```text
 env.port
@@ -848,35 +580,19 @@ env.port
 4000
 ```
 
-## Örnek 58
-
-olur.
-
----
-
-## `dotenv/config` Neden Artık `env.js` İçinde?
-
-Daha önce `index.js` içinde:
+## Örnek 58 — `dotenv/config` Neden Artık `env.js` İçinde?
 
 ```js
 import "dotenv/config";
 ```
 
-## Örnek 59
-
-kullanmış olabiliriz.
-
-Artık environment değerlerini hazırlayan merkez:
+## Örnek 59 — `dotenv/config` Neden Artık `env.js` İçinde?
 
 ```text
 src/config/env.js
 ```
 
-## Örnek 60
-
-olduğu için `dotenv/config` import'unu da burada tutuyoruz.
-
-Böylece config akışı tek yerde toplanır:
+## Örnek 60 — `dotenv/config` Neden Artık `env.js` İçinde?
 
 ```text
 .env değerlerini yükle
@@ -888,69 +604,37 @@ doğrula / dönüştür
 env nesnesi olarak export et
 ```
 
-## Örnek 61
-
-`index.js`, `initMongoConnection.js` veya başka bir dosya bu ayrıntılarla ilgilenmez.
-
----
-
-## Hatalı Config'i Bilerek Deneyelim
-
-Config yapısının gerçekten çalıştığını görelim.
-
-### Geçersiz Port
-
-`.env` dosyasında geçici olarak:
+## Örnek 61 — Geçersiz Port
 
 ```env
 PORT=abc
 ```
 
-## Örnek 62
-
-yazalım.
-
-Uygulamayı başlattığımızda:
+## Örnek 62 — Geçersiz Port
 
 ```text
 PORT 1 ile 65535 arasında tam sayı olmalıdır.
 ```
 
-## Örnek 63
-
-hatasını görmeliyiz.
-
-Sonra değeri tekrar:
+## Örnek 63 — Geçersiz Port
 
 ```env
 PORT=3000
 ```
 
-## Örnek 64
-
-yapalım.
-
-### Eksik MongoDB Adresi
-
-`MONGODB_URL` değerini geçici olarak boş bırakalım:
+## Örnek 64 — Eksik MongoDB Bağlantı URL’si
 
 ```env
 MONGODB_URL=
 ```
 
-## Örnek 65
-
-Bu kez:
+## Örnek 65 — Eksik MongoDB Bağlantı URL’si
 
 ```text
 MONGODB_URL environment variable zorunludur.
 ```
 
-## Örnek 66
-
-hatasını görmeliyiz.
-
-Bu davranışın avantajı şudur:
+## Örnek 66 — Eksik MongoDB Bağlantı URL’si
 
 ```text
 hatalı config
@@ -958,50 +642,26 @@ hatalı config
 server Request kabul etmeye başlamadan fark edilir
 ```
 
-## Örnek 67
-
-Config hatasını ilk gerçek Request geldiğinde veya MongoDB işlemi yapılırken keşfetmek yerine, uygulama başlangıcında görmek daha nettir.
-
----
-
-## `example.env` Neden Gerekli?
-
-Gerçek `.env` dosyamız Git'e gönderilmemelidir.
-
-Çünkü içinde bağlantı bilgileri, API key'ler veya başka secret değerler bulunabilir.
-
-Ama projeyi başka biri çalıştırdığında şu bilgiyi bilmesi gerekir:
+## Örnek 67 — `example.env` Neden Gerekli?
 
 ```text
 hangi environment variable'ları tanımlamalıyım?
 ```
 
-## Örnek 68
-
-Bunun için proje köküne:
+## Örnek 68 — `example.env` Neden Gerekli?
 
 ```text
 example.env
 ```
 
-## Örnek 69
-
-ekleyebiliriz.
-
-Örneğin:
+## Örnek 69 — `example.env` Neden Gerekli?
 
 ```env
 MONGODB_URL=your_mongodb_connection_string
 PORT=3000
 ```
 
-## Örnek 70
-
-Burada gerçek secret bulunmaz.
-
-Sadece gereken key'lerin şablonu vardır.
-
-Kullanım akışı:
+## Örnek 70 — `example.env` Neden Gerekli?
 
 ```text
 example.env
@@ -1013,9 +673,7 @@ kendi .env dosyanı oluştur
 gerçek değerleri yaz
 ```
 
-## Örnek 71
-
-Bu yüzden:
+## Örnek 71 — `example.env` Neden Gerekli?
 
 ```text
 .env
@@ -1031,43 +689,19 @@ example.env
 Git'e gönderilebilir
 ```
 
-## Örnek 72
-
-ayrımını koruruz.
-
----
-
-## `config` ile `constants` Arasındaki Farkı Şimdi Netleştirelim
-
-58. bölümde:
+## Örnek 72 — `config` ile `constants` Arasındaki Farkı Şimdi Netleştirelim
 
 ```js
 export const HIGH_RATING_THRESHOLD = 8;
 ```
 
-## Örnek 73
-
-gibi bir constant kullanmıştık.
-
-48. bölümde de pagination için ortak sabitler oluşturmuştuk.
-
-Şimdi elimizde ayrıca:
+## Örnek 73 — `config` ile `constants` Arasındaki Farkı Şimdi Netleştirelim
 
 ```text
 src/config/env.js
 ```
 
-## Örnek 74
-
-var.
-
-İkisi de ortak değer tutuyor gibi görünebilir; fakat karar noktası farklıdır.
-
-Şu soruyu sorabiliriz:
-
-> Bu değer uygulamanın kendi kararı mı, yoksa çalıştığı ortama göre değişebilir mi?
-
-Örneğin:
+## Örnek 74 — `config` ile `constants` Arasındaki Farkı Şimdi Netleştirelim
 
 ```text
 HIGH_RATING_THRESHOLD = 8
@@ -1095,9 +729,7 @@ ortama göre değişir
 config
 ```
 
-## Örnek 75
-
-Kısa ayrım:
+## Örnek 75 — `config` ile `constants` Arasındaki Farkı Şimdi Netleştirelim
 
 ```text
 constants
@@ -1109,13 +741,7 @@ config
 çalışma ortamına göre değişebilen ayarlar
 ```
 
-## Örnek 76
-
-Bu karşılaştırmayı config yapısını kurduktan sonra yapmak daha anlamlıdır; çünkü artık iki tarafı da gerçek kod içinde gördük.
-
----
-
-## Proje Yapımız Şimdi Nasıl?
+## Örnek 76 — Proje Yapımız Şimdi Nasıl?
 
 ```text
 project
@@ -1136,9 +762,7 @@ project
     └── server.js
 ```
 
-## Örnek 77
-
-Bu yapıda:
+## Örnek 77 — Proje Yapımız Şimdi Nasıl?
 
 ```text
 src/config/env.js
@@ -1150,36 +774,20 @@ src/constants
 uygulamanın ortak sabit kararlarını tutar
 ```
 
-## Örnek 78
-
----
-
-## Config'e Her Olası Ayarı Şimdiden Eklemeyelim
-
-Şu anda gerçekten kullandığımız iki environment ayarı var:
+## Örnek 78 — Yeni Çalışma Ayarlarını Config’e Eklemek
 
 ```text
 MONGODB_URL
 PORT
 ```
 
-## Örnek 79
-
-Bu yüzden `env` nesnemizde de yalnızca bunlar bulunuyor.
-
-İleride örneğin CORS için izin verilen frontend origin'i gerçekten gerektiğinde:
+## Örnek 79 — Yeni Çalışma Ayarlarını Config’e Eklemek
 
 ```text
-CLIENT_ORIGIN
+CORS_ORIGIN
 ```
 
-## Örnek 80
-
-gibi yeni bir değer ekleyebiliriz.
-
-Ama henüz kullanılmayan onlarca config key'i önceden oluşturmak, yapıyı daha anlaşılır hâle getirmez.
-
-Pratik ölçüt şu olabilir:
+## Örnek 80 — Yeni Çalışma Ayarlarını Config’e Eklemek
 
 ```text
 uygulama gerçekten bu ayara ihtiyaç duyuyor mu?
@@ -1187,41 +795,13 @@ uygulama gerçekten bu ayara ihtiyaç duyuyor mu?
 └─ hayır → şimdilik ekleme
 ```
 
-## Örnek 81
-
----
-
-## Bölüm Sonu Uygulaması
-
-1. `.env` dosyanıza `PORT=3000` ekleyin.
-2. `src/config/env.js` dosyasını oluşturun.
-3. `getRequiredEnv()` ile `MONGODB_URL` değerini kontrol edin.
-4. `parsePort()` ile `PORT` değerini Number'a dönüştürüp 1–65535 aralığında doğrulayın.
-5. `env.mongodbUrl` ve `env.port` değerlerini export edin.
-6. `initMongoConnection.js` içinde `process.env.MONGODB_URL` yerine `env.mongodbUrl` kullanın.
-7. `index.js` içinde sabit `3000` yerine `env.port` kullanın.
-8. `PORT=abc` ile config doğrulamasının uygulama başlarken hata verdiğini gözlemleyin.
-9. `MONGODB_URL` değerini boş bırakarak zorunlu config kontrolünü deneyin.
-10. `example.env` oluşturup gerçek secret yazmadan gerekli variable adlarını ekleyin.
-11. `constants` ile `config` arasındaki farkı kendi projenizden birer örnekle açıklayın.
-
----
-
-## 🧠 Akılda Kalsın
-
-Environment variable:
+## Örnek 81 — 🧠 Akılda Kalsın
 
 ```text
 uygulamanın çalıştığı ortama göre değişebilen dış değer
 ```
 
-## Örnek 82
-
-olarak düşünülebilir.
-
-`.env` dosyası local development sırasında bu değerleri sağlamanın kullanışlı bir yoludur.
-
-Merkezi config yapısı ise:
+## Örnek 82 — 🧠 Akılda Kalsın
 
 ```text
 process.env
@@ -1237,21 +817,13 @@ env nesnesi
 uygulama
 ```
 
-## Örnek 83
-
-akışını kurar.
-
-Böylece uygulamanın farklı dosyalarında:
+## Örnek 83 — 🧠 Akılda Kalsın
 
 ```js
 process.env.X
 ```
 
-## Örnek 84
-
-okuyup aynı kontrolleri tekrar etmek zorunda kalmayız.
-
-En önemli ayrım:
+## Örnek 84 — 🧠 Akılda Kalsın
 
 ```text
 .env / deployment environment
@@ -1267,27 +839,13 @@ constants
 uygulamanın ortak sabit kararlarını tutar
 ```
 
-## Örnek 85
-
----
-
-## Sonraki Adım
-
-Merkezi config yapımız artık hazır.
-
-Bir sonraki adımda Movie API'yi gerçek bir frontend uygulamasının kullanacağını düşünelim.
-
-Frontend:
+## Örnek 85 — Sonraki Adım
 
 ```text
 http://localhost:5173
 ```
 
-## Örnek 86
-
-adresinde,
-
-API:
+## Örnek 86 — Sonraki Adım
 
 ```text
 http://localhost:3000

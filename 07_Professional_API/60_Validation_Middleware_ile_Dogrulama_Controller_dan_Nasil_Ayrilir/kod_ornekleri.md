@@ -1,16 +1,8 @@
-# Bölüm 60 — Kitaptaki örnekler
+# Bölüm 60 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Validation Middleware ile Doğrulama Controller'dan Nasıl Ayrılır?
-
-## 59. Bölümde Çalışan Ama Tekrarlanan Bir Kod Bıraktık
-
-59. bölümde Joi ile Request Body validation'ını çalıştırdık.
-
-Artık `createMovie` Controller'ının başında şu kod var:
+## Örnek 1 — Aynı Doğrulamayı İki Controller’da Çalıştırmak
 
 ```js
 const {
@@ -34,9 +26,7 @@ if (error !== undefined) {
 }
 ```
 
-## Örnek 2
-
-Buradaki:
+## Örnek 2 — Aynı Doğrulamayı İki Controller’da Çalıştırmak
 
 ```js
 error.details.map(
@@ -44,11 +34,7 @@ error.details.map(
 )
 ```
 
-## Örnek 3
-
-yapısını 59. bölümde parçalara ayırmıştık: Joi'nin hata listesinden yalnızca `message` değerlerini seçiyoruz.
-
-59. bölümde ayrıca iki farklı mesaj kaynağı görmüştük:
+## Örnek 3 — Aynı Doğrulamayı İki Controller’da Çalıştırmak
 
 ```text
 Joi default mesajı
@@ -56,21 +42,13 @@ veya
 .messages() ile yazdığımız custom mesaj
 ```
 
-## Örnek 4
-
-Middleware'in bunların hangisi olduğunu bilmesine gerek yoktur.
-
-O yalnızca:
+## Örnek 4 — Aynı Doğrulamayı İki Controller’da Çalıştırmak
 
 ```js
 detail.message
 ```
 
-## Örnek 5
-
-değerini Response'a taşır.
-
-Yani sorumluluk ayrımı şöyle kalır:
+## Örnek 5 — Aynı Doğrulamayı İki Controller’da Çalıştırmak
 
 ```text
 Joi Schema
@@ -82,13 +60,7 @@ Validation Middleware
 Schema'yı çalıştır + oluşan mesajları HTTP Response'a taşı
 ```
 
-## Örnek 6
-
-Mesaj mekanizması değişmiyor. Önceki bölümde Joi Schema'ları Request Body'yi doğruluyordu; şimdi çözmemiz gereken problem, bu doğrulamayı çalıştıran aynı kodun birden fazla Controller'da tekrar etmesi.
-
-`updateMovieById` Controller'ının başında da neredeyse aynı kod var.
-
-Fark yalnızca kullanılan Schema:
+## Örnek 6 — Aynı Doğrulamayı İki Controller’da Çalıştırmak
 
 ```text
 createMovie
@@ -96,9 +68,7 @@ createMovie
 createMovieSchema
 ```
 
-## Örnek 7
-
-
+## Örnek 7 — Aynı Doğrulamayı İki Controller’da Çalıştırmak
 
 ```text
 updateMovieById
@@ -106,13 +76,7 @@ updateMovieById
 updateMovieSchema
 ```
 
-## Örnek 8
-
-Şu anda kodumuz çalışıyor.
-
-Ama Controller'lara baktığımızda asıl işi görmek zorlaşıyor.
-
-Örneğin `createMovie` için görmek istediğimiz akış aslında çok basit:
+## Örnek 8 — Aynı Doğrulamayı İki Controller’da Çalıştırmak
 
 ```text
 geçerli film verisini al
@@ -124,35 +88,13 @@ kaydet
 Response gönder
 ```
 
-## Örnek 9
-
-Fakat Controller'ın başında önce yaklaşık yirmi satırlık validation mekanizmasını okumamız gerekiyor.
-
-Daha da önemlisi aynı mekanizma ikinci Controller'da tekrar ediyor.
-
-Yeni problemimiz:
-
-> Validation kuralları Joi Schema'larda duruyor. Peki validation'ı çalıştıran aynı kod neden her Controller'ın içinde tekrar ediyor?
-
-Bu bölümde bu problemi adım adım çözeceğiz.
-
----
-
-## Önce Sadece POST Validation Kodunu Controller'dan Çıkaralım
-
-Hemen genel bir çözüm yazmayalım.
-
-Önce yalnızca `POST /movies` için çalışan en basit Middleware'i oluşturalım.
-
-Dosya:
+## Örnek 9 — Önce Sadece POST Validation Kodunu Controller'dan Çıkaralım
 
 ```text
 src/middlewares/validateBody.js
 ```
 
-## Örnek 10
-
-İlk denememiz şöyle olabilir:
+## Örnek 10 — Önce Sadece POST Validation Kodunu Controller'dan Çıkaralım
 
 ```js
 import {
@@ -190,15 +132,7 @@ export const validateCreateMovieBody = (
 };
 ```
 
-## Örnek 11
-
-Bu kodda yeni bir validation kuralı yok.
-
-59. bölümde Controller'ın başında bulunan aynı kodu yalnızca başka bir yere taşıdık.
-
-Neden bu dosya Middleware klasöründe?
-
-Çünkü artık akış şöyle olsun istiyoruz:
+## Örnek 11 — Önce Sadece POST Validation Kodunu Controller'dan Çıkaralım
 
 ```text
 Request
@@ -208,23 +142,13 @@ Validation
 Controller
 ```
 
-## Örnek 12
-
-Validation, Request ile Controller arasındaki bir adım hâline geliyor.
-
----
-
-## Route'a Ekleyip Gerçekten Çalıştığını Görelim
-
-Dosyamız:
+## Örnek 12 — Route'a Ekleyip Gerçekten Çalıştığını Görelim
 
 ```text
 src/routers/movies.js
 ```
 
-## Örnek 13
-
-Önce:
+## Örnek 13 — Route'a Ekleyip Gerçekten Çalıştığını Görelim
 
 ```js
 router.post(
@@ -233,11 +157,15 @@ router.post(
 );
 ```
 
-## Örnek 14
+## Örnek 14 — Route'a Ekleyip Gerçekten Çalıştığını Görelim
 
-vardı.
+```js
+import {
+  validateCreateMovieBody,
+} from "../middlewares/validateBody.js";
+```
 
-Şimdi:
+## Örnek 15 — Route'a Ekleyip Gerçekten Çalıştığını Görelim
 
 ```js
 router.post(
@@ -247,11 +175,7 @@ router.post(
 );
 ```
 
-## Örnek 15
-
-olur.
-
-Bunu soldan sağa okuyalım:
+## Örnek 16 — Route'a Ekleyip Gerçekten Çalıştığını Görelim
 
 ```text
 POST /movies
@@ -261,55 +185,31 @@ validateCreateMovieBody
 createMovie
 ```
 
-## Örnek 16
-
-Geçerli Body gelirse Middleware:
+## Örnek 17 — Route'a Ekleyip Gerçekten Çalıştığını Görelim
 
 ```js
 next();
 ```
 
-## Örnek 17
-
-çağırır ve Controller'a geçilir.
-
-Geçersiz Body gelirse Middleware:
+## Örnek 18 — Route'a Ekleyip Gerçekten Çalıştığını Görelim
 
 ```js
 return res.status(400).json(...);
 ```
 
-## Örnek 18
-
-ile Response'u gönderir.
-
-Controller hiç çalışmaz.
-
----
-
-## Akışı Terminalde Gözümüzle Görelim
-
-Middleware öğrenirken yalnızca diyagram okumak yerine bir kez gerçekten gözlemleyelim.
-
-Geçici olarak Middleware'e:
+## Örnek 19 — Akışı Terminalde Gözümüzle Görelim
 
 ```js
 console.log("1 - validation çalıştı");
 ```
 
-## Örnek 19
-
-Controller'ın başına da:
+## Örnek 20 — Akışı Terminalde Gözümüzle Görelim
 
 ```js
 console.log("2 - createMovie çalıştı");
 ```
 
-## Örnek 20
-
-ekleyelim.
-
-### Geçersiz Request
+## Örnek 21 — Geçersiz Request
 
 ```json
 {
@@ -318,23 +218,13 @@ ekleyelim.
 }
 ```
 
-## Örnek 21
-
-Gönderdiğimizde terminalde yalnızca:
+## Örnek 22 — Geçersiz Request
 
 ```text
 1 - validation çalıştı
 ```
 
-## Örnek 22
-
-bekleriz.
-
-Neden ikinci satır yok?
-
-Çünkü validation hata verdi ve Middleware Request'i burada bitirdi.
-
-Akış:
+## Örnek 23 — Geçersiz Request
 
 ```text
 Request
@@ -348,9 +238,7 @@ hata
 DUR
 ```
 
-## Örnek 23
-
-### Geçerli Request
+## Örnek 24 — Geçerli Request
 
 ```json
 {
@@ -360,28 +248,14 @@ DUR
 }
 ```
 
-## Örnek 24
-
-Gönderdiğimizde:
+## Örnek 25 — Geçerli Request
 
 ```text
 1 - validation çalıştı
 2 - createMovie çalıştı
 ```
 
-## Örnek 25
-
-görürüz.
-
-Bu küçük deney Middleware sırasını çok somut hâle getirir.
-
-Deney bittikten sonra geçici `console.log()` satırlarını silebiliriz.
-
----
-
-## Controller Şimdi Nasıl Görünüyor?
-
-Validation kodunu çıkardıktan sonra `createMovie` tekrar asıl işine yaklaşır:
+## Örnek 26 — Controller Şimdi Nasıl Görünüyor?
 
 ```js
 export const createMovie = async (req, res) => {
@@ -406,9 +280,7 @@ export const createMovie = async (req, res) => {
 };
 ```
 
-## Örnek 26
-
-Artık ilk bakışta Controller'ın işi görülebiliyor:
+## Örnek 27 — Controller Şimdi Nasıl Görünüyor?
 
 ```text
 Body'den film alanlarını al
@@ -420,37 +292,19 @@ kaydet
 Response gönder
 ```
 
-## Örnek 27
-
-Bu yalnızca daha kısa kod değildir.
-
-Sorumluluk daha görünür hâle gelmiştir.
-
----
-
-## Ama PATCH Geldiğinde Yeni Bir Sorun Çıkıyor
-
-POST için:
+## Örnek 28 — Ama PATCH Geldiğinde Yeni Bir Sorun Çıkıyor
 
 ```js
 validateCreateMovieBody
 ```
 
-## Örnek 28
-
-yazdık.
-
-Şimdi PATCH için de benzer bir Middleware yazabiliriz:
+## Örnek 29 — Ama PATCH Geldiğinde Yeni Bir Sorun Çıkıyor
 
 ```js
 validateUpdateMovieBody
 ```
 
-## Örnek 29
-
-Ama içindeki kod neredeyse tamamen aynı olur.
-
-Tek fark:
+## Örnek 30 — Ama PATCH Geldiğinde Yeni Bir Sorun Çıkıyor
 
 ```text
 POST
@@ -462,13 +316,7 @@ PATCH
 updateMovieSchema
 ```
 
-## Örnek 30
-
-olacaktır.
-
-Yani Controller'daki tekrarı kaldırırken bu kez Middleware dosyasında yeni bir tekrar oluşturmuş oluruz.
-
-Şunu yapmak istemiyoruz:
+## Örnek 31 — Ama PATCH Geldiğinde Yeni Bir Sorun Çıkıyor
 
 ```text
 validateCreateMovieBody
@@ -480,17 +328,7 @@ validateUpdateMovieBody
 aynı 20 satır validation kodu
 ```
 
-## Örnek 31
-
-Asıl değişen yalnızca Schema ise, validation mekanizmasını bir kez yazıp Schema'yı dışarıdan verebiliriz.
-
-İşte `validateBody(schema)` fikri burada doğuyor.
-
----
-
-## `validateBody(schema)` ile Aynı Mekanizmayı Tek Yere Toplayalım
-
-Final Middleware'imiz:
+## Örnek 32 — `validateBody(schema)` ile Aynı Mekanizmayı Tek Yere Toplayalım
 
 ```js
 export const validateBody = (schema) => {
@@ -522,37 +360,19 @@ export const validateBody = (schema) => {
 };
 ```
 
-## Örnek 32
-
-İlk bakışta burada iki fonksiyon var.
-
-Bu yapı yeni görünebilir.
-
-Bu yüzden önce kullanımına bakalım:
+## Örnek 33 — `validateBody(schema)` ile Aynı Mekanizmayı Tek Yere Toplayalım
 
 ```js
 validateBody(createMovieSchema)
 ```
 
-## Örnek 33
-
-Bunu Türkçe olarak şöyle okuyabiliriz:
-
-> `createMovieSchema` ile çalışan bir Body validation Middleware'i hazırla.
-
-PATCH için:
+## Örnek 34 — `validateBody(schema)` ile Aynı Mekanizmayı Tek Yere Toplayalım
 
 ```js
 validateBody(updateMovieSchema)
 ```
 
-## Örnek 34
-
-şöyle okunur:
-
-> `updateMovieSchema` ile çalışan bir Body validation Middleware'i hazırla.
-
-Yani:
+## Örnek 35 — `validateBody(schema)` ile Aynı Mekanizmayı Tek Yere Toplayalım
 
 ```text
 validation mekanizması
@@ -564,23 +384,13 @@ hangi kurallar kullanılacak?
 verdiğimiz Joi Schema
 ```
 
-## Örnek 35
-
----
-
-## İki Fonksiyon Neden Var?
-
-Şu kısım:
+## Örnek 36 — İki Fonksiyon Neden Var?
 
 ```js
 export const validateBody = (schema) => {
 ```
 
-## Örnek 36
-
-Schema'yı alır.
-
-Ama Express'in Route üzerinde çalıştıracağı Middleware şu imzaya sahip olmalıdır:
+## Örnek 37 — İki Fonksiyon Neden Var?
 
 ```js
 (req, res, next) => {
@@ -588,11 +398,7 @@ Ama Express'in Route üzerinde çalıştıracağı Middleware şu imzaya sahip o
 }
 ```
 
-## Örnek 37
-
-Bu nedenle dış fonksiyon Schema'yı alıp bize gerçek Middleware fonksiyonunu döndürür.
-
-Akış:
+## Örnek 38 — İki Fonksiyon Neden Var?
 
 ```text
 validateBody(createMovieSchema)
@@ -603,11 +409,7 @@ createMovieSchema bilgisi alınır
 Middleware fonksiyonunu döndürür
 ```
 
-## Örnek 38
-
-Bunu bir fabrika gibi ezberlememize gerek yok.
-
-Bizim için yeterli mental model:
+## Örnek 39 — İki Fonksiyon Neden Var?
 
 ```text
 Schema ver
@@ -615,15 +417,7 @@ Schema ver
 o Schema ile çalışan Middleware'i al
 ```
 
-## Örnek 39
-
-olmalıdır.
-
----
-
-## `validateBody(schema)` İki Farklı Zamanda Nasıl Çalışıyor?
-
-Şu Route'u düşünelim:
+## Örnek 40 — `validateBody(schema)` İki Farklı Zamanda Nasıl Çalışıyor?
 
 ```js
 router.post(
@@ -633,21 +427,13 @@ router.post(
 );
 ```
 
-## Örnek 40
-
-Uygulama Router'ı oluştururken:
+## Örnek 41 — `validateBody(schema)` İki Farklı Zamanda Nasıl Çalışıyor?
 
 ```js
 validateBody(createMovieSchema)
 ```
 
-## Örnek 41
-
-çağrılır.
-
-Bu çağrı bir Middleware fonksiyonu üretir.
-
-Sonra gerçek HTTP Request geldiğinde çalışan fonksiyon:
+## Örnek 42 — `validateBody(schema)` İki Farklı Zamanda Nasıl Çalışıyor?
 
 ```js
 (req, res, next) => {
@@ -655,11 +441,7 @@ Sonra gerçek HTTP Request geldiğinde çalışan fonksiyon:
 }
 ```
 
-## Örnek 42
-
-kısmıdır.
-
-İki zamanı ayıralım:
+## Örnek 43 — `validateBody(schema)` İki Farklı Zamanda Nasıl Çalışıyor?
 
 ```text
 Uygulama hazırlanırken
@@ -669,9 +451,7 @@ validateBody(createMovieSchema)
 Middleware hazırlandı
 ```
 
-## Örnek 43
-
-
+## Örnek 44 — `validateBody(schema)` İki Farklı Zamanda Nasıl Çalışıyor?
 
 ```text
 HTTP Request geldiğinde
@@ -681,23 +461,13 @@ req.body doğrulandı
 400 veya next()
 ```
 
-## Örnek 44
-
-Bu ayrım, iki fonksiyonlu yapının neden var olduğunu anlamayı kolaylaştırır.
-
----
-
-## POST ve PATCH Route'larını Final Hâline Getirelim
-
-Dosya:
+## Örnek 45 — POST ve PATCH Route’larını Ortak Middleware’e Bağlayalım
 
 ```text
 src/routers/movies.js
 ```
 
-## Örnek 45
-
-Import'lar:
+## Örnek 46 — POST ve PATCH Route’larını Ortak Middleware’e Bağlayalım
 
 ```js
 import {
@@ -710,9 +480,7 @@ import {
 } from "../validation/movieSchemas.js";
 ```
 
-## Örnek 46
-
-POST:
+## Örnek 47 — POST ve PATCH Route’larını Ortak Middleware’e Bağlayalım
 
 ```js
 router.post(
@@ -722,9 +490,7 @@ router.post(
 );
 ```
 
-## Örnek 47
-
-PATCH:
+## Örnek 48 — POST ve PATCH Route’larını Ortak Middleware’e Bağlayalım
 
 ```js
 router.patch(
@@ -734,9 +500,7 @@ router.patch(
 );
 ```
 
-## Örnek 48
-
-Şimdi iki Route'u yan yana okuyalım:
+## Örnek 49 — POST ve PATCH Route’larını Ortak Middleware’e Bağlayalım
 
 ```text
 POST /movies
@@ -746,9 +510,7 @@ createMovieSchema ile Body'yi doğrula
 createMovie
 ```
 
-## Örnek 49
-
-
+## Örnek 50 — POST ve PATCH Route’larını Ortak Middleware’e Bağlayalım
 
 ```text
 PATCH /movies/:movieId
@@ -758,17 +520,7 @@ updateMovieSchema ile Body'yi doğrula
 updateMovieById
 ```
 
-## Örnek 50
-
-Router validation'ın nasıl yapıldığını bilmiyor.
-
-Yalnızca Request akışını sıraya koyuyor.
-
----
-
-## `req.body = value` Neden Middleware'de?
-
-59. bölümde Joi'nin:
+## Örnek 51 — `req.body = value` Neden Middleware'de?
 
 ```js
 const {
@@ -777,33 +529,19 @@ const {
 } = schema.validate(...);
 ```
 
-## Örnek 51
-
-şeklinde sonuç verdiğini gördük.
-
-Validation başarılı olduğunda Controller'ın Joi'nin doğrulamadan geçirdiği değerle devam etmesini istiyoruz.
-
-Bu nedenle:
+## Örnek 52 — `req.body = value` Neden Middleware'de?
 
 ```js
 req.body = value;
 ```
 
-## Örnek 52
-
-yazıyoruz.
-
-Sonra:
+## Örnek 53 — `req.body = value` Neden Middleware'de?
 
 ```js
 next();
 ```
 
-## Örnek 53
-
-ile sıradaki adıma geçiyoruz.
-
-Akış:
+## Örnek 54 — `req.body = value` Neden Middleware'de?
 
 ```text
 orijinal req.body
@@ -819,17 +557,7 @@ next()
 Controller
 ```
 
-## Örnek 54
-
-Express Middleware'lerinin `req` nesnesi üzerinde değişiklik yapabilmesi normaldir.
-
-Burada bunu bilinçli kullanıyoruz.
-
----
-
-## Validation Başarısızsa `next()` Neden Çalışmıyor?
-
-Kodumuz:
+## Örnek 55 — Validation Başarısızsa `next()` Neden Çalışmıyor?
 
 ```js
 if (error !== undefined) {
@@ -842,11 +570,7 @@ if (error !== undefined) {
 }
 ```
 
-## Örnek 55
-
-şeklinde.
-
-Burada:
+## Örnek 56 — Validation Başarısızsa `next()` Neden Çalışmıyor?
 
 ```text
 hata var
@@ -858,33 +582,13 @@ return
 Middleware biter
 ```
 
-## Örnek 56
-
-`next()` çağrılmaz.
-
-Bu yüzden Controller çalışmaz.
-
-Geçerli durumda ise:
+## Örnek 57 — Validation Başarısızsa `next()` Neden Çalışmıyor?
 
 ```js
 next();
 ```
 
-## Örnek 57
-
-çağrılır.
-
-Bu kez Express sıradaki fonksiyona geçer.
-
-Middleware sırası bu nedenle önemlidir.
-
----
-
-## `createMovie` Controller'ında Önce ve Sonra
-
-### Önce
-
-Controller'ın başında:
+## Örnek 58 — Önce
 
 ```text
 Joi Schema çalıştır
@@ -900,13 +604,7 @@ error.details dönüştür
 sonra filmi oluştur
 ```
 
-## Örnek 58
-
-vardı.
-
-### Sonra
-
-Controller:
+## Örnek 59 — Sonra
 
 ```js
 export const createMovie = async (req, res) => {
@@ -931,15 +629,7 @@ export const createMovie = async (req, res) => {
 };
 ```
 
-## Örnek 59
-
-hâline gelir.
-
-Artık validation mekanizması Controller'ın içinde görünmüyor.
-
-Ama Request yine validation'dan geçiyor.
-
-Bu önemli farktır:
+## Örnek 60 — Sonra
 
 ```text
 kodu Controller'dan çıkardık
@@ -947,23 +637,13 @@ kodu Controller'dan çıkardık
 validation'ı kaldırdık
 ```
 
-## Örnek 60
-
----
-
-## PATCH Controller'da Ne Kayboluyor, Ne Kalıyor?
-
-59. bölümde `updateMovieSchema` içine:
+## Örnek 61 — PATCH Controller'da Ne Kayboluyor, Ne Kalıyor?
 
 ```js
 .min(1)
 ```
 
-## Örnek 61
-
-eklemiştik.
-
-Bu nedenle eski:
+## Örnek 62 — PATCH Controller'da Ne Kayboluyor, Ne Kalıyor?
 
 ```js
 const hasUpdate =
@@ -972,13 +652,7 @@ const hasUpdate =
   voteAverage !== undefined;
 ```
 
-## Örnek 62
-
-kontrolünü artık Controller'da tutmamıza gerek yok.
-
-Validation Middleware boş Body'yi Controller'a ulaştırmaz.
-
-Ama şu kod kalır:
+## Örnek 63 — PATCH Controller'da Ne Kayboluyor, Ne Kalıyor?
 
 ```js
 const fieldsToSet = {};
@@ -996,72 +670,89 @@ if (voteAverage !== undefined) {
 }
 ```
 
-## Örnek 63
-
-Çünkü bu kod validation yapmıyor.
-
-Bu kod:
+## Örnek 64 — PATCH Controller'da Ne Kayboluyor, Ne Kalıyor?
 
 ```text
 hangi alanlar update sorgusuna girecek?
 ```
 
-## Örnek 64
-
-sorusunu cevaplıyor.
-
-Aynı şekilde:
+## Örnek 65 — PATCH Controller'da Ne Kayboluyor, Ne Kalıyor?
 
 ```js
-runValidators: true
+export const updateMovieById = async (req, res) => {
+  const { movieId } = req.params;
+
+  if (!mongoose.isObjectIdOrHexString(movieId)) {
+    return res.status(400).json({
+      message: "Geçersiz film kimliği.",
+    });
+  }
+
+  const {
+    title,
+    releaseYear,
+    voteAverage,
+  } = req.body;
+
+  const fieldsToSet = {};
+
+  if (title !== undefined) {
+    fieldsToSet.title = title;
+  }
+
+  if (releaseYear !== undefined) {
+    fieldsToSet.releaseYear = releaseYear;
+  }
+
+  if (voteAverage !== undefined) {
+    fieldsToSet.voteAverage = voteAverage;
+  }
+
+  const updatedMovie = await Movie.findByIdAndUpdate(
+    movieId,
+    { $set: fieldsToSet },
+    { returnDocument: "after" },
+  ).exec();
+
+  if (updatedMovie === null) {
+    return res.status(404).json({
+      message: "Film bulunamadı.",
+    });
+  }
+
+  res.status(200).json({
+    message: "Film güncellendi.",
+    data: updatedMovie,
+  });
+};
 ```
 
-## Örnek 65
-
-kalmaya devam eder.
-
-Çünkü bu Mongoose update validation'ıdır.
-
----
-
-## Doğrulama Akışındaki Üç Katmanın Görevi
-
-Artık doğrulama akışında üç farklı sorumluluk yan yana bulunuyor.
-
-### Joi Schema
+## Örnek 66 — Joi Schema
 
 ```text
 createMovieSchema
 updateMovieSchema
 ```
 
-## Örnek 66
-
-Görevi:
+## Örnek 67 — Joi Schema
 
 ```text
 Request Body hangi kurallara uymalı?
 ```
 
-## Örnek 67
-
-### Express Validation Middleware
+## Örnek 68 — Express Validation Middleware
 
 ```text
 validateBody(schema)
 ```
 
-## Örnek 68
-
-Görevi:
+## Örnek 69 — Express Validation Middleware
 
 ```text
 Joi validation'ı Request ile Controller arasında çalıştır
 ```
 
-## Örnek 69
-
-### Mongoose Validation
+## Örnek 70 — Mongoose Validation
 
 ```text
 required
@@ -1070,17 +761,13 @@ max
 runValidators
 ```
 
-## Örnek 70
-
-Görevi:
+## Örnek 71 — Mongoose Validation
 
 ```text
 MongoDB'ye yazılacak Document kurallarını koru
 ```
 
-## Örnek 71
-
-Bunları tek çizgide görelim:
+## Örnek 72 — Mongoose Validation
 
 ```text
 HTTP Request
@@ -1094,15 +781,7 @@ Mongoose validation
 MongoDB
 ```
 
-## Örnek 72
-
-Bu diyagram 59 ve 60. bölümlerin birlikte oluşturduğu yapıdır.
-
----
-
-## Express Validation Middleware ile Mongoose Middleware Nerede Çalışır?
-
-54. bölümde Mongoose Query Middleware görmüştük:
+## Örnek 73 — Express Validation Middleware ile Mongoose Middleware Nerede Çalışır?
 
 ```js
 movieSchema.pre(
@@ -1113,19 +792,13 @@ movieSchema.pre(
 );
 ```
 
-## Örnek 73
-
-60. bölümdeki:
+## Örnek 74 — Express Validation Middleware ile Mongoose Middleware Nerede Çalışır?
 
 ```js
 validateBody(schema)
 ```
 
-## Örnek 74
-
-ise Express Middleware'dir.
-
-Fark:
+## Örnek 75 — Express Validation Middleware ile Mongoose Middleware Nerede Çalışır?
 
 ```text
 Express Middleware
@@ -1133,9 +806,7 @@ Express Middleware
 HTTP Request akışında çalışır
 ```
 
-## Örnek 75
-
-
+## Örnek 76 — Express Validation Middleware ile Mongoose Middleware Nerede Çalışır?
 
 ```text
 Mongoose Middleware
@@ -1143,46 +814,26 @@ Mongoose Middleware
 Mongoose işlemi çevresinde çalışır
 ```
 
-## Örnek 76
-
-Aynı "Middleware" kelimesi kullanılsa da çalışma katmanları farklıdır.
-
----
-
-## Neden `validateBody` Joi Schema'larını Kendi İçinde Import Etmiyor?
-
-Şöyle yazabilirdik:
+## Örnek 77 — Neden `validateBody` Joi Schema'larını Kendi İçinde Import Etmiyor?
 
 ```js
 validateCreateMovieBody
 validateUpdateMovieBody
 ```
 
-## Örnek 77
-
-ve her Middleware kendi Schema'sını import edebilirdi.
-
-Ama o zaman validation mekanizması yeniden çoğalırdı.
-
-Bizim çözümümüzde:
+## Örnek 78 — Neden `validateBody` Joi Schema'larını Kendi İçinde Import Etmiyor?
 
 ```js
 validateBody(createMovieSchema)
 ```
 
-## Örnek 78
-
-ve:
+## Örnek 79 — Neden `validateBody` Joi Schema'larını Kendi İçinde Import Etmiyor?
 
 ```js
 validateBody(updateMovieSchema)
 ```
 
-## Örnek 79
-
-kullanıyoruz.
-
-Böylece:
+## Örnek 80 — Neden `validateBody` Joi Schema'larını Kendi İçinde Import Etmiyor?
 
 ```text
 nasıl validation yapılır?
@@ -1198,25 +849,13 @@ hangi Route hangi Schema'yı kullanır?
 movies.js Router
 ```
 
-## Örnek 80
-
-sorumlulukları ayrılır.
-
-Bu ayrım büyüyen projelerde kodu takip etmeyi kolaylaştırır.
-
----
-
-## Postman ile Middleware Akışını Test Edelim
-
-### Geçersiz POST
+## Örnek 81 — Geçersiz POST
 
 ```http
 POST http://localhost:3000/movies
 ```
 
-## Örnek 81
-
-Body:
+## Örnek 82 — Geçersiz POST
 
 ```json
 {
@@ -1225,9 +864,7 @@ Body:
 }
 ```
 
-## Örnek 82
-
-Beklenen akış:
+## Örnek 83 — Geçersiz POST
 
 ```text
 Request
@@ -1241,9 +878,7 @@ hata
 createMovie ÇALIŞMAZ
 ```
 
-## Örnek 83
-
-### Geçerli POST
+## Örnek 84 — Geçerli POST
 
 ```json
 {
@@ -1253,9 +888,7 @@ createMovie ÇALIŞMAZ
 }
 ```
 
-## Örnek 84
-
-Beklenen:
+## Örnek 85 — Geçerli POST
 
 ```text
 validation başarılı
@@ -1267,25 +900,19 @@ createMovie
 201 Created
 ```
 
-## Örnek 85
-
-### Boş PATCH
+## Örnek 86 — Boş PATCH
 
 ```http
 PATCH http://localhost:3000/movies/MOVIE_ID
 ```
 
-## Örnek 86
-
-Body:
+## Örnek 87 — Boş PATCH
 
 ```json
 {}
 ```
 
-## Örnek 87
-
-Beklenen:
+## Örnek 88 — Boş PATCH
 
 ```text
 updateMovieSchema.min(1)
@@ -1297,9 +924,7 @@ hata
 updateMovieById çalışmaz
 ```
 
-## Örnek 88
-
-### Geçerli PATCH
+## Örnek 89 — Geçerli PATCH
 
 ```json
 {
@@ -1307,9 +932,7 @@ updateMovieById çalışmaz
 }
 ```
 
-## Örnek 89
-
-Beklenen:
+## Örnek 90 — Geçerli PATCH
 
 ```text
 validation başarılı
@@ -1325,13 +948,7 @@ Mongoose runValidators
 200 OK
 ```
 
-## Örnek 90
-
----
-
-## Proje Yapımız Şimdi Ne Anlatıyor?
-
-Bu noktada `src` klasörümüzün ilgili kısmı şöyle düşünülebilir:
+## Örnek 91 — Proje Yapımız Şimdi Ne Anlatıyor?
 
 ```text
 src
@@ -1357,11 +974,7 @@ src
 └── server.js
 ```
 
-## Örnek 91
-
-Burada klasörler yalnızca düzen olsun diye yok.
-
-Her birinin artık gerçek bir sorumluluğu var:
+## Örnek 92 — Proje Yapımız Şimdi Ne Anlatıyor?
 
 ```text
 validation
@@ -1381,27 +994,13 @@ constants
 uygulamanın isim verilmiş ortak kararları
 ```
 
-## Örnek 92
-
-Bu, 37. bölümde konuştuğumuz proje mimarisinin ihtiyaç çıktıkça büyümesine iyi bir örnektir.
-
----
-
-## Validation Middleware Şu Anda Neyi Kontrol Ediyor?
-
-Bu bölümde oluşturduğumuz `validateBody(schema)` Middleware'i yalnızca:
+## Örnek 93 — Validation Middleware Şu Anda Neyi Kontrol Ediyor?
 
 ```text
 req.body
 ```
 
-## Örnek 93
-
-üzerindeki veriyi doğrular.
-
-Örneğin POST ve PATCH isteklerinde gönderilen Movie alanları aynı doğrulama akışından geçebilir. Böylece Controller içinde tekrar eden Body kontrollerini ayrı ayrı yazmak zorunda kalmayız.
-
-`req.params` ve `req.query` ise farklı kaynaklardan gelir:
+## Örnek 94 — Validation Middleware Şu Anda Neyi Kontrol Ediyor?
 
 ```text
 req.params
@@ -1413,47 +1012,17 @@ req.query
 URL sonundaki query parametreleri
 ```
 
-## Örnek 94
-
-asında benzer bir tekrar oluştuğunda onları da kendi ihtiyaçlarına uygun biçimde ele alabiliriz.
-
----
-
-## Bölüm Sonu Uygulaması
-
-1. Önce `validateCreateMovieBody` gibi yalnızca POST için çalışan basit Middleware'i geçici olarak yazın.
-2. Route'a ekleyip geçerli ve geçersiz Request'lerde Controller'ın çalışıp çalışmadığını `console.log()` ile gözlemleyin.
-3. PATCH için aynı kodu yazmak üzereyken oluşacak tekrarı fark edin.
-4. Basit Middleware'i `validateBody(schema)` yapısına dönüştürün.
-5. POST Route'unda `createMovieSchema`, PATCH Route'unda `updateMovieSchema` kullanın.
-6. Controller'lardaki Joi validation bloklarını kaldırın.
-7. PATCH Controller'dan eski `hasUpdate` kontrolünü kaldırın fakat `fieldsToSet` whitelist'ini koruyun.
-8. `runValidators: true` seçeneğini kaldırmayın.
-9. Geçersiz POST, geçerli POST, boş PATCH ve geçerli PATCH senaryolarını Postman ile tekrar test edin.
-
----
-
-## 🧠 Akılda Kalsın
-
-Önceki bölümde Joi ile Request Body kurallarını tanımladık ve validation'ı Controller içinde çalıştırdık.
-
-Bu bölümde ise aynı validation kodunun `createMovie` ve `updateMovieById` Controller'larında tekrar ettiğini gördük; tekrar eden kısmı Validation Middleware'e taşıdık.
-
-Önce:
+## Örnek 95 — 🧠 Akılda Kalsın
 
 ```text
 Controller
 ↓
 validation
 ↓
-asıl kayıt oluşturacağım / güncelleyeceğim?
+film oluştur veya güncelle
 ```
 
-## Örnek 95
-
-vardı.
-
-Şimdi:
+## Örnek 96 — 🧠 Akılda Kalsın
 
 ```text
 Request
@@ -1463,11 +1032,7 @@ Validation Middleware
 Controller
 ```
 
-## Örnek 96
-
-var.
-
-`validateBody(schema)` şu fikri temsil eder:
+## Örnek 97 — 🧠 Akılda Kalsın
 
 ```text
 validation mekanizması aynı
@@ -1475,9 +1040,7 @@ validation mekanizması aynı
 Schema değişebilir
 ```
 
-## Örnek 97
-
-Geçersiz Request:
+## Örnek 98 — 🧠 Akılda Kalsın
 
 ```text
 Middleware'de biter
@@ -1485,9 +1048,7 @@ Middleware'de biter
 Controller çalışmaz
 ```
 
-## Örnek 98
-
-Geçerli Request:
+## Örnek 99 — 🧠 Akılda Kalsın
 
 ```text
 req.body = value
@@ -1497,9 +1058,7 @@ next()
 Controller
 ```
 
-## Örnek 99
-
-Ve en önemli ayrım:
+## Örnek 100 — 🧠 Akılda Kalsın
 
 ```text
 Joi Schema
@@ -1515,17 +1074,7 @@ Mongoose validation
 Document kuralları
 ```
 
-## Örnek 100
-
----
-
-## Sonraki Adım
-
-Artık API'ye gelen Body için daha düzenli bir giriş katmanımız var.
-
-Fakat Postman'de farklı endpoint'lerin Response'larına baktığımızda başka bir problem görmeye başlayabiliriz.
-
-Örneğin bir yerde:
+## Örnek 101 — Sonraki Adım
 
 ```json
 {
@@ -1533,9 +1082,7 @@ Fakat Postman'de farklı endpoint'lerin Response'larına baktığımızda başka
 }
 ```
 
-## Örnek 101
-
-başka bir yerde:
+## Örnek 102 — Sonraki Adım
 
 ```json
 {
@@ -1544,16 +1091,17 @@ başka bir yerde:
 }
 ```
 
-## Örnek 102
-
-liste endpoint'inde ise:
+## Örnek 103 — Sonraki Adım
 
 ```json
 {
   "message": "Filmler getirildi.",
   "page": 1,
   "limit": 10,
-  "totalItems": 42,
+  "totalItems": 0,
+  "totalPages": 0,
+  "hasNext": false,
+  "hasPrevious": false,
   "data": []
 }
 ```

@@ -1,16 +1,8 @@
-# Bölüm 55 — Kitaptaki örnekler
+# Bölüm 55 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# MongoDB'de Veriler Gömülmeli mi, Referansla mı Saklanmalı?
-
-## Bir Filmin Dışındaki Bilgileri Nasıl Saklayacağız?
-
-54. bölümde artık yalnızca Query yazmayı değil, tekrar eden Query davranışlarını nerede tutacağımızı da düşünmeye başladık.
-
-Movie API'mizde şu anda bir film kabaca şu alanlara sahip:
+## Örnek 1 — Bir Filmin Dışındaki Bilgileri Nasıl Saklayacağız?
 
 ```json
 {
@@ -21,11 +13,7 @@ Movie API'mizde şu anda bir film kabaca şu alanlara sahip:
 }
 ```
 
-## Örnek 2
-
-Fakat gerçek bir film uygulamasında yalnızca filmin kendi bilgileri yetmez.
-
-Örneğin filmin yönetmenini de göstermek isteyebiliriz:
+## Örnek 2 — Bir Filmin Dışındaki Bilgileri Nasıl Saklayacağız?
 
 ```text
 Interstellar
@@ -33,11 +21,7 @@ Interstellar
 Christopher Nolan
 ```
 
-## Örnek 3
-
-İlk bakışta bu çok basit görünebilir.
-
-Movie Document'ına yeni bir alan ekleriz:
+## Örnek 3 — Bir Filmin Dışındaki Bilgileri Nasıl Saklayacağız?
 
 ```json
 {
@@ -46,11 +30,7 @@ Movie Document'ına yeni bir alan ekleriz:
 }
 ```
 
-## Örnek 4
-
-Ama yönetmen hakkında yalnızca isim tutmak istemediğimizi düşünelim.
-
-Örneğin:
+## Örnek 4 — Bir Filmin Dışındaki Bilgileri Nasıl Saklayacağız?
 
 ```text
 name
@@ -58,48 +38,14 @@ birthYear
 country
 ```
 
-## Örnek 5
-
-bilgilerine de ihtiyacımız olsun.
-
-Şimdi asıl veri modelleme sorusu ortaya çıkar:
-
-> Yönetmen bilgisini doğrudan Movie Document'ının içine mi koymalıyız, yoksa yönetmeni ayrı bir Document olarak saklayıp filme yalnızca bağlantısını mı vermeliyiz?
-
-MongoDB'de bu iki yaklaşımın da yeri vardır.
-
-Bu bölümde hangisinin "doğru" olduğunu ezberlemeyeceğiz.
-
-Bunun yerine **hangi durumda hangisinin daha anlamlı olduğunu** öğreneceğiz.
-
----
-
-## Önce Aynı Veriyi İki Farklı Şekilde Saklayalım
-
-Christopher Nolan'ın iki filmi olduğunu düşünelim:
+## Örnek 5 — Önce Aynı Veriyi İki Farklı Şekilde Saklayalım
 
 ```text
 Interstellar
 Oppenheimer
 ```
 
-## Örnek 6
-
-Her iki film de aynı yönetmene bağlıdır.
-
-Bu ilişkiyi MongoDB'de iki temel şekilde modelleyebiliriz.
-
-Birinci yaklaşımda yönetmen bilgisini filmin içine koyabiliriz.
-
-İkinci yaklaşımda yönetmeni ayrı bir Collection'da tutup Movie Document'ından ona referans verebiliriz.
-
-Önce ilk yaklaşımı görelim.
-
----
-
-### 1. Yaklaşım: Yönetmeni Movie Document'ının İçine Gömmek
-
-Interstellar Document'ı şöyle olabilir:
+## Örnek 6 — 1. Yaklaşım: Yönetmeni Movie Document'ının İçine Gömmek
 
 ```json
 {
@@ -114,11 +60,7 @@ Interstellar Document'ı şöyle olabilir:
 }
 ```
 
-## Örnek 7
-
-Buradaki `director` artık yalnızca bir String değildir.
-
-Kendi alanları olan iç içe bir Document'tır:
+## Örnek 7 — 1. Yaklaşım: Yönetmeni Movie Document'ının İçine Gömmek
 
 ```text
 Movie Document
@@ -130,33 +72,19 @@ birthYear
 country
 ```
 
-## Örnek 8
-
-MongoDB'de ilişkili veriyi aynı Document'ın içinde bu şekilde tutmaya **embedding** denir.
-
-Türkçe olarak bunu:
+## Örnek 8 — 1. Yaklaşım: Yönetmeni Movie Document'ının İçine Gömmek
 
 ```text
 ilişkili veriyi Document'ın içine gömmek
 ```
 
-## Örnek 9
-
-şeklinde düşünebiliriz.
-
----
-
-### Embedding'in İlk Avantajını Hemen Görebiliriz
-
-Kullanıcı:
+## Örnek 9 — Embedding'in İlk Avantajını Hemen Görebiliriz
 
 ```http
 GET /movies/MOVIE_ID
 ```
 
-## Örnek 10
-
-Request'ini gönderdiğinde Movie Document'ı yönetmen bilgisini zaten kendi içinde taşıyorsa tek sonuç bize şunların hepsini verebilir:
+## Örnek 10 — Embedding'in İlk Avantajını Hemen Görebiliriz
 
 ```text
 film adı
@@ -167,9 +95,7 @@ yönetmen doğum yılı
 yönetmen ülkesi
 ```
 
-## Örnek 11
-
-Yani kavramsal olarak:
+## Örnek 11 — Embedding'in İlk Avantajını Hemen Görebiliriz
 
 ```text
 Movie Document'ını getir
@@ -177,19 +103,7 @@ Movie Document'ını getir
 film bilgisi + yönetmen bilgisi birlikte gelir
 ```
 
-## Örnek 12
-
-Bu oldukça kullanışlıdır.
-
-İlişkili veriler çoğu zaman birlikte okunuyorsa embedding güçlü bir seçenek olabilir.
-
-MongoDB'nin esnek Document yapısının önemli avantajlarından biri de budur.
-
----
-
-### Fakat Aynı Yönetmen Başka Bir Filmde de Varsa Ne Olur?
-
-Şimdi Oppenheimer Document'ını da düşünelim:
+## Örnek 12 — Fakat Aynı Yönetmen Başka Bir Filmde de Varsa Ne Olur?
 
 ```json
 {
@@ -204,9 +118,7 @@ MongoDB'nin esnek Document yapısının önemli avantajlarından biri de budur.
 }
 ```
 
-## Örnek 13
-
-Artık aynı yönetmen bilgisi iki farklı Movie Document'ında bulunuyor.
+## Örnek 13 — Fakat Aynı Yönetmen Başka Bir Filmde de Varsa Ne Olur?
 
 ```text
 Interstellar
@@ -218,27 +130,7 @@ Oppenheimer
 Christopher Nolan bilgileri
 ```
 
-## Örnek 14
-
-Bu durum veri tekrarı oluşturur.
-
-Ama burada önemli bir noktayı kaçırmayalım:
-
-> MongoDB'de veri tekrarı görmek otomatik olarak "yanlış model" anlamına gelmez.
-
-Bazen veriyi birlikte okumak için bilinçli olarak aynı bilgiyi farklı Document'larda tutmak mantıklı olabilir.
-
-Asıl soru şudur:
-
-> Bu tekrar, uygulamanın kullanım biçimi için kabul edilebilir mi?
-
----
-
-### Tekrarlanan Verinin Oluşturduğu Ek İşi Somut Görelim
-
-Yönetmenin `country` bilgisini değiştirmemiz gerektiğini düşünelim.
-
-Yönetmen bilgisi her Movie Document'ına gömülmüşse:
+## Örnek 14 — Tekrarlanan Verinin Oluşturduğu Ek İşi Somut Görelim
 
 ```text
 Interstellar içindeki director
@@ -254,39 +146,19 @@ başka filmler varsa
 onları da güncelle
 ```
 
-## Örnek 15
-
-olabilir.
-
-Aynı bilginin birçok yerde bulunması, ortak bilginin değiştiği durumlarda daha fazla güncelleme işi oluşturabilir.
-
-Bu nedenle embedding yalnızca:
+## Örnek 15 — Tekrarlanan Verinin Oluşturduğu Ek İşi Somut Görelim
 
 ```text
 tek Query'de gelir
 ```
 
-## Örnek 16
-
-diye seçilmemelidir.
-
-Verinin nasıl değiştiğini de düşünmemiz gerekir.
-
----
-
-### 2. Yaklaşım: Yönetmeni Ayrı Bir Document Olarak Saklamak
-
-Şimdi farklı bir model kuralım.
-
-Yönetmenleri ayrı bir Collection'da tuttuğumuzu düşünelim:
+## Örnek 16 — 2. Yaklaşım: Yönetmeni Ayrı Bir Document Olarak Saklamak
 
 ```text
 directors
 ```
 
-## Örnek 17
-
-Collection'ındaki Christopher Nolan Document'ı:
+## Örnek 17 — 2. Yaklaşım: Yönetmeni Ayrı Bir Document Olarak Saklamak
 
 ```json
 {
@@ -297,11 +169,7 @@ Collection'ındaki Christopher Nolan Document'ı:
 }
 ```
 
-## Örnek 18
-
-olsun.
-
-Movie Document'ında ise bütün yönetmen bilgilerini tekrar etmek yerine yalnızca yönetmenin `_id` değerini tutalım:
+## Örnek 18 — 2. Yaklaşım: Yönetmeni Ayrı Bir Document Olarak Saklamak
 
 ```json
 {
@@ -312,9 +180,7 @@ Movie Document'ında ise bütün yönetmen bilgilerini tekrar etmek yerine yaln�
 }
 ```
 
-## Örnek 19
-
-Oppenheimer da aynı yönetmeni gösterebilir:
+## Örnek 19 — 2. Yaklaşım: Yönetmeni Ayrı Bir Document Olarak Saklamak
 
 ```json
 {
@@ -325,15 +191,7 @@ Oppenheimer da aynı yönetmeni gösterebilir:
 }
 ```
 
-## Örnek 20
-
-Artık iki filmde yönetmenin bütün bilgilerini tekrar etmiyoruz.
-
-İki Movie Document'ı da aynı Director Document'ına işaret ediyor.
-
-Bu yaklaşıma **referencing** denir.
-
-Bunu şöyle okuyabiliriz:
+## Örnek 20 — 2. Yaklaşım: Yönetmeni Ayrı Bir Document Olarak Saklamak
 
 ```text
 Movie Document
@@ -343,24 +201,14 @@ director ObjectId
 Director Document
 ```
 
-## Örnek 21
-
----
-
-### Referencing'in Somut Avantajı Nedir?
-
-Farkı daha net görmek için Christopher Nolan örneği üzerinden ilerleyelim.
-
-Christopher Nolan'ın iki filmimizin yönetmeni olduğunu düşünelim:
+## Örnek 21 — Referencing'in Somut Avantajı Nedir?
 
 ```text
 Interstellar
 Oppenheimer
 ```
 
-## Örnek 22
-
-Eğer **embedding** kullansaydık yönetmen bilgisi her Movie Document'ının içinde ayrı ayrı bulunabilirdi:
+## Örnek 22 — Referencing'in Somut Avantajı Nedir?
 
 ```js
 // Interstellar
@@ -380,9 +228,7 @@ Eğer **embedding** kullansaydık yönetmen bilgisi her Movie Document'ının i�
 }
 ```
 
-## Örnek 23
-
-Burada dikkat edilmesi gereken nokta şudur:
+## Örnek 23 — Referencing'in Somut Avantajı Nedir?
 
 ```text
 Christopher Nolan bilgisi
@@ -394,13 +240,7 @@ Christopher Nolan bilgisi
 Oppenheimer içinde bir kez
 ```
 
-## Örnek 24
-
-Yani aynı yönetmen bilgisi birden fazla yerde tekrar eder.
-
-Şimdi Christopher Nolan'a ait bir bilgiyi değiştirmemiz gerektiğini düşünelim.
-
-Embedding kullanıyorsak değişikliğin tutarlı kalması için Christopher Nolan bilgisinin bulunduğu bütün Movie Document'larını güncellememiz gerekebilir:
+## Örnek 24 — Referencing'in Somut Avantajı Nedir?
 
 ```text
 Interstellar
@@ -412,13 +252,7 @@ Oppenheimer
 director bilgisini güncelle
 ```
 
-## Örnek 25
-
-Film sayısı arttıkça aynı bilgi daha fazla Document içinde tekrar edebilir.
-
-Referencing kullandığımızda ise yapı farklıdır.
-
-Christopher Nolan için yalnızca bir Director Document'ı bulunur:
+## Örnek 25 — Referencing'in Somut Avantajı Nedir?
 
 ```js
 {
@@ -427,9 +261,7 @@ Christopher Nolan için yalnızca bir Director Document'ı bulunur:
 }
 ```
 
-## Örnek 26
-
-Movie Document'ları yönetmen bilgisinin tamamını tekrar saklamak yerine bu Director'ın `_id` değerini tutar:
+## Örnek 26 — Referencing'in Somut Avantajı Nedir?
 
 ```js
 // Interstellar
@@ -445,9 +277,7 @@ Movie Document'ları yönetmen bilgisinin tamamını tekrar saklamak yerine bu D
 }
 ```
 
-## Örnek 27
-
-Artık iki Movie Document'ı da aynı Director Document'ına işaret eder:
+## Örnek 27 — Referencing'in Somut Avantajı Nedir?
 
 ```text
               Director
@@ -460,9 +290,7 @@ Artık iki Movie Document'ı da aynı Director Document'ına işaret eder:
 Interstellar       Oppenheimer
 ```
 
-## Örnek 28
-
-Christopher Nolan'a ait bir bilgiyi değiştirmemiz gerektiğinde yalnızca Director Document'ını güncelleriz:
+## Örnek 28 — Referencing'in Somut Avantajı Nedir?
 
 ```text
 Director Document
@@ -470,23 +298,13 @@ Director Document
 Christopher Nolan bilgisini güncelle
 ```
 
-## Örnek 29
-
-Movie Document'larına dokunmamız gerekmez.
-
-Çünkü onlar yönetmen bilgisinin bir kopyasını taşımıyor.
-
-Yalnızca:
+## Örnek 29 — Referencing'in Somut Avantajı Nedir?
 
 ```text
 Bu filmin yönetmeni hangi Director Document'ı?
 ```
 
-## Örnek 30
-
-sorusunun cevabını veren `_id` değerini saklıyorlar.
-
-Bu nedenle referencing özellikle ilişkili veri:
+## Örnek 30 — Referencing'in Somut Avantajı Nedir?
 
 ```text
 kendi başına ayrı bir varlıksa
@@ -494,15 +312,7 @@ birden fazla Document tarafından kullanılıyorsa
 kendi başına güncellenmesi gerekiyorsa
 ```
 
-## Örnek 31
-
-daha anlamlı bir seçenek olabilir.
-
-Bizim örneğimizde `Director` bu özelliklere uyuyor.
-
-Christopher Nolan yalnızca Interstellar'ın içinde yaşayan küçük bir bilgi değildir.
-
-Kendi başına bir yönetmendir ve:
+## Örnek 31 — Referencing'in Somut Avantajı Nedir?
 
 ```text
 Interstellar
@@ -512,17 +322,7 @@ Inception
 ...
 ```
 
-## Örnek 32
-
-gibi birçok Movie ile ilişkilendirilebilir.
-
-Bu yüzden Movie API'mizde yönetmeni ayrı bir `Director` Document'ı olarak saklayıp Movie Document'larından ona referans vermek mantıklı bir modelleme kararıdır.
-
----
-
-### Referencing Ek Veri Getirme İhtiyacı Doğurur
-
-Şu Movie Document'ını tekrar düşünelim:
+## Örnek 32 — Referencing Ek Veri Getirme İhtiyacı Doğurur
 
 ```json
 {
@@ -531,9 +331,7 @@ Bu yüzden Movie API'mizde yönetmeni ayrı bir `Director` Document'ı olarak sa
 }
 ```
 
-## Örnek 33
-
-Burada artık Movie Document'ının içinde:
+## Örnek 33 — Referencing Ek Veri Getirme İhtiyacı Doğurur
 
 ```text
 Christopher Nolan
@@ -541,21 +339,13 @@ Christopher Nolan
 United Kingdom
 ```
 
-## Örnek 34
-
-bilgileri bulunmuyor.
-
-Yalnızca bağlantı var:
+## Örnek 34 — Referencing Ek Veri Getirme İhtiyacı Doğurur
 
 ```text
 DIRECTOR_ID
 ```
 
-## Örnek 35
-
-Dolayısıyla bir filmi ve yönetmenin ayrıntılarını birlikte göstermek istersek ilişkili Director verisini de almamız gerekir.
-
-Yani embedding'deki:
+## Örnek 35 — Referencing Ek Veri Getirme İhtiyacı Doğurur
 
 ```text
 Movie'yi getir
@@ -563,29 +353,13 @@ Movie'yi getir
 yönetmen bilgisi zaten içinde
 ```
 
-## Örnek 36
-
-kolaylığını kaybettik.
-
-Referencing bize veri tekrarını azaltma ve bağımsız veriyi tek yerde tutma avantajı verirken, ilişkili veriyi getirirken ek bir adım ihtiyacı doğurabilir.
-
-Bu ek adımı 56. bölümde Mongoose'un:
+## Örnek 36 — Referencing Ek Veri Getirme İhtiyacı Doğurur
 
 ```js
 populate()
 ```
 
-## Örnek 37
-
-metoduyla ele alacağız.
-
-Şimdilik yalnızca veri modelini doğru kurmamız gerekiyor.
-
----
-
-### Embedding ve Referencing'i Aynı Örnek Üzerinden Karşılaştıralım
-
-Embedding:
+## Örnek 37 — Embedding ve Referencing'i Aynı Örnek Üzerinden Karşılaştıralım
 
 ```json
 {
@@ -597,9 +371,7 @@ Embedding:
 }
 ```
 
-## Örnek 38
-
-Burada:
+## Örnek 38 — Embedding ve Referencing'i Aynı Örnek Üzerinden Karşılaştıralım
 
 ```text
 Movie
@@ -607,9 +379,7 @@ Movie
 yönetmen verisini kendi içinde taşır
 ```
 
-## Örnek 39
-
-Referencing:
+## Örnek 39 — Embedding ve Referencing'i Aynı Örnek Üzerinden Karşılaştıralım
 
 ```json
 {
@@ -618,9 +388,7 @@ Referencing:
 }
 ```
 
-## Örnek 40
-
-ve ayrı Director Document'ı:
+## Örnek 40 — Embedding ve Referencing'i Aynı Örnek Üzerinden Karşılaştıralım
 
 ```json
 {
@@ -630,35 +398,17 @@ ve ayrı Director Document'ı:
 }
 ```
 
-## Örnek 41
-
-Burada:
+## Örnek 41 — Embedding ve Referencing'i Aynı Örnek Üzerinden Karşılaştıralım
 
 ```text
 Movie
 ↓
-yönetmenin kimliğini taşır
+yönetmenin _id değerini taşır
 ↓
 yönetmen ayrı Document'tır
 ```
 
-## Örnek 42
-
-Temel fark budur.
-
-![Embedding ve referencing veri ilişkileri](images/55-embedding-referencing-baski.svg)
-
----
-
-## Embedding mi Referencing mi? Kararı Nasıl Veririz?
-
-Embedding ve referencing arasında evrensel bir kazanan yoktur.
-
-Daha doğru soru şudur:
-
-> Uygulamamız bu veriyi nasıl okuyacak ve nasıl güncelleyecek?
-
-Örneğin ilişkili veri:
+## Örnek 42 — Embedding mi Referencing mi? Kararı Nasıl Veririz?
 
 ```text
 çoğu zaman ana veriyle birlikte okunuyorsa
@@ -667,11 +417,7 @@ birlikte oluşturulup birlikte değişiyorsa
 boyutu kontrollü kalıyorsa
 ```
 
-## Örnek 43
-
-embedding daha doğal olabilir.
-
-Ama ilişkili veri:
+## Örnek 43 — Embedding mi Referencing mi? Kararı Nasıl Veririz?
 
 ```text
 kendi başına anlamlıysa
@@ -680,29 +426,7 @@ bağımsız güncelleniyorsa
 çok büyüyebilecek bir liste oluşturuyorsa
 ```
 
-## Örnek 44
-
-referencing daha anlamlı olabilir.
-
-Kısa karar tablosu:
-
-| Soru | Embedding'e yaklaştırır | Referencing'e yaklaştırır |
-|---|---|---|
-| Veriler çoğunlukla birlikte mi okunuyor? | Evet | Hayır |
-| İlişkili veri ana Document'tan bağımsız yaşayabiliyor mu? | Genellikle hayır | Evet |
-| Aynı veri birçok Document tarafından paylaşılıyor mu? | Az / sınırlı | Evet |
-| İlişkili veri sık bağımsız güncelleniyor mu? | Genellikle hayır | Evet |
-| İç içe veri zamanla sınırsız büyüyebilir mi? | Uygun olmayabilir | Daha uygun olabilir |
-
-Bu tablo kesin bir algoritma değildir.
-
-Karar verirken uygulamanın gerçek kullanım biçimine bakarız.
-
----
-
-### İlişkinin Türünü de Görelim
-
-Bizim örneğimizde bir yönetmenin birden fazla filmi olabilir:
+## Örnek 44 — İlişkinin Türünü de Görelim
 
 ```text
 Christopher Nolan
@@ -711,9 +435,7 @@ Christopher Nolan
 └── Inception
 ```
 
-## Örnek 45
-
-Bunu:
+## Örnek 45 — İlişkinin Türünü de Görelim
 
 ```text
 bir yönetmen
@@ -721,13 +443,7 @@ bir yönetmen
 birçok film
 ```
 
-## Örnek 46
-
-şeklinde okuyabiliriz.
-
-Bu tür ilişkiye **one-to-many**, yani bire-çok ilişki denir.
-
-Film tarafında ise her Movie Document'ı şimdilik tek bir yönetmene bağlı olacak.
+## Örnek 46 — İlişkinin Türünü de Görelim
 
 ```text
 Movie
@@ -735,9 +451,7 @@ Movie
 bir Director
 ```
 
-## Örnek 47
-
-Gerçek uygulamalarda:
+## Örnek 47 — İlişkinin Türünü de Görelim
 
 ```text
 one-to-one
@@ -745,36 +459,20 @@ one-to-many
 many-to-many
 ```
 
-## Örnek 48
-
-ilişkiler görülebilir.
-
-Örneğin oyuncular ve filmler arasında many-to-many ilişki düşünülebilir:
+## Örnek 48 — İlişkinin Türünü de Görelim
 
 ```text
 bir oyuncu → birçok film
 bir film → birçok oyuncu
 ```
 
-## Örnek 49
-
-Fakat bu bölümde bütün ilişki türlerini ayrı ayrı modellemeyeceğiz.
-
-Önce tek bir ilişkiyi doğru kuracağız:
+## Örnek 49 — İlişkinin Türünü de Görelim
 
 ```text
 Director → Movies
 ```
 
-## Örnek 50
-
----
-
-### Movie API İçin Hangi Yaklaşımı Seçelim?
-
-Bizim örneğimizde Director verisini ayrı bir varlık olarak düşünmek mantıklıdır.
-
-Çünkü bir yönetmen:
+## Örnek 50 — Movie API İçin Hangi Yaklaşımı Seçelim?
 
 ```text
 birden fazla filme sahip olabilir
@@ -783,39 +481,19 @@ ileride kendi Route'larına sahip olabilir
 Movie'den bağımsız güncellenebilir
 ```
 
-## Örnek 51
-
-Bu nedenle Movie API'mizde yönetmen ilişkisi için **referencing** yaklaşımını seçeceğiz.
-
-Bu karar:
+## Örnek 51 — Movie API İçin Hangi Yaklaşımı Seçelim?
 
 ```text
 embedding kötüdür
 ```
 
-## Örnek 52
-
-anlamına gelmez.
-
-Yalnızca bizim seçtiğimiz Director kullanım biçiminde referencing daha uygun bir modeldir.
-
----
-
-## Movie API'de Referansı Kuralım
-
-Önce Director verisini ayrı bir Model olarak tanımlayacağız.
-
-Yeni dosyamız:
+## Örnek 52 — Movie API'de Referansı Kuralım
 
 ```text
 src/db/models/director.js
 ```
 
-## Örnek 53
-
-olsun.
-
-İlk hâliyle Director Schema'mızı şöyle oluşturabiliriz:
+## Örnek 53 — Movie API'de Referansı Kuralım
 
 ```js
 import mongoose from "mongoose";
@@ -846,11 +524,7 @@ export const Director =
   mongoose.model("Director", directorSchema);
 ```
 
-## Örnek 54
-
-Burada yeni bir Mongoose fikri yok.
-
-30–31. bölümlerde Movie için yaptığımız temel işlemi şimdi Director için de yapıyoruz:
+## Örnek 54 — Movie API'de Referansı Kuralım
 
 ```text
 Schema oluştur
@@ -858,23 +532,19 @@ Schema oluştur
 Model oluştur
 ```
 
-## Örnek 55
+## Örnek 55 — Movie API'de Referansı Kuralım
 
-Director artık kendi Document'larına sahip olabilecek ayrı bir Model'dır.
+```js
+import "./director.js";
+```
 
----
-
-### Movie Schema'ya Director Referansı Ekleyelim
-
-Şimdi:
+## Örnek 56 — Movie Schema'ya Director Referansı Ekleyelim
 
 ```text
 src/db/models/movie.js
 ```
 
-## Örnek 56
-
-üzerindeki Movie Schema'ya yeni bir alan ekleyelim:
+## Örnek 57 — Movie Schema'ya Director Referansı Ekleyelim
 
 ```js
 director: {
@@ -883,9 +553,7 @@ director: {
 },
 ```
 
-## Örnek 57
-
-İlgili bölüm kabaca şöyle görünür:
+## Örnek 58 — Movie Schema'ya Director Referansı Ekleyelim
 
 ```js
 const movieSchema = new mongoose.Schema(
@@ -926,25 +594,13 @@ const movieSchema = new mongoose.Schema(
 );
 ```
 
-## Örnek 58
-
-Şimdi bu iki satırı ayrı okuyalım.
-
----
-
-### `type: mongoose.Schema.Types.ObjectId` Ne Anlatıyor?
-
-25 ve 26. bölümlerde MongoDB'deki `_id` ve `ObjectId` kavramlarını öğrenmiştik.
-
-Burada:
+## Örnek 59 — `type: mongoose.Schema.Types.ObjectId` Ne Anlatıyor?
 
 ```js
 type: mongoose.Schema.Types.ObjectId
 ```
 
-## Örnek 59
-
-şunu söylüyor:
+## Örnek 60 — `type: mongoose.Schema.Types.ObjectId` Ne Anlatıyor?
 
 ```text
 director alanında
@@ -952,13 +608,7 @@ director alanında
 bir ObjectId değeri saklanacak
 ```
 
-## Örnek 60
-
-Yani Movie Document'ının `director` alanı bütün Director Document'ını içine gömmeyecek.
-
-Yalnızca onun kimliğini taşıyacak.
-
-Örneğin:
+## Örnek 61 — `type: mongoose.Schema.Types.ObjectId` Ne Anlatıyor?
 
 ```json
 {
@@ -967,25 +617,13 @@ Yalnızca onun kimliğini taşıyacak.
 }
 ```
 
-## Örnek 61
-
-gibi.
-
----
-
-### `ref: "Director"` Ne Anlatıyor?
-
-İkinci satır:
+## Örnek 62 — `ref: "Director"` Ne Anlatıyor?
 
 ```js
 ref: "Director"
 ```
 
-## Örnek 62
-
-Mongoose'a bu ObjectId'nin hangi Model ile ilişkili olduğunu söyler.
-
-Kavramsal olarak:
+## Örnek 63 — `ref: "Director"` Ne Anlatıyor?
 
 ```text
 director
@@ -995,19 +633,13 @@ ObjectId
 Director Model'ındaki Document
 ```
 
-## Örnek 63
-
-şeklinde düşünebiliriz.
-
-Buradaki:
+## Örnek 64 — `ref: "Director"` Ne Anlatıyor?
 
 ```text
 Director
 ```
 
-## Örnek 64
-
-adı, 30. bölümde öğrendiğimiz Model oluşturma ifadesindeki Model adıyla eşleşir. Director Model dosyamızda korumalı biçimi kullandığımız için ilgili bölüm şöyledir:
+## Örnek 65 — `ref: "Director"` Ne Anlatıyor?
 
 ```js
 export const Director =
@@ -1015,31 +647,13 @@ export const Director =
   mongoose.model("Director", directorSchema);
 ```
 
-## Örnek 65
-
-Burada `ref: "Director"` ile eşleşen kısım, `mongoose.model()` çağrısının ilk argümanı olan `"Director"` değeridir. `mongoose.models.Director || ...` bölümü ise yalnızca daha önce derlenmiş bir Model varsa onu yeniden kullanmamızı sağlar.
-
-Bu bağlantı özellikle bir sonraki bölümde kullanacağımız `populate()` için önemlidir.
-
-Fakat önemli bir ayrım yapalım:
+## Örnek 66 — `ref: "Director"` Ne Anlatıyor?
 
 ```js
 ref: "Director"
 ```
 
-## Örnek 66
-
-yazmak Director Document'ını otomatik olarak Movie sonucunun içine getirmez.
-
-Şimdilik Movie içinde hâlâ yalnızca ObjectId bulunur.
-
----
-
-### Referansı Kurduk; İlişkili Veriyi Sonuca Nasıl Getireceğiz?
-
-Şu ana kadar yalnızca Movie ile Director arasındaki ilişkiyi kurduk. Bir sonraki adım, bu referansı Query sonucunda gerçek Director bilgisine dönüştürmektir.
-
-55. bölümde yaptığımız:
+## Örnek 67 — Referansı Kurduk; İlişkili Veriyi Sonuca Nasıl Getireceğiz?
 
 ```text
 veri modelini kur
@@ -1047,9 +661,7 @@ veri modelini kur
 Movie hangi Director'a bağlı?
 ```
 
-## Örnek 67
-
-56. bölümde yapacağımız:
+## Örnek 68 — Referansı Kurduk; İlişkili Veriyi Sonuca Nasıl Getireceğiz?
 
 ```text
 referansı takip et
@@ -1057,9 +669,7 @@ referansı takip et
 Director'ın bilgilerini de Query sonucuna getir
 ```
 
-## Örnek 68
-
-Yani:
+## Örnek 69 — Referansı Kurduk; İlişkili Veriyi Sonuca Nasıl Getireceğiz?
 
 ```text
 referencing
@@ -1067,68 +677,19 @@ referencing
 populate
 ```
 
-## Örnek 69
-
-Referencing veri modelleme kararıdır.
-
-`populate()` ise Mongoose tarafında ilişkili veriyi Query sonucunda kullanabilmemizi sağlayan araçlardan biridir.
-
----
-
-### Neden `director` Alanını Şimdilik `required` Yapmadık?
-
-Movie Collection'ımızda daha önce oluşturduğumuz Document'lar var.
-
-Onlarda:
+## Örnek 70 — Neden `director` Alanını Şimdilik `required` Yapmadık?
 
 ```text
 director
 ```
 
-## Örnek 70
-
-alanı bulunmuyor.
-
-Bu bölümde bir anda:
-
-```js
-required: true
-```
-
-## Örnek 71
-
-kararı verirsek mevcut veriler ve yeni Request akışımız için ayrıca migration ve validation kararları vermemiz gerekir.
-
-Şu anki hedefimiz bu değildir.
-
-Bu bölümün hedefi:
-
-```text
-embedding mi?
-referencing mi?
-```
-
-## Örnek 72
-
-kararını anlamaktır.
-
-Bu nedenle `director` alanını şimdilik isteğe bağlı bırakıyoruz.
-
-İleride API gereksinimi değişirse bu kural ayrıca değerlendirilebilir.
-
----
-
-### Array Gördüğümüzde Otomatik Olarak Embedding Yapmamalıyız
-
-Bir filmde oyuncular olduğunu düşünelim:
+## Örnek 71 — Array Gördüğümüzde Otomatik Olarak Embedding Yapmamalıyız
 
 ```text
 actors
 ```
 
-## Örnek 73
-
-İlk fikir şöyle olabilir:
+## Örnek 72 — Array Gördüğümüzde Otomatik Olarak Embedding Yapmamalıyız
 
 ```json
 {
@@ -1144,21 +705,13 @@ actors
 }
 ```
 
-## Örnek 74
-
-Bu teknik olarak mümkün olabilir.
-
-Ama yalnızca:
+## Örnek 73 — Array Gördüğümüzde Otomatik Olarak Embedding Yapmamalıyız
 
 ```text
 MongoDB array destekliyor
 ```
 
-## Örnek 75
-
-diye bu tasarımı seçmemeliyiz.
-
-Şunları sormalıyız:
+## Örnek 74 — Array Gördüğümüzde Otomatik Olarak Embedding Yapmamalıyız
 
 ```text
 Actor kendi başına bir varlık mı?
@@ -1167,31 +720,13 @@ Actor bilgileri bağımsız güncellenecek mi?
 Liste zamanla ne kadar büyüyebilir?
 ```
 
-## Örnek 76
-
-Yani veri modelleme kararı veri tipinden değil, **ilişkinin kullanım biçiminden** doğar.
-
----
-
-### Çok Büyüyen İç İçe Listelere Dikkat
-
-Embedding güçlüdür ama bir Document'ın içine sınırsız veri koyabileceğimiz anlamına gelmez.
-
-Örneğin bir filmin milyonlarca kullanıcı yorumunu tek Movie Document'ının içindeki:
+## Örnek 75 — Çok Büyüyen İç İçe Listelere Dikkat
 
 ```js
 reviews: []
 ```
 
-## Örnek 77
-
-array'inde tutmak iyi bir model olmayabilir.
-
-Çünkü bu liste sürekli büyür.
-
-MongoDB Document'larının da boyut sınırı vardır.
-
-Bu nedenle özellikle:
+## Örnek 76 — Çok Büyüyen İç İçe Listelere Dikkat
 
 ```text
 sürekli büyüyen
@@ -1199,25 +734,7 @@ sürekli büyüyen
 bağımsız sorgulanması gereken
 ```
 
-## Örnek 78
-
-ilişkili verilerde referencing seçeneğini ayrıca düşünürüz.
-
-Bu bölümde kesin sayı ezberlemekten çok şu fikri koruyalım:
-
-> İç içe verinin boyutu kontrollü kalmalı ve ana Document'ın doğal bir parçası olmalıdır.
-
----
-
-### Embedding İçin Daha Doğal Bir Movie Örneği Ne Olabilir?
-
-Director için referencing seçtik.
-
-Peki Movie içinde hiç embedding kullanmayacak mıyız?
-
-Kullanabiliriz.
-
-Örneğin filmin yayın bilgisini şöyle düşünelim:
+## Örnek 77 — Embedding İçin Daha Doğal Bir Movie Örneği Ne Olabilir?
 
 ```json
 {
@@ -1229,9 +746,7 @@ Kullanabiliriz.
 }
 ```
 
-## Örnek 79
-
-Eğer `releaseInfo`:
+## Örnek 78 — Embedding İçin Daha Doğal Bir Movie Örneği Ne Olabilir?
 
 ```text
 Movie olmadan ayrı bir varlık değilse
@@ -1239,168 +754,66 @@ her zaman Movie ile birlikte okunuyorsa
 küçük ve kontrollü bir yapıysa
 ```
 
-## Örnek 80
-
-onu Movie içine gömmek doğal olabilir.
-
-Burada amaç gerçekten `releaseYear` alanımızı hemen değiştirmek değildir.
-
-Sadece embedding'in de doğru kullanılabileceği somut bir örnek görmektir.
-
----
-
-### ObjectId ile Referans Kurduğumuzda Ne Olur?
-
-Movie Schema'mızda şu alanı oluşturduk:
+## Örnek 79 — Bir Filmle Yönetmenini Gerçek Veride İlişkilendirelim
 
 ```js
-director: {
-  type: mongoose.Schema.Types.ObjectId,
-  ref: "Director",
+import "dotenv/config";
+import mongoose from "mongoose";
+import { initMongoConnection } from "../db/initMongoConnection.js";
+import { Movie } from "../db/models/movie.js";
+import { Director } from "../db/models/director.js";
+
+const movieId = process.argv[2];
+
+if (!mongoose.isObjectIdOrHexString(movieId)) {
+  console.error("Komutun sonuna filmin geçerli _id değerini yazın.");
+  process.exitCode = 1;
+} else {
+  try {
+    await initMongoConnection();
+
+    const movie = await Movie.findById(movieId).exec();
+
+    if (movie === null) {
+      throw new Error("Bu _id değerine sahip film bulunamadı.");
+    }
+
+    let director = await Director.findOne({
+      name: "Christopher Nolan",
+      birthYear: 1970,
+    }).exec();
+
+    if (director === null) {
+      director = new Director({
+        name: "Christopher Nolan",
+        birthYear: 1970,
+        country: "United Kingdom",
+      });
+
+      await director.save();
+    }
+
+    movie.director = director._id;
+    await movie.save();
+
+    console.log("İlişkilendirilen film:", movie.title);
+    console.log("Yönetmenin _id değeri:", director._id.toString());
+  } catch (error) {
+    console.error("İlişki kurulamadı:", error.message);
+    process.exitCode = 1;
+  } finally {
+    await mongoose.disconnect();
+  }
 }
 ```
 
-## Örnek 81
+## Örnek 80 — Bir Filmle Yönetmenini Gerçek Veride İlişkilendirelim
 
-Bu kodu parçalara ayıralım.
-
-Önce:
-
-```js
-type: mongoose.Schema.Types.ObjectId
+```bash
+node src/scripts/linkMovieDirector.js FILMIN_ID_DEGERI
 ```
 
-## Örnek 82
-
-şunu söyler:
-
-```text
-director alanında
-↓
-bir ObjectId değeri saklanacak
-```
-
-## Örnek 83
-
-Bu ObjectId, ilişkili Director Document'ının `_id` değeri olacaktır.
-
-Örneğin Director collection'ında şöyle bir Document bulunduğunu düşünelim:
-
-```js
-{
-  _id: "DIRECTOR_ID",
-  name: "Christopher Nolan",
-}
-```
-
-## Örnek 84
-
-Movie Document'ımız ise yönetmen bilgisinin tamamını kendi içinde saklamak yerine yalnızca bu `_id` değerini tutabilir:
-
-```js
-{
-  title: "Interstellar",
-  director: "DIRECTOR_ID",
-}
-```
-
-## Örnek 85
-
-Yani Movie Document'ı bize şunu söyler:
-
-```text
-Bu filmin yönetmeni kim?
-↓
-director alanındaki ObjectId'ye bak
-↓
-bu ObjectId ilgili Director Document'ını gösterir
-```
-
-## Örnek 86
-
-Peki:
-
-```js
-ref: "Director"
-```
-
-## Örnek 87
-
-ne işe yarar?
-
-Bu ifade Mongoose'a:
-
-```text
-director alanındaki ObjectId
-↓
-Director Model'ı ile ilişkilidir
-```
-
-## Örnek 88
-
-bilgisini verir.
-
-Böylece Mongoose bu alanın hangi Model'a referans verdiğini bilir.
-
-Ancak burada önemli bir ayrıntı vardır.
-
-Şunu yazmamız:
-
-```js
-ref: "Director"
-```
-
-## Örnek 89
-
-verilen ObjectId'nin gerçekten veritabanında bulunan bir Director Document'ına ait olduğunu otomatik olarak garanti etmez.
-
-Örneğin Movie içinde:
-
-```js
-{
-  director: "VAR_OLMAYAN_BIR_OBJECT_ID",
-}
-```
-
-## Örnek 90
-
-gibi bir değer bulunması teorik olarak mümkündür.
-
-Yani şu ana kadar yaptığımız şey:
-
-```text
-Director Document oluştur
-↓
-_id değerini al
-↓
-Movie'nin director alanında sakla
-↓
-Mongoose'a bu alanın Director Model'ı ile ilişkili olduğunu söyle
-```
-
-## Örnek 91
-
-oldu.
-
-Henüz ilişkili Director bilgisini Movie ile birlikte Response'a getirmedik.
-
-Şu anda Movie Document'ında hâlâ yalnızca:
-
-```text
-director: ObjectId
-```
-
-## Örnek 92
-
-bulunuyor.
-
-Bir sonraki bölümde bu ObjectId üzerinden gerçek Director bilgilerini nasıl getirebileceğimizi göreceğiz.
-
----
-
-## Movie ve Director Yapımız Artık Nasıl Görünüyor?
-
-Director Document:
+## Örnek 81 — Movie ve Director Yapımız Artık Nasıl Görünüyor?
 
 ```json
 {
@@ -1411,9 +824,7 @@ Director Document:
 }
 ```
 
-## Örnek 93
-
-Movie Document:
+## Örnek 82 — Movie ve Director Yapımız Artık Nasıl Görünüyor?
 
 ```json
 {
@@ -1425,9 +836,7 @@ Movie Document:
 }
 ```
 
-## Örnek 94
-
-Bağlantıyı çizelim:
+## Örnek 83 — Movie ve Director Yapımız Artık Nasıl Görünüyor?
 
 ```text
 Movie
@@ -1440,23 +849,7 @@ Director
 Christopher Nolan
 ```
 
-## Örnek 95
-
-Bu bölümde kurduğumuz şey budur.
-
-Henüz Director bilgisini Movie Query'sinin içinde otomatik olarak açmadık.
-
-Yalnızca iki Document arasındaki referansı modelledik.
-
----
-
-## Bölüm Sonu Uygulaması
-
-Bu bölümü yalnızca okuyarak geçmeyin.
-
-### 1. Aynı Yönetmeni İki Şekilde Modelleyin
-
-Önce bir kâğıtta veya geçici bir `.md` dosyasında Interstellar ve Oppenheimer filmlerini embedding ile yazın:
+## Örnek 84 — 1. Aynı Yönetmeni İki Şekilde Modelleyin
 
 ```json
 {
@@ -1468,9 +861,7 @@ Bu bölümü yalnızca okuyarak geçmeyin.
 }
 ```
 
-## Örnek 96
-
-ve:
+## Örnek 85 — 1. Aynı Yönetmeni İki Şekilde Modelleyin
 
 ```json
 {
@@ -1482,13 +873,7 @@ ve:
 }
 ```
 
-## Örnek 97
-
-Aynı yönetmen bilgisinin tekrarlandığı alanları kendiniz görün.
-
-### 2. Aynı Modeli Referencing ile Yazın
-
-Tek bir Director Document oluşturun:
+## Örnek 86 — 2. Aynı Modeli Referencing ile Yazın
 
 ```json
 {
@@ -1498,9 +883,7 @@ Tek bir Director Document oluşturun:
 }
 ```
 
-## Örnek 98
-
-Sonra iki Movie Document'ında yalnızca:
+## Örnek 87 — 2. Aynı Modeli Referencing ile Yazın
 
 ```json
 {
@@ -1508,27 +891,13 @@ Sonra iki Movie Document'ında yalnızca:
 }
 ```
 
-## Örnek 99
-
-referansını kullanın.
-
-Şu soruyu kendi cümlenizle cevaplayın:
-
-> Christopher Nolan'ın `birthYear` değeri değişseydi iki modelde kaç yerde veri değiştirmem gerekirdi?
-
-### 3. Director Model'ını Projeye Ekleyin
+## Örnek 88 — 3. Director Model'ını Projeye Ekleyin
 
 ```text
 src/db/models/director.js
 ```
 
-## Örnek 100
-
-dosyasını oluşturup bölümdeki Director Schema ve Model kodunu ekleyin.
-
-### 4. Movie Schema'ya Referansı Ekleyin
-
-Movie Schema'ya:
+## Örnek 89 — 4. Movie Schema'ya Referansı Ekleyin
 
 ```js
 director: {
@@ -1537,15 +906,7 @@ director: {
 },
 ```
 
-## Örnek 101
-
-alanını ekleyin.
-
-Bu aşamada `director` alanını `required` yapmayın.
-
-### 5. Karar Verme Alıştırması
-
-Aşağıdaki veriler için önce embedding mi referencing mi seçmeye daha yakın olduğunuzu düşünün:
+## Örnek 90 — 6. Karar Verme Alıştırması
 
 ```text
 Movie'nin küçük releaseInfo bilgisi
@@ -1554,9 +915,7 @@ Actor
 binlerce Review
 ```
 
-## Örnek 102
-
-Tek bir doğru cevap ezberlemek yerine her seçim için şu iki soruyu sorun:
+## Örnek 91 — 6. Karar Verme Alıştırması
 
 ```text
 Bu veri ana Document ile birlikte mi yaşar?
@@ -1564,15 +923,7 @@ Bu veri ana Document ile birlikte mi yaşar?
 Bu veri bağımsız olarak paylaşılır veya büyür mü?
 ```
 
-## Örnek 103
-
-Amaç koddan önce modelleme kararını verebilmektir.
-
----
-
-## 🧠 Akılda Kalsın
-
-Embedding:
+## Örnek 92 — 🧠 Akılda Kalsın
 
 ```text
 ilişkili veriyi
@@ -1580,9 +931,7 @@ ilişkili veriyi
 aynı Document'ın içine koy
 ```
 
-## Örnek 104
-
-Örneğin:
+## Örnek 93 — 🧠 Akılda Kalsın
 
 ```json
 {
@@ -1593,9 +942,7 @@ aynı Document'ın içine koy
 }
 ```
 
-## Örnek 105
-
-Referencing:
+## Örnek 94 — 🧠 Akılda Kalsın
 
 ```text
 ilişkili veriyi ayrı Document'ta tut
@@ -1603,9 +950,7 @@ ilişkili veriyi ayrı Document'ta tut
 ObjectId ile bağlantı kur
 ```
 
-## Örnek 106
-
-Örneğin:
+## Örnek 95 — 🧠 Akılda Kalsın
 
 ```json
 {
@@ -1614,13 +959,7 @@ ObjectId ile bağlantı kur
 }
 ```
 
-## Örnek 107
-
-Embedding özellikle veriler birlikte okunuyor ve birlikte yaşıyorsa güçlü olabilir.
-
-Referencing özellikle ilişkili veri bağımsızsa, birçok Document tarafından paylaşılıyorsa veya ayrı güncelleniyorsa daha anlamlı olabilir.
-
-Movie API'mizde Director için referencing seçtik:
+## Örnek 96 — 🧠 Akılda Kalsın
 
 ```js
 director: {
@@ -1629,9 +968,7 @@ director: {
 },
 ```
 
-## Örnek 108
-
-Ama:
+## Örnek 97 — 🧠 Akılda Kalsın
 
 ```text
 ref var
@@ -1639,17 +976,7 @@ ref var
 Director bilgileri otomatik gelir
 ```
 
-## Örnek 109
-
-diye düşünmemeliyiz.
-
-Şimdilik Movie Document'ında yalnızca Director'ın ObjectId değeri vardır.
-
----
-
-## Sonraki Adım
-
-Artık Movie ile Director arasında bir ilişki kurduk:
+## Örnek 98 — Sonraki Adım
 
 ```text
 Movie
@@ -1659,19 +986,13 @@ director ObjectId
 Director
 ```
 
-## Örnek 110
-
-Fakat şu Query'yi çalıştırırsak:
+## Örnek 99 — Sonraki Adım
 
 ```js
 Movie.findById(movieId);
 ```
 
-## Örnek 111
-
-`director` alanında hâlâ yalnızca ObjectId görebiliriz.
-
-Kullanıcı ise Response'ta şunu görmek isteyebilir:
+## Örnek 100 — Sonraki Adım
 
 ```json
 {
@@ -1683,9 +1004,7 @@ Kullanıcı ise Response'ta şunu görmek isteyebilir:
 }
 ```
 
-## Örnek 112
-
-Peki Mongoose'a:
+## Örnek 101 — Sonraki Adım
 
 ```text
 Movie içindeki director referansını takip et
@@ -1695,11 +1014,7 @@ ilgili Director Document'ını bul
 sonuçta Director bilgilerini de getir
 ```
 
-## Örnek 113
-
-nasıl diyeceğiz?
-
-56. bölümde Mongoose'un:
+## Örnek 102 — Sonraki Adım
 
 ```js
 populate()

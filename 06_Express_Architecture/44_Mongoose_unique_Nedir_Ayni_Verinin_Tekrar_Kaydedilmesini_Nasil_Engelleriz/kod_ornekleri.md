@@ -1,14 +1,8 @@
-# Bölüm 44 — Kitaptaki örnekler
+# Bölüm 44 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Mongoose unique Nedir? Aynı Verinin Tekrar Kaydedilmesini Nasıl Engelleriz?
-
-## Aynı Film İki Kez Kaydedilirse Ne Olur?
-
-Movie API'mize şu filmi eklediğimizi düşünün:
+## Örnek 1 — Aynı Film İki Kez Kaydedilirse Ne Olur?
 
 ```json
 {
@@ -18,11 +12,7 @@ Movie API'mize şu filmi eklediğimizi düşünün:
 }
 ```
 
-## Örnek 2
-
-MongoDB bunu kaydetti.
-
-Bir süre sonra aynı Request yanlışlıkla tekrar gönderildi:
+## Örnek 2 — Aynı Film İki Kez Kaydedilirse Ne Olur?
 
 ```json
 {
@@ -32,9 +22,7 @@ Bir süre sonra aynı Request yanlışlıkla tekrar gönderildi:
 }
 ```
 
-## Örnek 3
-
-MongoDB açısından bu iki kayıt farklı `_id` değerlerine sahip olabilir:
+## Örnek 3 — Aynı Film İki Kez Kaydedilirse Ne Olur?
 
 ```text
 Dune — 2021
@@ -42,9 +30,7 @@ Dune — 2021
 _id: A
 ```
 
-## Örnek 4
-
-
+## Örnek 4 — Aynı Film İki Kez Kaydedilirse Ne Olur?
 
 ```text
 Dune — 2021
@@ -52,9 +38,7 @@ Dune — 2021
 _id: B
 ```
 
-## Örnek 5
-
-Yani:
+## Örnek 5 — Aynı Film İki Kez Kaydedilirse Ne Olur?
 
 ```text
 _id farklı
@@ -62,67 +46,31 @@ _id farklı
 iki farklı Document
 ```
 
-## Örnek 6
-
-olarak saklanabilirler.
-
-Ama bizim uygulamamız açısından problem var:
-
-> Aynı filmi yanlışlıkla iki kez kaydetmek istemiyoruz.
-
-Peki bunu Schema tarafında nasıl engelleyebiliriz?
-
-Burada karşımıza:
+## Örnek 6 — Aynı Film İki Kez Kaydedilirse Ne Olur?
 
 ```text
 unique
 ```
 
-## Örnek 7
-
-kavramı çıkar.
-
-Ama `unique`ın nasıl çalıştığını anlayabilmek için önce:
+## Örnek 7 — Aynı Film İki Kez Kaydedilirse Ne Olur?
 
 ```text
 index nedir?
 ```
 
-## Örnek 8
-
-sorusunu çözmemiz gerekiyor.
-
-Çünkü tekrar eden değeri gerçekten engelleyen yapı MongoDB'deki:
+## Örnek 8 — Aynı Film İki Kez Kaydedilirse Ne Olur?
 
 ```text
 unique index
 ```
 
-## Örnek 9
-
-olacaktır.
-
-Önce index'i somutlaştıralım, sonra `unique`a geri dönelim.
-
----
-
-## Önce Index'i Gerçekten Anlayalım
-
-`unique` konusuna geçmeden önce:
+## Örnek 9 — Önce Index'i Gerçekten Anlayalım
 
 ```text
 index
 ```
 
-## Örnek 10
-
-kelimesinin ne yaptığını netleştirelim.
-
-Çünkü `unique`, MongoDB'deki bir index üzerinden çalışır.
-
-Önce index olmadan arama yaptığımızı düşünelim.
-
-Collection'ımızda şu filmler olsun:
+## Örnek 10 — Önce Index'i Gerçekten Anlayalım
 
 ```text
 1. Document
@@ -146,18 +94,14 @@ Dune — 2021
 Inception — 2010
 ```
 
-## Örnek 11
-
-Şimdi MongoDB'ye şunu soruyoruz:
+## Örnek 11 — Önce Index'i Gerçekten Anlayalım
 
 ```text
 title = "Dune"
 releaseYear = 2021
 ```
 
-## Örnek 12
-
-Eğer bu alanlar için kullanılabilecek bir index yoksa MongoDB aradığı kaydı bulmak için birçok Document'ı kontrol etmek zorunda kalabilir:
+## Örnek 12 — Önce Index'i Gerçekten Anlayalım
 
 ```text
 Arrival — 2016
@@ -177,9 +121,7 @@ Dune — 2021
 bulundu
 ```
 
-## Örnek 13
-
-Yani arama:
+## Örnek 13 — Önce Index'i Gerçekten Anlayalım
 
 ```text
 Document
@@ -191,11 +133,7 @@ Document
 Document
 ```
 
-## Örnek 14
-
-şeklinde ilerleyebilir.
-
-Collection büyüdükçe bu daha önemli hâle gelir:
+## Örnek 14 — Önce Index'i Gerçekten Anlayalım
 
 ```text
 5 Document
@@ -211,15 +149,7 @@ daha fazla kontrol
 çok daha fazla kontrol
 ```
 
-## Örnek 15
-
-İşte index ihtiyacı burada doğar.
-
----
-
-## Index Bir Kısa Yol Oluşturur
-
-Şimdi MongoDB'nin:
+## Örnek 15 — Index Bir Kısa Yol Oluşturur
 
 ```text
 title
@@ -227,13 +157,7 @@ title
 releaseYear
 ```
 
-## Örnek 16
-
-alanları için ayrıca bir index oluşturduğunu düşünün.
-
-MongoDB bu iki alanın değerlerinden ayrı bir arama yapısı oluşturur.
-
-Zihnimizde şöyle canlandırabiliriz:
+## Örnek 16 — Index Bir Kısa Yol Oluşturur
 
 ```text
 INDEX
@@ -259,11 +183,7 @@ Document 5
 Document 2
 ```
 
-## Örnek 17
-
-Burada index'in içinde bütün Movie Document'ını göstermiyoruz.
-
-Index'in bize verdiği temel fikir şu:
+## Örnek 17 — Index Bir Kısa Yol Oluşturur
 
 ```text
 aradığım değer
@@ -271,9 +191,7 @@ aradığım değer
 hangi Document'a gitmeliyim?
 ```
 
-## Örnek 18
-
-Yani:
+## Örnek 18 — Index Bir Kısa Yol Oluşturur
 
 ```text
 Collection
@@ -281,9 +199,7 @@ Collection
 gerçek Document'lar
 ```
 
-## Örnek 19
-
-
+## Örnek 19 — Index Bir Kısa Yol Oluşturur
 
 ```text
 Index
@@ -293,23 +209,13 @@ ilgili Document'a ulaşmak için
 ayrı bir arama yapısı
 ```
 
-## Örnek 20
-
----
-
-## Aynı Aramayı Index ile Yapalım
-
-Aradığımız değer yine:
+## Örnek 20 — Aynı Aramayı Index ile Yapalım
 
 ```text
 "Dune" + 2021
 ```
 
-## Örnek 21
-
-olsun.
-
-Bu kez akışı şöyle düşünebiliriz:
+## Örnek 21 — Aynı Aramayı Index ile Yapalım
 
 ```text
 ("Dune", 2021)
@@ -321,9 +227,7 @@ Document 4
 gerçek Document'a git
 ```
 
-## Örnek 22
-
-Yani index:
+## Örnek 22 — Aynı Aramayı Index ile Yapalım
 
 ```text
 Bütün collection'ı tek tek dolaşmak yerine
@@ -331,41 +235,19 @@ aradığım Document'a giden
 daha kısa bir yol var mı?
 ```
 
-## Örnek 23
-
-sorusuna yardım eder.
-
-Bu yüzden index'lerin önemli görevlerinden biri:
+## Örnek 23 — Aynı Aramayı Index ile Yapalım
 
 ```text
 sorguları hızlandırmak
 ```
 
-## Örnek 24
-
-tır.
-
-Ama bizim bu bölümde index'e ihtiyaç duyma nedenimiz farklı.
-
-Biz ayrıca şunu istiyoruz:
-
-> Aynı `title + releaseYear` değeri ikinci kez kaydedilmesin.
-
-İşte index'e böyle bir kural verdiğimizde:
+## Örnek 24 — Aynı Aramayı Index ile Yapalım
 
 ```text
 unique index
 ```
 
-## Örnek 25
-
-elde ederiz.
-
----
-
-## Normal Index ile Unique Index Arasındaki Fark
-
-Normal bir index'te:
+## Örnek 25 — Normal Index ile Unique Index Arasındaki Fark
 
 ```text
 ("Dune", 2021)
@@ -373,11 +255,7 @@ Normal bir index'te:
 Document 4
 ```
 
-## Örnek 26
-
-bulunduğunu düşünün.
-
-Başka bir Document da aynı değere sahip olabilir:
+## Örnek 26 — Normal Index ile Unique Index Arasındaki Fark
 
 ```text
 ("Dune", 2021)
@@ -385,11 +263,7 @@ Başka bir Document da aynı değere sahip olabilir:
 Document 6
 ```
 
-## Örnek 27
-
-Normal bir index, aynı index değerinin birden fazla Document için oluşmasına izin verir.
-
-Index'i `unique` yaptığımızda ise aynı index değeri ikinci bir Document için tekrar oluşturulamaz:
+## Örnek 27 — Normal Index ile Unique Index Arasındaki Fark
 
 ```text
 aynı index değeri
@@ -397,17 +271,13 @@ aynı index değeri
 yalnızca bir Document
 ```
 
-## Örnek 28
-
-Yani index'te zaten:
+## Örnek 28 — Normal Index ile Unique Index Arasındaki Fark
 
 ```text
 ("Dune", 2021)
 ```
 
-## Örnek 29
-
-varsa yeni kayıt da aynı değeri üretince:
+## Örnek 29 — Normal Index ile Unique Index Arasındaki Fark
 
 ```text
 ("Dune", 2021)
@@ -417,19 +287,7 @@ zaten var
 ikinci kez kabul etme
 ```
 
-## Örnek 30
-
-olur.
-
-İşte `unique`ın arkasındaki mekanizma budur.
-
----
-
-## Buradaki "Index Değeri" Ne?
-
-Bu ifade de havada kalmasın.
-
-Bizim index'imiz iki alana bakıyor:
+## Örnek 30 — Buradaki "Index Değeri" Ne?
 
 ```text
 title
@@ -437,9 +295,7 @@ title
 releaseYear
 ```
 
-## Örnek 31
-
-Bir Document:
+## Örnek 31 — Buradaki "Index Değeri" Ne?
 
 ```json
 {
@@ -448,19 +304,13 @@ Bir Document:
 }
 ```
 
-## Örnek 32
-
-ise bu Document için index'te kullandığımız değer zihnimizde:
+## Örnek 32 — Buradaki "Index Değeri" Ne?
 
 ```text
 ("Dune", 2021)
 ```
 
-## Örnek 33
-
-olarak düşünülebilir.
-
-Başka bir Document:
+## Örnek 33 — Buradaki "Index Değeri" Ne?
 
 ```json
 {
@@ -469,19 +319,13 @@ Başka bir Document:
 }
 ```
 
-## Örnek 34
-
-ise onun index değeri:
+## Örnek 34 — Buradaki "Index Değeri" Ne?
 
 ```text
 ("Dune", 1984)
 ```
 
-## Örnek 35
-
-olur.
-
-Yani:
+## Örnek 35 — Buradaki "Index Değeri" Ne?
 
 ```text
 ("Dune", 1984)
@@ -489,27 +333,13 @@ Yani:
 ("Dune", 2021)
 ```
 
-## Örnek 36
-
-Bu yüzden ikisi birlikte bulunabilir.
-
-Ama ikinci kez:
+## Örnek 36 — Buradaki "Index Değeri" Ne?
 
 ```text
 ("Dune", 2021)
 ```
 
-## Örnek 37
-
-gelirse aynı index değeri tekrar etmiş olur.
-
-Unique index'in engellediği şey tam olarak budur.
-
----
-
-## title Alanına unique: true Koysak?
-
-İlk akla gelen çözüm şu olabilir:
+## Örnek 37 — title Alanına unique: true Koysak?
 
 ```js
 title: {
@@ -519,9 +349,7 @@ title: {
 }
 ```
 
-## Örnek 38
-
-Bunu şöyle okuyabiliriz:
+## Örnek 38 — title Alanına unique: true Koysak?
 
 ```text
 title
@@ -529,30 +357,20 @@ title
 aynı değer tekrar kullanılmasın
 ```
 
-## Örnek 39
-
-İlk bakışta mantıklı.
-
-Ama 25. bölümde gördüğümüz problemi hatırlayın:
+## Örnek 39 — title Alanına unique: true Koysak?
 
 ```text
 Dune — 1984
 Dune — 2021
 ```
 
-## Örnek 40
-
-İki farklı filmin adı aynı olabilir.
-
-Dolayısıyla yalnızca:
+## Örnek 40 — title Alanına unique: true Koysak?
 
 ```text
 title benzersiz olsun
 ```
 
-## Örnek 41
-
-dersek:
+## Örnek 41 — title Alanına unique: true Koysak?
 
 ```text
 Dune — 1984
@@ -566,25 +384,13 @@ aynı title
 engellenebilir
 ```
 
-## Örnek 42
-
-Bu da yanlış olur.
-
-Demek ki gerçek kuralımız:
+## Örnek 42 — title Alanına unique: true Koysak?
 
 ```text
 film adı tek başına benzersiz
 ```
 
-## Örnek 43
-
-değil.
-
-Bizim bu örnekte söylemek istediğimiz:
-
-> Aynı `title` ve aynı `releaseYear` birlikte tekrar etmesin.
-
-Yani:
+## Örnek 43 — title Alanına unique: true Koysak?
 
 ```text
 Dune + 1984
@@ -602,31 +408,13 @@ bir kez daha
 olmasın
 ```
 
-## Örnek 44
-
----
-
-## Birden Fazla Alan Birlikte Benzersiz Olabilir mi?
-
-Evet.
-
-Bizim örneğimizde benzersiz olmasını istediğimiz şey tek bir alan değil:
+## Örnek 44 — Birden Fazla Alan Birlikte Benzersiz Olabilir mi?
 
 ```text
 title + releaseYear
 ```
 
-## Örnek 45
-
-birlikteliğidir.
-
-Bunu Mongoose Schema'da şöyle tanımlayabiliriz.
-
-Ama burada yalnızca mekanizmayı öğreniyoruz.
-
-Şu anda bu index'i mevcut `movie.js` dosyamıza kalıcı olarak eklemiyoruz; çünkü birazdan `releaseYear` alanının zorunlu olmaması nedeniyle bu kuralın proje açısından gerçekten doğru olup olmadığını ayrıca değerlendireceğiz.
-
-Örnek tanım:
+## Örnek 45 — Birden Fazla Alan Birlikte Benzersiz Olabilir mi?
 
 ```js
 movieSchema.index(
@@ -640,19 +428,13 @@ movieSchema.index(
 );
 ```
 
-## Örnek 46
-
-Şimdilik:
+## Örnek 46 — Birden Fazla Alan Birlikte Benzersiz Olabilir mi?
 
 ```text
 1
 ```
 
-## Örnek 47
-
-değerlerinin ayrıntısına takılmayın.
-
-Burada bizim için önemli olan:
+## Örnek 47 — Birden Fazla Alan Birlikte Benzersiz Olabilir mi?
 
 ```text
 title
@@ -662,11 +444,7 @@ releaseYear
 birlikte değerlendir
 ```
 
-## Örnek 48
-
-fikridir.
-
-Ve:
+## Örnek 48 — Birden Fazla Alan Birlikte Benzersiz Olabilir mi?
 
 ```js
 {
@@ -674,9 +452,7 @@ Ve:
 }
 ```
 
-## Örnek 49
-
-şunu söyler:
+## Örnek 49 — Birden Fazla Alan Birlikte Benzersiz Olabilir mi?
 
 ```text
 bu alanların oluşturduğu
@@ -684,13 +460,7 @@ aynı kombinasyonu
 ikinci kez kabul etme
 ```
 
-## Örnek 50
-
----
-
-## Örneklerle Görelim
-
-İlk kayıt:
+## Örnek 50 — Örneklerle Görelim
 
 ```json
 {
@@ -699,11 +469,7 @@ ikinci kez kabul etme
 }
 ```
 
-## Örnek 51
-
-kabul edilebilir.
-
-İkinci kayıt:
+## Örnek 51 — Örneklerle Görelim
 
 ```json
 {
@@ -712,11 +478,7 @@ kabul edilebilir.
 }
 ```
 
-## Örnek 52
-
-da kabul edilebilir.
-
-Çünkü kombinasyonlar farklı:
+## Örnek 52 — Örneklerle Görelim
 
 ```text
 Dune + 1984
@@ -724,9 +486,7 @@ Dune + 1984
 Dune + 2021
 ```
 
-## Örnek 53
-
-Ama tekrar:
+## Örnek 53 — Örneklerle Görelim
 
 ```json
 {
@@ -735,9 +495,7 @@ Ama tekrar:
 }
 ```
 
-## Örnek 54
-
-gönderilirse:
+## Örnek 54 — Örneklerle Görelim
 
 ```text
 Dune + 2021
@@ -747,17 +505,7 @@ zaten var
 aynı kombinasyon tekrar ediyor
 ```
 
-## Örnek 55
-
-MongoDB bu kaydı reddedebilir.
-
-İşte bizim film örneğimizde ihtiyaç duyduğumuz benzersizlik kuralı bu.
-
----
-
-## Yazdığımız Index Kodunu Parçalara Ayıralım
-
-Kodumuz:
+## Örnek 55 — Yazdığımız Index Kodunu Parçalara Ayıralım
 
 ```js
 movieSchema.index(
@@ -771,28 +519,20 @@ movieSchema.index(
 );
 ```
 
-## Örnek 56
-
-Şimdi bunu satır satır okuyalım.
-
-İlk bölüm:
+## Örnek 56 — Yazdığımız Index Kodunu Parçalara Ayıralım
 
 ```js
 movieSchema.index(
 ```
 
-## Örnek 57
-
-şunu söyler:
+## Örnek 57 — Yazdığımız Index Kodunu Parçalara Ayıralım
 
 ```text
 Bu Schema için
 bir MongoDB index'i tanımla.
 ```
 
-## Örnek 58
-
-Sonra:
+## Örnek 58 — Yazdığımız Index Kodunu Parçalara Ayıralım
 
 ```js
 {
@@ -801,11 +541,7 @@ Sonra:
 }
 ```
 
-## Örnek 59
-
-geliyor.
-
-Burada index'e hangi alanların gireceğini söylüyoruz:
+## Örnek 59 — Yazdığımız Index Kodunu Parçalara Ayıralım
 
 ```text
 title
@@ -813,27 +549,19 @@ title
 releaseYear
 ```
 
-## Örnek 60
-
-Yani index yalnızca:
+## Örnek 60 — Yazdığımız Index Kodunu Parçalara Ayıralım
 
 ```text
 title
 ```
 
-## Örnek 61
-
-değerine bakmayacak.
-
-Şu ikisini birlikte kullanacak:
+## Örnek 61 — Yazdığımız Index Kodunu Parçalara Ayıralım
 
 ```text
 title + releaseYear
 ```
 
-## Örnek 62
-
-Örneğin zihnimizde index değerleri şöyle olabilir:
+## Örnek 62 — Yazdığımız Index Kodunu Parçalara Ayıralım
 
 ```text
 ("Dune", 1984)
@@ -841,37 +569,25 @@ title + releaseYear
 ("Arrival", 2016)
 ```
 
-## Örnek 63
-
----
-
-## Peki `1` Ne Demek?
-
-Şu kısım:
+## Örnek 63 — Peki `1` Ne Demek?
 
 ```js
 title: 1
 ```
 
-## Örnek 64
-
-şu anlama gelmez:
+## Örnek 64 — Peki `1` Ne Demek?
 
 ```text
 title'ın değeri 1 olsun
 ```
 
-## Örnek 65
-
-veya:
+## Örnek 65 — Peki `1` Ne Demek?
 
 ```text
 title daha önemli
 ```
 
-## Örnek 66
-
-MongoDB index tanımında:
+## Örnek 66 — Peki `1` Ne Demek?
 
 ```text
 1
@@ -881,40 +597,20 @@ ascending
 artan yön
 ```
 
-## Örnek 67
-
-anlamına gelir.
-
-Aynı şekilde:
+## Örnek 67 — Peki `1` Ne Demek?
 
 ```js
 releaseYear: 1
 ```
 
-## Örnek 68
-
-da `releaseYear` alanının index içinde artan yönde tutulacağını belirtir.
-
-Bu yönün sorgu ve sıralama performansını nasıl etkilediğini bir sonraki bölümde, indexlerin sorguları nasıl hızlandırdığını ele alırken daha ayrıntılı inceleyeceğiz.
-
-Bu bölümde önemli olan:
+## Örnek 68 — Peki `1` Ne Demek?
 
 ```text
 title ve releaseYear
 aynı index'in parçaları
 ```
 
-## Örnek 69
-
-olmasıdır.
-
----
-
-## Compound Index Mantığı
-
-Bir index yalnızca tek bir alan üzerinde tanımlanabilir. Örneğin sadece `email` alanını kapsayan bir index, **tek alanlı index** olur.
-
-Bizim oluşturduğumuz index ise iki alanı birlikte kapsıyor:
+## Örnek 69 — Compound Index Mantığı
 
 ```text
 title
@@ -922,11 +618,7 @@ title
 releaseYear
 ```
 
-## Örnek 70
-
-Bir index birden fazla alan üzerinde tanımlandığında buna **compound index** denir. Türkçede bunu **birleşik index** olarak düşünebiliriz.
-
-Biz ayrıca index tanımına:
+## Örnek 70 — Compound Index Mantığı
 
 ```js
 {
@@ -934,11 +626,7 @@ Biz ayrıca index tanımına:
 }
 ```
 
-## Örnek 71
-
-eklediğimiz için yapı bir **unique compound index** hâline gelir.
-
-Buradaki iki kavramın görevi farklıdır:
+## Örnek 71 — Compound Index Mantığı
 
 ```text
 compound
@@ -950,23 +638,13 @@ unique
 aynı alan kombinasyonunun tekrar kaydedilmesine izin verilmez
 ```
 
-## Örnek 72
-
----
-
-## unique: true Tam Olarak Neyi Benzersiz Yapıyor?
-
-Bizim index'imiz:
+## Örnek 72 — unique: true Tam Olarak Neyi Benzersiz Yapıyor?
 
 ```text
 title + releaseYear
 ```
 
-## Örnek 73
-
-üzerine kurulu.
-
-O hâlde:
+## Örnek 73 — unique: true Tam Olarak Neyi Benzersiz Yapıyor?
 
 ```js
 {
@@ -974,56 +652,32 @@ O hâlde:
 }
 ```
 
-## Örnek 74
-
-tek başına `title` alanını benzersiz yapmaz.
-
-Benzersiz olan:
+## Örnek 74 — unique: true Tam Olarak Neyi Benzersiz Yapıyor?
 
 ```text
 title + releaseYear
 kombinasyonudur
 ```
 
-## Örnek 75
-
-Örneğin:
+## Örnek 75 — unique: true Tam Olarak Neyi Benzersiz Yapıyor?
 
 ```text
 Dune + 1984
 ```
 
-## Örnek 76
-
-ve:
+## Örnek 76 — unique: true Tam Olarak Neyi Benzersiz Yapıyor?
 
 ```text
 Dune + 2021
 ```
 
-## Örnek 77
-
-farklı index değerleridir.
-
-Bu yüzden ikisi birlikte bulunabilir.
-
-Ama:
+## Örnek 77 — unique: true Tam Olarak Neyi Benzersiz Yapıyor?
 
 ```text
 Dune + 2021
 ```
 
-## Örnek 78
-
-ikinci kez gelirse aynı index değeri tekrar edecektir.
-
-İşte MongoDB'nin reddettiği şey budur.
-
----
-
-## En Önemli Nokta: unique Bir Validator Değildir
-
-40. bölümde validator'ları öğrenmiştik:
+## Örnek 78 — En Önemli Nokta: unique Bir Validator Değildir
 
 ```text
 required
@@ -1032,11 +686,7 @@ max
 enum
 ```
 
-## Örnek 79
-
-Bunlar Mongoose validation sisteminin parçasıdır.
-
-Örneğin:
+## Örnek 79 — En Önemli Nokta: unique Bir Validator Değildir
 
 ```text
 voteAverage: 25
@@ -1046,41 +696,25 @@ max: 10
 ValidationError
 ```
 
-## Örnek 80
-
-oluşabilir.
-
-Ama:
+## Örnek 80 — En Önemli Nokta: unique Bir Validator Değildir
 
 ```text
 unique
 ```
 
-## Örnek 81
-
-aynı şekilde çalışan bir validator değildir.
-
-Bu ayrım çok önemli.
-
-`unique`:
+## Örnek 81 — En Önemli Nokta: unique Bir Validator Değildir
 
 ```text
 Mongoose validation
 ```
 
-## Örnek 82
-
-kuralı eklemek yerine MongoDB'de:
+## Örnek 82 — En Önemli Nokta: unique Bir Validator Değildir
 
 ```text
 unique index
 ```
 
-## Örnek 83
-
-oluşturulmasını ister.
-
-Yani:
+## Örnek 83 — En Önemli Nokta: unique Bir Validator Değildir
 
 ```text
 required
@@ -1091,9 +725,7 @@ enum
 validator
 ```
 
-## Örnek 84
-
-ama:
+## Örnek 84 — En Önemli Nokta: unique Bir Validator Değildir
 
 ```text
 unique
@@ -1103,13 +735,7 @@ validator DEĞİL
 unique index tanımı
 ```
 
-## Örnek 85
-
----
-
-## Bunun Sonucunda Hata da Farklı Olur
-
-Şu geçersiz değeri düşünün:
+## Örnek 85 — Bunun Sonucunda Hata da Farklı Olur
 
 ```json
 {
@@ -1118,83 +744,43 @@ unique index tanımı
 }
 ```
 
-## Örnek 86
-
-`title` required kuralına takılırsa Mongoose:
+## Örnek 86 — Bunun Sonucunda Hata da Farklı Olur
 
 ```text
 ValidationError
 ```
 
-## Örnek 87
-
-oluşturabilir.
-
-Ama zaten var olan:
+## Örnek 87 — Bunun Sonucunda Hata da Farklı Olur
 
 ```text
 Dune + 2021
 ```
 
-## Örnek 88
-
-kombinasyonunu tekrar kaydetmeye çalışırsak sorun validation aşamasından gelmez.
-
-MongoDB unique index'i:
+## Örnek 88 — Bunun Sonucunda Hata da Farklı Olur
 
 ```text
 aynı değer zaten var
 ```
 
-## Örnek 89
-
-diyerek işlemi reddeder.
-
-Bu durumda genellikle:
+## Örnek 89 — Bunun Sonucunda Hata da Farklı Olur
 
 ```text
 duplicate key error
 ```
 
-## Örnek 90
-
-ile karşılaşırız.
-
-Ve hata kodu:
-
-```text
-11000
-```
-
-## Örnek 91
-
-olabilir.
-
-Çoğu logda bunu:
+## Örnek 90 — Bunun Sonucunda Hata da Farklı Olur
 
 ```text
 E11000 duplicate key error
 ```
 
-## Örnek 92
-
-şeklinde görürsünüz.
-
----
-
-## ValidationError Beklememeliyiz
-
-Bu yüzden yalnızca:
+## Örnek 91 — ValidationError Beklememeliyiz
 
 ```js
 error.name === "ValidationError"
 ```
 
-## Örnek 93
-
-kontrolüne bakmak duplicate kayıt hatasını tanımak için yeterli değildir.
-
-Çünkü:
+## Örnek 92 — ValidationError Beklememeliyiz
 
 ```text
 duplicate key
@@ -1202,9 +788,7 @@ duplicate key
 ValidationError değildir
 ```
 
-## Örnek 94
-
-Bu bölümün en önemli teknik ayrımlarından biri budur:
+## Örnek 93 — ValidationError Beklememeliyiz
 
 ```text
 yanlış değer
@@ -1212,9 +796,7 @@ yanlış değer
 ValidationError
 ```
 
-## Örnek 95
-
-
+## Örnek 94 — ValidationError Beklememeliyiz
 
 ```text
 unique index çakışması
@@ -1224,45 +806,25 @@ MongoDB duplicate key error
 code: 11000
 ```
 
-## Örnek 96
-
----
-
-## Duplicate Hatasını API'de Nasıl Karşılarız?
-
-39 ve 40. bölümlerde merkezi:
+## Örnek 95 — Duplicate Hatasını API'de Nasıl Karşılarız?
 
 ```text
 errorHandler
 ```
 
-## Örnek 97
-
-kurmuştuk.
-
-Unique index kullanan bir uygulamada aynı değer tekrar gönderildiğinde bu hata:
+## Örnek 96 — Duplicate Hatasını API'de Nasıl Karşılarız?
 
 ```text
 beklenmeyen sunucu arızası
 ```
 
-## Örnek 98
-
-değildir.
-
-İstemci mevcut veriyle çakışan yeni bir kayıt oluşturmaya çalışmıştır.
-
-Bu durum için:
+## Örnek 97 — Duplicate Hatasını API'de Nasıl Karşılarız?
 
 ```text
 409 Conflict
 ```
 
-## Örnek 99
-
-uygun bir HTTP durum kodu olabilir.
-
-Örneğin `errorHandler` içinde şu kontrol kullanılabilir:
+## Örnek 98 — Duplicate Hatasını API'de Nasıl Karşılarız?
 
 ```js
 if (error.code === 11000) {
@@ -1272,9 +834,7 @@ if (error.code === 11000) {
 }
 ```
 
-## Örnek 100
-
-Buradaki fikir:
+## Örnek 99 — Duplicate Hatasını API'de Nasıl Karşılarız?
 
 ```text
 ValidationError
@@ -1282,9 +842,7 @@ ValidationError
 400
 ```
 
-## Örnek 101
-
-
+## Örnek 100 — Duplicate Hatasını API'de Nasıl Karşılarız?
 
 ```text
 duplicate key
@@ -1294,9 +852,7 @@ duplicate key
 409
 ```
 
-## Örnek 102
-
-
+## Örnek 101 — Duplicate Hatasını API'de Nasıl Karşılarız?
 
 ```text
 beklenmeyen teknik hata
@@ -1304,17 +860,7 @@ beklenmeyen teknik hata
 500
 ```
 
-## Örnek 103
-
-ayrımını kurmaktır.
-
-Ama bu kodu mevcut Movie projemize kalıcı olarak eklemeden önce gerçekten hangi alanı benzersiz yapacağımıza karar vermeliyiz.
-
----
-
-## title + releaseYear Kuralını Seçseydik Nasıl Görünürdü?
-
-Diyelim ki uygulama kuralımız gerçekten şu oldu:
+## Örnek 102 — title + releaseYear Kuralını Seçseydik Nasıl Görünürdü?
 
 ```text
 aynı title
@@ -1324,9 +870,7 @@ aynı releaseYear
 ikinci kez kaydedilemez
 ```
 
-## Örnek 104
-
-Bu durumda Schema'da şu index tanımı kullanılabilir:
+## Örnek 103 — title + releaseYear Kuralını Seçseydik Nasıl Görünürdü?
 
 ```js
 movieSchema.index(
@@ -1340,9 +884,7 @@ movieSchema.index(
 );
 ```
 
-## Örnek 105
-
-Bu kod:
+## Örnek 104 — title + releaseYear Kuralını Seçseydik Nasıl Görünürdü?
 
 ```text
 title + releaseYear
@@ -1350,13 +892,7 @@ title + releaseYear
 birlikte unique
 ```
 
-## Örnek 106
-
-kuralını tanımlar.
-
-Fakat burada önemli bir nokta var.
-
-Bizim mevcut Schema'mızda:
+## Örnek 105 — title + releaseYear Kuralını Seçseydik Nasıl Görünürdü?
 
 ```text
 title
@@ -1364,9 +900,7 @@ title
 required
 ```
 
-## Örnek 107
-
-ama:
+## Örnek 106 — title + releaseYear Kuralını Seçseydik Nasıl Görünürdü?
 
 ```text
 releaseYear
@@ -1374,9 +908,7 @@ releaseYear
 required değil
 ```
 
-## Örnek 108
-
-Yani şöyle bir Movie de gelebilir:
+## Örnek 107 — title + releaseYear Kuralını Seçseydik Nasıl Görünürdü?
 
 ```json
 {
@@ -1384,39 +916,13 @@ Yani şöyle bir Movie de gelebilir:
 }
 ```
 
-## Örnek 109
-
-Eğer film benzersizliğini gerçekten:
+## Örnek 108 — title + releaseYear Kuralını Seçseydik Nasıl Görünürdü?
 
 ```text
 title + releaseYear
 ```
 
-## Örnek 110
-
-ile tanımlayacaksak `releaseYear` eksik olduğunda ne olacağını da düşünmemiz gerekir.
-
-Daha da önemlisi, gerçek uygulamamızda bir filmi benzersiz yapan değer başka bir alan olabilir.
-
-Örneğin ileride harici bir film kimliği kullanabiliriz.
-
-Bu yüzden sırf `unique` konusunu öğrendik diye Movie Schema'mıza hemen bu index'i eklemiyoruz.
-
-Önce iş kuralı:
-
-> **Hangi değer gerçekten tekrar etmemeli?**
-
-sorusuyla kesinleşmelidir.
-
-Bu bölümde `title + releaseYear` yalnızca compound unique index mantığını anlamak için kullandığımız örnektir.
-
----
-
-## Tek Bir Alan İçin unique Nasıl Görünür?
-
-Bir uygulamada gerçekten tek başına benzersiz olması gereken bir alanınız varsa kullanım daha kısa olabilir.
-
-Örneğin kullanıcı e-postası:
+## Örnek 109 — Tek Bir Alan İçin unique Nasıl Görünür?
 
 ```js
 email: {
@@ -1425,20 +931,14 @@ email: {
 }
 ```
 
-## Örnek 111
-
-Bu kullanım Mongoose'a kabaca:
+## Örnek 110 — Tek Bir Alan İçin unique Nasıl Görünür?
 
 ```text
 email alanı için
 unique index tanımla
 ```
 
-## Örnek 112
-
-der.
-
-Ama yine:
+## Örnek 111 — Tek Bir Alan İçin unique Nasıl Görünür?
 
 ```text
 unique: true
@@ -1446,60 +946,32 @@ unique: true
 validator
 ```
 
-## Örnek 113
-
-demek değildir.
-
-Bizim Movie örneğimizde `title` tek başına benzersiz olmadığı için bu kısa kullanımı `title` alanına uygulamıyoruz.
-
----
-
-## Index Oluşmadan unique Çalışır mı?
-
-İşte `unique`ın validator olmamasının önemli sonuçlarından biri.
-
-Schema'da:
+## Örnek 112 — Index Oluşmadan unique Çalışır mı?
 
 ```js
 unique: true
 ```
 
-## Örnek 114
-
-yazmak tek başına:
+## Örnek 113 — Index Oluşmadan unique Çalışır mı?
 
 ```text
 Mongoose her save() öncesi
 duplicate kontrolü yapacak
 ```
 
-## Örnek 115
-
-demek değildir.
-
-Asıl kural MongoDB'deki:
+## Örnek 114 — Index Oluşmadan unique Çalışır mı?
 
 ```text
 unique index
 ```
 
-## Örnek 116
-
-tarafından uygulanır.
-
-Dolayısıyla index henüz oluşturulmadıysa yalnızca Schema koduna bakarak:
+## Örnek 115 — Index Oluşmadan unique Çalışır mı?
 
 ```text
 duplicate kesin engellendi
 ```
 
-## Örnek 117
-
-diyemeyiz.
-
-Mongoose geliştirme sırasında Schema'da tanımladığımız index'leri oluşturabilir.
-
-Ama önemli fikir şu:
+## Örnek 116 — Index Oluşmadan unique Çalışır mı?
 
 ```text
 Schema'daki unique tanımı
@@ -1511,24 +983,14 @@ MongoDB unique index'i
 tekrar eden değeri gerçekten engelle
 ```
 
-## Örnek 118
-
----
-
-## Mevcut Verilerde Duplicate Varsa Ne Olur?
-
-Şimdi collection'ımızda zaten şunlar bulunduğunu düşünün:
+## Örnek 117 — Mevcut Verilerde Duplicate Varsa Ne Olur?
 
 ```text
 Dune + 2021
 Dune + 2021
 ```
 
-## Örnek 119
-
-Yani duplicate kayıtlar zaten var.
-
-Sonradan:
+## Örnek 118 — Mevcut Verilerde Duplicate Varsa Ne Olur?
 
 ```text
 title + releaseYear
@@ -1536,47 +998,25 @@ title + releaseYear
 unique index
 ```
 
-## Örnek 120
-
-oluşturmak istediğimizde MongoDB:
+## Örnek 119 — Mevcut Verilerde Duplicate Varsa Ne Olur?
 
 ```text
 Mevcut veride zaten tekrar var.
 ```
 
-## Örnek 121
-
-diyerek index oluşturmayı reddedebilir.
-
-Bu yüzden unique kuralı eklerken yalnızca yeni kayıtları değil:
+## Örnek 120 — Mevcut Verilerde Duplicate Varsa Ne Olur?
 
 ```text
 collection'da şu anda ne var?
 ```
 
-## Örnek 122
-
-sorusunu da düşünmek gerekir.
-
----
-
-## Test Ederken Dikkat
-
-Yeni bir veritabanında veya index'lerin yeni oluşturulduğu bir ortamda duplicate testi yapıyorsanız index'in gerçekten hazır olduğundan emin olmak gerekebilir.
-
-Mongoose Model'inde:
+## Örnek 121 — Test Ederken Dikkat
 
 ```js
 await Movie.init();
 ```
 
-## Örnek 123
-
-çağrısı Model için tanımlı index'lerin oluşturulmasının tamamlanmasını beklemek için kullanılabilir.
-
-Bunu her Request'te yazmıyoruz.
-
-Özellikle test gibi:
+## Örnek 122 — Test Ederken Dikkat
 
 ```text
 veritabanı yeni
@@ -1586,25 +1026,13 @@ index yeni kuruluyor
 hemen duplicate kayıt deneniyor
 ```
 
-## Örnek 124
-
-durumlarında neden bazen zamanlama farkı yaşanabileceğini bilmek için bu ayrıntıyı görüyoruz.
-
-Normal Request Controller'ımıza:
+## Örnek 123 — Test Ederken Dikkat
 
 ```js
 await Movie.init();
 ```
 
-## Örnek 125
-
-eklemiyoruz.
-
----
-
-## Baştaki Probleme Dönelim
-
-İlk film:
+## Örnek 124 — Baştaki Probleme Dönelim
 
 ```json
 {
@@ -1613,11 +1041,7 @@ eklemiyoruz.
 }
 ```
 
-## Örnek 126
-
-kaydedildi.
-
-Sonra aynı kombinasyon yeniden geldi:
+## Örnek 125 — Baştaki Probleme Dönelim
 
 ```json
 {
@@ -1626,9 +1050,7 @@ Sonra aynı kombinasyon yeniden geldi:
 }
 ```
 
-## Örnek 127
-
-Eğer MongoDB'de:
+## Örnek 126 — Baştaki Probleme Dönelim
 
 ```text
 title + releaseYear
@@ -1636,9 +1058,7 @@ title + releaseYear
 unique index
 ```
 
-## Örnek 128
-
-varsa:
+## Örnek 127 — Baştaki Probleme Dönelim
 
 ```text
 aynı kombinasyon
@@ -1652,11 +1072,7 @@ code 11000
 409 Conflict
 ```
 
-## Örnek 129
-
-akışı oluşabilir.
-
-Ama:
+## Örnek 128 — Baştaki Probleme Dönelim
 
 ```json
 {
@@ -1665,9 +1081,7 @@ Ama:
 }
 ```
 
-## Örnek 130
-
-farklı kombinasyondur:
+## Örnek 129 — Baştaki Probleme Dönelim
 
 ```text
 Dune + 1984
@@ -1675,56 +1089,32 @@ Dune + 1984
 Dune + 2021
 ```
 
-## Örnek 131
-
-Bu nedenle kabul edilebilir.
-
----
-
-## 🧠 Akılda Kalsın
-
-`unique` için en önemli cümle:
-
-> **`unique` bir Mongoose validator'ı değildir.**
-
-`unique`:
+## Örnek 130 — 🧠 Akılda Kalsın
 
 ```text
 MongoDB'de unique index
 oluşturulmasını tanımlar
 ```
 
-## Örnek 132
-
-Duplicate kayıt oluşursa:
+## Örnek 131 — 🧠 Akılda Kalsın
 
 ```text
 ValidationError
 ```
 
-## Örnek 133
-
-beklemeyiz.
-
-Genellikle:
+## Örnek 132 — 🧠 Akılda Kalsın
 
 ```text
 E11000 duplicate key error
 ```
 
-## Örnek 134
-
-ve:
+## Örnek 133 — 🧠 Akılda Kalsın
 
 ```text
 code: 11000
 ```
 
-## Örnek 135
-
-görürüz.
-
-Tek alan benzersiz olabilir:
+## Örnek 134 — 🧠 Akılda Kalsın
 
 ```js
 email: {
@@ -1732,68 +1122,40 @@ email: {
 }
 ```
 
-## Örnek 136
-
-Birden fazla alanın kombinasyonu da benzersiz olabilir. Bunun için bu bölümde daha önce gördüğümüz `movieSchema.index(...)` tanımını kullanabiliriz.
-
-Ama önce mutlaka şu soru sorulmalı:
+## Örnek 135 — 🧠 Akılda Kalsın
 
 ```text
 Hangi değer gerçekten
 tekrar etmemeli?
 ```
 
-## Örnek 137
-
----
-
-## Bölüm Özeti
-
-Bu bölüme aynı filmin iki kez kaydedilmesi problemiyle başladık:
+## Örnek 136 — Bölüm Özeti
 
 ```text
 Dune — 2021
 Dune — 2021
 ```
 
-## Örnek 138
-
-Farklı `_id` değerleri olduğu için MongoDB'nin bunları iki ayrı Document olarak saklayabileceğini gördük.
-
-İlk olarak:
+## Örnek 137 — Bölüm Özeti
 
 ```text
 title
 ```
 
-## Örnek 139
-
-alanını tek başına unique yapmanın doğru olmadığını fark ettik.
-
-Çünkü:
+## Örnek 138 — Bölüm Özeti
 
 ```text
 Dune — 1984
 Dune — 2021
 ```
 
-## Örnek 140
-
-gibi aynı isimde farklı filmler olabilir.
-
-Bunun üzerine:
+## Örnek 139 — Bölüm Özeti
 
 ```text
 title + releaseYear
 ```
 
-## Örnek 141
-
-kombinasyonunun benzersiz olması fikrini gördük.
-
-Mongoose'da bunu bir **compound unique index** ile tanımlayabileceğimizi öğrendik.
-
-En önemli teknik ayrımı yaptık:
+## Örnek 140 — Bölüm Özeti
 
 ```text
 required / min / max / enum
@@ -1801,9 +1163,7 @@ required / min / max / enum
 validator
 ```
 
-## Örnek 142
-
-
+## Örnek 141 — Bölüm Özeti
 
 ```text
 unique
@@ -1813,52 +1173,26 @@ validator değil
 MongoDB unique index
 ```
 
-## Örnek 143
-
-Duplicate kayıt hatasının:
+## Örnek 142 — Bölüm Özeti
 
 ```text
 ValidationError
 ```
 
-## Örnek 144
-
-olmadığını;
-
-genellikle:
+## Örnek 143 — Bölüm Özeti
 
 ```text
 E11000
 code: 11000
 ```
 
-## Örnek 145
-
-ile geldiğini gördük.
-
-Duplicate key hatasını API tarafında:
+## Örnek 144 — Bölüm Özeti
 
 ```text
 409 Conflict
 ```
 
-## Örnek 146
-
-olarak karşılayabileceğimizi gördük.
-
-Son olarak unique kuralının yalnızca kodda yazılmasının değil, MongoDB'deki index'in gerçekten var olmasının önemli olduğunu gördük.
-
----
-
-## Sonraki Adım
-
-Bu bölümde `index` kavramını gerçek bir ihtiyaç üzerinden tanıdık.
-
-Unique index'in tekrar eden değerleri engelleyebildiğini gördük; aynı zamanda index'in aramaya yardımcı olan ayrı bir yapı olduğunu da öğrendik.
-
-Şimdi bu ikinci tarafı daha yakından inceleyeceğiz.
-
-Collection büyüdüğünde:
+## Örnek 145 — Sonraki Adım
 
 ```text
 binlerce

@@ -1,16 +1,8 @@
-# Bölüm 20 — Kitaptaki örnekler
+# Bölüm 20 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Veriyi Nerede Saklayacağız?
-
-## Request Bittiğinde Veriye Ne Oluyor?
-
-Bir önceki bölümde
-
-Request akışını şu şekilde kurduk:
+## Örnek 1 — Request Bittiğinde Veriye Ne Oluyor?
 
 ```text
 Request
@@ -22,19 +14,13 @@ Route
 Response
 ```
 
-## Örnek 2
-
-Artık istemciden gelen JSON verisine:
+## Örnek 2 — Request Bittiğinde Veriye Ne Oluyor?
 
 ```js
 req.body
 ```
 
-## Örnek 3
-
-üzerinden ulaşabiliyoruz.
-
-Örneğin kullanıcı bize:
+## Örnek 3 — Request Bittiğinde Veriye Ne Oluyor?
 
 ```json
 {
@@ -43,25 +29,7 @@ req.body
 }
 ```
 
-## Örnek 4
-
-verisini gönderebilir.
-
-Route içinde bu veriyi okuyabiliriz.
-
-İşleyebiliriz.
-
-Hatta kullanıcıya bir Response da gönderebiliriz.
-
-Fakat Request tamamlandığında
-
-önemli bir soru ortaya çıkar.
-
-Bu film bilgisini
-
-daha sonra tekrar kullanmak istersek
-
-nereden bulacağız?
+## Örnek 4 — Request Bittiğinde Veriye Ne Oluyor?
 
 ```text
 POST /movies
@@ -75,19 +43,7 @@ Response gönderildi.
 ?
 ```
 
-## Örnek 5
-
-Uygulamamızın yalnızca
-
-veriyi alması yetmez.
-
-Bazı verilerin
-
-Request bittikten sonra da
-
-saklanması gerekir.
-
-Örneğin:
+## Örnek 5 — Request Bittiğinde Veriye Ne Oluyor?
 
 ```text
 kullanıcılar,
@@ -101,83 +57,78 @@ siparişler,
 yorumlar
 ```
 
-## Örnek 6
-
-uygulama yeniden çalıştırıldığında da
-
-var olmaya devam etmelidir.
-
-İşte backend uygulamalarında
-
-yeni bir ihtiyacımız burada doğar:
+## Örnek 6 — Request Bittiğinde Veriye Ne Oluyor?
 
 ```text
 Veriyi saklamak
 ```
 
-## Örnek 7
-
-## Veriyi Bir Değişkende Tutsak Olmaz mı?
-
-İlk akla gelen çözüm
-
-veriyi JavaScript içinde
-
-bir değişkende tutmak olabilir.
-
-Örneğin:
+## Örnek 7 — Veriyi Bir Değişkende Tutsak Olmaz mı?
 
 ```js
 const movies = [];
 ```
 
-## Örnek 8
-
-Yeni bir film geldiğinde
-
-onu bu diziye eklediğimizi düşünelim.
+## Örnek 8 — Veriyi Bir Değişkende Tutsak Olmaz mı?
 
 ```js
-movies.push(req.body);
+import express from "express";
+
+const app = express();
+const movies = [];
+
+app.use(express.json());
+
+app.post("/movies", (req, res) => {
+  movies.push(req.body);
+  res.json({
+    message: "Film çalışma belleğine eklendi.",
+    data: req.body,
+  });
+});
+
+app.get("/movies", (req, res) => {
+  res.json(movies);
+});
+
+app.listen(3001, () => {
+  console.log("Bellek deneyi 3001 portunda çalışıyor.");
+});
 ```
 
-## Örnek 9
+## Örnek 9 — Veriyi Bir Değişkende Tutsak Olmaz mı?
 
-Uygulama çalışmaya devam ettiği sürece
-
-bu verilere ulaşabiliriz.
-
-```text
-Request gelir.
-↓
-Veri diziye eklenir.
-↓
-Uygulama çalışmaya devam eder.
-↓
-Veri kullanılabilir.
+```bash
+node memory-demo.js
 ```
 
-## Örnek 10
+## Örnek 10 — Veriyi Bir Değişkende Tutsak Olmaz mı?
 
-İlk bakışta
+```json
+{
+  "title": "Arrival",
+  "releaseYear": 2016
+}
+```
 
-sorun çözülmüş gibi görünür.
+## Örnek 11 — Veriyi Bir Değişkende Tutsak Olmaz mı?
 
-Fakat sunucuyu durdurup
+```json
+[
+  {
+    "title": "Arrival",
+    "releaseYear": 2016
+  }
+]
+```
 
-yeniden başlatalım.
-
-JavaScript programımız yeniden çalışır.
-
-Şu satır da tekrar çalışır:
+## Örnek 12 — Veriyi Bir Değişkende Tutsak Olmaz mı?
 
 ```js
 const movies = [];
 ```
 
-## Örnek 11
-
-Ve dizimiz yeniden boş başlar.
+## Örnek 13 — Veriyi Bir Değişkende Tutsak Olmaz mı?
 
 ```text
 Uygulama çalışıyor.
@@ -193,31 +144,17 @@ Uygulama yeniden başlıyor.
 movies = []
 ```
 
-## Örnek 12
-
-Bu nedenle yalnızca
-
-uygulamanın çalışma belleğinde
-
-veri tutmak,
-
-kalıcı saklama ihtiyacımızı çözmez.
-
-🧠 Akılda Kalsın
+## Örnek 14 — Veriyi Bir Değişkende Tutsak Olmaz mı?
 
 ```text
 Değişken
 ↓
 Program çalışırken veri tutabilir.
 
-Program sona ererse
-↓
-Bu geçici veri kaybolabilir.
+Program sona ererse ↓ Yalnızca bellekte tutulan bu veri kaybolur.
 ```
 
-## Örnek 13
-
-Bizim ihtiyacımız farklıdır.
+## Örnek 15 — Veriyi Bir Değişkende Tutsak Olmaz mı?
 
 ```text
 Uygulama kapanabilir.
@@ -230,25 +167,13 @@ Ama önemli veriler
 var olmaya devam etmelidir.
 ```
 
-## Örnek 14
-
-## Veriyi Bir Dosyaya Yazsak?
-
-Başka bir seçenek de
-
-veriyi bir dosyada saklamaktır.
-
-Örneğin:
+## Örnek 16 — Veriyi Bir Dosyaya Yazsak?
 
 ```text
 movies.json
 ```
 
-## Örnek 15
-
-adında bir dosya oluşturduğumuzu düşünelim.
-
-İçinde:
+## Örnek 17 — Veriyi Bir Dosyaya Yazsak?
 
 ```json
 [
@@ -263,17 +188,7 @@ adında bir dosya oluşturduğumuzu düşünelim.
 ]
 ```
 
-## Örnek 16
-
-gibi bilgiler bulunabilir.
-
-Bu yaklaşımın önemli bir avantajı vardır.
-
-Uygulama kapansa bile
-
-dosya bilgisayarın depolama alanında
-
-kalmaya devam edebilir.
+## Örnek 18 — Veriyi Bir Dosyaya Yazsak?
 
 ```text
 Uygulama
@@ -285,45 +200,7 @@ Uygulama kapanır.
 Dosya kalır.
 ```
 
-## Örnek 17
-
-Küçük örneklerde
-
-dosyalarla veri saklamak mümkündür.
-
-Fakat uygulamamız büyüdüğünde
-
-yeni sorular ortaya çıkar.
-
-Binlerce film varsa
-
-belirli bir filmi nasıl hızlı bulacağız?
-
-Bir filmin yalnızca puanını
-
-nasıl güncelleyeceğiz?
-
-Aynı anda birçok kullanıcı
-
-veri eklemeye çalışırsa
-
-bu işlemleri nasıl yöneteceğiz?
-
-Bir kullanıcı silindiğinde
-
-ona bağlı diğer bilgileri
-
-nasıl kontrol edeceğiz?
-
-Veriyi yedeklemek,
-
-aramak,
-
-sıralamak
-
-ve güvenli biçimde güncellemek
-
-nasıl yönetilecek?
+## Örnek 19 — Veriyi Bir Dosyaya Yazsak?
 
 ```text
 Veriyi saklamak
@@ -341,29 +218,7 @@ Düzenlemek
 Birden fazla işlemi yönetmek
 ```
 
-## Örnek 18
-
-gerekecektir.
-
-İşte burada
-
-yalnızca bir dosyadan
-
-daha güçlü bir yapıya ihtiyaç duyarız.
-
-## Veritabanı Nedir?
-
-**Veritabanı**,
-
-uygulamanın ihtiyaç duyduğu verilerin
-
-düzenli biçimde saklanabildiği
-
-ve yönetilebildiği bir veri yapısıdır.
-
-Başlangıç düzeyinde
-
-şöyle düşünebiliriz:
+## Örnek 20 — Veritabanı Nedir?
 
 ```text
 Uygulamanın verileri
@@ -379,11 +234,7 @@ Güncellenir.
 Silinebilir.
 ```
 
-## Örnek 19
-
-Örneğin film uygulamamızda
-
-veritabanında şunları tutabiliriz:
+## Örnek 21 — Veritabanı Nedir?
 
 ```text
 Filmler
@@ -397,11 +248,7 @@ Yorumlar
 İzleme listeleri
 ```
 
-## Örnek 20
-
-Backend uygulamamız
-
-gerektiğinde veritabanıyla iletişim kurar.
+## Örnek 22 — Veritabanı Nedir?
 
 ```text
 İstemci
@@ -419,11 +266,7 @@ Response
 İstemci
 ```
 
-## Örnek 21
-
-Burada önemli bir değişiklik oldu.
-
-Şimdiye kadar akışımız:
+## Örnek 23 — Veritabanı Nedir?
 
 ```text
 Request
@@ -433,13 +276,7 @@ Backend
 Response
 ```
 
-## Örnek 22
-
-şeklindeydi.
-
-Artık backend'in arkasında
-
-veriyi yöneten yeni bir katman vardır:
+## Örnek 24 — Veritabanı Nedir?
 
 ```text
 Request
@@ -453,31 +290,7 @@ Backend
 Response
 ```
 
-## Örnek 23
-
-Bu bağlantıyı
-
-ilerleyen bölümlerde
-
-gerçek kodla kuracağız.
-
-## Veritabanı Neden Gerekli?
-
-Veritabanını yalnızca:
-
-> Veriyi kaybetmemek için kullanılan yer
-
-olarak düşünmek eksik olur.
-
-Kalıcı saklama
-
-önemli ihtiyaçlardan yalnızca biridir.
-
-Bir uygulamada
-
-veriler üzerinde sürekli işlemler yaparız.
-
-Örneğin:
+## Örnek 25 — Veritabanı Neden Gerekli?
 
 ```text
 Yeni film ekle.
@@ -491,31 +304,13 @@ Filmin puanını değiştir.
 Filmi sil.
 ```
 
-## Örnek 24
-
-Veritabanı sistemleri
-
-bu işlemleri yönetebilmemiz için
-
-bize araçlar sunar.
-
-Film uygulamamız üzerinden düşünelim.
-
-Bir kullanıcı:
+## Örnek 26 — Veritabanı Neden Gerekli?
 
 ```text
 GET /movies
 ```
 
-## Örnek 25
-
-Request'i gönderdiğinde
-
-backend'in sabit bir metin göndermesini istemeyiz.
-
-Gerçek film verilerini
-
-veritabanından almak isteriz.
+## Örnek 27 — Veritabanı Neden Gerekli?
 
 ```text
 GET /movies
@@ -529,21 +324,13 @@ Filmleri getir
 Response
 ```
 
-## Örnek 26
-
-Bir kullanıcı:
+## Örnek 28 — Veritabanı Neden Gerekli?
 
 ```text
 POST /movies
 ```
 
-## Örnek 27
-
-ile yeni film gönderdiğinde ise
-
-verinin yalnızca `req.body` içinde
-
-bir anlığına bulunması yetmez.
+## Örnek 29 — Veritabanı Neden Gerekli?
 
 ```text
 POST /movies
@@ -557,35 +344,13 @@ Veritabanına kaydet
 Daha sonra tekrar kullanılabilir.
 ```
 
-## Örnek 28
-
-Backend uygulamamızın
-
-gerçek bir veri kaynağıyla çalışması
-
-işte burada başlar.
-
-## Kalıcı Veri Ne Demek?
-
-Bu bölümde sık sık:
+## Örnek 30 — Kalıcı Veri Ne Demek?
 
 ```text
 kalıcı veri
 ```
 
-## Örnek 29
-
-ifadesini kullanıyoruz.
-
-Buradaki amaç,
-
-verinin yalnızca
-
-uygulamanın çalışma süresine
-
-bağlı olmamasıdır.
-
-Örneğin:
+## Örnek 31 — Kalıcı Veri Ne Demek?
 
 ```text
 Sunucu çalışıyor.
@@ -599,19 +364,7 @@ Sunucu yeniden açıldı.
 Film hâlâ bulunabiliyor.
 ```
 
-## Örnek 30
-
-Bu davranışa
-
-**persistence**,
-
-Türkçede ise genellikle
-
-**kalıcılık** denir.
-
-Bir backend geliştiricisi olarak
-
-bu kelimeyle sık karşılaşacağız.
+## Örnek 32 — Kalıcı Veri Ne Demek?
 
 ```text
 Geçici durum
@@ -624,13 +377,7 @@ Uygulama yeniden başlasa da
 saklanması beklenen veridir.
 ```
 
-## Örnek 31
-
-Şimdilik bu ayrımı bilmemiz yeterlidir.
-
-## Backend ve Veritabanının Görevleri
-
-Backend ile veritabanı farklı sorumluluklar taşır.
+## Örnek 33 — Backend ve Veritabanının Görevleri
 
 ```text
 Backend
@@ -648,19 +395,7 @@ günceller
 siler
 ```
 
-## Örnek 32
-
-Örneğin `GET /movies` isteğinde Express isteği karşılar, film verilerini veritabanından ister ve sonucu HTTP Response olarak döndürür. Veritabanı ise filmlerin kalıcı olarak tutulduğu ve sorgulandığı katmandır.
-
-## Veritabanında Her Şeyi Saklar mıyız?
-
-Hayır.
-
-Bir uygulamada bulunan
-
-her bilgi mutlaka veritabanında tutulmaz.
-
-Örneğin bazı bilgiler:
+## Örnek 34 — Veritabanında Her Şeyi Saklar mıyız?
 
 ```text
 geçici olabilir,
@@ -674,98 +409,19 @@ dosya sisteminde saklanabilir,
 veya başka bir servisten alınabilir.
 ```
 
-## Örnek 33
-
-Veritabanı,
-
-özellikle uygulamanın
-
-daha sonra tekrar ihtiyaç duyacağı
-
-yapısal verileri yönetmek için
-
-çok önemli bir araçtır.
-
-Film uygulamamızda:
-
-```text
-film bilgileri,
-
-kullanıcı hesapları,
-
-favoriler,
-
-yorumlar
-```
-
-## Örnek 34
-
-veritabanında tutulmaya uygun olabilir.
-
-Fakat örneğin:
+## Örnek 35 — Veritabanında Her Şeyi Saklar mıyız?
 
 ```text
 "Server 3000 portunda çalışıyor."
 ```
 
-## Örnek 35
-
-gibi terminal mesajını
-
-veritabanına kaydetmemiz gerekmez.
-
-Bu nedenle:
-
-> Bir veri var.
-> O hâlde veritabanına atalım.
-
-şeklinde düşünmeyiz.
-
-Önce verinin
-
-uygulamada nasıl kullanılacağını düşünürüz.
-
-## Veritabanları Veriyi Aynı Şekilde mi Saklar?
-
-Hayır.
-
-Buraya kadar
-
-veritabanının neden gerekli olduğunu öğrendik.
-
-Fakat:
+## Örnek 36 — Veritabanları Veriyi Aynı Şekilde mi Saklar?
 
 ```text
 Veritabanı
 ```
 
-## Örnek 36
-
-tek bir veri düzenleme biçiminin adı değildir.
-
-Farklı veritabanı sistemleri
-
-uygulamadaki veriyi
-
-farklı modellerle düzenleyebilir.
-
-Bu fark,
-
-yalnızca teknik bir ayrıntı değildir.
-
-Verileri nasıl gruplayacağımızı,
-
-aralarındaki bağlantıları nasıl kuracağımızı
-
-ve uygulamanın bu verilerle
-
-nasıl çalışacağını etkileyebilir.
-
-Fakat bu bölümün amacı
-
-veri modellerini karşılaştırmak değil,
-
-önce şu ihtiyacı kurmaktı:
+## Örnek 37 — Veritabanları Veriyi Aynı Şekilde mi Saklar?
 
 ```text
 Request bittiğinde de
@@ -777,51 +433,13 @@ ihtiyacımız var.
 Veritabanı
 ```
 
-## Örnek 37
-
-Biz bu kitapta
-
-uygulamamızın verilerini
-
-**MongoDB** ile saklayacağız.
-
-MongoDB koduna geçmeden önce ise
-
-onun veritabanı dünyasında
-
-nasıl bir yaklaşım kullandığını
-
-anlamamız gerekiyor.
-
-Bu karşılaştırmayı
-
-bir sonraki bölümde yapacağız.
-
-## Bölüm Özeti
-
-Bu bölümde
-
-Request ile aldığımız verinin
-
-neden yalnızca:
+## Örnek 38 — Bölüm Özeti
 
 ```js
 req.body
 ```
 
-## Örnek 38
-
-içinde kalmasının yeterli olmadığını gördük.
-
-Veriyi JavaScript değişkeninde tutmanın
-
-uygulama yeniden başladığında
-
-kalıcılık sağlamadığını öğrendik.
-
-Dosyaların veri saklayabildiğini,
-
-fakat büyüyen uygulamalarda:
+## Örnek 39 — Bölüm Özeti
 
 ```text
 arama,
@@ -835,23 +453,13 @@ düzenleme,
 çok sayıda veriyle çalışma
 ```
 
-## Örnek 39
-
-gibi ihtiyaçların
-
-daha sistemli bir çözüm gerektirdiğini gördük.
-
-Bu noktada:
+## Örnek 40 — Bölüm Özeti
 
 ```text
 Veritabanı
 ```
 
-## Örnek 40
-
-kavramıyla tanıştık.
-
-Temel akışımız artık şöyledir:
+## Örnek 41 — Bölüm Özeti
 
 ```text
 İstemci
@@ -869,9 +477,7 @@ Response
 İstemci
 ```
 
-## Örnek 41
-
-Ayrıca:
+## Örnek 42 — Bölüm Özeti
 
 ```text
 Express
@@ -881,56 +487,4 @@ Request ve Response akışını yönetir.
 Veritabanı
 ↓
 Uygulamanın verilerini yönetir.
-```
-
-## Örnek 42
-
-ayrımını kurduk.
-
-Ve son olarak
-
-bütün veritabanlarının
-
-veriyi aynı şekilde
-
-organize etmediğini gördük.
-
-## Sonraki Adım
-
-Artık veritabanına
-
-neden ihtiyaç duyduğumuzu biliyoruz.
-
-Fakat önümüzde yeni bir soru var.
-
-Bir film bilgisini:
-
-```text
-tablo ve satırlar
-```
-
-## Örnek 43
-
-içinde mi saklayacağız?
-
-Yoksa:
-
-```text
-belgeler
-```
-
-## Örnek 44
-
-şeklinde mi tutacağız?
-
-Bu iki yaklaşım bizi
-
-veritabanı dünyasındaki
-
-önemli bir ayrıma götürür:
-
-```text
-SQL
-ve
-NoSQL
 ```

@@ -8,9 +8,9 @@ import moviesRouter from "./routers/movies.js";
 
 export const app = express();
 
-app.use(express.json());
-
 app.use(requestLogger);
+
+app.use(express.json());
 
 app.get("/", (req, res) => {
   res.send("Merhaba Express!");

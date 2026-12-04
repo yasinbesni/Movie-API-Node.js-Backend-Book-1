@@ -1,16 +1,8 @@
-# Bölüm 46 — Kitaptaki örnekler
+# Bölüm 46 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# MongoDB'de sort() Nasıl Çalışır ve Index Sıralamayı Nasıl Hızlandırır?
-
-## En Yüksek Puanlı Film Neden En Üstte Değil?
-
-Movie API'miz filmleri getiriyor.
-
-Ama şu sonuç geldiğini düşünün:
+## Örnek 1 — En Yüksek Puanlı Film Neden En Üstte Değil?
 
 ```text
 Arrival       → 7.9
@@ -19,19 +11,13 @@ Interstellar  → 8.7
 Inception     → 8.4
 ```
 
-## Örnek 2
-
-Kullanıcıya:
+## Örnek 2 — En Yüksek Puanlı Film Neden En Üstte Değil?
 
 ```text
 en yüksek puanlı filmler
 ```
 
-## Örnek 3
-
-listesi göstermek istiyoruz.
-
-O hâlde beklediğimiz sıra:
+## Örnek 3 — En Yüksek Puanlı Film Neden En Üstte Değil?
 
 ```text
 Interstellar  → 8.7
@@ -40,33 +26,19 @@ Dune          → 8.3
 Arrival       → 7.9
 ```
 
-## Örnek 4
-
-olmalı.
-
-Yani artık MongoDB'ye yalnızca:
+## Örnek 4 — En Yüksek Puanlı Film Neden En Üstte Değil?
 
 ```text
 Filmleri getir.
 ```
 
-## Örnek 5
-
-demek yetmiyor.
-
-Şunu da söylememiz gerekiyor:
-
-> **Hangi sırayla getir?**
-
-Bu ihtiyacın cevabı:
+## Örnek 5 — En Yüksek Puanlı Film Neden En Üstte Değil?
 
 ```text
 sort()
 ```
 
-## Örnek 6
-
-Burada önemli bir nokta var:
+## Örnek 6 — En Yüksek Puanlı Film Neden En Üstte Değil?
 
 ```text
 find({})
@@ -74,44 +46,26 @@ find({})
 filmleri getir
 ```
 
-## Örnek 7
-
-demek:
+## Örnek 7 — En Yüksek Puanlı Film Neden En Üstte Değil?
 
 ```text
 filmleri benim istediğim
 belirli sırada getir
 ```
 
-## Örnek 8
-
-demek değildir.
-
-Sonuçların hangi sırada gelmesini önemsiyorsak bu sırayı açıkça `sort()` ile belirtiriz.
-
----
-
-## sort() ile Sıralamayı Belirleyelim
-
-Şu anda `getMovies` Controller'ımızda:
+## Örnek 8 — sort() ile Sıralamayı Belirleyelim
 
 ```js
 const movies = await Movie.find({});
 ```
 
-## Örnek 9
-
-kullanıyoruz.
-
-Dosya:
+## Örnek 9 — sort() ile Sıralamayı Belirleyelim
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 10
-
-Filmleri puanı en yüksekten en düşüğe getirmek için:
+## Örnek 10 — sort() ile Sıralamayı Belirleyelim
 
 ```js
 const movies = await Movie.find({}).sort({
@@ -119,11 +73,7 @@ const movies = await Movie.find({}).sort({
 });
 ```
 
-## Örnek 11
-
-yazarız.
-
-Buradaki:
+## Örnek 11 — sort() ile Sıralamayı Belirleyelim
 
 ```text
 -1
@@ -133,11 +83,7 @@ azalan sıra
 büyükten küçüğe
 ```
 
-## Örnek 12
-
-demektir.
-
-Yani:
+## Örnek 12 — sort() ile Sıralamayı Belirleyelim
 
 ```text
 8.7
@@ -149,9 +95,7 @@ Yani:
 7.9
 ```
 
-## Örnek 13
-
-Tersini istersek:
+## Örnek 13 — sort() ile Sıralamayı Belirleyelim
 
 ```js
 const movies = await Movie.find({}).sort({
@@ -159,11 +103,7 @@ const movies = await Movie.find({}).sort({
 });
 ```
 
-## Örnek 14
-
-kullanırız.
-
-Bu kez:
+## Örnek 14 — sort() ile Sıralamayı Belirleyelim
 
 ```text
 1
@@ -173,36 +113,20 @@ artan sıra
 küçükten büyüğe
 ```
 
-## Örnek 15
-
-olur.
-
-44. bölümde index tanımlarında gördüğümüz `1` değerinin:
+## Örnek 15 — sort() ile Sıralamayı Belirleyelim
 
 ```text
 artan yön
 ```
 
-## Örnek 16
-
-anlamına geldiğini öğrenmiştik.
-
-`sort()` içinde de aynı yön gösterimini kullanıyoruz:
+## Örnek 16 — sort() ile Sıralamayı Belirleyelim
 
 ```text
 1  → artan
 -1 → azalan
 ```
 
-## Örnek 17
-
----
-
-## "En Yeni Film" Derken Hangisini Kastediyoruz?
-
-Burada küçük ama önemli bir ayrım yapalım.
-
-Filmleri vizyon yılına göre:
+## Örnek 17 — "En Yeni Film" Derken Hangisini Kastediyoruz?
 
 ```text
 yeni yapım
@@ -210,9 +134,7 @@ yeni yapım
 eski yapım
 ```
 
-## Örnek 18
-
-sıralamak istiyorsak:
+## Örnek 18 — "En Yeni Film" Derken Hangisini Kastediyoruz?
 
 ```js
 Movie.find({}).sort({
@@ -220,31 +142,19 @@ Movie.find({}).sort({
 });
 ```
 
-## Örnek 19
-
-kullanırız.
-
-Ama:
+## Örnek 19 — "En Yeni Film" Derken Hangisini Kastediyoruz?
 
 ```text
 API'ye en son eklenen film
 ```
 
-## Örnek 20
-
-hangisi diye soruyorsak başka bir alan gerekir.
-
-42. bölümde öğrendiğimiz:
+## Örnek 20 — "En Yeni Film" Derken Hangisini Kastediyoruz?
 
 ```text
 createdAt
 ```
 
-## Örnek 21
-
-Document'ın sisteme ne zaman eklendiğini gösteriyordu.
-
-Bu durumda:
+## Örnek 21 — "En Yeni Film" Derken Hangisini Kastediyoruz?
 
 ```js
 Movie.find({}).sort({
@@ -252,11 +162,7 @@ Movie.find({}).sort({
 });
 ```
 
-## Örnek 22
-
-kullanabiliriz.
-
-Yani:
+## Örnek 22 — "En Yeni Film" Derken Hangisini Kastediyoruz?
 
 ```text
 releaseYear
@@ -264,9 +170,7 @@ releaseYear
 film hangi yıl yayımlandı?
 ```
 
-## Örnek 23
-
-
+## Örnek 23 — "En Yeni Film" Derken Hangisini Kastediyoruz?
 
 ```text
 createdAt
@@ -274,15 +178,7 @@ createdAt
 bu kayıt sistemimize ne zaman eklendi?
 ```
 
-## Örnek 24
-
-Aynı şey değildir.
-
----
-
-## Puanlar Eşitse Ne Olacak?
-
-Şimdi iki filmin puanı aynı olsun:
+## Örnek 24 — Puanlar Eşitse Ne Olacak?
 
 ```text
 Dune
@@ -298,9 +194,7 @@ Arrival
 2016
 ```
 
-## Örnek 25
-
-Yalnızca:
+## Örnek 25 — Puanlar Eşitse Ne Olacak?
 
 ```js
 .sort({
@@ -308,21 +202,13 @@ Yalnızca:
 })
 ```
 
-## Örnek 26
-
-dersek:
+## Örnek 26 — Puanlar Eşitse Ne Olacak?
 
 ```text
 puanı yüksek olan önce
 ```
 
-## Örnek 27
-
-kuralını vermiş oluruz.
-
-Ama puan eşitse hangisinin önce geleceğini ayrıca söylemedik.
-
-Puanlar eşit olduğunda daha yeni yapım önce gelsin istiyorsak:
+## Örnek 27 — Puanlar Eşitse Ne Olacak?
 
 ```js
 Movie.find({}).sort({
@@ -331,11 +217,7 @@ Movie.find({}).sort({
 });
 ```
 
-## Örnek 28
-
-yazabiliriz.
-
-Bunu cümle gibi okuyalım:
+## Örnek 28 — Puanlar Eşitse Ne Olacak?
 
 ```text
 önce
@@ -347,9 +229,7 @@ eşitse
 releaseYear büyükten küçüğe
 ```
 
-## Örnek 29
-
-Örneğin:
+## Örnek 29 — Puanlar Eşitse Ne Olacak?
 
 ```text
 Interstellar  → 8.7 — 2014
@@ -357,9 +237,7 @@ Dune          → 8.3 — 2021
 Arrival       → 8.3 — 2016
 ```
 
-## Örnek 30
-
-sonucu:
+## Örnek 30 — Puanlar Eşitse Ne Olacak?
 
 ```text
 Interstellar
@@ -369,19 +247,7 @@ Dune
 Arrival
 ```
 
-## Örnek 31
-
-şeklinde olur.
-
-Artık `sort()`ın yaptığı iş net:
-
-> **Sonuçların hangi sırada döneceğini belirler.**
-
----
-
-## Puan ve Yıl da Eşitse?
-
-Şimdi iki filmin hem puanı hem de yılı aynı olsun:
+## Örnek 31 — Puan ve Yıl da Eşitse?
 
 ```text
 Film A
@@ -393,9 +259,7 @@ Film B
 8.3 — 2021
 ```
 
-## Örnek 32
-
-Şu sıralamada:
+## Örnek 32 — Puan ve Yıl da Eşitse?
 
 ```js
 .sort({
@@ -404,33 +268,19 @@ Film B
 })
 ```
 
-## Örnek 33
-
-iki film için de sıralama değerleri aynıdır.
-
-Bu durumda:
+## Örnek 33 — Puan ve Yıl da Eşitse?
 
 ```text
 hangisi önce gelecek?
 ```
 
-## Örnek 34
-
-sorusuna henüz kesin bir kural vermiş olmayız.
-
-MongoDB'de aynı sort değerlerine sahip Document'ların kendi aralarındaki sırasına güvenmemeliyiz.
-
-Eğer her çalıştırmada tutarlı bir son sıra istiyorsak benzersiz bir alanı son karar verici olarak ekleyebiliriz.
-
-Bunun için zaten her Document'ta benzersiz olan:
+## Örnek 34 — Puan ve Yıl da Eşitse?
 
 ```text
 _id
 ```
 
-## Örnek 35
-
-alanını kullanabiliriz:
+## Örnek 35 — Puan ve Yıl da Eşitse?
 
 ```js
 Movie.find({}).sort({
@@ -440,9 +290,7 @@ Movie.find({}).sort({
 });
 ```
 
-## Örnek 36
-
-Bunu şöyle okuyabiliriz:
+## Örnek 36 — Puan ve Yıl da Eşitse?
 
 ```text
 önce puan
@@ -452,9 +300,7 @@ eşitse yıl
 o da eşitse _id
 ```
 
-## Örnek 37
-
-Burada `_id`yi:
+## Örnek 37 — Puan ve Yıl da Eşitse?
 
 ```text
 film daha iyi
@@ -462,43 +308,19 @@ veya
 film daha yeni
 ```
 
-## Örnek 38
-
-anlamında kullanmıyoruz.
-
-Yalnızca eşitlik tamamen bozulamadığında sonuç sırasını kesinleştiren son alan olarak kullanıyoruz.
-
-Bu ayrım bir sonraki bölümde sonuçları parçalara ayırmaya başladığımızda daha da önemli olacak.
-
----
-
-## Sıralama Doğru. Peki Verimli mi?
-
-Buraya kadar yalnızca:
+## Örnek 38 — Sıralama Doğru. Peki Verimli mi?
 
 ```text
 istediğimiz sonucu
 ```
 
-## Örnek 39
-
-tanımladık.
-
-Ama 45. bölüm bize başka bir soru sormayı öğretmişti:
-
-> MongoDB bu sonucu elde etmek için ne kadar iş yaptı?
-
-Şimdi collection'da:
+## Örnek 39 — Sıralama Doğru. Peki Verimli mi?
 
 ```text
 1.000.000 film
 ```
 
-## Örnek 40
-
-olduğunu düşünün.
-
-Sorgumuz:
+## Örnek 40 — Sıralama Doğru. Peki Verimli mi?
 
 ```js
 Movie.find({}).sort({
@@ -506,61 +328,7 @@ Movie.find({}).sort({
 });
 ```
 
-## Örnek 41
-
-MongoDB istediğimiz sırayı üretecek.
-
-Ama bunu nasıl elde edecek?
-
-İşte index burada tekrar karşımıza çıkar.
-
----
-
-## Uygun Index Yoksa: SORT
-
-MongoDB istediğimiz sıralamayı sağlayabilecek uygun bir index kullanamıyorsa sonuçları ayrıca sıralaması gerekebilir.
-
-Kabaca:
-
-```text
-Document'ları bul
-↓
-sırala
-↓
-Response için hazırla
-```
-
-## Örnek 42
-
-Sorgu planında böyle bir durumda:
-
-```text
-SORT
-```
-
-## Örnek 43
-
-aşaması görebiliriz.
-
-Yani:
-
-```text
-SORT
-↓
-MongoDB ayrıca sıralama yaptı
-```
-
-## Örnek 44
-
-Bu tek başına bir hata değildir.
-
-Yalnızca MongoDB'nin sıralama için ayrıca iş yaptığını gösterir.
-
----
-
-## Index Varsa Ne Değişebilir?
-
-Şimdi `voteAverage` alanında şu index'in bulunduğunu düşünelim:
+## Örnek 41 — Index Varsa Ne Değişebilir?
 
 ```js
 movieSchema.index({
@@ -568,9 +336,7 @@ movieSchema.index({
 });
 ```
 
-## Örnek 45
-
-Zihnimizde index sırası:
+## Örnek 42 — Index Varsa Ne Değişebilir?
 
 ```text
 7.9
@@ -582,11 +348,7 @@ Zihnimizde index sırası:
 8.7
 ```
 
-## Örnek 46
-
-şeklinde olsun.
-
-Biz ise:
+## Örnek 43 — Index Varsa Ne Değişebilir?
 
 ```js
 .sort({
@@ -594,24 +356,14 @@ Biz ise:
 })
 ```
 
-## Örnek 47
-
-istiyoruz.
-
-İlk bakışta:
+## Örnek 44 — Index Varsa Ne Değişebilir?
 
 ```text
 index → 1
 sort  → -1
 ```
 
-## Örnek 48
-
-uyuşmuyor gibi görünebilir.
-
-Ama tek alanlı bir index iki yönde de taranabilir.
-
-MongoDB index üzerinde ters yönde ilerleyebilir:
+## Örnek 45 — Index Varsa Ne Değişebilir?
 
 ```text
 8.7
@@ -623,11 +375,7 @@ MongoDB index üzerinde ters yönde ilerleyebilir:
 7.9
 ```
 
-## Örnek 49
-
-Böylece uygun index, MongoDB'nin ayrıca büyük bir sıralama işlemi yapmadan istediğimiz sırayı elde etmesine yardımcı olabilir.
-
-Buradaki ayrım:
+## Örnek 46 — Index Varsa Ne Değişebilir?
 
 ```text
 sort()
@@ -635,9 +383,7 @@ sort()
 hangi sırayı istiyorum?
 ```
 
-## Örnek 50
-
-
+## Örnek 47 — Index Varsa Ne Değişebilir?
 
 ```text
 index
@@ -646,11 +392,7 @@ MongoDB bu sıraya
 daha verimli ulaşabilir mi?
 ```
 
-## Örnek 51
-
-Ama index'in yapmadığı bir şey de var.
-
-Şu sorgu:
+## Örnek 48 — Index Varsa Ne Değişebilir?
 
 ```js
 Movie.find({}).sort({
@@ -658,37 +400,27 @@ Movie.find({}).sort({
 });
 ```
 
-## Örnek 52
-
-collection'da:
+## Örnek 49 — Index Varsa Ne Değişebilir?
 
 ```text
 1.000.000 film
 ```
 
-## Örnek 53
-
-varsa hâlâ çok büyük bir sonuç kümesi döndürebilir.
-
-Index:
+## Örnek 50 — Index Varsa Ne Değişebilir?
 
 ```text
 sıralama işini
 daha verimli hâle getirebilir
 ```
 
-## Örnek 54
-
-ama:
+## Örnek 51 — Index Varsa Ne Değişebilir?
 
 ```text
 kaç Document döneceğini
 kendiliğinden azaltmaz
 ```
 
-## Örnek 55
-
-Yani iki ayrı problemimiz var:
+## Örnek 52 — Index Varsa Ne Değişebilir?
 
 ```text
 hangi sırayla?
@@ -696,9 +428,7 @@ hangi sırayla?
 sort()
 ```
 
-## Örnek 56
-
-
+## Örnek 53 — Index Varsa Ne Değişebilir?
 
 ```text
 kaç tane?
@@ -706,15 +436,7 @@ kaç tane?
 henüz çözmedik
 ```
 
-## Örnek 57
-
-Bir sonraki bölümde `limit()` ve `skip()` ihtiyacının doğacağı yer tam olarak burasıdır.
-
----
-
-## Birden Fazla Alanla Sıralamada Index Ne Olur?
-
-Şu sıralamayı kullanıyoruz:
+## Örnek 54 — Birden Fazla Alanla Sıralamada Index Ne Olur?
 
 ```js
 .sort({
@@ -723,9 +445,7 @@ Bir sonraki bölümde `limit()` ve `skip()` ihtiyacının doğacağı yer tam ol
 })
 ```
 
-## Örnek 58
-
-Bu kez yalnızca `voteAverage` değil:
+## Örnek 55 — Birden Fazla Alanla Sıralamada Index Ne Olur?
 
 ```text
 voteAverage
@@ -733,13 +453,7 @@ voteAverage
 releaseYear
 ```
 
-## Örnek 59
-
-birlikte önemlidir.
-
-Böyle bir sıralamayı desteklemek için compound index de aynı alanları uygun sırada içerebilir.
-
-Örneğin:
+## Örnek 56 — Birden Fazla Alanla Sıralamada Index Ne Olur?
 
 ```js
 {
@@ -748,9 +462,7 @@ Böyle bir sıralamayı desteklemek için compound index de aynı alanları uygu
 }
 ```
 
-## Örnek 60
-
-index'i:
+## Örnek 57 — Birden Fazla Alanla Sıralamada Index Ne Olur?
 
 ```js
 {
@@ -759,11 +471,7 @@ index'i:
 }
 ```
 
-## Örnek 61
-
-sıralamasını index'i ters yönde tarayarak destekleyebilir.
-
-Burada 45. bölümde öğrendiğimiz kural devam ediyor:
+## Örnek 58 — Birden Fazla Alanla Sıralamada Index Ne Olur?
 
 ```text
 compound index
@@ -771,13 +479,7 @@ compound index
 alan sırası önemlidir
 ```
 
-## Örnek 62
-
-Sıralama birden fazla alan içerdiğinde yönlerin birbiriyle ilişkisi de önem kazanır.
-
-Şu aşamada bütün kombinasyonları ezberlemeyeceğiz.
-
-Daha değerli alışkanlık:
+## Örnek 59 — Birden Fazla Alanla Sıralamada Index Ne Olur?
 
 ```text
 sort hangi alanları istiyor?
@@ -787,25 +489,13 @@ hangi index'ler var?
 MongoDB gerçekten hangisini kullandı?
 ```
 
-## Örnek 63
-
-sorularını sormaktır.
-
----
-
-## Bunu Nasıl Kontrol Ederiz?
-
-45. bölümde bunun aracını zaten öğrendik:
+## Örnek 60 — Bunu Nasıl Kontrol Ederiz?
 
 ```text
 explain()
 ```
 
-## Örnek 64
-
-Bu yüzden aynı konuyu baştan anlatmayacağız.
-
-Sıralama sorgusunu incelemek istersek:
+## Örnek 61 — Bunu Nasıl Kontrol Ederiz?
 
 ```js
 const stats = await Movie.find({})
@@ -815,33 +505,13 @@ const stats = await Movie.find({})
   .explain("executionStats");
 ```
 
-## Örnek 65
-
-kullanabiliriz.
-
-Bu kez `explain()`e sorduğumuz soru:
-
-> **MongoDB bu sıralamayı nasıl elde etti?**
-
-Çıktıda ayrıca:
+## Örnek 62 — Bunu Nasıl Kontrol Ederiz?
 
 ```text
 SORT
 ```
 
-## Örnek 66
-
-aşaması görürsek MongoDB'nin sıralama işlemi yaptığını anlayabiliriz.
-
-Uygun bir index sıralamayı sağlıyorsa ayrı bir `SORT` aşamasına ihtiyaç kalmayabilir.
-
----
-
-## Her sort() İçin Index Eklemeli miyiz?
-
-Hayır.
-
-Örneğin:
+## Örnek 63 — Her sort() İçin Index Eklemeli miyiz?
 
 ```js
 movieSchema.index({
@@ -849,45 +519,31 @@ movieSchema.index({
 });
 ```
 
-## Örnek 67
-
-satırını sırf bu bölümü okuduk diye projemize eklemiyoruz.
-
-Önce şu sorular önemlidir:
+## Örnek 64 — Her sort() İçin Index Eklemeli miyiz?
 
 ```text
 Bu sıralama sık kullanılıyor mu?
 ```
 
-## Örnek 68
-
-
+## Örnek 65 — Her sort() İçin Index Eklemeli miyiz?
 
 ```text
 Collection büyük mü?
 ```
 
-## Örnek 69
-
-
+## Örnek 66 — Her sort() İçin Index Eklemeli miyiz?
 
 ```text
 Sorgu gerçekten yavaşlıyor veya gereğinden fazla kaynak kullanıyor mu?
 ```
 
-## Örnek 70
-
-
+## Örnek 67 — Her sort() İçin Index Eklemeli miyiz?
 
 ```text
 Mevcut index'lerden biri zaten yardımcı oluyor mu?
 ```
 
-## Örnek 71
-
-Küçük bir collection'da `SORT` görmek önemli bir problem olmayabilir.
-
-Dolayısıyla:
+## Örnek 68 — Her sort() İçin Index Eklemeli miyiz?
 
 ```text
 sort() kullandım
@@ -895,42 +551,26 @@ sort() kullandım
 index ekle
 ```
 
-## Örnek 72
-
-diye otomatik bir kural yoktur.
-
-45. bölümde olduğu gibi burada da kararımız:
+## Örnek 69 — Her sort() İçin Index Eklemeli miyiz?
 
 ```text
 tahmin
 ```
 
-## Örnek 73
-
-değil:
+## Örnek 70 — Her sort() İçin Index Eklemeli miyiz?
 
 ```text
 ölçüm
 ```
 
-## Örnek 74
-
-üzerinden verilmelidir.
-
----
-
-## 🧠 Akılda Kalsın
-
-`sort()`:
+## Örnek 71 — 🧠 Akılda Kalsın
 
 ```text
 sonuçların hangi sırada
 döneceğini belirler
 ```
 
-## Örnek 75
-
-Temel yönler:
+## Örnek 72 — 🧠 Akılda Kalsın
 
 ```text
 1
@@ -938,9 +578,7 @@ Temel yönler:
 artan
 ```
 
-## Örnek 76
-
-
+## Örnek 73 — 🧠 Akılda Kalsın
 
 ```text
 -1
@@ -948,9 +586,7 @@ artan
 azalan
 ```
 
-## Örnek 77
-
-Birden fazla alan:
+## Örnek 74 — 🧠 Akılda Kalsın
 
 ```js
 .sort({
@@ -959,11 +595,7 @@ Birden fazla alan:
 })
 ```
 
-## Örnek 78
-
-şeklinde kullanılabilir.
-
-Bunu:
+## Örnek 75 — 🧠 Akılda Kalsın
 
 ```text
 önce puan
@@ -971,11 +603,7 @@ Bunu:
 eşitse yıl
 ```
 
-## Örnek 79
-
-diye okuyabiliriz.
-
-Eşitlik tamamen devam ediyorsa tutarlı bir son sıra için:
+## Örnek 76 — 🧠 Akılda Kalsın
 
 ```text
 _id
@@ -983,11 +611,7 @@ _id
 son karar verici
 ```
 
-## Örnek 80
-
-olarak eklenebilir.
-
-Performans tarafında:
+## Örnek 77 — 🧠 Akılda Kalsın
 
 ```text
 uygun index yok
@@ -995,9 +619,7 @@ uygun index yok
 SORT aşaması gerekebilir
 ```
 
-## Örnek 81
-
-
+## Örnek 78 — 🧠 Akılda Kalsın
 
 ```text
 uygun index var
@@ -1006,9 +628,7 @@ MongoDB index sırasından
 yararlanabilir
 ```
 
-## Örnek 82
-
-Ve önemli ayrım:
+## Örnek 79 — 🧠 Akılda Kalsın
 
 ```text
 releaseYear
@@ -1016,9 +636,7 @@ releaseYear
 filmin yayın yılı
 ```
 
-## Örnek 83
-
-
+## Örnek 80 — 🧠 Akılda Kalsın
 
 ```text
 createdAt
@@ -1026,25 +644,13 @@ createdAt
 Document'ın sisteme eklenme zamanı
 ```
 
-## Örnek 84
-
----
-
-## Sonraki Adım
-
-Filmleri artık istediğimiz sırada getirebiliyoruz.
-
-Ama collection'da:
+## Örnek 81 — Sonraki Adım
 
 ```text
 10.000 film
 ```
 
-## Örnek 85
-
-varsa hepsini tek Response içinde döndürmek istemeyebiliriz.
-
-Belki önce:
+## Örnek 82 — Sonraki Adım
 
 ```text
 10 film

@@ -2,22 +2,10 @@ import mongoose from "mongoose";
 
 import { Movie } from "../db/models/movie.js";
 
-import {
-  createMovieSchema,
-  updateMovieSchema,
-} from "../validation/movieSchemas.js";
-
-import {
-  parsePaginationParams,
-} from "../utils/parsePaginationParams.js";
-
-import {
-  calculatePaginationData,
-} from "../utils/calculatePaginationData.js";
-
-import {
-  buildMovieFilter,
-} from "../utils/buildMovieFilter.js";
+import { parsePaginationParams } from "../utils/parsePaginationParams.js";
+import { calculatePaginationData } from "../utils/calculatePaginationData.js";
+import { buildMovieFilter } from "../utils/buildMovieFilter.js";
+import { createMovieSchema, updateMovieSchema } from "../validation/movieSchemas.js";
 
 export const getMovies = async (req, res) => {
   const {
@@ -117,23 +105,37 @@ export const getMovieById = async (
 };
 
 export const createMovie = async (req, res) => {
-  const { error, value } =
-    createMovieSchema.validate(
-      req.body,
-      { abortEarly: false },
-    );
+  const {
+    error,
+    value,
+  } = createMovieSchema.validate(
+    req.body,
+    {
+      abortEarly: false,
+      convert: false,
+    },
+  );
 
-  if (error) {
+  if (error !== undefined) {
     return res.status(400).json({
-      message:
-        "Gönderilen film bilgileri geçersiz.",
+      message: "Geçersiz Request Body.",
       errors: error.details.map(
-        (item) => item.message,
+        (detail) => detail.message,
       ),
     });
   }
 
-  const movie = new Movie(value);
+  const {
+    title,
+    releaseYear,
+    voteAverage,
+  } = value;
+
+  const movie = new Movie({
+    title,
+    releaseYear,
+    voteAverage,
+  });
 
   await movie.save();
 
@@ -152,33 +154,51 @@ export const updateMovieById = async (req, res) => {
     });
   }
 
-  const { error, value } =
-    updateMovieSchema.validate(
-      req.body,
-      { abortEarly: false },
-    );
-
-  if (error) {
+  const {
+    error,
+    value,
+  } = updateMovieSchema.validate(
+    req.body,
+    {
+      abortEarly: false,
+      convert: false,
+    },
+  );
+  
+  if (error !== undefined) {
     return res.status(400).json({
-      message:
-        "Gönderilen film bilgileri geçersiz.",
+      message: "Geçersiz Request Body.",
       errors: error.details.map(
-        (item) => item.message,
+        (detail) => detail.message,
       ),
     });
   }
 
-  const updateMovieQuery = Movie.findByIdAndUpdate(
-    movieId,
-    {
-      $set: value,
-    },
-    {
-      returnDocument: "after",
-    },
-  );
+  const {
+    title,
+    releaseYear,
+    voteAverage,
+  } = value;
 
-  const updatedMovie = await updateMovieQuery.exec();
+  const fieldsToSet = {};
+
+  if (title !== undefined) {
+    fieldsToSet.title = title;
+  }
+
+  if (releaseYear !== undefined) {
+    fieldsToSet.releaseYear = releaseYear;
+  }
+
+  if (voteAverage !== undefined) {
+    fieldsToSet.voteAverage = voteAverage;
+  }
+
+  const updatedMovie = await Movie.findByIdAndUpdate(
+    movieId,
+    { $set: fieldsToSet },
+    { returnDocument: "after" },
+  ).exec();
 
   if (updatedMovie === null) {
     return res.status(404).json({

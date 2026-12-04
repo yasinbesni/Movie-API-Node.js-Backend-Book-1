@@ -1,42 +1,20 @@
-# Bölüm 9 — Kitaptaki örnekler
+# Bölüm 09 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Node.js ile İlk Programımızı Çalıştırmak
-
-## Node.js Çalışmaya Hazır mı?
-
-Terminali açtığımızda karşımızda yanıp sönen bir imleç var. Birazdan kendi yazdığımız JavaScript kodunu tarayıcıya ihtiyaç duymadan çalıştıracağız. Ekranda `Node.js çalışıyor.` mesajını görmek küçük bir adım olacak; ama bu adımı kendi bilgisayarımızda atmak önemli.
-
-Önce Node.js'in bilgisayarımızda hazır olup olmadığını kontrol edelim. Terminale şu komutu yazın:
+## Örnek 1 — Node.js Çalışmaya Hazır mı?
 
 ```bash
 node -v
 ```
 
-## Örnek 2
-
-Node.js kullanılabiliyorsa
-
-terminalde bir sürüm numarası görürüz.
-
-Örneğin:
+## Örnek 2 — Node.js Çalışmaya Hazır mı?
 
 ```text
 vXX.X.X
 ```
 
-## Örnek 3
-
-Buradaki sayının tam olarak kaç olduğu
-
-bu bölüm için önemli değildir.
-
-Önemli olan terminalin
-
-`node` komutunu tanımasıdır.
+## Örnek 3 — Node.js Çalışmaya Hazır mı?
 
 ```text
 node -v
@@ -44,110 +22,44 @@ node -v
 Node.js kullanılabiliyor mu?
 ```
 
-## Örnek 4
-
-Bir sürüm numarası görüyorsak
-
-ilk programımıza geçebiliriz.
-
-Eğer komut bulunamıyorsa
-
-Node.js bilgisayarınızda kurulu olmayabilir.
-
-Bu durumda Node.js'in güncel **LTS** sürümünü
-
-resmî kaynağından kurduktan sonra
-
-terminali yeniden açıp
-
-aynı komutu tekrar çalıştırmanız gerekir.
-
-## İlk Çalışma Klasörümüzü Oluşturalım
-
-Kodlarımızı rastgele bir yerde tutmak yerine
-
-küçük bir proje klasörü oluşturalım.
-
-Örneğin:
+## Örnek 4 — İlk Çalışma Klasörümüzü Oluşturalım
 
 ```text
 node-basics
 ```
 
-## Örnek 5
-
-Bu klasörün içinde
-
-şu dosyayı oluşturalım:
+## Örnek 5 — İlk Çalışma Klasörümüzü Oluşturalım
 
 ```text
 index.js
 ```
 
-## Örnek 6
-
-Başlangıç yapımız şöyle olsun:
+## Örnek 6 — İlk Çalışma Klasörümüzü Oluşturalım
 
 ```text
 node-basics/
 └── index.js
 ```
 
-## Örnek 7
-
-`index.js` dosyasına
-
-şu kodu yazalım:
+## Örnek 7 — İlk Çalışma Klasörümüzü Oluşturalım
 
 ```js
 console.log("Node.js çalışıyor.");
 ```
 
-## Örnek 8
-
-Kod çok basit.
-
-Terminale bir mesaj yazdırıyor.
-
-Fakat burada bizim için önemli olan
-
-mesajın kendisi değil.
-
-Bu JavaScript kodunu
-
-bir HTML dosyasına bağlamadan
-
-çalıştıracak olmamızdır.
-
-## JavaScript Dosyasını Node.js ile Çalıştıralım
-
-Terminalimizin
-
-`node-basics` klasörünün içinde olduğundan emin olalım.
-
-Ardından:
+## Örnek 8 — JavaScript Dosyasını Node.js ile Çalıştıralım
 
 ```bash
 node index.js
 ```
 
-## Örnek 9
-
-komutunu çalıştıralım.
-
-Terminalde şu çıktıyı görürüz:
+## Örnek 9 — JavaScript Dosyasını Node.js ile Çalıştıralım
 
 ```text
 Node.js çalışıyor.
 ```
 
-## Örnek 10
-
-İlk Node.js programımız çalıştı.
-
-Şu anda yaptığımız işlemi
-
-adım adım düşünelim:
+## Örnek 10 — JavaScript Dosyasını Node.js ile Çalıştıralım
 
 ```text
 index.js
@@ -163,114 +75,31 @@ Terminal
 Kodun çıktısını gösterir.
 ```
 
-## Örnek 11
-
-Bir tarayıcı açmadık.
-
-HTML oluşturmadık.
-
-Bir web sayfasına ihtiyaç duymadık.
-
-JavaScript dosyamız
-
-Node.js ortamında çalıştı.
-
-## node index.js Komutunu Nasıl Okumalıyız?
-
-Şu komutu iki parçaya ayıralım:
+## Örnek 11 — node index.js Komutunu Nasıl Okumalıyız?
 
 ```bash
 node index.js
 ```
 
-## Örnek 12
-
-İlk bölüm:
+## Örnek 12 — node index.js Komutunu Nasıl Okumalıyız?
 
 ```text
 node
 ```
 
-## Örnek 13
-
-Node.js'i kullanacağımızı belirtir.
-
-İkinci bölüm:
+## Örnek 13 — node index.js Komutunu Nasıl Okumalıyız?
 
 ```text
 index.js
 ```
 
-## Örnek 14
-
-hangi JavaScript dosyasının çalıştırılacağını belirtir.
-
-Yani komutu şöyle okuyabiliriz:
-
-> `index.js` dosyasındaki JavaScript kodunu Node.js ile çalıştır.
-
-Bu komut ileride çok tanıdık hâle gelecek.
-
-Çalıştırmak istediğimiz JavaScript dosyasının adı
-
-`index.js` olduğunda
-
-aynı komutu tekrar kullanabileceğiz:
+## Örnek 14 — node index.js Komutunu Nasıl Okumalıyız?
 
 ```bash
 node index.js
 ```
 
-## Örnek 15
-
-## Terminal Neden Doğru Klasörde Olmalı?
-
-Şu yapıya sahip olduğumuzu düşünelim:
-
-```text
-node-basics/
-└── index.js
-```
-
-## Örnek 16
-
-`node index.js` komutunu çalıştırdığımızda
-
-Node.js,
-
-terminalin bulunduğu konumdan
-
-`index.js` dosyasını arar.
-
-Terminal başka bir klasördeyse
-
-Node.js istediğimiz dosyayı bulamayabilir.
-
-Bu durumda dosyanın bulunamadığını belirten
-
-bir hata mesajıyla karşılaşabiliriz.
-
-Bu yüzden bir komut çalıştırmadan önce
-
-şu iki soruyu sormak faydalıdır:
-
-```text
-Hangi klasördeyim?
-↓
-Çalıştırmak istediğim dosya burada mı?
-```
-
-## Örnek 17
-
-VS Code'da proje klasörünü açıp
-
-yerleşik terminali kullanmak
-
-bu süreci takip etmeyi kolaylaştırır.
-
-## Kodumuzu Biraz Değiştirelim
-
-`index.js` dosyasını şu şekilde güncelleyelim:
+## Örnek 15 — Kodumuzu Biraz Değiştirelim
 
 ```js
 const movieTitle = "Interstellar";
@@ -280,34 +109,20 @@ console.log(movieTitle);
 console.log(releaseYear);
 ```
 
-## Örnek 18
-
-Dosyayı kaydedelim
-
-ve tekrar çalıştıralım:
+## Örnek 16 — Kodumuzu Biraz Değiştirelim
 
 ```bash
 node index.js
 ```
 
-## Örnek 19
-
-Terminalde:
+## Örnek 17 — Kodumuzu Biraz Değiştirelim
 
 ```text
 Interstellar
 2014
 ```
 
-## Örnek 20
-
-çıktısını görürüz.
-
-Burada JavaScript'in temel söz dizimi değişmedi.
-
-Değişen şey,
-
-kodun nerede çalıştığıdır.
+## Örnek 18 — Kodumuzu Biraz Değiştirelim
 
 ```text
 JavaScript dosyası
@@ -317,29 +132,13 @@ Node.js
 Terminalde çalışan program
 ```
 
-## Örnek 21
-
-## console.log() Çıktısı Nereye Gidiyor?
-
-Node.js tarafında:
+## Örnek 19 — console.log() Çıktısı Nereye Gidiyor?
 
 ```js
 console.log("Merhaba");
 ```
 
-## Örnek 22
-
-kullandığımızda
-
-çıktıyı terminalde görürüz.
-
-Bu nedenle backend geliştirirken
-
-kodumuzun belirli noktalarda ne yaptığını görmek için
-
-`console.log()` sık sık karşımıza çıkacaktır.
-
-Örneğin:
+## Örnek 20 — console.log() Çıktısı Nereye Gidiyor?
 
 ```js
 const message = "Request alındı.";
@@ -347,39 +146,19 @@ const message = "Request alındı.";
 console.log(message);
 ```
 
-## Örnek 23
-
-çalıştırıldığında terminalde:
+## Örnek 21 — console.log() Çıktısı Nereye Gidiyor?
 
 ```text
 Request alındı.
 ```
 
-## Örnek 24
-
-görürüz.
-
-Şimdilik bunu yalnızca
-
-programımızdan terminale bilgi göndermenin
-
-basit bir yolu olarak düşünelim.
-
-## Program Neden Hemen Bitti?
-
-Şu kodu çalıştırdığımızda:
+## Örnek 22 — Program Neden Hemen Bitti?
 
 ```js
 console.log("Node.js çalışıyor.");
 ```
 
-## Örnek 25
-
-Node.js mesajı yazdırır
-
-ve program sona erer.
-
-Çünkü yapması gereken başka bir iş kalmamıştır.
+## Örnek 23 — Program Neden Hemen Bitti?
 
 ```text
 Program başlar.
@@ -391,29 +170,7 @@ Kod çalışır.
 Program sona erer.
 ```
 
-## Örnek 26
-
-Bu davranış ileride önemli bir farkı anlamamızı sağlayacak.
-
-Şu anda çalıştırdığımız programın
-
-yapması gereken işlem tamamlandığında
-
-program sona eriyor.
-
-Fakat ilerleyen bölümlerde
-
-bir web sunucusu oluşturduğumuzda
-
-farklı bir davranış göreceğiz.
-
-Sunucu,
-
-yeni Request'leri karşılayabilmek için
-
-çalışmaya devam edecektir.
-
-Şimdilik yalnızca şu farkı aklımızda tutalım:
+## Örnek 24 — Program Neden Hemen Bitti?
 
 ```text
 Basit Node.js programı
@@ -426,39 +183,19 @@ Yeni Request'leri beklemek için
 çalışmaya devam eder.
 ```
 
-## Örnek 27
-
-## Sık Karşılaşılan İki Sorun
-
-### node Komutu Bulunamıyor
-
-Şu komut:
+## Örnek 25 — node Komutu Bulunamıyor
 
 ```bash
 node -v
 ```
 
-## Örnek 28
-
-çalışmıyorsa
-
-önce Node.js kurulumunu kontrol etmeliyiz.
-
-### index.js Bulunamıyor
-
-Şu komut:
+## Örnek 26 — index.js Bulunamıyor
 
 ```bash
 node index.js
 ```
 
-## Örnek 29
-
-dosya bulunamadığına dair bir hata veriyorsa
-
-terminalin doğru klasörde olup olmadığını kontrol etmeliyiz.
-
-Basit kontrol sıramız şöyle olabilir:
+## Örnek 27 — index.js Bulunamıyor
 
 ```text
 Node.js çalışıyor mu?
@@ -474,9 +211,7 @@ Sonra
 node index.js
 ```
 
-## Örnek 30
-
-🧠 Akılda Kalsın
+## Örnek 28 — index.js Bulunamıyor
 
 ```text
 node -v
@@ -492,46 +227,26 @@ console.log()
 Çıktıyı terminalde görmemizi sağlar.
 ```
 
-## Örnek 31
-
-## Bölüm Özeti
-
-Bu bölümde ilk JavaScript dosyamızı
-
-Node.js ile çalıştırdık.
-
-Önce:
+## Örnek 29 — Bölüm Özeti
 
 ```bash
 node -v
 ```
 
-## Örnek 32
-
-ile Node.js'in kullanılabilir olduğunu kontrol ettik.
-
-Ardından:
+## Örnek 30 — Bölüm Özeti
 
 ```text
 node-basics/
 └── index.js
 ```
 
-## Örnek 33
-
-yapısını oluşturduk.
-
-Dosyamızı:
+## Örnek 31 — Bölüm Özeti
 
 ```bash
 node index.js
 ```
 
-## Örnek 34
-
-komutuyla çalıştırdık.
-
-Böylece artık şu akışı uygulayabiliyoruz:
+## Örnek 32 — Bölüm Özeti
 
 ```text
 JavaScript dosyası
@@ -543,15 +258,7 @@ Kod çalışır.
 Sonuç terminalde görünür.
 ```
 
-## Örnek 35
-
-## Sonraki Adım
-
-Artık kendi yazdığımız
-
-bir JavaScript dosyasını
-
-Node.js ile çalıştırabiliyoruz.
+## Örnek 33 — Sonraki Adım
 
 ```text
 index.js
@@ -561,37 +268,7 @@ Node.js
 Program çalışır.
 ```
 
-## Örnek 36
-
-Fakat gerçek bir backend projesinde
-
-ihtiyacımız olan her şeyi
-
-kendimiz yazmak zorunda değiliz.
-
-Başka geliştiricilerin hazırladığı
-
-hazır JavaScript paketlerinden de
-
-yararlanabiliriz.
-
-Bu noktada yeni sorular ortaya çıkar.
-
-Bir paketi projemize
-
-nasıl ekleyeceğiz?
-
-Projemizin hangi paketleri kullandığını
-
-nasıl takip edeceğiz?
-
-Ve proje hakkındaki bilgiler
-
-nerede tutulacak?
-
-Bu sorular bizi
-
-Node.js ekosisteminin önemli bir parçasına götürür:
+## Örnek 34 — Sonraki Adım
 
 ```text
 npm

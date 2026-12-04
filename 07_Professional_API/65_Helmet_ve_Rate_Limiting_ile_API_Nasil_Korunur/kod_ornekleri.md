@@ -1,18 +1,8 @@
-# Bölüm 65 — Kitaptaki örnekler
+# Bölüm 65 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Helmet ve Rate Limiting ile API Nasıl Korunur?
-
-## CORS'tan Sonra Hangi Güvenlik İhtiyaçları Kaldı?
-
-64. bölümde CORS'u ekledik.
-
-Artık browser'ın farklı bir origin'deki Movie API Response'unu JavaScript'e verip vermeyeceğini kontrol edebiliyoruz.
-
-Ancak CORS'un çözdüğü problem oldukça belirgindir:
+## Örnek 1 — CORS'tan Sonra Hangi Güvenlik İhtiyaçları Kaldı?
 
 ```text
 browser
@@ -22,17 +12,7 @@ başka bir origin'den Response geldi
 JavaScript bu Response'u okuyabilir mi?
 ```
 
-## Örnek 2
-
-CORS bu soruya cevap verir.
-
-Fakat API'mizde bunun dışında iki ayrı ihtiyaç daha vardır.
-
-Birincisi, HTTP Response'larımızın bazı güvenlik kararlarını header'lar üzerinden daha bilinçli taşımasıdır.
-
-İkincisi ise aynı client'ın çok kısa sürede aşırı sayıda Request göndermesi durumunda uygulamanın buna sınırsız biçimde devam etmemesidir.
-
-Bu iki ihtiyacın akışı farklıdır:
+## Örnek 2 — CORS'tan Sonra Hangi Güvenlik İhtiyaçları Kaldı?
 
 ```text
 Response güvenlik header'ları
@@ -44,42 +24,20 @@ Helmet
 Rate Limiting
 ```
 
-## Örnek 3
-
-Bu bölümde bu iki katmanı Movie API'ye ekleyeceğiz. Önce Response tarafına bakalım.
-
----
-
-## Response Tarafındaki Güvenlik Kararlarını Helmet ile Toplayalım
-
-Postman'de şu Request'i gönderelim:
+## Örnek 3 — Response Tarafındaki Güvenlik Kararlarını Helmet ile Toplayalım
 
 ```http
 GET http://localhost:3000/movies
 ```
 
-## Örnek 4
-
-Genellikle ilk baktığımız yer Response Body'dir.
-
-Ama bir HTTP Response yalnızca Body'den oluşmaz. Response ayrıca **header** adı verilen ek bilgiler taşır.
-
-Örneğin daha önce şunları gördük:
+## Örnek 4 — Response Tarafındaki Güvenlik Kararlarını Helmet ile Toplayalım
 
 ```text
 Content-Type
 Access-Control-Allow-Origin
 ```
 
-## Örnek 5
-
-Bu header'lar client'a veya browser'a Response hakkında ek bilgi verir.
-
-Bazı header'lar güvenlikle ilgili davranışları da etkiler. Örneğin browser'a içeriğin türünü tahmin etmemesini veya belirli browser özelliklerini hangi politika ile kullanacağını söyleyen header'lar vardır.
-
-Bunların her birini `server.js` içinde elle yazmak mümkün olsa da kısa sürede dağınık bir yapı oluşabilir.
-
-İhtiyacımız şu:
+## Örnek 5 — Response Tarafındaki Güvenlik Kararlarını Helmet ile Toplayalım
 
 ```text
 yaygın güvenlik header kararları
@@ -89,13 +47,7 @@ tek tek elle yazılmak yerine
 merkezi bir Middleware üzerinden yönetilsin
 ```
 
-## Örnek 6
-
-Bu ihtiyacı karşılamak için **Helmet**, Express uygulamalarında kullanabileceğimiz uygun ve yaygın bir çözümdür.
-
-### Helmet Response'ta Tam Olarak Ne Değiştirir?
-
-Bir HTTP Response yalnızca JSON Body'den oluşmaz. Response ile birlikte browser'a bazı ek bilgiler de gönderilir:
+## Örnek 6 — Helmet Response'ta Tam Olarak Ne Değiştirir?
 
 ```text
 Response
@@ -103,48 +55,32 @@ Response
 └─ Headers
 ```
 
-## Örnek 7
-
-Bu header'ların bir kısmı browser'a **Response'u nasıl ele alması gerektiğiyle ilgili güvenlik talimatları** verir.
-
-Örneğin şu header'ı düşünelim:
+## Örnek 7 — Helmet Response'ta Tam Olarak Ne Değiştirir?
 
 ```http
 X-Content-Type-Options: nosniff
 ```
 
-## Örnek 8
-
-Bu header browser'a kabaca şunu söyler:
+## Örnek 8 — Helmet Response'ta Tam Olarak Ne Değiştirir?
 
 ```text
 Sunucunun bildirdiği Content-Type'a bağlı kal.
 İçeriğin türünü kendin tahmin etmeye çalışma.
 ```
 
-## Örnek 9
-
-Bir başka örnek:
+## Örnek 9 — Helmet Response'ta Tam Olarak Ne Değiştirir?
 
 ```http
 Referrer-Policy: no-referrer
 ```
 
-## Örnek 10
-
-Bu tür bir politika ise başka bir adrese giderken mevcut sayfanın adresinden ne kadar bilginin `Referer` header'ında gönderileceğini sınırlar.
-
-Helmet ile birlikte sık göreceğimiz bir başka isim de şudur:
+## Örnek 10 — Helmet Response'ta Tam Olarak Ne Değiştirir?
 
 ```text
 Content-Security-Policy
 ```
 
-## Örnek 11
-
-Kısaca **CSP** olarak da adlandırılan bu header, browser'a bir sayfanın hangi kaynaklardan `script`, stil, görsel veya benzeri içerikleri yükleyebileceğini söyleyen güvenlik politikasıdır.
-
-Örneğin HTML sayfası sunan bir uygulamada CSP ile:
+## Örnek 11 — Helmet Response'ta Tam Olarak Ne Değiştirir?
 
 ```text
 script'ler yalnızca izin verilen kaynaklardan yüklensin
@@ -152,15 +88,7 @@ script'ler yalnızca izin verilen kaynaklardan yüklensin
 izin verilmeyen bir kaynaktan gelen içerik çalıştırılmasın
 ```
 
-## Örnek 12
-
-gibi sınırlar belirlenebilir.
-
-Movie API'miz şu anda JSON Response ürettiği için bu bölümde ayrıntılı bir CSP politikası tasarlamayacağız. Burada bilmemiz gereken nokta, Helmet'in bu tür browser güvenlik kurallarını da HTTP header'ları üzerinden merkezi biçimde yönetebilmesidir.
-
-Yani güvenlik header'ları yalnızca Response'a eklenen isimler değildir. Browser'ın bazı davranışlarını daha kontrollü hâle getiren **kuralları Response üzerinden iletirler**.
-
-Bunları Express'te tek tek kendimiz de yazabiliriz:
+## Örnek 12 — Helmet Response'ta Tam Olarak Ne Değiştirir?
 
 ```js
 app.use((req, res, next) => {
@@ -173,14 +101,13 @@ app.use((req, res, next) => {
 });
 ```
 
-## Örnek 13
-
-Fakat güvenlikle ilgili birçok header'ı tek tek eklemek, doğru değerleri takip etmek ve gerektiğinde güncellemek kısa sürede gereksiz bir bakım yükü oluşturur.
-
-Helmet'in yaptığı iş burada somutlaşır:
+## Örnek 13 — Helmet Response'ta Tam Olarak Ne Değiştirir?
 
 ```text
 Request gelir
+↓
+requestLogger
+Request’i kaydeder
 ↓
 Helmet Middleware çalışır
 ↓
@@ -190,21 +117,13 @@ ve bazı gereksiz bilgi veren header'lar kaldırılır
 Response browser'a gönderilir
 ```
 
-## Örnek 14
-
-Örneğin Helmet kullanıldığında sürüme ve ayarlara bağlı olarak `X-Content-Type-Options`, `Referrer-Policy`, `Content-Security-Policy` gibi header'lar Response'ta yer alabilir.
-
-Burada bir de farklı görevde olan şu header vardır:
+## Örnek 14 — Helmet Response'ta Tam Olarak Ne Değiştirir?
 
 ```http
 X-Powered-By: Express
 ```
 
-## Örnek 15
-
-Express bu header ile Response'u hangi framework'ün ürettiğine dair bilgi verebilir. Uygulamanın çalışması için bu bilginin client'a gönderilmesi gerekmez.
-
-Helmet varsayılan kullanımında `X-Powered-By` header'ını kaldırır:
+## Örnek 15 — Helmet Response'ta Tam Olarak Ne Değiştirir?
 
 ```text
 X-Powered-By: Express
@@ -214,11 +133,7 @@ Helmet
 Response'tan kaldırılır
 ```
 
-## Örnek 16
-
-Bu işlem tek başına bir saldırıyı engellemez; amacı Response üzerinden **gereksiz teknoloji bilgisinin paylaşılmasını azaltmaktır**.
-
-Böylece Helmet'in iki farklı türde işlem yaptığını görebiliriz:
+## Örnek 16 — Helmet Response'ta Tam Olarak Ne Değiştirir?
 
 ```text
 güvenlik davranışı belirleyen header'lar
@@ -230,9 +145,7 @@ uygulama hakkında gereksiz bilgi veren header'lar
 kaldırılabilir
 ```
 
-## Örnek 17
-
-Bu nedenle Helmet'i şöyle düşünmek daha doğru olur:
+## Örnek 17 — Helmet Response'ta Tam Olarak Ne Değiştirir?
 
 ```text
 Helmet
@@ -248,45 +161,30 @@ güvenlik odaklı HTTP header'larını
 merkezi biçimde ayarlar
 ```
 
-## Örnek 18
-
-Helmet uygulamayı tek başına güvenli hâle getirmez. Onun görevi daha belirgindir: **browser'ın Response'u işlerken kullanacağı bazı güvenlik kurallarını HTTP header'ları üzerinden uygulamaya eklemek ve bunları tek bir Middleware altında yönetmek.**
-
-### Helmet'i Ekleyelim ve Farkı Gözlemleyelim
-
-Terminalde:
+## Örnek 18 — Helmet'i Ekleyelim ve Farkı Gözlemleyelim
 
 ```bash
 npm install helmet
 ```
 
-## Örnek 19
-
-çalıştıralım.
-
-`server.js` içinde:
+## Örnek 19 — Helmet'i Ekleyelim ve Farkı Gözlemleyelim
 
 ```js
 import helmet from "helmet";
 ```
 
-## Örnek 20
-
-ve ardından:
+## Örnek 20 — Helmet'i Ekleyelim ve Farkı Gözlemleyelim
 
 ```js
 app.use(helmet());
 ```
 
-## Örnek 21
-
-ekleyelim.
-
-İlgili bölüm şu şekilde olabilir:
+## Örnek 21 — Helmet'i Ekleyelim ve Farkı Gözlemleyelim
 
 ```js
 export const app = express();
 
+app.use(requestLogger);
 app.use(helmet());
 
 app.use(
@@ -298,21 +196,13 @@ app.use(
 app.use(express.json());
 ```
 
-## Örnek 22
-
-Server'ı yeniden başlatıp tekrar:
+## Örnek 22 — Helmet'i Ekleyelim ve Farkı Gözlemleyelim
 
 ```http
 GET /movies
 ```
 
-## Örnek 23
-
-Request'ini gönderelim.
-
-Bu kez Postman'de **Response Headers** bölümüne bakalım.
-
-Kullandığınız Helmet sürümüne göre örneğin şu header'lardan bazılarını görebilirsiniz:
+## Örnek 23 — Helmet'i Ekleyelim ve Farkı Gözlemleyelim
 
 ```text
 X-Content-Type-Options
@@ -321,19 +211,13 @@ Cross-Origin-Opener-Policy
 Content-Security-Policy
 ```
 
-## Örnek 24
-
-Express'in framework bilgisini taşıyan:
+## Örnek 24 — Helmet'i Ekleyelim ve Farkı Gözlemleyelim
 
 ```text
 X-Powered-By
 ```
 
-## Örnek 25
-
-header'ının kaldırıldığını da görebilirsiniz.
-
-Buradaki önemli nokta tek tek header isimlerini ezberlemek değildir. Değişen davranışı görmek daha önemlidir:
+## Örnek 25 — Helmet'i Ekleyelim ve Farkı Gözlemleyelim
 
 ```text
 önce
@@ -345,27 +229,13 @@ Helmet'ten sonra
 yaygın güvenlik header'ları merkezi bir Middleware üzerinden yönetiliyor
 ```
 
-## Örnek 26
-
-Helmet'in varsayılan ayarları iyi bir başlangıçtır; ancak her proje aynı ihtiyaçlara sahip değildir. Özellikle Content Security Policy gibi bazı ayarlar frontend yapısına göre özelleştirilebilir.
-
-Movie API'miz şu anda JSON API olduğu için burada:
+## Örnek 26 — Helmet'i Ekleyelim ve Farkı Gözlemleyelim
 
 ```js
 app.use(helmet());
 ```
 
-## Örnek 27
-
-ile temel davranışı kullanmamız yeterlidir.
-
-Helmet'i ekledik. Şimdi Response tarafındaki bu korumadan farklı bir probleme geçelim: **aynı client'ın çok kısa sürede aşırı sayıda Request göndermesi**.
-
----
-
-## Çok Sık Request Geldiğinde Ne Olur?
-
-Bu bölümde **client**, API'ye Request gönderen taraf anlamına gelir. Örneğin:
+## Örnek 27 — Çok Sık Request Geldiğinde Ne Olur?
 
 ```text
 browser
@@ -374,21 +244,13 @@ mobil uygulama
 başka bir server
 ```
 
-## Örnek 28
-
-birer client olabilir.
-
-Bir client'ın:
+## Örnek 28 — Çok Sık Request Geldiğinde Ne Olur?
 
 ```http
 GET /movies
 ```
 
-## Örnek 29
-
-Request'ini birkaç kez göndermesi normaldir.
-
-Ama aynı client bu Request'i birkaç saniye içinde yüzlerce veya binlerce kez gönderirse her Request normal uygulama akışını başlatabilir:
+## Örnek 29 — Çok Sık Request Geldiğinde Ne Olur?
 
 ```text
 Request
@@ -406,11 +268,7 @@ MongoDB Query
 Response
 ```
 
-## Örnek 30
-
-Bir Request'in maliyeti küçük olabilir. Fakat aynı iş çok kısa sürede tekrar tekrar çalıştırıldığında CPU, memory, network ve veritabanı bağlantıları üzerindeki toplam yük büyür.
-
-Bu nedenle API'nin şu kurala ihtiyacı olabilir:
+## Örnek 30 — Çok Sık Request Geldiğinde Ne Olur?
 
 ```text
 aynı client
@@ -420,13 +278,7 @@ belirli bir zaman aralığında
 belirli sayının üzerinde Request gönderemesin
 ```
 
-## Örnek 31
-
-Bu yaklaşıma **rate limiting** denir.
-
-### Rate Limiting'i Bir Sayaç Gibi Düşünelim
-
-Örneğin şu kuralı belirleyelim:
+## Örnek 31 — Rate Limiting'i Bir Sayaç Gibi Düşünelim
 
 ```text
 60 saniye
@@ -434,9 +286,7 @@ Bu yaklaşıma **rate limiting** denir.
 en fazla 100 Request
 ```
 
-## Örnek 32
-
-Client'ın Request'leri aynı zaman aralığı içinde sayılır.
+## Örnek 32 — Rate Limiting'i Bir Sayaç Gibi Düşünelim
 
 ```text
 1. Request   → izin ver
@@ -446,19 +296,13 @@ Client'ın Request'leri aynı zaman aralığı içinde sayılır.
 101. Request → sınır aşıldı
 ```
 
-## Örnek 33
-
-Limit aşıldığında API:
+## Örnek 33 — Rate Limiting'i Bir Sayaç Gibi Düşünelim
 
 ```http
 429 Too Many Requests
 ```
 
-## Örnek 34
-
-Response'u döndürebilir.
-
-Rate limiting'in iki temel değeri vardır:
+## Örnek 34 — Rate Limiting'i Bir Sayaç Gibi Düşünelim
 
 ```text
 window
@@ -470,81 +314,45 @@ limit
 bu zaman aralığında en fazla kaç Request'e izin vereceğiz?
 ```
 
-## Örnek 35
-
-Bizim örneğimizde:
+## Örnek 35 — Rate Limiting'i Bir Sayaç Gibi Düşünelim
 
 ```text
 window = 60 saniye
 limit = 100 Request
 ```
 
-## Örnek 36
-
-olacak.
-
-Artık ihtiyacı bildiğimize göre bunu Express'e ekleyebiliriz.
-
----
-
-## Rate Limiter'ı Projeye Ekleyelim
-
-Terminalde:
+## Örnek 36 — Rate Limiter'ı Projeye Ekleyelim
 
 ```bash
 npm install express-rate-limit
 ```
 
-## Örnek 37
-
-çalıştıralım.
-
-Rate limiter için yeni dosyamız:
+## Örnek 37 — Rate Limiter'ı Projeye Ekleyelim
 
 ```text
 src/middlewares/rateLimiter.js
 ```
 
-## Örnek 38
-
-olacak.
-
-Ancak Middleware'i yazmadan önce iki değerin kaynağını netleştirelim:
+## Örnek 38 — Rate Limiter'ı Projeye Ekleyelim
 
 ```text
 60 saniye
 100 Request
 ```
 
-## Örnek 39
-
-Bu değerler uygulamanın kod mantığına ait değişmez bilgiler değildir. Ortama göre değişebilir.
-
-Örneğin development sırasında test etmek için:
+## Örnek 39 — Rate Limiter'ı Projeye Ekleyelim
 
 ```text
 3 Request / 60 saniye
 ```
 
-## Örnek 40
-
-kullanabiliriz.
-
-Production ortamında ise:
+## Örnek 40 — Rate Limiter'ı Projeye Ekleyelim
 
 ```text
 100 Request / 60 saniye
 ```
 
-## Örnek 41
-
-kullanmak isteyebiliriz.
-
-63. bölümde config yapısını tam da bu tür değerler için kurmuştuk. Bu yüzden rate limit değerlerini de environment config üzerinden yöneteceğiz.
-
-### Rate Limit Ayarlarını Config'e Ekleyelim
-
-`.env` dosyasına:
+## Örnek 41 — Rate Limit Ayarlarını Config'e Ekleyelim
 
 ```env
 MONGODB_URL=...
@@ -554,11 +362,7 @@ RATE_LIMIT_WINDOW_MS=60000
 RATE_LIMIT_LIMIT=100
 ```
 
-## Örnek 42
-
-ekleyelim.
-
-Burada:
+## Örnek 42 — Rate Limit Ayarlarını Config'e Ekleyelim
 
 ```text
 60000 ms
@@ -566,11 +370,7 @@ Burada:
 60 saniye
 ```
 
-## Örnek 43
-
-anlamına gelir.
-
-`example.env` dosyamızı da güncelleyelim:
+## Örnek 43 — Rate Limit Ayarlarını Config'e Ekleyelim
 
 ```env
 MONGODB_URL=your_mongodb_connection_string
@@ -580,49 +380,41 @@ RATE_LIMIT_WINDOW_MS=60000
 RATE_LIMIT_LIMIT=100
 ```
 
-## Örnek 44
-
-63. bölümden bildiğimiz önemli ayrıntı burada tekrar karşımıza çıkar: environment variable'lar String gelir.
-
-Yani:
+## Örnek 44 — Rate Limit Ayarlarını Config'e Ekleyelim
 
 ```env
 RATE_LIMIT_LIMIT=100
 ```
 
-## Örnek 45
-
-olsa bile:
+## Örnek 45 — Rate Limit Ayarlarını Config'e Ekleyelim
 
 ```js
 process.env.RATE_LIMIT_LIMIT
 ```
 
-## Örnek 46
-
-şu değeri verir:
+## Örnek 46 — Rate Limit Ayarlarını Config'e Ekleyelim
 
 ```text
 "100"
 ```
 
-## Örnek 47
-
-Bu değeri rate limiter'a vermeden önce Number'a dönüştürüp doğrulamalıyız.
-
-`src/config/env.js` içine küçük bir helper ekleyelim:
+## Örnek 47 — Rate Limit Ayarlarını Config'e Ekleyelim
 
 ```js
-const getPositiveIntegerEnv = (name) => {
+const getPositiveIntegerEnv = (
+  name,
+  max = Number.MAX_SAFE_INTEGER,
+) => {
   const value = getRequiredEnv(name);
   const number = Number(value);
 
   if (
     !Number.isSafeInteger(number) ||
-    number <= 0
+    number <= 0 ||
+    number > max
   ) {
     throw new Error(
-      `${name} pozitif tam sayı olmalıdır.`,
+      `${name} 1 ile ${max} arasında tam sayı olmalıdır.`,
     );
   }
 
@@ -630,9 +422,7 @@ const getPositiveIntegerEnv = (name) => {
 };
 ```
 
-## Örnek 48
-
-Bu helper:
+## Örnek 48 — Rate Limit Ayarlarını Config'e Ekleyelim
 
 ```text
 "100"
@@ -640,11 +430,7 @@ Bu helper:
 100
 ```
 
-## Örnek 49
-
-dönüşümünü yapar.
-
-Ama:
+## Örnek 49 — Rate Limit Ayarlarını Config'e Ekleyelim
 
 ```text
 "abc"
@@ -652,11 +438,7 @@ Ama:
 -5
 ```
 
-## Örnek 50
-
-gibi değerleri kabul etmez.
-
-Şimdi `env` nesnesini genişletebiliriz:
+## Örnek 50 — Rate Limit Ayarlarını Config'e Ekleyelim
 
 ```js
 export const env = {
@@ -670,6 +452,7 @@ export const env = {
   rateLimitWindowMs:
     getPositiveIntegerEnv(
       "RATE_LIMIT_WINDOW_MS",
+      2147483647,
     ),
   rateLimitLimit:
     getPositiveIntegerEnv(
@@ -678,15 +461,7 @@ export const env = {
 };
 ```
 
-## Örnek 51
-
-Artık `rateLimiter.js`, `process.env` ayrıntılarıyla uğraşmak zorunda kalmaz. Ona doğrudan doğrulanmış config değerleri ulaşır.
-
----
-
-## Rate Limiter Middleware'ini Yazalım
-
-`src/middlewares/rateLimiter.js`:
+## Örnek 51 — Rate Limiter Middleware'ini Yazalım
 
 ```js
 import { rateLimit } from "express-rate-limit";
@@ -707,20 +482,14 @@ export const apiRateLimiter = rateLimit({
 });
 ```
 
-## Örnek 52
-
-İlk bakışta burada birkaç yeni seçenek var. Hepsini aynı anda ezberlemek yerine her birinin akışta hangi kararı verdiğine bakalım.
-
-### `windowMs` ve `limit`
+## Örnek 52 — `windowMs` ve `limit`
 
 ```js
 windowMs: env.rateLimitWindowMs,
 limit: env.rateLimitLimit,
 ```
 
-## Örnek 53
-
-şu kuralı oluşturur:
+## Örnek 53 — `windowMs` ve `limit`
 
 ```text
 windowMs
@@ -732,18 +501,14 @@ limit
 o pencere içinde kaç Request'e kadar izin vereceğiz?
 ```
 
-## Örnek 54
-
-Örneğin:
+## Örnek 54 — `windowMs` ve `limit`
 
 ```env
 RATE_LIMIT_WINDOW_MS=60000
 RATE_LIMIT_LIMIT=100
 ```
 
-## Örnek 55
-
-ise:
+## Örnek 55 — `windowMs` ve `limit`
 
 ```text
 60 saniye içinde
@@ -751,13 +516,7 @@ ise:
 en fazla 100 Request
 ```
 
-## Örnek 56
-
-kuralını uyguluyoruz.
-
-Paket varsayılan kullanımda Request gönderen client'ları IP bilgisine göre ayıran bir anahtar kullanır.
-
-Basit zihinsel model:
+## Örnek 56 — `windowMs` ve `limit`
 
 ```text
 IP A
@@ -769,23 +528,13 @@ IP B
 kendi sayacı
 ```
 
-## Örnek 57
-
-Gerçek deployment ortamlarında proxy veya load balancer gibi ağ katmanları IP bilgisinin Express tarafından nasıl görüldüğünü etkileyebilir. Bu bölümde bu ileri ağ yapılandırmalarına girmeyeceğiz; burada temel rate limiting akışını kuruyoruz.
-
-### Limit Aşılırsa Neden `429` Dönüyoruz?
-
-Limit aşıldığında:
+## Örnek 57 — Limit Aşılırsa Neden `429` Dönüyoruz?
 
 ```http
 429 Too Many Requests
 ```
 
-## Örnek 58
-
-kullanıyoruz.
-
-61. bölümde Response yapımızı:
+## Örnek 58 — Limit Aşılırsa Neden `429` Dönüyoruz?
 
 ```json
 {
@@ -793,11 +542,7 @@ kullanıyoruz.
 }
 ```
 
-## Örnek 59
-
-şeklinde tutarlı hâle getirmiştik.
-
-Bu nedenle `express-rate-limit` paketinin varsayılan Response'u yerine kendi `handler` fonksiyonumuzu yazıyoruz:
+## Örnek 59 — Limit Aşılırsa Neden `429` Dönüyoruz?
 
 ```js
 handler: (req, res) => {
@@ -808,43 +553,21 @@ handler: (req, res) => {
 },
 ```
 
-## Örnek 60
-
-Burada yeni bir Response biçimi icat etmiyoruz. Önceki bölümde oluşturduğumuz API sözleşmesini rate limit hatasında da koruyoruz.
-
-### Rate Limit Bilgisini Header'larda da Taşıyalım
-
-Şu iki seçenek:
+## Örnek 60 — Rate Limit Bilgisini Header'larda da Taşıyalım
 
 ```js
 standardHeaders: "draft-8",
 legacyHeaders: false,
 ```
 
-## Örnek 61
-
-rate limit bilgisinin modern RateLimit header formatıyla gönderilmesini ve eski `X-RateLimit-*` header'larının kullanılmamasını sağlar.
-
-Postman'de paket sürümüne göre örneğin:
+## Örnek 61 — Rate Limit Bilgisini Header'larda da Taşıyalım
 
 ```text
 RateLimit
 RateLimit-Policy
 ```
 
-## Örnek 62
-
-gibi header'lar görebilirsiniz.
-
-Buradaki amaç header formatının bütün ayrıntılarını ezberlemek değildir. Client'ın limit hakkında Response üzerinden bilgi alabileceğini görmek yeterlidir.
-
----
-
-## Middleware'i Request Akışında Doğru Yere Koyalım
-
-Rate limiter hazır. Şimdi `server.js` içinde nereye yerleşeceğine karar vermeliyiz.
-
-İlgili import'lar:
+## Örnek 62 — Middleware'i Request Akışında Doğru Yere Koyalım
 
 ```js
 import cors from "cors";
@@ -858,13 +581,12 @@ import { requestLogger } from "./middlewares/requestLogger.js";
 import moviesRouter from "./routers/movies.js";
 ```
 
-## Örnek 63
-
-Middleware akışını şu şekilde kurabiliriz:
+## Örnek 63 — Middleware'i Request Akışında Doğru Yere Koyalım
 
 ```js
 export const app = express();
 
+app.use(requestLogger);
 app.use(helmet());
 
 app.use(
@@ -873,18 +595,21 @@ app.use(
   }),
 );
 
-app.use(requestLogger);
 app.use(apiRateLimiter);
 app.use(express.json());
 
 app.use("/movies", moviesRouter);
 
+app.use((req, res) => {
+  res.status(404).json({
+    message: "İstenen kaynak bulunamadı.",
+  });
+});
+
 app.use(errorHandler);
 ```
 
-## Örnek 64
-
-Şimdi bu sırayı Request açısından okuyalım:
+## Örnek 64 — Middleware'i Request Akışında Doğru Yere Koyalım
 
 ```text
 Request gelir
@@ -894,9 +619,6 @@ Response güvenlik header'larını yönetir
 ↓
 CORS
 cross-origin Response erişimi için header kararlarını uygular
-↓
-requestLogger
-Request'i kaydeder
 ↓
 apiRateLimiter
 Request sayısı limiti aştı mı kontrol eder
@@ -911,11 +633,7 @@ errorHandler
 Route akışında oluşan hataları karşılar
 ```
 
-## Örnek 65
-
-Burada iki yerleşim kararı özellikle anlamlıdır.
-
-İlki:
+## Örnek 65 — Middleware'i Request Akışında Doğru Yere Koyalım
 
 ```text
 requestLogger
@@ -923,11 +641,7 @@ requestLogger
 rate limiter'dan önce
 ```
 
-## Örnek 66
-
-olduğu için limit nedeniyle reddedilen Request'i de loglarda görebiliriz.
-
-İkincisi:
+## Örnek 66 — Middleware'i Request Akışında Doğru Yere Koyalım
 
 ```text
 rate limiter
@@ -935,38 +649,20 @@ rate limiter
 express.json()'dan önce
 ```
 
-## Örnek 67
-
-olduğu için limiti zaten aşmış bir Request'i JSON Body parse aşamasına geçmeden durdurabiliriz.
-
-Bu sıra her Express projesi için değişmez bir kural değildir. Bizim Movie API'mizde görmek istediğimiz davranışla uyumludur.
-
----
-
-## Rate Limiting'i Gerçek Request'lerle Doğrulayalım
-
-`100` Request göndererek test yapmak gereksiz yere uzun sürer.
-
-Development ortamında geçici olarak:
+## Örnek 67 — Rate Limiting'i Gerçek Request'lerle Doğrulayalım
 
 ```env
 RATE_LIMIT_WINDOW_MS=60000
 RATE_LIMIT_LIMIT=3
 ```
 
-## Örnek 68
-
-kullanalım.
-
-Server'ı yeniden başlatalım ve aynı endpoint'e kısa sürede dört Request gönderelim:
+## Örnek 68 — Rate Limiting'i Gerçek Request'lerle Doğrulayalım
 
 ```http
 GET /movies
 ```
 
-## Örnek 69
-
-Beklediğimiz akış:
+## Örnek 69 — Rate Limiting'i Gerçek Request'lerle Doğrulayalım
 
 ```text
 1. Request
@@ -986,9 +682,7 @@ başarılı
 429 Too Many Requests
 ```
 
-## Örnek 70
-
-Dördüncü Request'in Response Body'si:
+## Örnek 70 — Rate Limiting'i Gerçek Request'lerle Doğrulayalım
 
 ```json
 {
@@ -996,21 +690,13 @@ Dördüncü Request'in Response Body'si:
 }
 ```
 
-## Örnek 71
-
-olmalıdır.
-
-Response Headers bölümünde de rate limit bilgisini taşıyan header'ları inceleyebilirsiniz.
-
-Test bittikten sonra normal değere dönelim:
+## Örnek 71 — Rate Limiting'i Gerçek Request'lerle Doğrulayalım
 
 ```env
 RATE_LIMIT_LIMIT=100
 ```
 
-## Örnek 72
-
-Burada yalnızca kodun çalıştığını değil, bütün akışı doğrulamış olduk:
+## Örnek 72 — Rate Limiting'i Gerçek Request'lerle Doğrulayalım
 
 ```text
 config
@@ -1024,25 +710,7 @@ Middleware sırası
 Response sözleşmesi
 ```
 
-## Örnek 73
-
----
-
-## Bu Koruma Katmanlarının Sınırını Doğru Çizelim
-
-Helmet ve rate limiting yararlıdır; ancak ikisine de yapabileceklerinden daha büyük görevler yüklememeliyiz.
-
-### Rate Limiting Tek Başına DDoS Koruması Değildir
-
-DDoS, yani **Distributed Denial of Service**, çok sayıda kaynaktan aşırı trafik göndererek bir servisi kullanılamaz hâle getirmeyi amaçlayan saldırı türlerinden biridir.
-
-Express içinde çalışan rate limiter tekrarlanan Request'leri sınırlamaya yardımcı olur.
-
-Ancak çok büyük trafik daha Request uygulamamıza ulaşmadan önce network veya server altyapısını zorlayabilir.
-
-Bu nedenle büyük ölçekli saldırılarda uygulama seviyesinin dışında çalışan ek altyapı korumaları da gerekebilir.
-
-Bizim eklediğimiz katmanın görevi daha nettir:
+## Örnek 73 — Rate Limiting Tek Başına DDoS Koruması Değildir
 
 ```text
 Express'e ulaşan Request'ler
@@ -1052,15 +720,7 @@ belirli bir zaman aralığında sayılır
 limit aşılırsa Request reddedilir
 ```
 
-## Örnek 74
-
-### Varsayılan MemoryStore Ne Anlama Geliyor?
-
-`express-rate-limit`, sayaç bilgisini bir yerde tutmak zorundadır.
-
-Varsayılan olarak **MemoryStore** kullanılır. Yani sayaçlar çalışan Node.js process'inin belleğinde tutulur.
-
-Örneğin:
+## Örnek 74 — Varsayılan MemoryStore Ne Anlama Geliyor?
 
 ```text
 Node.js process memory
@@ -1069,15 +729,7 @@ IP A → 12 Request
 IP B → 4 Request
 ```
 
-## Örnek 75
-
-Bu yapı tek process ile çalışan uygulamamız için yeterlidir.
-
-Ama iki önemli sonucu vardır.
-
-Birincisi, uygulama yeniden başlatılırsa memory'deki sayaçlar sıfırlanır.
-
-İkincisi, uygulamamız birden fazla process veya server üzerinde çalışırsa her instance kendi sayacını tutabilir.
+## Örnek 75 — Varsayılan MemoryStore Ne Anlama Geliyor?
 
 ```text
 Server A
@@ -1089,19 +741,7 @@ Server B
 kendi sayaçları
 ```
 
-## Örnek 76
-
-Böyle bir mimaride bütün instance'ların paylaştığı harici bir store kullanılabilir. Redis bu amaçla kullanılabilecek çözümlerden biridir.
-
-Şimdiki Movie API'mizde harici store kurmamıza gerek yok; ancak varsayılan MemoryStore'un bu sınırını bilmek önemlidir.
-
----
-
-## CORS, Helmet ve Rate Limiting Artık Nerede Duruyor?
-
-64 ve 65. bölümlerde üç farklı koruma mekanizması ekledik.
-
-Görevlerini tek akışta ayıralım:
+## Örnek 76 — CORS, Helmet ve Rate Limiting Artık Nerede Duruyor?
 
 ```text
 CORS
@@ -1117,11 +757,7 @@ Rate Limiting
 Request sıklığına sınır koyar
 ```
 
-## Örnek 77
-
-Üçü de güvenlikle ilgilidir; fakat farklı noktalara müdahale eder.
-
-Örneğin:
+## Örnek 77 — CORS, Helmet ve Rate Limiting Artık Nerede Duruyor?
 
 ```text
 CORS kullanmak
@@ -1137,15 +773,7 @@ Rate limiting kullanmak
 HTTP güvenlik header'larını oluşturmaz
 ```
 
-## Örnek 78
-
-Bu ayrım sayesinde güvenlik araçlarını isimlerine göre değil, **hangi problemi çözdüklerine göre** seçebiliriz.
-
----
-
-## Proje Yapımızdaki Yeni Sorumluluk
-
-Güncel yapımızda:
+## Örnek 78 — Proje Yapımızdaki Yeni Sorumluluk
 
 ```text
 src
@@ -1167,11 +795,7 @@ src
 └── server.js
 ```
 
-## Örnek 79
-
-`rateLimiter.js` Request akışında çalışan yeni bir Middleware sorumluluğudur.
-
-Limit değerleri ise Middleware'in içine gömülmemiştir:
+## Örnek 79 — Proje Yapımızdaki Yeni Sorumluluk
 
 ```text
 .env
@@ -1181,30 +805,7 @@ config/env.js
 rateLimiter.js
 ```
 
-## Örnek 80
-
-Bu bağlantı 63. bölümde kurduğumuz config yapısının neden değerli olduğunu da gösterir. Ortama göre değişen değerleri tek tek Middleware dosyalarında aramak yerine merkezi config üzerinden yönetiyoruz.
-
----
-
-## Bölüm Sonu Uygulaması
-
-1. `helmet` ve `express-rate-limit` paketlerini kurun.
-2. `app.use(helmet())` ekleyin ve Response Headers bölümündeki değişikliği gözlemleyin.
-3. `.env` ve `example.env` dosyalarına `RATE_LIMIT_WINDOW_MS` ve `RATE_LIMIT_LIMIT` ekleyin.
-4. Bu değerleri `env.js` içinde pozitif tam sayı olarak doğrulayın.
-5. `src/middlewares/rateLimiter.js` dosyasını oluşturun.
-6. Limit aşıldığında `429` ve `{ message }` biçiminde Response dönmesini sağlayın.
-7. Rate limiter'ı `requestLogger` sonrasında, `express.json()` öncesinde çalıştırın.
-8. Limiti development sırasında geçici olarak `3` yapıp dört hızlı Request ile davranışı doğrulayın.
-9. Test bittikten sonra normal limit değerine geri dönün.
-10. CORS, Helmet ve Rate Limiting'in Request/Response akışının hangi farklı noktalarına müdahale ettiğini açıklayın.
-
----
-
-## 🧠 Akılda Kalsın
-
-Helmet'in temel görevi:
+## Örnek 80 — 🧠 Akılda Kalsın
 
 ```text
 Response
@@ -1212,9 +813,7 @@ Response
 güvenlik odaklı HTTP header kararlarını yönetmek
 ```
 
-## Örnek 81
-
-Rate limiting'in temel görevi:
+## Örnek 81 — 🧠 Akılda Kalsın
 
 ```text
 client Request'leri
@@ -1225,9 +824,7 @@ limit aşılırsa
 429 Too Many Requests
 ```
 
-## Örnek 82
-
-Rate limiter için iki temel değer:
+## Örnek 82 — 🧠 Akılda Kalsın
 
 ```text
 windowMs
@@ -1239,9 +836,7 @@ limit
 izin verilen Request sayısı
 ```
 
-## Örnek 83
-
-Ve en önemli güvenlik ayrımı:
+## Örnek 83 — 🧠 Akılda Kalsın
 
 ```text
 CORS
@@ -1251,29 +846,13 @@ Rate Limiting
 aynı güvenlik problemini çözmez
 ```
 
-## Örnek 84
-
-Her biri Request/Response akışının farklı bir noktasını korur.
-
----
-
-## Sonraki Adım
-
-Movie API artık Request'i doğruluyor, merkezi Response yapısı kullanıyor, Service katmanına sahip, config değerlerini merkezden yönetiyor ve temel güvenlik katmanlarını uyguluyor.
-
-Fakat uygulama çalışırken ne olduğunu hâlâ sınırlı biçimde görebiliyoruz.
-
-38. bölümde yazdığımız `requestLogger` bize yalnızca örneğin:
+## Örnek 84 — Sonraki Adım
 
 ```text
 GET /movies
 ```
 
-## Örnek 85
-
-bilgisini verir.
-
-Uygulama büyüdükçe şu bilgiler de önemli hâle gelir:
+## Örnek 85 — Sonraki Adım
 
 ```text
 hangi status döndü?

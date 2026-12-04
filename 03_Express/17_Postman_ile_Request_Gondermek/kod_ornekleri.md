@@ -1,16 +1,8 @@
-# Bölüm 17 — Kitaptaki örnekler
+# Bölüm 17 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Postman ile Request Göndermek
-
-## Tarayıcının Adres Çubuğu Neden Yeterli Değil?
-
-Express uygulamamızda farklı HTTP yöntemlerini karşılayan
-
-Route'lar oluşturabiliyoruz.
+## Örnek 1 — Tarayıcının Adres Çubuğu Neden Yeterli Değil?
 
 ```js
 app.get("/movies", (req, res) => {
@@ -18,27 +10,23 @@ app.get("/movies", (req, res) => {
 });
 
 app.post("/movies", (req, res) => {
-  res.send("Yeni film oluşturuluyor.");
+  res.send("Yeni film ekleme isteği alındı.");
 });
 
 app.put("/movies/42", (req, res) => {
-  res.send("Film tamamen güncelleniyor.");
+  res.send("Filmi değiştirme isteği alındı.");
 });
 
 app.patch("/movies/42", (req, res) => {
-  res.send("Filmin belirli alanları güncelleniyor.");
+  res.send("Kısmi güncelleme isteği alındı.");
 });
 
 app.delete("/movies/42", (req, res) => {
-  res.send("Film siliniyor.");
+  res.send("Film silme isteği alındı.");
 });
 ```
 
-## Örnek 2
-
-Bu Route'ların her biri
-
-farklı bir HTTP yöntemini karşılar:
+## Örnek 2 — Tarayıcının Adres Çubuğu Neden Yeterli Değil?
 
 ```text
 GET
@@ -52,21 +40,13 @@ PATCH
 DELETE
 ```
 
-## Örnek 3
-
-GET Route'larını tarayıcının adres çubuğundan deneyebiliriz.
-
-Örneğin adres çubuğuna şunu yazabiliriz:
+## Örnek 3 — Tarayıcının Adres Çubuğu Neden Yeterli Değil?
 
 ```text
 http://localhost:3000/movies
 ```
 
-## Örnek 4
-
-Tarayıcı bu adrese genellikle GET Request'i gönderir.
-
-Express de aşağıdaki Route'u çalıştırır:
+## Örnek 4 — Tarayıcının Adres Çubuğu Neden Yeterli Değil?
 
 ```js
 app.get("/movies", (req, res) => {
@@ -74,29 +54,21 @@ app.get("/movies", (req, res) => {
 });
 ```
 
-## Örnek 5
-
-Peki POST Route'unu nasıl deneyeceğiz?
+## Örnek 5 — Tarayıcının Adres Çubuğu Neden Yeterli Değil?
 
 ```js
 app.post("/movies", (req, res) => {
-  res.send("Yeni film oluşturuluyor.");
+  res.send("Yeni film ekleme isteği alındı.");
 });
 ```
 
-## Örnek 6
-
-Adres çubuğuna yine aynı adresi yazarsak:
+## Örnek 6 — Tarayıcının Adres Çubuğu Neden Yeterli Değil?
 
 ```text
 http://localhost:3000/movies
 ```
 
-## Örnek 7
-
-tarayıcı genellikle POST değil,
-
-GET Request'i gönderir.
+## Örnek 7 — Tarayıcının Adres Çubuğu Neden Yeterli Değil?
 
 ```text
 Adres çubuğuna adres yazılır.
@@ -106,13 +78,7 @@ Tarayıcı GET Request'i gönderir.
 app.get("/movies") Route'u çalışır.
 ```
 
-## Örnek 8
-
-Bu nedenle adres çubuğunu kullanarak
-
-gönderilecek HTTP yöntemini özgürce seçemeyiz.
-
-Aynı durum PUT, PATCH ve DELETE için de geçerlidir:
+## Örnek 8 — Tarayıcının Adres Çubuğu Neden Yeterli Değil?
 
 ```text
 POST /movies
@@ -124,25 +90,7 @@ PATCH /movies/42
 DELETE /movies/42
 ```
 
-## Örnek 9
-
-Bu Request'leri gönderebilmek için
-
-HTTP yöntemini kendimiz seçebileceğimiz bir araca ihtiyacımız vardır.
-
-Bu aracın adı **Postman**'dır.
-
-## Postman Nedir?
-
-Postman,
-
-HTTP Request'leri oluşturmamızı ve göndermemizi
-
-ve sunucudan dönen Response'ları incelememizi sağlayan bir araçtır.
-
-Postman'i,
-
-sunucuyla iletişim kuran bir istemci gibi düşünebiliriz.
+## Örnek 9 — Postman Nedir?
 
 ```text
 Postman
@@ -158,15 +106,7 @@ Postman
 Dönen Response'u gösterir.
 ```
 
-## Örnek 10
-
-Tarayıcı da bir istemcidir.
-
-Ancak Postman,
-
-göndermek istediğimiz HTTP yöntemini
-
-kendimizin seçmesine izin verir:
+## Örnek 10 — Postman Nedir?
 
 ```text
 GET
@@ -180,13 +120,7 @@ PATCH
 DELETE
 ```
 
-## Örnek 11
-
-Postman bizim sunucumuz değildir.
-
-Express uygulamasının yerine geçmez
-
-ve Route'ları kendisi çalıştırmaz.
+## Örnek 11 — Postman Nedir?
 
 ```text
 Postman
@@ -198,9 +132,7 @@ Express
 Request'i karşılayan sunucu uygulaması
 ```
 
-## Örnek 12
-
-Bir Request gönderildiğinde süreç şöyle ilerler:
+## Örnek 12 — Postman Nedir?
 
 ```text
 Postman'de HTTP yöntemi seçilir.
@@ -218,74 +150,29 @@ Response Postman'e döner.
 Postman Response'u ekranda gösterir.
 ```
 
-## Örnek 13
-
-🧠 Akılda Kalsın
-
-```text
-Postman
-↓
-Farklı HTTP yöntemleriyle Request göndermemizi
-ve dönen Response'ları incelememizi sağlayan araçtır.
-```
-
-## Örnek 14
-
-## Postman'i Hazırlayalım
-
-Bu bölümde Postman'in masaüstü uygulamasını kullanacağız.
-
-Masaüstü uygulamasını bilgisayarımıza kurduktan sonra
-
-Postman'i açalım.
-
-Postman'in arayüzü kullanılan sürüme göre
-
-küçük farklılıklar gösterebilir.
-
-Ancak bir HTTP Request'i oluşturmak için kullanacağımız
-
-temel alanlar değişmez:
+## Örnek 13 — Postman'i Hazırlayalım
 
 ```text
 HTTP yöntemi
 
-Request adresi
+Request URL’si
 
 Send düğmesi
 
 Response alanı
 ```
 
-## Örnek 15
-
-## Postman'de Bir Request Nasıl Oluşturulur?
-
-Postman'de yeni bir HTTP Request sekmesi açtığımızda
-
-karşımıza Request oluşturabileceğimiz bir alan çıkar.
-
-Bir Request göndermek için
-
-üç temel işlem yaparız:
+## Örnek 14 — Postman'de Bir Request Nasıl Oluşturulur?
 
 ```text
 HTTP yöntemini seç
 
-Request adresini yaz
+Request URL’sini yaz
 
 Send düğmesine bas
 ```
 
-## Örnek 16
-
-<img src="./images/17-postman/01-postman-request-ekrani.png" alt="Postman'de Request oluşturma ekranı" width="720">
-
-*Görsel 17.1 — Postman'de HTTP yöntemi, Request adresi, Send düğmesi, Request ayarları ve Response alanı.*
-
-HTTP yöntemini seçtiğimiz bölümden
-
-göndermek istediğimiz yöntemi belirleriz:
+## Örnek 15 — Postman'de Bir Request Nasıl Oluşturulur?
 
 ```text
 GET
@@ -299,22 +186,16 @@ PATCH
 DELETE
 ```
 
-## Örnek 17
-
-Yanındaki adres alanına
-
-Request'in gideceği tam adresi yazarız:
+## Örnek 16 — Postman'de Bir Request Nasıl Oluşturulur?
 
 ```text
 http://localhost:3000/movies
 ```
 
-## Örnek 18
-
-Burada önemli bir ayrım vardır:
+## Örnek 17 — Postman'de Bir Request Nasıl Oluşturulur?
 
 ```text
-Tam Request adresi
+Tam Request URL’si
 ↓
 http://localhost:3000/movies
 
@@ -323,11 +204,7 @@ Route'un yolu
 /movies
 ```
 
-## Örnek 19
-
-`Send` düğmesine bastığımızda
-
-Postman hazırladığımız Request'i sunucuya gönderir.
+## Örnek 18 — Postman'de Bir Request Nasıl Oluşturulur?
 
 ```text
 HTTP yöntemini seç
@@ -339,39 +216,43 @@ Send düğmesine bas
 Response'u incele
 ```
 
-## Örnek 20
-
-Artık ilk Request'imizi göndermeye hazırız.
-
-## İlk GET Request'imizi Gönderelim
-
-Öncelikle `index.js` dosyamızda
-
-test edeceğimiz Route'ların bulunduğundan emin olalım:
+## Örnek 19 — İlk GET Request'imizi Gönderelim
 
 ```js
 import express from "express";
 
 const app = express();
 
+app.get("/", (req, res) => {
+  res.send("Merhaba Express!");
+});
+
 app.get("/movies", (req, res) => {
   res.send("Filmler görüntüleniyor.");
 });
 
+app.get("/about", (req, res) => {
+  res.send("Uygulama hakkında bilgiler");
+});
+
+app.get("/contact", (req, res) => {
+  res.send("İletişim bilgileri");
+});
+
 app.post("/movies", (req, res) => {
-  res.send("Yeni film oluşturuluyor.");
+  res.send("Yeni film ekleme isteği alındı.");
 });
 
 app.put("/movies/42", (req, res) => {
-  res.send("Film tamamen güncelleniyor.");
+  res.send("Filmi değiştirme isteği alındı.");
 });
 
 app.patch("/movies/42", (req, res) => {
-  res.send("Filmin belirli alanları güncelleniyor.");
+  res.send("Kısmi güncelleme isteği alındı.");
 });
 
 app.delete("/movies/42", (req, res) => {
-  res.send("Film siliniyor.");
+  res.send("Film silme isteği alındı.");
 });
 
 app.listen(3000, () => {
@@ -379,59 +260,37 @@ app.listen(3000, () => {
 });
 ```
 
-## Örnek 21
-
-Terminalimizi açalım
-
-ve uygulamayı çalıştıralım:
+## Örnek 20 — İlk GET Request'imizi Gönderelim
 
 ```bash
-npm start
+npm run dev
 ```
 
-## Örnek 22
-
-Terminalde şu mesajı görmeliyiz:
+## Örnek 21 — İlk GET Request'imizi Gönderelim
 
 ```text
 Server 3000 portunda çalışıyor.
 ```
 
-## Örnek 23
-
-Sunucumuz çalışmaya devam ederken
-
-Postman'e geçelim.
-
-HTTP yöntemi olarak GET'i seçelim:
+## Örnek 22 — İlk GET Request'imizi Gönderelim
 
 ```text
 GET
 ```
 
-## Örnek 24
-
-Adres alanına şunu yazalım:
+## Örnek 23 — İlk GET Request'imizi Gönderelim
 
 ```text
 http://localhost:3000/movies
 ```
 
-## Örnek 25
-
-Hazırladığımız Request şöyle görünmelidir:
+## Örnek 24 — İlk GET Request'imizi Gönderelim
 
 ```text
 GET http://localhost:3000/movies
 ```
 
-## Örnek 26
-
-Şimdi `Send` düğmesine basalım.
-
-Postman Request'i Express uygulamamıza gönderir.
-
-Express gelen Request'in yöntemini ve yolunu kontrol eder:
+## Örnek 25 — İlk GET Request'imizi Gönderelim
 
 ```text
 Yöntem
@@ -443,9 +302,7 @@ Yol
 /movies
 ```
 
-## Örnek 27
-
-Bu bilgiler aşağıdaki Route ile eşleşir:
+## Örnek 26 — İlk GET Request'imizi Gönderelim
 
 ```js
 app.get("/movies", (req, res) => {
@@ -453,33 +310,19 @@ app.get("/movies", (req, res) => {
 });
 ```
 
-## Örnek 28
-
-Route'un fonksiyonu çalışır
-
-ve Postman'e şu Response gönderilir:
+## Örnek 27 — İlk GET Request'imizi Gönderelim
 
 ```text
 Filmler görüntüleniyor.
 ```
 
-## Örnek 29
-
-Response alanında ayrıca şu Status Code görünür:
+## Örnek 28 — İlk GET Request'imizi Gönderelim
 
 ```text
 200 OK
 ```
 
-## Örnek 30
-
-<img src="./images/17-postman/02-get-request-basarili.png" alt="Postman ile başarılı GET Request'i" width="760">
-
-*Görsel 17.2 — `/movies` yoluna gönderilen GET Request'i, `200 OK` Status Code'u ve sunucudan dönen Response.*
-
-Görselde gördüğümüz sonuç,
-
-şu sürecin gerçekleştiğini gösterir:
+## Örnek 29 — İlk GET Request'imizi Gönderelim
 
 ```text
 Postman Request'i gönderdi.
@@ -493,65 +336,39 @@ Route'un fonksiyonu çalıştı.
 Response Postman'e döndü.
 ```
 
-## Örnek 31
-
-İlk GET Request'imizi
-
-Postman üzerinden başarıyla gönderdik.
-
-## POST Request'i Gönderelim
-
-Şimdi aynı yol üzerinde
-
-farklı bir HTTP yöntemi kullanalım.
-
-Test edeceğimiz Route şudur:
+## Örnek 30 — POST Request'i Gönderelim
 
 ```js
 app.post("/movies", (req, res) => {
-  res.send("Yeni film oluşturuluyor.");
+  res.send("Yeni film ekleme isteği alındı.");
 });
 ```
 
-## Örnek 32
-
-Bu Route'un yolu yine aynıdır:
+## Örnek 31 — POST Request'i Gönderelim
 
 ```text
 /movies
 ```
 
-## Örnek 33
-
-Ancak karşılayacağı HTTP yöntemi farklıdır:
+## Örnek 32 — POST Request'i Gönderelim
 
 ```text
 POST
 ```
 
-## Örnek 34
-
-Postman'de HTTP yöntemini POST olarak değiştirelim.
-
-Adres alanına yine aynı adresi yazalım:
+## Örnek 33 — POST Request'i Gönderelim
 
 ```text
 http://localhost:3000/movies
 ```
 
-## Örnek 35
-
-Request'imiz şöyle görünmelidir:
+## Örnek 34 — POST Request'i Gönderelim
 
 ```text
 POST http://localhost:3000/movies
 ```
 
-## Örnek 36
-
-`Send` düğmesine basalım.
-
-Express şu iki bilgiyi birlikte kontrol eder:
+## Örnek 35 — POST Request'i Gönderelim
 
 ```text
 POST
@@ -559,47 +376,33 @@ POST
 /movies
 ```
 
-## Örnek 37
-
-Bu bilgiler aşağıdaki Route ile eşleşir:
+## Örnek 36 — POST Request'i Gönderelim
 
 ```js
 app.post("/movies", (req, res) => {
-  res.send("Yeni film oluşturuluyor.");
+  res.send("Yeni film ekleme isteği alındı.");
 });
 ```
 
-## Örnek 38
-
-Postman'in Response alanında şu cevabı görmeliyiz:
+## Örnek 37 — POST Request'i Gönderelim
 
 ```text
-Yeni film oluşturuluyor.
+Yeni film ekleme isteği alındı.
 ```
 
-## Örnek 39
-
-Status Code ise:
+## Örnek 38 — POST Request'i Gönderelim
 
 ```text
 200 OK
 ```
 
-## Örnek 40
-
-olur.
-
-GET ve POST Request'lerinin yolları aynıdır:
+## Örnek 39 — POST Request'i Gönderelim
 
 ```text
 /movies
 ```
 
-## Örnek 41
-
-Ancak yöntemleri farklı olduğu için
-
-farklı Route'lar çalışır:
+## Örnek 40 — POST Request'i Gönderelim
 
 ```text
 GET /movies
@@ -608,32 +411,16 @@ Filmler görüntüleniyor.
 
 POST /movies
 ↓
-Yeni film oluşturuluyor.
+Yeni film ekleme isteği alındı.
 ```
 
-## Örnek 42
-
-<img src="./images/17-postman/03-ayni-yol-farkli-yontemler.svg" alt="Aynı yolun farklı yöntemlerle kullanılması" width="720">
-
-*Görsel 17.3 — `/movies` yolunun GET ve POST yöntemleriyle iki farklı Route oluşturması.*
-
-HTTP yöntemini değiştirmeyi unutursak
-
-beklediğimiz Route çalışmaz.
-
-Örneğin yöntemi GET olarak bırakırsak:
+## Örnek 41 — POST Request'i Gönderelim
 
 ```text
 GET http://localhost:3000/movies
 ```
 
-## Örnek 43
-
-POST Route'u değil,
-
-GET Route'u çalışır.
-
-🧠 Akılda Kalsın
+## Örnek 42 — POST Request'i Gönderelim
 
 ```text
 Yol aynı olabilir.
@@ -643,221 +430,133 @@ Ancak yöntem değiştiğinde
 eşleşen Route da değişir.
 ```
 
-## Örnek 44
-
-Şimdilik POST Request'imiz
-
-herhangi bir film bilgisi taşımıyor.
-
-Ayrıca gerçek bir film oluşturmuyor.
-
-Yalnızca POST Route'unu çalıştırıyor
-
-ve bir Response alıyor.
-
-Request ile veri göndermeyi
-
-bir sonraki bölümde öğreneceğiz.
-
-## PUT ve PATCH Request'lerini Gönderelim
-
-Şimdi güncelleme işlemleri için kullanılan
-
-PUT ve PATCH yöntemlerini deneyelim.
-
-Test edeceğimiz Route'lar şunlardır:
+## Örnek 43 — PUT ve PATCH Request'lerini Gönderelim
 
 ```js
 app.put("/movies/42", (req, res) => {
-  res.send("Film tamamen güncelleniyor.");
+  res.send("Filmi değiştirme isteği alındı.");
 });
 
 app.patch("/movies/42", (req, res) => {
-  res.send("Filmin belirli alanları güncelleniyor.");
+  res.send("Kısmi güncelleme isteği alındı.");
 });
 ```
 
-## Örnek 45
-
-Her iki Route da aynı yolu kullanır:
+## Örnek 44 — PUT ve PATCH Request'lerini Gönderelim
 
 ```text
 /movies/42
 ```
 
-## Örnek 46
-
-Buradaki `42`,
-
-örnek olarak seçtiğimiz filmin kimliğini temsil eder.
-
-### PUT Request'i Gönderelim
-
-Postman'de HTTP yöntemi olarak PUT'u seçelim:
+## Örnek 45 — PUT Request'i Gönderelim
 
 ```text
 PUT
 ```
 
-## Örnek 47
-
-Adres alanına şunu yazalım:
+## Örnek 46 — PUT Request'i Gönderelim
 
 ```text
 http://localhost:3000/movies/42
 ```
 
-## Örnek 48
-
-Request şu şekilde görünmelidir:
+## Örnek 47 — PUT Request'i Gönderelim
 
 ```text
 PUT http://localhost:3000/movies/42
 ```
 
-## Örnek 49
-
-`Send` düğmesine bastığımızda
-
-şu Route çalışır:
+## Örnek 48 — PUT Request'i Gönderelim
 
 ```js
 app.put("/movies/42", (req, res) => {
-  res.send("Film tamamen güncelleniyor.");
+  res.send("Filmi değiştirme isteği alındı.");
 });
 ```
 
-## Örnek 50
-
-Postman'de şu Response'u görmeliyiz:
+## Örnek 49 — PUT Request'i Gönderelim
 
 ```text
-Film tamamen güncelleniyor.
+Filmi değiştirme isteği alındı.
 ```
 
-## Örnek 51
-
-### PATCH Request'i Gönderelim
-
-Şimdi HTTP yöntemini PATCH olarak değiştirelim:
+## Örnek 50 — PATCH Request'i Gönderelim
 
 ```text
 PATCH
 ```
 
-## Örnek 52
-
-Adres aynı kalır:
+## Örnek 51 — PATCH Request'i Gönderelim
 
 ```text
 http://localhost:3000/movies/42
 ```
 
-## Örnek 53
-
-Request'imiz şöyle görünmelidir:
+## Örnek 52 — PATCH Request'i Gönderelim
 
 ```text
 PATCH http://localhost:3000/movies/42
 ```
 
-## Örnek 54
-
-`Send` düğmesine bastığımızda
-
-bu kez şu Route çalışır:
+## Örnek 53 — PATCH Request'i Gönderelim
 
 ```js
 app.patch("/movies/42", (req, res) => {
-  res.send("Filmin belirli alanları güncelleniyor.");
+  res.send("Kısmi güncelleme isteği alındı.");
 });
 ```
 
-## Örnek 55
-
-Postman'de şu Response'u görmeliyiz:
+## Örnek 54 — PATCH Request'i Gönderelim
 
 ```text
-Filmin belirli alanları güncelleniyor.
+Kısmi güncelleme isteği alındı.
 ```
 
-## Örnek 56
-
-Yol değişmedi:
+## Örnek 55 — PATCH Request'i Gönderelim
 
 ```text
 /movies/42
 ```
 
-## Örnek 57
-
-Ancak HTTP yöntemi değişti:
+## Örnek 56 — PATCH Request'i Gönderelim
 
 ```text
 PUT /movies/42
 ↓
-Film tamamen güncelleniyor.
+Filmi değiştirme isteği alındı.
 
 PATCH /movies/42
 ↓
-Filmin belirli alanları güncelleniyor.
+Kısmi güncelleme isteği alındı.
 ```
 
-## Örnek 58
-
-Bu Route'lar henüz gerçek bir güncelleme işlemi yapmıyor.
-
-Çünkü sunucuya filmin yeni bilgilerini göndermedik
-
-ve herhangi bir veritabanı kullanmadık.
-
-Şimdilik yalnızca farklı HTTP yöntemlerinin
-
-doğru Route'ları çalıştırdığını test ediyoruz.
-
-## DELETE Request'i Gönderelim
-
-Son olarak DELETE yöntemini deneyelim.
-
-Test edeceğimiz Route şudur:
+## Örnek 57 — DELETE Request'i Gönderelim
 
 ```js
 app.delete("/movies/42", (req, res) => {
-  res.send("Film siliniyor.");
+  res.send("Film silme isteği alındı.");
 });
 ```
 
-## Örnek 59
-
-Postman'de HTTP yöntemi olarak DELETE'i seçelim:
+## Örnek 58 — DELETE Request'i Gönderelim
 
 ```text
 DELETE
 ```
 
-## Örnek 60
-
-Adres alanına şunu yazalım:
+## Örnek 59 — DELETE Request'i Gönderelim
 
 ```text
 http://localhost:3000/movies/42
 ```
 
-## Örnek 61
-
-Request şöyle görünmelidir:
+## Örnek 60 — DELETE Request'i Gönderelim
 
 ```text
 DELETE http://localhost:3000/movies/42
 ```
 
-## Örnek 62
-
-`Send` düğmesine basalım.
-
-Express gelen Request'in yöntemini
-
-ve yolunu kontrol eder:
+## Örnek 61 — DELETE Request'i Gönderelim
 
 ```text
 Yöntem
@@ -869,37 +568,21 @@ Yol
 /movies/42
 ```
 
-## Örnek 63
-
-Bu bilgiler aşağıdaki Route ile eşleşir:
+## Örnek 62 — DELETE Request'i Gönderelim
 
 ```js
 app.delete("/movies/42", (req, res) => {
-  res.send("Film siliniyor.");
+  res.send("Film silme isteği alındı.");
 });
 ```
 
-## Örnek 64
-
-Postman'in Response alanında şunu görmeliyiz:
+## Örnek 63 — DELETE Request'i Gönderelim
 
 ```text
-Film siliniyor.
+Film silme isteği alındı.
 ```
 
-## Örnek 65
-
-Bu Response'u görmemiz,
-
-DELETE Route'unun çalıştığını gösterir.
-
-Ancak uygulamamızda henüz gerçek bir film verisi yoktur.
-
-Bu nedenle kodumuz gerçek bir filmi silmez.
-
-Yalnızca DELETE Request'ini karşılar
-
-ve metin biçiminde Response gönderir.
+## Örnek 64 — DELETE Request'i Gönderelim
 
 ```text
 DELETE Request'i gönderildi.
@@ -908,12 +591,10 @@ Eşleşen Route bulundu.
 ↓
 Route'un fonksiyonu çalıştı.
 ↓
-"Film siliniyor." Response'u gönderildi.
+"Film silme isteği alındı." Response'u gönderildi.
 ```
 
-## Örnek 66
-
-Artık Postman ile temel HTTP yöntemlerini gönderebiliyoruz:
+## Örnek 65 — DELETE Request'i Gönderelim
 
 ```text
 GET
@@ -927,13 +608,7 @@ PATCH
 DELETE
 ```
 
-## Örnek 67
-
-## Gönderdiğimiz Request'e Sunucu Nasıl Cevap Veriyor?
-
-Postman'de `Send` düğmesine bastığımızda
-
-Request gerçekten Express uygulamamıza gönderilir.
+## Örnek 66 — Gönderdiğimiz Request'e Sunucu Nasıl Cevap Veriyor?
 
 ```text
 Postman
@@ -953,17 +628,13 @@ Response
 Postman'e geri döner.
 ```
 
-## Örnek 68
-
-Örneğin şu Request'i gönderdiğimizi düşünelim:
+## Örnek 67 — Gönderdiğimiz Request'e Sunucu Nasıl Cevap Veriyor?
 
 ```text
 PATCH http://localhost:3000/movies/42
 ```
 
-## Örnek 69
-
-Express iki temel bilgiyi kontrol eder:
+## Örnek 68 — Gönderdiğimiz Request'e Sunucu Nasıl Cevap Veriyor?
 
 ```text
 HTTP yöntemi
@@ -975,33 +646,21 @@ Yol
 /movies/42
 ```
 
-## Örnek 70
-
-Ardından bu bilgilerle eşleşen Route'u arar:
+## Örnek 69 — Gönderdiğimiz Request'e Sunucu Nasıl Cevap Veriyor?
 
 ```js
 app.patch("/movies/42", (req, res) => {
-  res.send("Filmin belirli alanları güncelleniyor.");
+  res.send("Kısmi güncelleme isteği alındı.");
 });
 ```
 
-## Örnek 71
-
-Eşleşen Route bulunduğunda
-
-Route'un fonksiyonu çalışır.
-
-Fonksiyonun içindeki:
+## Örnek 70 — Gönderdiğimiz Request'e Sunucu Nasıl Cevap Veriyor?
 
 ```js
-res.send("Filmin belirli alanları güncelleniyor.");
+res.send("Kısmi güncelleme isteği alındı.");
 ```
 
-## Örnek 72
-
-kodu Response'u oluşturur
-
-ve Postman'e gönderir.
+## Örnek 71 — Gönderdiğimiz Request'e Sunucu Nasıl Cevap Veriyor?
 
 ```text
 Request
@@ -1018,16 +677,10 @@ res.send(...)
 
 Response
 ↓
-Filmin belirli alanları güncelleniyor.
+Kısmi güncelleme isteği alındı.
 ```
 
-## Örnek 73
-
-Postman'in Response bölümünde
-
-yalnızca gönderilen içeriği görmeyiz.
-
-Response hakkında başka bilgiler de bulunur:
+## Örnek 72 — Gönderdiğimiz Request'e Sunucu Nasıl Cevap Veriyor?
 
 ```text
 Response Body
@@ -1051,9 +704,7 @@ Headers
 Response hakkında ek bilgiler
 ```
 
-## Örnek 74
-
-Bu bölümde bizi en çok ilgilendiren iki bilgi şunlardır:
+## Örnek 73 — Gönderdiğimiz Request'e Sunucu Nasıl Cevap Veriyor?
 
 ```text
 Response Body
@@ -1061,13 +712,7 @@ Response Body
 Status Code
 ```
 
-## Örnek 75
-
-<img src="./images/17-postman/04-response-alani.png" alt="Postman Response alanının bölümleri" width="720">
-
-*Görsel 17.4 — Postman'in Response alanında Body, Status Code, süre, boyut ve Header bilgileri.*
-
-Örneğin başarılı bir Response şu bilgileri içerebilir:
+## Örnek 74 — Gönderdiğimiz Request'e Sunucu Nasıl Cevap Veriyor?
 
 ```text
 Status Code
@@ -1079,9 +724,7 @@ Response Body
 Filmler görüntüleniyor.
 ```
 
-## Örnek 76
-
-🧠 Akılda Kalsın
+## Örnek 75 — Gönderdiğimiz Request'e Sunucu Nasıl Cevap Veriyor?
 
 ```text
 Postman Response oluşturmaz.
@@ -1093,35 +736,21 @@ Response'u Express uygulaması oluşturur.
 Postman yalnızca dönen Response'u gösterir.
 ```
 
-## Örnek 77
-
-### Eşleşen Route Bulunamazsa Ne Olur?
-
-Express'in bir Route'u çalıştırabilmesi için
-
-HTTP yöntemi ile yolun birlikte eşleşmesi gerekir.
-
-Uygulamamızda şu Route'un bulunduğunu düşünelim:
+## Örnek 76 — Eşleşen Route Bulunamazsa Ne Olur?
 
 ```js
 app.delete("/movies/42", (req, res) => {
-  res.send("Film siliniyor.");
+  res.send("Film silme isteği alındı.");
 });
 ```
 
-## Örnek 78
-
-Fakat Postman'den şu Request'i gönderelim:
+## Örnek 77 — Eşleşen Route Bulunamazsa Ne Olur?
 
 ```text
 POST /movies/42
 ```
 
-## Örnek 79
-
-Uygulamamızda bu yöntem ve yol birleşimiyle eşleşen
-
-bir Route bulunmamaktadır.
+## Örnek 78 — Eşleşen Route Bulunamazsa Ne Olur?
 
 ```text
 POST + /movies/42
@@ -1129,39 +758,19 @@ POST + /movies/42
 Eşleşen Route yok
 ```
 
-## Örnek 80
-
-Bu durumda Express şuna benzer bir Response gönderir:
+## Örnek 79 — Eşleşen Route Bulunamazsa Ne Olur?
 
 ```text
 Cannot POST /movies/42
 ```
 
-## Örnek 81
-
-Status Code ise:
+## Örnek 80 — Eşleşen Route Bulunamazsa Ne Olur?
 
 ```text
 404 Not Found
 ```
 
-## Örnek 82
-
-olur.
-
-<img src="./images/17-postman/05-route-bulunamadi.png" alt="Postman'de eşleşmeyen Route sonucu" width="720">
-
-*Görsel 17.5 — Sunucuya ulaşan fakat HTTP yöntemi ve yoluyla eşleşen Route bulunamayan Request.*
-
-Bu hata,
-
-sunucunun kapalı olduğu anlamına gelmez.
-
-Request sunucuya ulaşmıştır.
-
-Ancak HTTP yöntemi ve yol ile eşleşen
-
-bir Route bulunamamıştır.
+## Örnek 81 — Eşleşen Route Bulunamazsa Ne Olur?
 
 ```text
 404 Not Found
@@ -1171,29 +780,13 @@ Sunucuya ulaşıldı.
 Fakat eşleşen Route bulunamadı.
 ```
 
-## Örnek 83
-
-### Sunucu Çalışmıyorsa Ne Olur?
-
-Postman'in Request gönderebilmesi için
-
-Express sunucumuzun çalışıyor olması gerekir.
-
-Terminalde uygulamayı başlatmadıysak:
+## Örnek 82 — Sunucu Çalışmıyorsa Ne Olur?
 
 ```bash
-npm start
+npm run dev
 ```
 
-## Örnek 84
-
-Postman `localhost:3000` adresinde
-
-ulaşabileceği bir sunucu bulamaz.
-
-Yanlış port yazdığımızda da
-
-benzer bir bağlantı problemi oluşur:
+## Örnek 83 — Sunucu Çalışmıyorsa Ne Olur?
 
 ```text
 Doğru adres
@@ -1205,13 +798,7 @@ Yanlış port
 http://localhost:4000
 ```
 
-## Örnek 85
-
-<img src="./images/17-postman/06-sunucuya-ulasilamadi.png" alt="Postman'de sunucuya ulaşılamaması" width="720">
-
-*Görsel 17.6 — Express sunucusu çalışmadığında Postman'in bağlantı kuramaması.*
-
-404 ile bağlantı hatası aynı şey değildir:
+## Örnek 84 — Sunucu Çalışmıyorsa Ne Olur?
 
 ```text
 404 Not Found
@@ -1224,9 +811,7 @@ Bağlantı hatası
 Sunucuya ulaşılamadı.
 ```
 
-## Örnek 86
-
-Sorun yaşadığımızda şu bilgileri kontrol etmeliyiz:
+## Örnek 85 — Sunucu Çalışmıyorsa Ne Olur?
 
 ```text
 Sunucu çalışıyor mu?
@@ -1238,49 +823,29 @@ HTTP yöntemi doğru mu?
 Route yolu doğru mu?
 ```
 
-## Örnek 87
-
-## Bölüm Özeti
-
-Bu bölümde Postman kullanarak
-
-Express uygulamamıza farklı HTTP yöntemleriyle
-
-Request göndermeyi öğrendik.
-
-Bir Request oluştururken
-
-üç temel adımı kullandık:
+## Örnek 86 — Bölüm Özeti
 
 ```text
 HTTP yöntemini seç
 
-Request adresini yaz
+Request URL’sini yaz
 
 Send düğmesine bas
 ```
 
-## Örnek 88
-
-GET Request'i gönderdik:
+## Örnek 87 — Bölüm Özeti
 
 ```text
 GET /movies
 ```
 
-## Örnek 89
-
-Aynı yola POST Request'i gönderdik:
+## Örnek 88 — Bölüm Özeti
 
 ```text
 POST /movies
 ```
 
-## Örnek 90
-
-Belirli bir film üzerinde işlem yapmak için
-
-PUT, PATCH ve DELETE yöntemlerini kullandık:
+## Örnek 89 — Bölüm Özeti
 
 ```text
 PUT /movies/42
@@ -1290,11 +855,7 @@ PATCH /movies/42
 DELETE /movies/42
 ```
 
-## Örnek 91
-
-Aynı yolun farklı HTTP yöntemleriyle
-
-farklı Route'ları çalıştırabildiğini gördük.
+## Örnek 90 — Bölüm Özeti
 
 ```text
 HTTP yöntemi + Yol
@@ -1302,11 +863,7 @@ HTTP yöntemi + Yol
 Eşleşen Route
 ```
 
-## Örnek 92
-
-Postman'in Response alanında
-
-sunucudan dönen bilgileri inceledik:
+## Örnek 91 — Bölüm Özeti
 
 ```text
 Response Body
@@ -1320,9 +877,7 @@ Response Size
 Headers
 ```
 
-## Örnek 93
-
-Ayrıca Postman'in sunucu olmadığını öğrendik:
+## Örnek 92 — Bölüm Özeti
 
 ```text
 Postman
@@ -1334,67 +889,35 @@ Express
 Request'i karşılayan sunucu uygulaması
 ```
 
-## Örnek 94
-
-Son olarak iki farklı hata durumunu ayırdık:
+## Örnek 93 — Bölüm Özeti
 
 ```text
 Eşleşen Route yok
 ↓
 404 Not Found
 
-Sunucu çalışmıyor veya port yanlış
+Hedef portta dinleyen sunucu yok
 ↓
 Bağlantı hatası
 ```
 
-## Örnek 95
-
-Artık Express Route'larımızı
-
-farklı HTTP yöntemleriyle
-
-Postman üzerinden test edebiliriz.
-
-## Sonraki Adım
-
-POST Request'imizi başarıyla gönderdik:
+## Örnek 94 — Sonraki Adım
 
 ```text
 POST /movies
 ```
 
-## Örnek 96
-
-Ancak bu Request yalnızca
-
-yeni bir film oluşturmak istediğimizi belirtti.
-
-Sunucuya filmin bilgilerini göndermedik.
-
-Örneğin yeni filmin:
+## Örnek 95 — Sonraki Adım
 
 ```text
 Başlığı
 
 Yayın yılı
 
-Türü
-
 Puanı
 ```
 
-## Örnek 97
-
-gibi bilgilerini Request'e nasıl ekleyeceğiz?
-
-Bir Request yalnızca yöntem ve yoldan mı oluşur?
-
-Yoksa sunucuya veri de taşıyabilir mi?
-
-Yeni bir film oluşturmak için
-
-şuna benzer bilgiler göndermemiz gerekir:
+## Örnek 96 — Sonraki Adım
 
 ```json
 {

@@ -1,16 +1,8 @@
-# Bölüm 38 — Kitaptaki örnekler
+# Bölüm 38 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Express Middleware'i Proje Mimarisine Nasıl Yerleştiririz?
-
-## Middleware'i Biliyoruz. Ama Artık Projemiz Değişti
-
-19. bölümde middleware'in temel mantığını öğrenmiştik.
-
-O zamanki akışımızı hatırlayalım:
+## Örnek 1 — Middleware’i Router–Controller Düzenine Yerleştirmek
 
 ```text
 Request
@@ -22,21 +14,13 @@ next()
 sonraki işlem
 ```
 
-## Örnek 2
-
-Ayrıca:
+## Örnek 2 — Middleware’i Router–Controller Düzenine Yerleştirmek
 
 ```js
 app.use(express.json());
 ```
 
-## Örnek 3
-
-satırının da hazır bir Express middleware'i olduğunu görmüştük.
-
-Ama o günlerde projemiz bugünkü kadar parçalı değildi.
-
-37. bölümde kodumuzu ayırdık:
+## Örnek 3 — Middleware’i Router–Controller Düzenine Yerleştirmek
 
 ```text
 server.js
@@ -50,23 +34,7 @@ Movie Model
 MongoDB
 ```
 
-## Örnek 4
-
-Şimdi middleware için yeni bir soru doğuyor:
-
-> Request akışında arada çalışan ortak kodları bu yapıda nereye koyacağız?
-
-Bu bölümde middleware'i yeniden tanımlamayacağız.
-
-Onu gerçek proje mimarimize yerleştireceğiz.
-
----
-
-## Aynı İşi Her Controller'a Yazmak İster miyiz?
-
-Her Request geldiğinde terminale kısa bir bilgi yazmak istediğimizi düşünün.
-
-Örneğin:
+## Örnek 4 — Aynı İşi Her Controller'a Yazmak İster miyiz?
 
 ```text
 GET /movies
@@ -74,13 +42,7 @@ POST /movies
 PATCH /movies/...
 ```
 
-## Örnek 5
-
-Bunu her Controller'ın içine ayrı ayrı yazabiliriz.
-
-Ama bir süre sonra loglama biçimini değiştirmek istersek her Controller'daki kopyayı ayrı ayrı düzeltmemiz gerekir. Birini gözden kaçırmak farklı yollarda farklı kayıtlar üretilmesine yol açar. Ortak middleware'de tek değişiklik yapmak, hem bakım yükünü azaltır hem de aynı davranışın bütün bağlı yollarda uygulanmasını kolaylaştırır.
-
-Ama o zaman:
+## Örnek 5 — Aynı İşi Her Controller'a Yazmak İster miyiz?
 
 ```text
 getMovies
@@ -96,51 +58,19 @@ updateMovieById
 log yaz
 ```
 
-## Örnek 6
-
-şeklinde aynı iş tekrar eder.
-
-Bu işlem:
-
-```text
-filmi getir
-filmi oluştur
-filmi güncelle
-```
-
-## Örnek 7
-
-gibi Controller'ın asıl görevi değildir.
-
-Request yolculuğunun **arasında** yapılacak ortak bir iştir.
-
-Yani tam middleware'lik bir ihtiyaçtır.
-
----
-
-## requestLogger Middleware'ini Ayrı Bir Dosyaya Taşıyalım
-
-Bu kez middleware kodunu `server.js` içinde bırakmayacağız.
-
-Çünkü artık proje yapımızda tekrar kullanılabilir ortak işlerin kendi yeri olmasını istiyoruz.
-
-Yeni klasör:
+## Örnek 6 — requestLogger Middleware'ini Ayrı Bir Dosyaya Taşıyalım
 
 ```text
 src/middlewares
 ```
 
-## Örnek 8
-
-Yeni dosya:
+## Örnek 7 — requestLogger Middleware'ini Ayrı Bir Dosyaya Taşıyalım
 
 ```text
 src/middlewares/requestLogger.js
 ```
 
-## Örnek 9
-
-Dosyaya şunu yazalım:
+## Örnek 8 — requestLogger Middleware'ini Ayrı Bir Dosyaya Taşıyalım
 
 ```js
 export const requestLogger = (
@@ -148,17 +78,13 @@ export const requestLogger = (
   res,
   next,
 ) => {
-  console.log(`${req.method} ${req.path}`);
+  console.log(`${req.method} ${req.originalUrl}`);
 
   next();
 };
 ```
 
-## Örnek 10
-
-Burada middleware'in çalışma mantığı değişmedi.
-
-19. bölümde gördüğümüz yapı yine aynı:
+## Örnek 9 — requestLogger Middleware'ini Ayrı Bir Dosyaya Taşıyalım
 
 ```text
 ortak işi yap
@@ -168,40 +94,26 @@ next()
 akış devam etsin
 ```
 
-## Örnek 11
-
-Değişen şey middleware'in artık proje içinde **nerede yaşadığıdır**.
-
----
-
-## requestLogger'ı server.js İçinde Kullanalım
-
-Dosya:
+## Örnek 10 — requestLogger'ı server.js İçinde Kullanalım
 
 ```text
 src/server.js
 ```
 
-## Örnek 12
-
-Önce import edelim:
+## Örnek 11 — requestLogger'ı server.js İçinde Kullanalım
 
 ```js
 import { requestLogger }
   from "./middlewares/requestLogger.js";
 ```
 
-## Örnek 13
-
-Sonra Request akışına ekleyelim:
+## Örnek 12 — requestLogger'ı server.js İçinde Kullanalım
 
 ```js
 app.use(requestLogger);
 ```
 
-## Örnek 14
-
-Film Router'ından önce kullanalım:
+## Örnek 13 — requestLogger'ı server.js İçinde Kullanalım
 
 ```js
 import express from "express";
@@ -212,8 +124,8 @@ import moviesRouter from "./routers/movies.js";
 
 export const app = express();
 
-app.use(express.json());
 app.use(requestLogger);
+app.use(express.json());
 
 app.get("/", (req, res) => {
   res.send("Merhaba Express!");
@@ -222,16 +134,14 @@ app.get("/", (req, res) => {
 app.use("/movies", moviesRouter);
 ```
 
-## Örnek 15
-
-Şimdi `GET /movies` geldiğinde akışımız:
+## Örnek 14 — requestLogger'ı server.js İçinde Kullanalım
 
 ```text
 GET /movies
 ↓
-express.json()
-↓
 requestLogger
+↓
+express.json()
 ↓
 next()
 ↓
@@ -244,23 +154,13 @@ MongoDB
 Response
 ```
 
-## Örnek 16
-
-olur.
-
----
-
-## Neden requestLogger Controller'ın İçinde Değil?
-
-Çünkü Controller'ın sorusu:
+## Örnek 15 — Neden requestLogger Controller'ın İçinde Değil?
 
 ```text
 Bu Route'un asıl işi ne?
 ```
 
-## Örnek 17
-
-Örneğin:
+## Örnek 16 — Neden requestLogger Controller'ın İçinde Değil?
 
 ```text
 GET /movies
@@ -268,18 +168,14 @@ GET /movies
 filmleri getir
 ```
 
-## Örnek 18
-
-Middleware'in sorusu ise farklıdır:
+## Örnek 17 — Neden requestLogger Controller'ın İçinde Değil?
 
 ```text
 Request yolculuğu sırasında
 hangi ortak iş yapılacak?
 ```
 
-## Örnek 19
-
-Bizim örneğimizde:
+## Örnek 18 — Neden requestLogger Controller'ın İçinde Değil?
 
 ```text
 Request geldi
@@ -289,9 +185,7 @@ log yaz
 devam et
 ```
 
-## Örnek 20
-
-Bu yüzden:
+## Örnek 19 — Neden requestLogger Controller'ın İçinde Değil?
 
 ```text
 Controller
@@ -299,9 +193,7 @@ Controller
 asıl işlem yapılacak?
 ```
 
-## Örnek 21
-
-ile:
+## Örnek 20 — Neden requestLogger Controller'ın İçinde Değil?
 
 ```text
 Middleware
@@ -309,15 +201,7 @@ Middleware
 arada hangi ortak iş yapılacak?
 ```
 
-## Örnek 22
-
-aynı görev değildir.
-
----
-
-## Router'ın Görevi de Değişmedi
-
-Router hâlâ:
+## Örnek 21 — Router'ın Görevi de Değişmedi
 
 ```text
 HTTP yöntemi + yol
@@ -325,19 +209,13 @@ HTTP yöntemi + yol
 hangi Controller?
 ```
 
-## Örnek 23
-
-sorusuna cevap verir.
-
-Örneğin:
+## Örnek 22 — Router'ın Görevi de Değişmedi
 
 ```js
 router.get("/", getMovies);
 ```
 
-## Örnek 24
-
-şunu söyler:
+## Örnek 23 — Router'ın Görevi de Değişmedi
 
 ```text
 GET /
@@ -345,124 +223,61 @@ GET /
 getMovies
 ```
 
-## Örnek 25
-
-Middleware ise bu yolculuğun arasına girebilir.
-
-Üçünü birlikte düşünelim:
+## Örnek 24 — Router'ın Görevi de Değişmedi
 
 ```text
 MIDDLEWARE
+İsteği loglar ve next() ile akışı devreder.
 ↓
-arada ortak iş yap
-
 ROUTER
+GET isteğini ilgili Route ile eşleştirir.
 ↓
-hedef Controller'ı seç
-
 CONTROLLER
-↓
-asıl işlemi yürüt
+Film listesini getirir ve yanıtı gönderir.
 ```
 
-## Örnek 26
-
----
-
-## Middleware Her Request'te Çalışmak Zorunda mı?
-
-Hayır.
-
-Burada 19. bölümdeki temel bilgiyi proje mimarimiz üzerinde genişletiyoruz.
-
-Middleware'i ne kadar geniş bir alanda kullanmak istediğimize göre farklı yerlere bağlayabiliriz.
-
----
-
-## 1. Uygulama Genelinde Kullanmak
-
-Şu kullanım:
+## Örnek 25 — 1. Uygulama Genelinde Kullanmak
 
 ```js
 app.use(requestLogger);
 ```
 
-## Örnek 27
-
-middleware'i genel Request akışına ekler.
-
-Kabaca:
-
-```text
-uygulamaya gelen uygun Request'ler
-↓
-requestLogger
-```
-
-## Örnek 28
-
-Bizim mevcut kullanımımız budur.
-
----
-
-## 2. Belirli Bir Başlangıç Yolunda Kullanmak
-
-Yalnızca `/movies` ile başlayan Request'lerde çalışmasını istersek:
+## Örnek 26 — 2. Belirli Bir Başlangıç Yolunda Kullanmak
 
 ```js
 app.use("/movies", requestLogger);
 ```
 
-## Örnek 29
-
-kullanabiliriz.
-
-Örneğin:
+## Örnek 27 — 2. Belirli Bir Başlangıç Yolunda Kullanmak
 
 ```text
 GET /movies
 PATCH /movies/:movieId
 DELETE /movies/:movieId
 ↓
-requestLogger çalışabilir
+requestLogger çalışır
 ```
 
-## Örnek 30
-
-Ama:
+## Örnek 28 — 2. Belirli Bir Başlangıç Yolunda Kullanmak
 
 ```text
 GET /
 ```
 
-## Örnek 31
-
-aynı başlangıç yoluna sahip değildir.
-
----
-
-## 3. Yalnızca Belirli Bir Route'ta Kullanmak
-
-Middleware'i doğrudan Route üzerinde de kullanabiliriz.
-
-Dosya:
+## Örnek 29 — 3. Yalnızca Belirli Bir Route'ta Kullanmak
 
 ```text
 src/routers/movies.js
 ```
 
-## Örnek 32
-
-Önce import:
+## Örnek 30 — 3. Yalnızca Belirli Bir Route'ta Kullanmak
 
 ```js
 import { requestLogger }
   from "../middlewares/requestLogger.js";
 ```
 
-## Örnek 33
-
-Sonra:
+## Örnek 31 — 3. Yalnızca Belirli Bir Route'ta Kullanmak
 
 ```js
 router.get(
@@ -472,9 +287,7 @@ router.get(
 );
 ```
 
-## Örnek 34
-
-Akış:
+## Örnek 32 — 3. Yalnızca Belirli Bir Route'ta Kullanmak
 
 ```text
 GET /
@@ -486,31 +299,19 @@ next()
 getMovies
 ```
 
-## Örnek 35
-
-Buradaki sıra önemlidir.
-
-Express önce:
+## Örnek 33 — 3. Yalnızca Belirli Bir Route'ta Kullanmak
 
 ```text
 requestLogger
 ```
 
-## Örnek 36
-
-sonra:
+## Örnek 34 — 3. Yalnızca Belirli Bir Route'ta Kullanmak
 
 ```text
 getMovies
 ```
 
-## Örnek 37
-
-fonksiyonunu çalıştırır.
-
----
-
-## Üç Kullanımı Tek Bakışta Görelim
+## Örnek 35 — Üç Kullanımı Tek Bakışta Görelim
 
 ```text
 app.use(requestLogger)
@@ -518,9 +319,7 @@ app.use(requestLogger)
 uygulama genelindeki akış
 ```
 
-## Örnek 38
-
-
+## Örnek 36 — Üç Kullanımı Tek Bakışta Görelim
 
 ```text
 app.use("/movies", requestLogger)
@@ -528,9 +327,7 @@ app.use("/movies", requestLogger)
 /movies ile başlayan akış
 ```
 
-## Örnek 39
-
-
+## Örnek 37 — Üç Kullanımı Tek Bakışta Görelim
 
 ```text
 router.get("/", requestLogger, getMovies)
@@ -538,34 +335,20 @@ router.get("/", requestLogger, getMovies)
 yalnızca belirli Route
 ```
 
-## Örnek 40
-
-Yani middleware'i:
+## Örnek 38 — Üç Kullanımı Tek Bakışta Görelim
 
 ```text
 nerede kullanacağız?
 ```
 
-## Örnek 41
-
-sorusu, middleware'in kendisinden ayrı bir tasarım kararıdır.
-
----
-
-## Sıra Neden Hâlâ Önemli?
-
-Express, Request ile eşleşen middleware ve Route işlemlerini tanımlandıkları sıraya göre değerlendirir.
-
-Şu sıra:
+## Örnek 39 — Sıra Neden Hâlâ Önemli?
 
 ```js
 app.use(requestLogger);
 app.use("/movies", moviesRouter);
 ```
 
-## Örnek 42
-
-bize:
+## Örnek 40 — Sıra Neden Hâlâ Önemli?
 
 ```text
 Request
@@ -575,46 +358,26 @@ requestLogger
 moviesRouter
 ```
 
-## Örnek 43
-
-akışını verir.
-
-Ama Router önce gelirse:
+## Örnek 41 — Sıra Neden Hâlâ Önemli?
 
 ```js
 app.use("/movies", moviesRouter);
 app.use(requestLogger);
 ```
 
-## Örnek 44
-
-ve Router Request'i Response ile tamamlarsa alttaki `requestLogger` o Request için çalışmayabilir.
-
-Bu yüzden middleware eklerken yalnızca:
+## Örnek 42 — Sıra Neden Hâlâ Önemli?
 
 ```text
 hangi middleware?
 ```
 
-## Örnek 45
-
-değil:
+## Örnek 43 — Sıra Neden Hâlâ Önemli?
 
 ```text
 hangi sırada?
 ```
 
-## Örnek 46
-
-sorusunu da sorarız.
-
----
-
-## Response Gönderilirse Ne Oluyordu?
-
-19. bölümden kısa bir hatırlatma yeterli.
-
-Middleware iki temel yoldan biriyle ilerleyebilir:
+## Örnek 44 — Response Gönderilirse Ne Oluyordu?
 
 ```text
 işini yap
@@ -624,9 +387,7 @@ next()
 devam et
 ```
 
-## Örnek 47
-
-veya:
+## Örnek 45 — Response Gönderilirse Ne Oluyordu?
 
 ```text
 Response gönder
@@ -634,17 +395,7 @@ Response gönder
 akışı burada bitir
 ```
 
-## Örnek 48
-
-Bu yüzden Response gönderilmiş bir middleware'in ardından normal akışı sürdürmek için ayrıca `next()` çağırmak istemeyiz.
-
-Bu konuyu yeniden açmıyoruz; yalnızca 39. bölümde hata akışına geçerken ihtiyaç duyacağımız sınırı hatırlıyoruz.
-
----
-
-## Proje Yapımız Şimdi Nasıl?
-
-`requestLogger` ile birlikte proje yapımıza yeni bir klasör eklendi: `src/middlewares`.
+## Örnek 46 — Middleware Dosyasının Projedeki Yeri
 
 ```text
 src
@@ -662,34 +413,22 @@ src
 └── server.js
 ```
 
-## Örnek 49
-
-`src/middlewares` klasörünü yalnızca:
+## Örnek 47 — Middleware Dosyasının Projedeki Yeri
 
 ```text
 profesyonel projelerde olur
 ```
 
-## Örnek 50
-
-diye baştan eklemedik.
-
-Önce `requestLogger` gibi tekrar kullanılabilir ortak bir middleware ihtiyacı doğdu.
-
-Sonra bu ortak kodun yaşayacağı yer olarak `src/middlewares` klasörünü oluşturduk.
-
----
-
-## GET /movies Artık Hangi Yoldan Geçiyor?
+## Örnek 48 — GET /movies Artık Hangi Yoldan Geçiyor?
 
 ```text
 GET /movies
 ↓
 src/server.js
 ↓
-express.json()
-↓
 requestLogger
+↓
+express.json()
 ↓
 next()
 ↓
@@ -708,17 +447,7 @@ MongoDB
 200 Response
 ```
 
-## Örnek 51
-
-Middleware'in proje mimarisindeki yeri artık görünür.
-
----
-
-## Peki try/catch Tekrarı Ne Oldu?
-
-37. bölümün sonunda bizi buraya getiren problem hâlâ duruyor.
-
-Controller dosyamızda:
+## Örnek 49 — Ortak Hata Yönetimine Hazırlık
 
 ```text
 getMovies
@@ -742,38 +471,14 @@ deleteMovieById
 try/catch
 ```
 
-## Örnek 52
-
-tekrarı var.
-
-Artık middleware'in:
+## Örnek 50 — Ortak Hata Yönetimine Hazırlık
 
 ```text
 Request akışının arasında
 çalışabildiğini
 ```
 
-## Örnek 53
-
-ve proje içinde ayrı bir dosyada yaşayabildiğini biliyoruz.
-
-Şimdi daha güçlü bir soru sorabiliriz:
-
-> Beklenmeyen bir hata oluştuğunda bu hata da ortak bir middleware'e gönderilebilir mi?
-
-Ve:
-
-> Her Controller'da aynı `try/catch` yapısını tekrar etmek zorunda mıyız?
-
-İşte sıradaki bölümün konusu bu.
-
----
-
-## 🧠 Akılda Kalsın
-
-Middleware'i 19. bölümde öğrendik.
-
-Bu bölümde yeni öğrendiğimiz şey onun **mimarideki yeri** oldu.
+## Örnek 51 — 🧠 Akılda Kalsın
 
 ```text
 Middleware
@@ -781,9 +486,7 @@ Middleware
 Request akışında ortak iş
 ```
 
-## Örnek 54
-
-
+## Örnek 52 — 🧠 Akılda Kalsın
 
 ```text
 Router
@@ -791,9 +494,7 @@ Router
 hedef Controller'ı seç
 ```
 
-## Örnek 55
-
-
+## Örnek 53 — 🧠 Akılda Kalsın
 
 ```text
 Controller
@@ -801,9 +502,7 @@ Controller
 asıl işlemi yürüt
 ```
 
-## Örnek 56
-
-Middleware farklı kapsamlarla bağlanabilir:
+## Örnek 54 — 🧠 Akılda Kalsın
 
 ```text
 app.use(middleware)
@@ -811,9 +510,7 @@ app.use(middleware)
 genel
 ```
 
-## Örnek 57
-
-
+## Örnek 55 — 🧠 Akılda Kalsın
 
 ```text
 app.use("/movies", middleware)
@@ -821,32 +518,10 @@ app.use("/movies", middleware)
 belirli başlangıç yolu
 ```
 
-## Örnek 58
-
-
+## Örnek 56 — 🧠 Akılda Kalsın
 
 ```text
 router.get("/", middleware, controller)
 ↓
 belirli Route
-```
-
-## Örnek 59
-
----
-
-## Sonraki Adım
-
-Normal Request akışını artık hem temel düzeyde hem de proje mimarimiz içinde biliyoruz.
-
-Sırada normal akıştan farklı bir yol var:
-
-```text
-Request
-↓
-Controller
-↓
-beklenmeyen hata
-↓
-?
 ```

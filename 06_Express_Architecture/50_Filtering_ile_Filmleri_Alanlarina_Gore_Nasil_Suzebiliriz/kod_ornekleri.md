@@ -1,18 +1,8 @@
-# Bölüm 50 — Kitaptaki örnekler
+# Bölüm 50 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Filtering ile Filmleri Alanlarına Göre Nasıl Süzebiliriz?
-
-## Yalnızca 2021 Yılındaki Filmleri Görmek İstiyoruz
-
-Kullanıcı film kataloğuna girip “Yalnızca 2021 yılında çıkan filmleri görmek istiyorum” dediğinde yalnızca sonraki sayfaya geçmek işe yaramaz. Önce **hangi filmlerin listede yer alacağını** seçmemiz gerekir.
-
-49. bölümde listeyi sayfalara ayırdık. Şimdi aynı Movie Controller'a bu seçimi yapabilmesi için bir koşul ekleyeceğiz.
-
-Artık Controller:
+## Örnek 1 — Yalnızca 2021 Yılındaki Filmleri Görmek İstiyoruz
 
 ```text
 parsePaginationParams()
@@ -40,56 +30,19 @@ calculatePaginationData()
 totalPages, hasNext ve hasPrevious hesapla
 ```
 
-## Örnek 2
-
-akışıyla çalışıyor.
-
-Fakat bütün bu işlemler hâlâ:
+## Örnek 2 — Yalnızca 2021 Yılındaki Filmleri Görmek İstiyoruz
 
 ```js
 Movie.find({});
 ```
 
-## Örnek 3
-
-üzerinden yapılıyor.
-
-Yani kullanıcı hangi sayfayı isterse istesin, başlangıç noktası bütün filmler.
-
-Şimdi yeni bir ihtiyaç doğuyor:
-
-> **Sadece 2021 yılında yayımlanan filmleri görmek istiyorum.**
-
-Bu artık pagination problemi değildir.
-
-Bu, **filtering**, yani filtreleme problemidir.
-
----
-
-## Filtreleme Nedir?
-
-Filtreleme, sorgu sonucuna hangi Document'ların gireceğini bir veya daha fazla koşulla belirlemektir.
-
-Örnek verimiz şöyle olsun:
-
-| Film | releaseYear | voteAverage |
-|---|---:|---:|
-| Dune | 2021 | 8.3 |
-| Interstellar | 2014 | 8.6 |
-| Film A | 2021 | 7.2 |
-| Film B | 2021 | 9.0 |
-| Film C | 2022 | 8.5 |
-| Film D | 2021 | 6.8 |
-
-Şu koşulu uygularsak:
+## Örnek 3 — Filtreleme Nedir?
 
 ```text
 releaseYear = 2021
 ```
 
-## Örnek 4
-
-sonuçta:
+## Örnek 4 — Filtreleme Nedir?
 
 ```text
 Dune
@@ -98,11 +51,7 @@ Film B
 Film D
 ```
 
-## Örnek 5
-
-kalır.
-
-Filtreleme:
+## Örnek 5 — Filtreleme Nedir?
 
 ```text
 Document oluşturmaz
@@ -110,45 +59,25 @@ Document güncellemez
 Document silmez
 ```
 
-## Örnek 6
-
-Yalnızca:
+## Örnek 6 — Filtreleme Nedir?
 
 ```text
 hangi Document'lar sorgu sonucuna girecek?
 ```
 
-## Örnek 7
-
-sorusunu cevaplar.
-
----
-
-## `find({})` İçindeki Boş Nesne Ne Anlatıyordu?
-
-Şimdiye kadar:
+## Örnek 7 — `find({})` İçindeki Boş Nesne Ne Anlatıyordu?
 
 ```js
 Movie.find({});
 ```
 
-## Örnek 8
-
-kullanıyorduk.
-
-Buradaki:
+## Örnek 8 — `find({})` İçindeki Boş Nesne Ne Anlatıyordu?
 
 ```js
 {}
 ```
 
-## Örnek 9
-
-boş filtre nesnesidir.
-
-Belirli bir koşul vermediğimiz için bütün Movie Document'ları sorgunun sonucuna girebilir.
-
-Yalnızca 2021 filmlerini istersek:
+## Örnek 9 — `find({})` İçindeki Boş Nesne Ne Anlatıyordu?
 
 ```js
 Movie.find({
@@ -156,11 +85,7 @@ Movie.find({
 });
 ```
 
-## Örnek 10
-
-yazabiliriz.
-
-Bu filtreyi şöyle okuyalım:
+## Örnek 10 — `find({})` İçindeki Boş Nesne Ne Anlatıyordu?
 
 ```text
 releaseYear
@@ -172,17 +97,7 @@ kontrol edilen alan
 aranan değer
 ```
 
-## Örnek 11
-
-Yani:
-
-> `releaseYear` değeri 2021 olan Movie Document'larını getir.
-
----
-
-## Bu Bir Eşitlik Filtresidir
-
-Şu nesne:
+## Örnek 11 — Bu Bir Eşitlik Filtresidir
 
 ```js
 {
@@ -190,29 +105,19 @@ Yani:
 }
 ```
 
-## Örnek 12
-
-şu anlama gelir:
+## Örnek 12 — Bu Bir Eşitlik Filtresidir
 
 ```text
 releaseYear = 2021
 ```
 
-## Örnek 13
-
-Burada JavaScript'teki:
+## Örnek 13 — Bu Bir Eşitlik Filtresidir
 
 ```js
 ===
 ```
 
-## Örnek 14
-
-operatörünü yazmıyoruz.
-
-MongoDB sorgusunda alanı ve aranan değeri yazarak eşitlik koşulu oluşturuyoruz.
-
-Örneğin:
+## Örnek 14 — Bu Bir Eşitlik Filtresidir
 
 ```js
 Movie.find({
@@ -220,47 +125,25 @@ Movie.find({
 });
 ```
 
-## Örnek 15
-
-başlığı tam olarak `"Dune"` olan Document'ları arar.
-
-Başlığın yalnızca bir bölümünü aramak ise farklı bir ihtiyaçtır. Onu 51. bölümde ele alacağız.
-
----
-
-## Kullanıcı Yılı Query Parameter Olarak Göndersin
-
-48. bölümde query parameter kullanımını öğrenmiştik.
-
-Pagination için:
+## Örnek 15 — Kullanıcı Yılı Query Parameter Olarak Göndersin
 
 ```http
 GET /movies?page=2&limit=10
 ```
 
-## Örnek 16
-
-kullanıyorduk.
-
-Şimdi filtre bilgisi de query üzerinden gelebilir:
+## Örnek 16 — Kullanıcı Yılı Query Parameter Olarak Göndersin
 
 ```http
 GET /movies?year=2021
 ```
 
-## Örnek 17
-
-Express tarafında değere:
+## Örnek 17 — Kullanıcı Yılı Query Parameter Olarak Göndersin
 
 ```js
 req.query.year
 ```
 
-## Örnek 18
-
-ile ulaşabiliriz.
-
-Burada iki isim görüyoruz:
+## Örnek 18 — Kullanıcı Yılı Query Parameter Olarak Göndersin
 
 ```text
 Query parameter
@@ -272,11 +155,7 @@ Movie alanı
 releaseYear
 ```
 
-## Örnek 19
-
-Bunların aynı isimde olması zorunlu değildir.
-
-Controller veya yardımcı fonksiyonumuz:
+## Örnek 19 — Kullanıcı Yılı Query Parameter Olarak Göndersin
 
 ```text
 year
@@ -284,47 +163,25 @@ year
 releaseYear filtresi
 ```
 
-## Örnek 20
-
-bağlantısını kurabilir.
-
----
-
-## Filtre Kurallarını da Controller'a Yığmayalım
-
-48. bölümde pagination değerlerini hazırlama işini:
+## Örnek 20 — Filtre Kurallarını da Controller'a Yığmayalım
 
 ```text
 src/utils/parsePaginationParams.js
 ```
 
-## Örnek 21
-
-dosyasına taşımıştık.
-
-49. bölümde pagination hesaplarını:
+## Örnek 21 — Filtre Kurallarını da Controller'a Yığmayalım
 
 ```text
 src/utils/calculatePaginationData.js
 ```
 
-## Örnek 22
-
-dosyasına taşımıştık.
-
-Filtering için de aynı düşünceyi sürdürelim.
-
-Yeni yardımcı dosyamız:
+## Örnek 22 — Filtre Kurallarını da Controller'a Yığmayalım
 
 ```text
 src/utils/buildMovieFilter.js
 ```
 
-## Örnek 23
-
-olsun.
-
-Bu dosyanın görevi:
+## Örnek 23 — Filtre Kurallarını da Controller'a Yığmayalım
 
 ```text
 filter query'lerini oku
@@ -334,17 +191,7 @@ değerleri kontrol et
 Mongoose'un kullanacağı filter nesnesini oluştur
 ```
 
-## Örnek 24
-
-olacak.
-
-Controller böylece filtre değerlerinin nasıl dönüştürüldüğünü tek tek bilmek zorunda kalmayacak.
-
----
-
-## Önce Sayısal Filtre Değerini Hazırlayan Küçük Fonksiyon
-
-Aynı dosyanın içine:
+## Örnek 24 — Önce Sayısal Filtre Değerini Hazırlayan Küçük Fonksiyon
 
 ```js
 const parseFilterNumber = (value) => {
@@ -365,11 +212,7 @@ const parseFilterNumber = (value) => {
 };
 ```
 
-## Örnek 25
-
-yazalım.
-
-Bu fonksiyon:
+## Örnek 25 — Önce Sayısal Filtre Değerini Hazırlayan Küçük Fonksiyon
 
 ```text
 "2021"
@@ -381,21 +224,13 @@ Bu fonksiyon:
 8.3
 ```
 
-## Örnek 26
-
-gibi değerleri sayıya dönüştürebilir.
-
-Burada ilk kez kullandığımız şu kontrol önemli:
+## Örnek 26 — Önce Sayısal Filtre Değerini Hazırlayan Küçük Fonksiyon
 
 ```js
 Number.isFinite(number)
 ```
 
-## Örnek 27
-
-`Number.isFinite()` kendisine verilen değerin **gerçek ve sonlu bir sayı** olup olmadığını kontrol eder.
-
-Örneğin:
+## Örnek 27 — Önce Sayısal Filtre Değerini Hazırlayan Küçük Fonksiyon
 
 ```js
 Number.isFinite(2021); // true
@@ -404,19 +239,13 @@ Number.isFinite(NaN);  // false
 Number.isFinite(Infinity); // false
 ```
 
-## Örnek 28
-
-Biz önce:
+## Örnek 28 — Önce Sayısal Filtre Değerini Hazırlayan Küçük Fonksiyon
 
 ```js
 const number = Number(value);
 ```
 
-## Örnek 29
-
-ile query değerini sayıya çevirmeye çalışıyoruz. Ardından `Number.isFinite(number)` ile bu dönüşümün kullanılabilir bir sayı üretip üretmediğini kontrol ediyoruz.
-
-Burada `Number.isFinite()` ile birazdan `year` filtresinde kullanacağımız `Number.isSafeInteger()` aynı işi yapmaz:
+## Örnek 29 — Önce Sayısal Filtre Değerini Hazırlayan Küçük Fonksiyon
 
 ```text
 Number.isFinite()
@@ -432,49 +261,25 @@ Değer güvenli bir tam sayı mı?
 8.3 gibi ondalıklı sayıları kabul etmez.
 ```
 
-## Örnek 30
-
-Bu ayrım filtrelerimiz için önemlidir. `voteAverage` değeri `8.3` olabilir; ama `releaseYear` için `2021.5` gibi bir değer istemeyiz.
-
-Fonksiyon bu nedenle sayı olarak kullanamayacağımız değerlerde:
+## Örnek 30 — Önce Sayısal Filtre Değerini Hazırlayan Küçük Fonksiyon
 
 ```js
 null
 ```
 
-## Örnek 31
-
-döndürür.
-
-Örneğin `"abc"` sayıya çevrildiğinde `NaN` oluşur ve `Number.isFinite(NaN)` sonucu `false` olduğu için değer reddedilir.
-
-Buradaki:
+## Örnek 31 — Önce Sayısal Filtre Değerini Hazırlayan Küçük Fonksiyon
 
 ```js
 value.trim() === ""
 ```
 
-## Örnek 32
-
-kontrolü özellikle boş String'i reddeder.
-
-Çünkü:
+## Örnek 32 — Önce Sayısal Filtre Değerini Hazırlayan Küçük Fonksiyon
 
 ```js
 Number("");
 ```
 
-## Örnek 33
-
-sonucu JavaScript'te `0` olabilir.
-
-Biz boş query değerini gerçek bir `0` değeri gibi kabul etmek istemiyoruz.
-
----
-
-## `year` Filtresini Oluşturalım
-
-Şimdi asıl yardımcı fonksiyonumuza başlayalım:
+## Örnek 33 — `year` Filtresini Oluşturalım
 
 ```js
 export const buildMovieFilter = (query) => {
@@ -504,9 +309,7 @@ export const buildMovieFilter = (query) => {
 };
 ```
 
-## Örnek 34
-
-Burada önemli bir tasarım kararı var: `buildMovieFilter()` yalnızca filtreyi değil, olası hata bilgisini de aynı nesnenin içinde döndürüyor. Böylece fonksiyonu kullanan Controller her durumda aynı iki alanı bekleyebilir:
+## Örnek 34 — `year` Filtresini Oluşturalım
 
 ```text
 başarılıysa
@@ -518,39 +321,25 @@ filter → null
 error  → kullanıcıya gönderilecek hata mesajı
 ```
 
-## Örnek 35
-
-Yani `error: null`, “bir hata oluştu” anlamına gelmez. Tam tersine, **bu filtre hazırlanırken hata oluşmadı** demektir. Teknik olarak bu alanı hiç döndürmemek de mümkün olurdu; burada dönüş yapısını tutarlı tutmak için bilinçli olarak `null` kullanıyoruz.
-
-Burada önce:
+## Örnek 35 — `year` Filtresini Oluşturalım
 
 ```js
 const filter = {};
 ```
 
-## Örnek 36
-
-oluşturuyoruz.
-
-Kullanıcı `year` göndermediyse boş filtre olduğu gibi kalır.
-
-Ama:
+## Örnek 36 — `year` Filtresini Oluşturalım
 
 ```http
 GET /movies?year=2021
 ```
 
-## Örnek 37
-
-geldiyse:
+## Örnek 37 — `year` Filtresini Oluşturalım
 
 ```js
 filter.releaseYear = year;
 ```
 
-## Örnek 38
-
-sonrasında filtre:
+## Örnek 38 — `year` Filtresini Oluşturalım
 
 ```js
 {
@@ -558,33 +347,13 @@ sonrasında filtre:
 }
 ```
 
-## Örnek 39
-
-olur.
-
-Az önce `Number.isFinite()` ile farkını gördüğümüz `Number.isSafeInteger(year)` burada özellikle yıl için kullanılıyor. Böylece `2021` kabul edilirken `2021.5` gibi ondalıklı bir değer reddedilir.
-
-`1888` alt sınırını da 40. bölümdeki Movie Schema kuralımızla tutarlı şekilde kullanıyoruz.
-
----
-
-## Peki “Puanı En Az 8 Olanlar” Nasıl Seçilir?
-
-Kullanıcı bu kez şöyle desin:
-
-> **Puanı en az 8 olan filmleri görmek istiyorum.**
-
-Burada yalnızca:
+## Örnek 39 — Peki “Puanı En Az 8 Olanlar” Nasıl Seçilir?
 
 ```text
 voteAverage = 8
 ```
 
-## Örnek 40
-
-demek yeterli değildir.
-
-Çünkü:
+## Örnek 40 — Peki “Puanı En Az 8 Olanlar” Nasıl Seçilir?
 
 ```text
 8.0
@@ -593,21 +362,13 @@ demek yeterli değildir.
 9.0
 ```
 
-## Örnek 41
-
-değerlerinin tamamı koşula uymalıdır.
-
-45. bölümde index anlatımı sırasında:
+## Örnek 41 — Peki “Puanı En Az 8 Olanlar” Nasıl Seçilir?
 
 ```js
 $gte
 ```
 
-## Örnek 42
-
-operatörüyle tanışmıştık.
-
-`$gte`:
+## Örnek 42 — Peki “Puanı En Az 8 Olanlar” Nasıl Seçilir?
 
 ```text
 greater than or equal
@@ -615,11 +376,7 @@ greater than or equal
 büyük veya eşit
 ```
 
-## Örnek 43
-
-anlamına gelir.
-
-Şu filtre:
+## Örnek 43 — Peki “Puanı En Az 8 Olanlar” Nasıl Seçilir?
 
 ```js
 {
@@ -629,56 +386,25 @@ anlamına gelir.
 }
 ```
 
-## Örnek 44
-
-şunu söyler:
-
-> `voteAverage` değeri 8'e eşit veya 8'den büyük olan Document'ları seç.
-
-| voteAverage | Sonuca girer mi? |
-|---:|---|
-| 7.9 | Hayır |
-| 8.0 | Evet |
-| 8.3 | Evet |
-| 9.0 | Evet |
-
-`$gte`, JavaScript operatörü değildir.
-
-MongoDB'nin sorgu operatörlerinden biridir ve veriyi değiştirmez.
-
----
-
-## Minimum Puanı da Yardımcı Fonksiyona Ekleyelim
-
-Query parameter adımız:
+## Örnek 44 — Minimum Puanı da Yardımcı Fonksiyona Ekleyelim
 
 ```text
 minVoteAverage
 ```
 
-## Örnek 45
-
-olsun.
-
-Örneğin:
+## Örnek 45 — Minimum Puanı da Yardımcı Fonksiyona Ekleyelim
 
 ```http
 GET /movies?minVoteAverage=8
 ```
 
-## Örnek 46
-
-veya:
+## Örnek 46 — Minimum Puanı da Yardımcı Fonksiyona Ekleyelim
 
 ```http
 GET /movies?year=2021&minVoteAverage=8
 ```
 
-## Örnek 47
-
-gönderilebilir.
-
-`buildMovieFilter()` içine ikinci koşulu ekleyelim:
+## Örnek 47 — Minimum Puanı da Yardımcı Fonksiyona Ekleyelim
 
 ```js
 if (query.minVoteAverage !== undefined) {
@@ -702,42 +428,26 @@ if (query.minVoteAverage !== undefined) {
 }
 ```
 
-## Örnek 48
-
-Burada puanın tam sayı olmasını istemiyoruz.
-
-Çünkü:
+## Örnek 48 — Minimum Puanı da Yardımcı Fonksiyona Ekleyelim
 
 ```text
 8.3
 8.75
 ```
 
-## Örnek 49
-
-gibi değerler geçerlidir. Bu nedenle ilk başta hazırladığımız `parseFilterNumber()` fonksiyonunun `Number.isFinite()` kontrolü bu filtre için uygundur; sayı geçerli olduğu sürece ondalıklı olmasına izin verir.
-
-Ardından Movie Schema'mızdaki puan aralığıyla uyumlu olarak:
+## Örnek 49 — Minimum Puanı da Yardımcı Fonksiyona Ekleyelim
 
 ```text
 0 ile 10
 ```
 
-## Örnek 50
-
-sınırını uyguluyoruz.
-
----
-
-## `buildMovieFilter.js` Dosyasının Tam Hâli
+## Örnek 50 — `buildMovieFilter.js` Dosyasının Tam Hâli
 
 ```text
 src/utils/buildMovieFilter.js
 ```
 
-## Örnek 51
-
-dosyamız:
+## Örnek 51 — `buildMovieFilter.js` Dosyasının Tam Hâli
 
 ```js
 const parseFilterNumber = (value) => {
@@ -804,41 +514,25 @@ export const buildMovieFilter = (query) => {
 };
 ```
 
-## Örnek 52
-
-İlk `year` örneğinde belirlediğimiz dönüş sözleşmesini burada da koruyoruz: `filter` Mongoose sorgularında kullanılacak koşulları taşır; `error` ise yalnızca filtre değeri geçersizse bir hata mesajı içerir. Geçerli Request'te `error` yine `null` olur.
-
----
-
-## Filtre Nesnesi Hangi Hâllere Gelebilir?
-
-Hiç filtre gönderilmezse:
+## Örnek 52 — Filtre Nesnesi Hangi Hâllere Gelebilir?
 
 ```http
 GET /movies
 ```
 
-## Örnek 53
-
-sonuç:
+## Örnek 53 — Filtre Nesnesi Hangi Hâllere Gelebilir?
 
 ```js
 {}
 ```
 
-## Örnek 54
-
-olur.
-
-Yalnızca yıl:
+## Örnek 54 — Filtre Nesnesi Hangi Hâllere Gelebilir?
 
 ```http
 GET /movies?year=2021
 ```
 
-## Örnek 55
-
-için:
+## Örnek 55 — Filtre Nesnesi Hangi Hâllere Gelebilir?
 
 ```js
 {
@@ -846,19 +540,13 @@ için:
 }
 ```
 
-## Örnek 56
-
-oluşur.
-
-Yalnızca minimum puan:
+## Örnek 56 — Filtre Nesnesi Hangi Hâllere Gelebilir?
 
 ```http
 GET /movies?minVoteAverage=8
 ```
 
-## Örnek 57
-
-için:
+## Örnek 57 — Filtre Nesnesi Hangi Hâllere Gelebilir?
 
 ```js
 {
@@ -868,19 +556,13 @@ için:
 }
 ```
 
-## Örnek 58
-
-oluşur.
-
-İkisi birlikte:
+## Örnek 58 — Filtre Nesnesi Hangi Hâllere Gelebilir?
 
 ```http
 GET /movies?year=2021&minVoteAverage=8
 ```
 
-## Örnek 59
-
-için:
+## Örnek 59 — Filtre Nesnesi Hangi Hâllere Gelebilir?
 
 ```js
 {
@@ -891,11 +573,7 @@ için:
 }
 ```
 
-## Örnek 60
-
-oluşur.
-
-Aynı filtre nesnesindeki bu iki farklı alan koşulunun ikisinin de sağlanması gerekir:
+## Örnek 60 — Filtre Nesnesi Hangi Hâllere Gelebilir?
 
 ```text
 releaseYear = 2021
@@ -903,35 +581,19 @@ VE
 voteAverage >= 8
 ```
 
-## Örnek 61
-
----
-
-## `countDocuments()` da Aynı Filtreyi Kullanmalı
-
-49. bölümde:
+## Örnek 61 — `countDocuments()` da Aynı Filtreyi Kullanmalı
 
 ```js
 await Movie.countDocuments({});
 ```
 
-## Örnek 62
-
-ile bütün filmleri sayıyorduk.
-
-Ama kullanıcı:
+## Örnek 62 — `countDocuments()` da Aynı Filtreyi Kullanmalı
 
 ```http
 GET /movies?year=2021
 ```
 
-## Örnek 63
-
-gönderdiyse artık bütün collection'ın toplamını istemiyoruz.
-
-Filtreye uyan toplamı istiyoruz.
-
-Yanlış yaklaşım:
+## Örnek 63 — `countDocuments()` da Aynı Filtreyi Kullanmalı
 
 ```js
 const totalItems = await Movie.countDocuments({});
@@ -939,11 +601,7 @@ const totalItems = await Movie.countDocuments({});
 const movies = await Movie.find(filter);
 ```
 
-## Örnek 64
-
-Burada `totalItems` bütün filmleri, `movies` ise filtrelenmiş filmleri temsil eder.
-
-Doğru yaklaşımda aynı `filter` nesnesini iki ayrı Query'ye veririz:
+## Örnek 64 — `countDocuments()` da Aynı Filtreyi Kullanmalı
 
 ```js
 const countQuery = Movie.countDocuments(filter);
@@ -951,9 +609,7 @@ const countQuery = Movie.countDocuments(filter);
 const moviesQuery = Movie.find(filter);
 ```
 
-## Örnek 65
-
-Böylece:
+## Örnek 65 — `countDocuments()` da Aynı Filtreyi Kullanmalı
 
 ```text
 filter
@@ -969,17 +625,7 @@ moviesQuery
 filtreye uyan hangi filmler var?
 ```
 
-## Örnek 66
-
-sorularını aynı filtre üzerinden hazırlarız.
-
-49. bölümde öğrendiğimiz gibi Query henüz sonuç değildir. Sonuçları gerektiği yerde `exec()` ile alacağız.
-
----
-
-## Controller'da Önceki Yardımcıları Yeniden Kullanıyoruz
-
-Artık görevlerimiz daha açık ayrılıyor:
+## Örnek 66 — Controller'da Önceki Yardımcıları Yeniden Kullanıyoruz
 
 ```text
 parsePaginationParams()
@@ -1003,19 +649,13 @@ calculatePaginationData()
 pagination metadata
 ```
 
-## Örnek 67
-
-49. bölümde öğrendiğimiz Query mantığını bırakmıyoruz. Bu bölümde yalnızca Query'lerin başlangıç koşulunu artık boş `{}` yerine `filter` nesnesinden alıyoruz.
-
-Çalıştığımız dosya:
+## Örnek 67 — Controller'da Önceki Yardımcıları Yeniden Kullanıyoruz
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 68
-
-içinde ilgili import'lar:
+## Örnek 68 — Controller'da Önceki Yardımcıları Yeniden Kullanıyoruz
 
 ```js
 import {
@@ -1031,13 +671,7 @@ import {
 } from "../utils/buildMovieFilter.js";
 ```
 
-## Örnek 69
-
-olur.
-
----
-
-## `getMovies` Controller'ının Güncel Hâli
+## Örnek 69 — `getMovies` Controller'ının Güncel Hâli
 
 ```js
 import {
@@ -1105,11 +739,7 @@ export const getMovies = async (req, res) => {
 };
 ```
 
-## Örnek 70
-
-Dikkat edersek 48 ve 49. bölümlerde oluşturduğumuz yapı bozulmadı.
-
-Bu bölümde yeni olan şey, iki Query'nin de aynı `filter` nesnesinden başlamasıdır:
+## Örnek 70 — `getMovies` Controller'ının Güncel Hâli
 
 ```text
 filter
@@ -1117,9 +747,7 @@ filter
 countQuery  moviesQuery
 ```
 
-## Örnek 71
-
-Sonra 49. bölümdeki gibi:
+## Örnek 71 — `getMovies` Controller'ının Güncel Hâli
 
 ```text
 Query'leri hazırla
@@ -1129,61 +757,31 @@ exec() ile çalıştır
 sonuçları al
 ```
 
-## Örnek 72
-
-akışı devam eder.
-
-Yani filtering, Query mantığının yerine geçmedi. Query'lere **hangi kayıtların dahil olacağını** ekledi.
-
----
-
-## Postman ile Deneyelim
-
-Yalnızca yıl:
+## Örnek 72 — Postman ile Deneyelim
 
 ```http
 GET http://localhost:3000/movies?year=2021
 ```
 
-## Örnek 73
-
-Yalnızca minimum puan:
+## Örnek 73 — Postman ile Deneyelim
 
 ```http
 GET http://localhost:3000/movies?minVoteAverage=8
 ```
 
-## Örnek 74
-
-İkisi birlikte:
+## Örnek 74 — Postman ile Deneyelim
 
 ```http
 GET http://localhost:3000/movies?year=2021&minVoteAverage=8
 ```
 
-## Örnek 75
-
-Pagination ile birlikte:
+## Örnek 75 — Postman ile Deneyelim
 
 ```http
 GET http://localhost:3000/movies?year=2021&minVoteAverage=8&page=2&limit=10
 ```
 
-## Örnek 76
-
-kullanılabilir.
-
-Filtre parametreleri değişse bile pagination yardımcılarımız aynı şekilde çalışmaya devam eder.
-
----
-
-## Filtreye Uyan Film Yoksa 404 mü?
-
-Hayır.
-
-Geçerli bir filtre gönderilmiş fakat hiçbir Movie Document koşula uymamış olabilir.
-
-Bu durumda:
+## Örnek 76 — Filtreye Uyan Film Yoksa 404 mü?
 
 ```text
 totalItems = 0
@@ -1193,105 +791,55 @@ hasPrevious = false
 data = []
 ```
 
-## Örnek 77
-
-dönebilir.
-
-Liste Route'u vardır ve Request geçerlidir.
-
-Yalnızca filtre sonucunda kayıt bulunmamıştır.
-
-Bu nedenle boş listeyi hata olarak değerlendirmiyoruz.
-
----
-
-## Geçersiz Filtre Değeri Ne Olur?
-
-Örneğin:
+## Örnek 77 — Geçersiz Filtre Değeri Ne Olur?
 
 ```http
 GET /movies?year=abc
 ```
 
-## Örnek 78
-
-gönderilirse:
+## Örnek 78 — Geçersiz Filtre Değeri Ne Olur?
 
 ```js
 buildMovieFilter()
 ```
 
-## Örnek 79
-
-geçerli bir filtre oluşturamaz.
-
-Controller:
+## Örnek 79 — Geçersiz Filtre Değeri Ne Olur?
 
 ```http
 400 Bad Request
 ```
 
-## Örnek 80
-
-döndürür.
-
-Aynı şekilde:
+## Örnek 80 — Geçersiz Filtre Değeri Ne Olur?
 
 ```http
 GET /movies?minVoteAverage=11
 ```
 
-## Örnek 81
-
-0–10 aralığının dışındadır ve reddedilir.
-
-Burada pagination ile filtering için farklı kararlar aldığımızı fark edin.
-
-48. bölümde geçersiz pagination değerinde:
+## Örnek 81 — Geçersiz Filtre Değeri Ne Olur?
 
 ```text
 default değere dön
 ```
 
-## Örnek 82
-
-kararı vermiştik.
-
-Bu bölümde geçersiz filtre değerinde:
+## Örnek 82 — Geçersiz Filtre Değeri Ne Olur?
 
 ```text
 400 Bad Request
 ```
 
-## Örnek 83
-
-dönüyoruz.
-
-Her query parameter'ın aynı davranışı kullanması gerekmez.
-
----
-
-## Neden `Movie.find(req.query)` Yazmıyoruz?
-
-Şöyle bir kullanım kısa görünebilir:
+## Örnek 83 — Neden `Movie.find(req.query)` Yazmıyoruz?
 
 ```js
 Movie.find(req.query);
 ```
 
-## Örnek 84
-
-Ama kullanmayacağız.
-
-Çünkü:
+## Örnek 84 — Neden `Movie.find(req.query)` Yazmıyoruz?
 
 ```http
 GET /movies?year=2021&minVoteAverage=8&page=2&limit=10
 ```
 
-## Örnek 85
-
-Request'inde `req.query` içinde:
+## Örnek 85 — Neden `Movie.find(req.query)` Yazmıyoruz?
 
 ```text
 year
@@ -1300,41 +848,19 @@ page
 limit
 ```
 
-## Örnek 86
-
-bulunabilir.
-
-Bunların hepsi Movie alanı değildir.
-
-Ayrıca `req.query` kullanıcı tarafından gönderilen veridir.
-
-Biz yalnızca desteklediğimiz alanları okuyup kendi:
+## Örnek 86 — Neden `Movie.find(req.query)` Yazmıyoruz?
 
 ```js
 filter
 ```
 
-## Örnek 87
-
-nesnemizi oluşturuyoruz.
-
-Böylece veritabanına hangi koşulların ulaşacağını uygulamamız kontrol eder.
-
----
-
-## 🧠 Akılda Kalsın
-
-Filtering:
+## Örnek 87 — 🧠 Akılda Kalsın
 
 ```text
 hangi Document'lar sorgu sonucuna girecek?
 ```
 
-## Örnek 88
-
-sorusunu cevaplar.
-
-Eşitlik filtresi:
+## Örnek 88 — 🧠 Akılda Kalsın
 
 ```js
 {
@@ -1342,9 +868,7 @@ Eşitlik filtresi:
 }
 ```
 
-## Örnek 89
-
-Minimum puan filtresi:
+## Örnek 89 — 🧠 Akılda Kalsın
 
 ```js
 {
@@ -1354,21 +878,13 @@ Minimum puan filtresi:
 }
 ```
 
-## Örnek 90
-
-şeklindedir.
-
-Bu bölümde:
+## Örnek 90 — 🧠 Akılda Kalsın
 
 ```text
 src/utils/buildMovieFilter.js
 ```
 
-## Örnek 91
-
-oluşturduk.
-
-Böylece görevlerimiz artık:
+## Örnek 91 — 🧠 Akılda Kalsın
 
 ```text
 parsePaginationParams()
@@ -1384,11 +900,7 @@ calculatePaginationData()
 pagination metadata
 ```
 
-## Örnek 92
-
-şeklinde ayrıldı.
-
-En önemli bağlantı, aynı filtreyi iki ayrı Query'de kullanmamızdır:
+## Örnek 92 — 🧠 Akılda Kalsın
 
 ```js
 const countQuery = Movie.countDocuments(filter);
@@ -1396,9 +908,7 @@ const countQuery = Movie.countDocuments(filter);
 const moviesQuery = Movie.find(filter);
 ```
 
-## Örnek 93
-
-Ardından Query'leri 49. bölümde öğrendiğimiz şekilde:
+## Örnek 93 — 🧠 Akılda Kalsın
 
 ```js
 const totalItems = await countQuery.exec();
@@ -1406,30 +916,14 @@ const totalItems = await countQuery.exec();
 const movies = await moviesQuery.exec();
 ```
 
-## Örnek 94
-
-ile çalıştırırız.
-
----
-
-## Sonraki Adım
-
-Artık kullanıcı:
+## Örnek 94 — Sonraki Adım
 
 ```text
 yıl
 minimum puan
 ```
 
-## Örnek 95
-
-gibi bilinen alanlarla film listesini daraltabiliyor.
-
-Ama kullanıcı bazen yalnızca film adının bir kısmını hatırlar:
-
-> **Adında “Dune” geçen filmleri bul.**
-
-Bu kez:
+## Örnek 95 — Sonraki Adım
 
 ```js
 {
@@ -1437,21 +931,13 @@ Bu kez:
 }
 ```
 
-## Örnek 96
-
-gibi tam eşitlik filtresi yeterli olmayabilir.
-
-51. bölümde MongoDB'nin:
+## Örnek 96 — Sonraki Adım
 
 ```js
 $regex
 ```
 
-## Örnek 97
-
-sorgu operatörünü kullanarak film adına göre arama yapacağız.
-
-Üstelik 50. bölümde oluşturduğumuz:
+## Örnek 97 — Sonraki Adım
 
 ```text
 buildMovieFilter()

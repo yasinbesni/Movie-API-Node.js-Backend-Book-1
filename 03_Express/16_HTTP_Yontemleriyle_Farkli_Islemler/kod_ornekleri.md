@@ -1,42 +1,16 @@
-# Bölüm 16 — Kitaptaki örnekler
+# Bölüm 16 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# HTTP Yöntemleriyle Farklı İşlemler
-
-## Kullanıcı Her Zaman Yalnızca Bilgi mi İster?
-
-Şimdiye kadar oluşturduğumuz bütün Route'larda
-
-GET yöntemini kullandık.
+## Örnek 1 — Kullanıcı Her Zaman Yalnızca Bilgi mi İster?
 
 ```js
 app.get("/movies", (req, res) => {
-  res.send("Filmler");
+  res.send("Filmler görüntüleniyor.");
 });
 ```
 
-## Örnek 2
-
-Kullanıcı `/movies` adresine gittiğinde
-
-sunucudan film bilgilerini ister.
-
-Express de bu GET Request'ini karşılar
-
-ve uygun Response'u gönderir.
-
-Ancak gerçek bir uygulamada kullanıcı
-
-her zaman yalnızca bilgi istemez.
-
-Bazen yeni bir film eklemek isteyebilir.
-
-Bazen var olan bir filmin bilgilerini değiştirmek isteyebilir.
-
-Bazen de bir filmi uygulamadan silmek isteyebilir.
+## Örnek 2 — Kullanıcı Her Zaman Yalnızca Bilgi mi İster?
 
 ```text
 Filmleri görüntülemek
@@ -48,25 +22,13 @@ Bir filmi güncellemek
 Bir filmi silmek
 ```
 
-## Örnek 3
-
-Bunların hepsi farklı işlemlerdir.
-
-Peki sunucu,
-
-kullanıcının hangi işlemi yapmak istediğini nasıl anlayacak?
-
-Yalnızca adrese bakmak her zaman yeterli değildir.
-
-Örneğin bütün işlemler aynı kaynakla ilgili olabilir:
+## Örnek 3 — Kullanıcı Her Zaman Yalnızca Bilgi mi İster?
 
 ```text
 /movies
 ```
 
-## Örnek 4
-
-Fakat kullanıcının amacı değişebilir:
+## Örnek 4 — Kullanıcı Her Zaman Yalnızca Bilgi mi İster?
 
 ```text
 Filmleri görmek
@@ -78,23 +40,7 @@ Bir filmi güncellemek
 Bir filmi silmek
 ```
 
-## Örnek 5
-
-Demek ki Request'in yalnızca
-
-hangi adrese gittiğini söylemesi yetmez.
-
-Sunucuya,
-
-o adreste hangi işlemin yapılmak istendiğini de bildirmesi gerekir.
-
-İşte yapılmak istenen işlem,
-
-Request'in HTTP yöntemiyle belirtilir.
-
-## Request Ne Yapmak İstediğini Nasıl Söyler?
-
-Bir Request'in amacı iki önemli bilgiyle anlaşılır:
+## Örnek 5 — Request Ne Yapmak İstediğini Nasıl Söyler?
 
 ```text
 Hangi kaynak üzerinde işlem yapılacak?
@@ -102,23 +48,15 @@ Hangi kaynak üzerinde işlem yapılacak?
 Bu kaynak üzerinde hangi işlem yapılacak?
 ```
 
-## Örnek 6
-
-Request'in yolu,
-
-hangi kaynakla ilgilendiğini belirtir:
+## Örnek 6 — Request Ne Yapmak İstediğini Nasıl Söyler?
 
 ```text
 /movies
 ↓
-Filmler
+Filmler görüntüleniyor.
 ```
 
-## Örnek 7
-
-HTTP yöntemi ise
-
-bu kaynak üzerinde yapılmak istenen işlemi belirtir:
+## Örnek 7 — Request Ne Yapmak İstediğini Nasıl Söyler?
 
 ```text
 GET /movies
@@ -130,9 +68,7 @@ POST /movies
 Yeni bir film oluşturmak
 ```
 
-## Örnek 8
-
-
+## Örnek 8 — Request Ne Yapmak İstediğini Nasıl Söyler?
 
 ```text
 Yol
@@ -144,28 +80,7 @@ HTTP yöntemi
 Hangi işlem?
 ```
 
-## Örnek 9
-
-Express gelen Request'i değerlendirirken
-
-bu iki bilgiyi birlikte kontrol eder.
-## HTTP Yöntemlerini Express'te Nasıl Kullanıyoruz?
-
-HTTP yöntemlerini
-
-Web Foundations bölümünde
-
-Request'in temel parçalarından biri olarak görmüştük.
-
-Şimdi aynı bilgiyi
-
-Express Route'larında kullanacağız.
-
-HTTP yöntemi,
-
-bir Request'in sunucudan hangi işlemi istediğini belirtir.
-
-Bunu Request'in amacı gibi düşünebiliriz.
+## Örnek 9 — HTTP Yöntemlerini Express'te Nasıl Kullanıyoruz?
 
 ```text
 GET
@@ -189,13 +104,7 @@ DELETE
 Bir verinin silinmesini istemek
 ```
 
-## Örnek 10
-
-Bu yöntemler HTTP protokolünün bir parçasıdır.
-
-Express de bu yöntemleri karşılamak için
-
-farklı metotlar sunar:
+## Örnek 10 — HTTP Yöntemlerini Express'te Nasıl Kullanıyoruz?
 
 ```js
 app.get();
@@ -205,9 +114,7 @@ app.patch();
 app.delete();
 ```
 
-## Örnek 11
-
-Burada önemli bir ayrım vardır.
+## Örnek 11 — HTTP Yöntemlerini Express'te Nasıl Kullanıyoruz?
 
 ```text
 GET
@@ -219,23 +126,15 @@ get
 GET Request'lerini karşılayan Express metodu
 ```
 
-## Örnek 12
-
-Örneğin:
+## Örnek 12 — HTTP Yöntemlerini Express'te Nasıl Kullanıyoruz?
 
 ```js
 app.get("/movies", (req, res) => {
-  res.send("Filmler");
+  res.send("Filmler görüntüleniyor.");
 });
 ```
 
-## Örnek 13
-
-Bu Route,
-
-`/movies` adresine gelen GET Request'lerini karşılar.
-
-Aynı şekilde:
+## Örnek 13 — HTTP Yöntemlerini Express'te Nasıl Kullanıyoruz?
 
 ```js
 app.post("/movies", (req, res) => {
@@ -243,43 +142,21 @@ app.post("/movies", (req, res) => {
 });
 ```
 
-## Örnek 14
-
-bu Route da `/movies` adresine gelen POST Request'lerini karşılar.
-
-Şimdi bu yöntemlerin görevlerini
-
-tek tek inceleyelim.
-
-## GET — Bilgi İstemek
-
-GET yöntemi,
-
-sunucudan bir bilgi veya kaynak istemek için kullanılır.
-
-Örneğin kullanıcı film listesini görüntülemek istediğinde
-
-şöyle bir Request gönderebilir:
+## Örnek 14 — GET — Bilgi İstemek
 
 ```text
 GET /movies
 ```
 
-## Örnek 15
-
-Express'te bu Request'i karşılayan Route şu şekilde yazılır:
+## Örnek 15 — GET — Bilgi İstemek
 
 ```js
 app.get("/movies", (req, res) => {
-  res.send("Filmler");
+  res.send("Filmler görüntüleniyor.");
 });
 ```
 
-## Örnek 16
-
-Buradaki `get` metodu,
-
-Route'un GET Request'lerini karşılayacağını belirtir.
+## Örnek 16 — GET — Bilgi İstemek
 
 ```text
 GET /movies
@@ -288,20 +165,10 @@ Express eşleşen Route'u bulur.
 ↓
 Route'un fonksiyonu çalışır.
 ↓
-"Filmler" Response'u gönderilir.
+"Filmler görüntüleniyor." Response'u gönderilir.
 ```
 
-## Örnek 17
-
-GET yönteminin amacı bilgi istemektir.
-
-Bu nedenle GET Request'leri
-
-yeni veri oluşturmak,
-
-mevcut veriyi değiştirmek
-
-veya veri silmek için kullanılmamalıdır.
+## Örnek 17 — GET — Bilgi İstemek
 
 ```text
 GET
@@ -309,9 +176,7 @@ GET
 Bilgi veya kaynak istemek
 ```
 
-## Örnek 18
-
-Örneğin:
+## Örnek 18 — GET — Bilgi İstemek
 
 ```text
 GET /movies
@@ -327,35 +192,13 @@ GET /contact
 İletişim bilgilerini iste
 ```
 
-## Örnek 19
-
-Şimdiye kadar tarayıcının adres çubuğundan gönderdiğimiz Request'lerin
-
-GET Request'i olmasının nedeni de budur.
-
-Tarayıcıya bir adres yazıp Enter tuşuna bastığımızda
-
-tarayıcı genellikle o adrese GET Request'i gönderir.
-
-## POST — Yeni Bir Veri Oluşturmak
-
-Kullanıcı her zaman yalnızca mevcut verileri görüntülemez.
-
-Bazen sunucuya yeni bir veri eklemek ister.
-
-Örneğin uygulamaya yeni bir film eklemek için
-
-POST yöntemi kullanılabilir:
+## Örnek 19 — POST — Yeni Bir Veri Oluşturmak
 
 ```text
 POST /movies
 ```
 
-## Örnek 20
-
-Express'te POST Request'lerini karşılamak için
-
-`app.post()` metodunu kullanırız:
+## Örnek 20 — POST — Yeni Bir Veri Oluşturmak
 
 ```js
 app.post("/movies", (req, res) => {
@@ -363,12 +206,7 @@ app.post("/movies", (req, res) => {
 });
 ```
 
-## Örnek 21
-
-Bu Route Express'e şu talimatı verir:
-
-> `/movies` adresine bir POST Request'i gelirse  
-> `"Yeni film ekleme isteği alındı."` Response'unu gönder.
+## Örnek 21 — POST — Yeni Bir Veri Oluşturmak
 
 ```text
 POST
@@ -376,9 +214,7 @@ POST
 çoğunlukla sunucuya yeni bir veri oluşturma isteği göndermek için kullanılır.
 ```
 
-## Örnek 22
-
-GET ve POST aynı yol üzerinde kullanılabilir:
+## Örnek 22 — POST — Yeni Bir Veri Oluşturmak
 
 ```text
 GET /movies
@@ -390,43 +226,13 @@ POST /movies
 Yeni bir film oluştur
 ```
 
-## Örnek 23
-
-Burada yol değişmedi:
+## Örnek 23 — POST — Yeni Bir Veri Oluşturmak
 
 ```text
 /movies
 ```
 
-## Örnek 24
-
-Ancak HTTP yöntemi değiştiği için
-
-yapılmak istenen işlem de değişti.
-
-Şimdilik bu Route gerçek bir film oluşturmuyor.
-
-Yalnızca POST Request'ini karşılıyor
-
-ve bir Response gönderiyor.
-
-Yeni filmin bilgilerinin nasıl alınacağını
-
-ve verinin nasıl oluşturulacağını ilerleyen bölümlerde öğreneceğiz.
-
-## PUT ve PATCH — Mevcut Veriyi Güncellemek
-
-Bazen uygulamadaki mevcut bir verinin değiştirilmesi gerekir.
-
-Örneğin bir filmin adı,
-
-açıklaması
-
-veya yayın yılı güncellenebilir.
-
-HTTP,
-
-güncelleme işlemleri için iki farklı yöntem sunar:
+## Örnek 24 — PUT ve PATCH — Mevcut Veriyi Güncellemek
 
 ```text
 PUT
@@ -434,51 +240,21 @@ PUT
 PATCH
 ```
 
-## Örnek 25
-
-Bu iki yöntem benzer görünse de
-
-genellikle farklı amaçlarla kullanılır.
-
-### PUT
-
-PUT yöntemi,
-
-genellikle mevcut bir verinin tamamını
-
-yeni bilgilerle değiştirmek için kullanılır.
-
-Örneğin `42` numaralı filmi güncellemek istediğimizi düşünelim:
+## Örnek 25 — PUT
 
 ```text
 PUT /movies/42
 ```
 
-## Örnek 26
-
-Express'te bu Request'i şöyle karşılayabiliriz:
+## Örnek 26 — PUT
 
 ```js
 app.put("/movies/42", (req, res) => {
-  res.send("Film tamamen güncellendi.");
+  res.send("Filmi değiştirme isteği alındı.");
 });
 ```
 
-## Örnek 27
-
-Buradaki `42`,
-
-örnek olarak seçtiğimiz filmin kimliğini temsil eder.
-
-Şimdilik bu değeri Route'un içine doğrudan yazıyoruz.
-
-Farklı film kimliklerini aynı Route ile nasıl karşılayacağımızı
-
-dinamik Route'ları öğrenirken inceleyeceğiz.
-
-Buradaki `/movies/42` adresi,
-
-hangi film üzerinde işlem yapılacağını belirtir.
+## Örnek 27 — PUT
 
 ```text
 PUT
@@ -490,35 +266,21 @@ Verinin tamamını güncelle
 42 numaralı film
 ```
 
-## Örnek 28
-
-### PATCH
-
-PATCH yöntemi,
-
-genellikle bir verinin yalnızca belirli alanlarını
-
-değiştirmek için kullanılır.
-
-Örneğin filmin yalnızca puanını değiştirmek isteyebiliriz:
+## Örnek 28 — PATCH
 
 ```text
 PATCH /movies/42
 ```
 
-## Örnek 29
-
-Express'te bu Request'i şöyle karşılayabiliriz:
+## Örnek 29 — PATCH
 
 ```js
 app.patch("/movies/42", (req, res) => {
-  res.send("Filmin belirli alanları güncellendi.");
+  res.send("Kısmi güncelleme isteği alındı.");
 });
 ```
 
-## Örnek 30
-
-PUT ve PATCH arasındaki temel farkı şöyle düşünebiliriz:
+## Örnek 30 — PATCH
 
 ```text
 PUT
@@ -530,9 +292,7 @@ PATCH
 Verinin belirli alanlarını güncelle
 ```
 
-## Örnek 31
-
-Örneğin elimizde şöyle bir film olduğunu düşünelim:
+## Örnek 31 — PATCH
 
 ```text
 Başlık: Interstellar
@@ -540,60 +300,27 @@ Yıl: 2014
 Puan: 8.7
 ```
 
-## Örnek 32
-
-PUT ile güncelleme yapıldığında
-
-filmin bütün bilgileri yeniden gönderilebilir.
-
-PATCH ile güncelleme yapıldığında ise
-
-yalnızca değiştirilmek istenen alan gönderilebilir:
+## Örnek 32 — PATCH
 
 ```text
 Puan: 8.8
 ```
 
-## Örnek 33
-
-Bu bölümde henüz gerçek bir güncelleme işlemi yapmıyoruz.
-
-Yalnızca PUT ve PATCH Request'lerini karşılayan
-
-Route'ların nasıl tanımlandığını görüyoruz.
-
-## DELETE — Bir Veriyi Silmek
-
-Bir veriyi uygulamadan kaldırmak istediğimizde
-
-DELETE yöntemini kullanabiliriz.
-
-Örneğin `42` numaralı filmi silmek için
-
-şöyle bir Request gönderilebilir:
+## Örnek 33 — DELETE — Bir Veriyi Silmek
 
 ```text
 DELETE /movies/42
 ```
 
-## Örnek 34
-
-Express'te DELETE Request'lerini karşılamak için
-
-`app.delete()` metodunu kullanırız:
+## Örnek 34 — DELETE — Bir Veriyi Silmek
 
 ```js
 app.delete("/movies/42", (req, res) => {
-  res.send("Film silindi.");
+  res.send("Film silme isteği alındı.");
 });
 ```
 
-## Örnek 35
-
-Bu Route Express'e şu talimatı verir:
-
-> `/movies/42` adresine bir DELETE Request'i gelirse  
-> `"Film silindi."` Response'unu gönder.
+## Örnek 35 — DELETE — Bir Veriyi Silmek
 
 ```text
 DELETE
@@ -605,27 +332,7 @@ Bir veriyi silme isteği
 Silinmek istenen film
 ```
 
-## Örnek 36
-
-Şimdilik bu kod gerçek bir filmi silmiyor.
-
-Yalnızca DELETE Request'ini karşılıyor
-
-ve kullanıcıya bir Response gönderiyor.
-
-Gerçek silme işlemini
-
-veritabanı bölümlerinde gerçekleştireceğiz.
-
-## Aynı Yol Farklı Yöntemlerle Kullanılabilir mi?
-
-Evet.
-
-Aynı yol,
-
-farklı HTTP yöntemleriyle kullanılabilir.
-
-Örneğin iki farklı Route tanımlayalım:
+## Örnek 36 — Aynı Yol Farklı Yöntemlerle Kullanılabilir mi?
 
 ```js
 app.get("/movies", (req, res) => {
@@ -633,21 +340,17 @@ app.get("/movies", (req, res) => {
 });
 
 app.post("/movies", (req, res) => {
-  res.send("Yeni film oluşturuluyor.");
+  res.send("Yeni film ekleme isteği alındı.");
 });
 ```
 
-## Örnek 37
-
-Her iki Route'un yolu da aynıdır:
+## Örnek 37 — Aynı Yol Farklı Yöntemlerle Kullanılabilir mi?
 
 ```text
 /movies
 ```
 
-## Örnek 38
-
-Ancak yöntemleri farklıdır:
+## Örnek 38 — Aynı Yol Farklı Yöntemlerle Kullanılabilir mi?
 
 ```text
 GET
@@ -655,9 +358,7 @@ GET
 POST
 ```
 
-## Örnek 39
-
-Bu nedenle Express bunları iki farklı Route olarak değerlendirir.
+## Örnek 39 — Aynı Yol Farklı Yöntemlerle Kullanılabilir mi?
 
 ```text
 GET /movies
@@ -666,16 +367,10 @@ Filmler görüntüleniyor.
 
 POST /movies
 ↓
-Yeni film oluşturuluyor.
+Yeni film ekleme isteği alındı.
 ```
 
-## Örnek 40
-
-Bir Route'un yalnızca yoluyla belirlenmediğini artık görebiliyoruz.
-
-Express eşleşme yaparken
-
-HTTP yöntemini ve yolu birlikte kontrol eder.
+## Örnek 40 — Aynı Yol Farklı Yöntemlerle Kullanılabilir mi?
 
 ```text
 HTTP yöntemi + Yol
@@ -683,11 +378,7 @@ HTTP yöntemi + Yol
 Eşleşen Route
 ```
 
-## Örnek 41
-
-Burada `/movies` yolu,
-
-filmlerin tamamıyla ilgili işlemleri temsil eder.
+## Örnek 41 — Aynı Yol Farklı Yöntemlerle Kullanılabilir mi?
 
 ```text
 /movies
@@ -695,9 +386,7 @@ filmlerin tamamıyla ilgili işlemleri temsil eder.
 Filmlerin tamamı
 ```
 
-## Örnek 42
-
-Örneğin:
+## Örnek 42 — Aynı Yol Farklı Yöntemlerle Kullanılabilir mi?
 
 ```text
 GET /movies
@@ -709,23 +398,13 @@ POST /movies
 Yeni bir film oluştur
 ```
 
-## Örnek 43
-
-Bazen bütün filmlerle değil,
-
-yalnızca belirli bir filmle işlem yapmak isteriz.
-
-Bunun için filmin kimliğini yola ekleyebiliriz:
+## Örnek 43 — Aynı Yol Farklı Yöntemlerle Kullanılabilir mi?
 
 ```text
 /movies/42
 ```
 
-## Örnek 44
-
-Buradaki `42`,
-
-örnek olarak seçtiğimiz filmin kimliğini temsil eder.
+## Örnek 44 — Aynı Yol Farklı Yöntemlerle Kullanılabilir mi?
 
 ```text
 /movies
@@ -737,11 +416,7 @@ Filmlerin tamamı
 42 kimlikli belirli bir film
 ```
 
-## Örnek 45
-
-Aynı yol üzerinde farklı HTTP yöntemleri kullanarak
-
-bu filmle ilgili farklı işlemler gerçekleştirebiliriz:
+## Örnek 45 — Aynı Yol Farklı Yöntemlerle Kullanılabilir mi?
 
 ```js
 app.get("/movies/42", (req, res) => {
@@ -749,29 +424,25 @@ app.get("/movies/42", (req, res) => {
 });
 
 app.put("/movies/42", (req, res) => {
-  res.send("Film tamamen güncellendi.");
+  res.send("Filmi değiştirme isteği alındı.");
 });
 
 app.patch("/movies/42", (req, res) => {
-  res.send("Filmin belirli alanları güncellendi.");
+  res.send("Kısmi güncelleme isteği alındı.");
 });
 
 app.delete("/movies/42", (req, res) => {
-  res.send("Film silindi.");
+  res.send("Film silme isteği alındı.");
 });
 ```
 
-## Örnek 46
-
-Bu Route'ların yolu aynıdır:
+## Örnek 46 — Aynı Yol Farklı Yöntemlerle Kullanılabilir mi?
 
 ```text
 /movies/42
 ```
 
-## Örnek 47
-
-Fakat her biri farklı bir HTTP yöntemini karşılar.
+## Örnek 47 — Aynı Yol Farklı Yöntemlerle Kullanılabilir mi?
 
 ```text
 GET /movies/42
@@ -791,9 +462,7 @@ DELETE /movies/42
 Filmi sil
 ```
 
-## Örnek 48
-
-🧠 Akılda Kalsın
+## Örnek 48 — Aynı Yol Farklı Yöntemlerle Kullanılabilir mi?
 
 ```text
 Yol
@@ -805,35 +474,51 @@ HTTP yöntemi
 Kaynak üzerinde hangi işlem yapılacak?
 ```
 
-## Örnek 49
+## Örnek 49 — Route’ları Aynı Dosyada Birleştirelim
 
-Burada dikkat etmemiz gereken önemli bir nokta vardır.
+```js
+import express from "express";
 
-Tarayıcının adres çubuğuna bir adres yazmak
+const app = express();
 
-genellikle GET Request'i gönderir.
+app.get("/", (req, res) => {
+  res.send("Merhaba Express!");
+});
 
-Bu nedenle POST, PUT, PATCH ve DELETE Route'larını
+app.get("/movies", (req, res) => {
+  res.send("Filmler görüntüleniyor.");
+});
 
-yalnızca adres çubuğunu kullanarak test edemeyiz.
+app.get("/about", (req, res) => {
+  res.send("Uygulama hakkında bilgiler");
+});
 
-Bu yöntemlerle Request gönderebilmek için
+app.get("/contact", (req, res) => {
+  res.send("İletişim bilgileri");
+});
 
-HTTP Request'lerini
+app.post("/movies", (req, res) => {
+  res.send("Yeni film ekleme isteği alındı.");
+});
 
-istediğimiz yöntemle gönderebileceğimiz
+app.put("/movies/42", (req, res) => {
+  res.send("Filmi değiştirme isteği alındı.");
+});
 
-bir test aracına ihtiyacımız vardır.
+app.patch("/movies/42", (req, res) => {
+  res.send("Kısmi güncelleme isteği alındı.");
+});
 
-Bu tür bir araç,
+app.delete("/movies/42", (req, res) => {
+  res.send("Film silme isteği alındı.");
+});
 
-oluşturduğumuz Request'in HTTP yöntemini
+app.listen(3000, () => {
+  console.log("Server 3000 portunda çalışıyor.");
+});
+```
 
-ve gideceği adresi seçmemizi sağlar.
-
-Ardından bu Request'i sunucuya gönderir
-
-ve sunucudan dönen Response'u incelememize yardımcı olur.
+## Örnek 50 — Bu Yöntemleri Nasıl Deneyeceğiz?
 
 ```text
 HTTP yöntemini seç
@@ -845,35 +530,7 @@ Request'i gönder
 Dönen Response'u incele
 ```
 
-## Örnek 50
-
-Bu amaçla kullanabileceğimiz araçlardan biri **Postman**'dır.
-
-Şimdilik Postman'in ne işe yaradığını bilmemiz yeterlidir.
-
-Bir sonraki bölümde Postman'i kullanarak
-
-GET, POST, PUT, PATCH ve DELETE Request'lerini
-
-Express uygulamamıza gerçekten göndereceğiz.
-
-## Bölüm Özeti
-
-Bu bölümde
-
-daha önce tanıdığımız HTTP yöntemlerini
-
-Express Route'ları üzerinde kullandık.
-
-Yolun hangi kaynakla ilgilendiğimizi,
-
-HTTP yönteminin ise o kaynak üzerinde
-
-hangi işlemi yapmak istediğimizi belirttiğini
-
-uygulama kodu üzerinde gördük.
-
-Beş temel HTTP yöntemini inceledik:
+## Örnek 51 — Bölüm Özeti
 
 ```text
 GET
@@ -897,9 +554,7 @@ DELETE
 Bir veriyi silmek
 ```
 
-## Örnek 51
-
-Express'te bu yöntemleri karşılayan metotları kullandık:
+## Örnek 52 — Bölüm Özeti
 
 ```js
 app.get();
@@ -909,11 +564,7 @@ app.patch();
 app.delete();
 ```
 
-## Örnek 52
-
-Aynı yolun farklı HTTP yöntemleriyle
-
-farklı işlemler gerçekleştirebildiğini gördük.
+## Örnek 53 — Bölüm Özeti
 
 ```text
 GET /movies
@@ -925,11 +576,7 @@ POST /movies
 Yeni film oluştur
 ```
 
-## Örnek 53
-
-Son olarak Express'in bir Route'u bulurken
-
-HTTP yöntemini ve yolu birlikte kontrol ettiğini öğrendik.
+## Örnek 54 — Bölüm Özeti
 
 ```text
 HTTP yöntemi + Yol

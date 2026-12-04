@@ -1,107 +1,44 @@
-# Bölüm 26 — Kitaptaki örnekler
+# Bölüm 26 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# ObjectId Nedir ve Neden Böyle Görünür?
-
-## Neden `1` Değil?
-
-Bir önceki bölümde
-
-şu görüntünün önünde durmuştuk:
+## Örnek 1 — ObjectId ve Sayısal Kimlikler
 
 ```text
 _id: ObjectId("507f191e810c19729de860ea")
 ```
 
-## Örnek 2
-
-`_id` kısmını artık biliyoruz.
-
-Bu:
+## Örnek 2 — ObjectId ve Sayısal Kimlikler
 
 ```text
 document'ın kimlik field'ı
 ```
 
-## Örnek 3
-
-Ama karşısındaki değer...
-
-biraz garip.
+## Örnek 3 — ObjectId ve Sayısal Kimlikler
 
 ```text
 ObjectId("507f191e810c19729de860ea")
 ```
 
-## Örnek 4
-
-İlk kez gören biri için
-
-akla çok doğal bir soru geliyor:
-
-> Bütün bunlara gerçekten gerek var mı?
-
-Neden:
+## Örnek 4 — ObjectId ve Sayısal Kimlikler
 
 ```text
 _id: 1
 ```
 
-## Örnek 5
-
-değil?
-
-Sonraki film:
+## Örnek 5 — ObjectId ve Sayısal Kimlikler
 
 ```text
 _id: 2
 ```
 
-## Örnek 6
-
-Sonraki:
+## Örnek 6 — ObjectId ve Sayısal Kimlikler
 
 ```text
 _id: 3
 ```
 
-## Örnek 7
-
-olsa daha kolay görünmüyor mu?
-
-Aslında olabilir.
-
-MongoDB'de `_id` değerinin
-
-mutlaka ObjectId olması gerekmez.
-
-Benzersiz olduğu sürece
-
-başka uygun BSON değerleri de
-
-kimlik olarak kullanılabilir.
-
-O hâlde yeni sorumuz şu:
-
-> MongoDB dünyasında
-> ObjectId neden bu kadar sık karşımıza çıkıyor?
-
-Cevabı görmek için
-
-önce `1, 2, 3` fikrimizi
-
-biraz büyütelim.
-
----
-
-## Platform Büyüdüğünde Sıradaki Numara Kimin?
-
-Film platformumuzda
-
-kimlikleri kendimizin verdiğini düşünün.
+## Örnek 7 — Birden Fazla İşlemde Kimlik Üretimi
 
 ```text
 1 → Interstellar
@@ -111,47 +48,19 @@ kimlikleri kendimizin verdiğini düşünün.
 3 → Arrival
 ```
 
-## Örnek 8
-
-Şimdi yeni bir film ekleyeceğiz.
-
-Sıradaki kimlik:
+## Örnek 8 — Birden Fazla İşlemde Kimlik Üretimi
 
 ```text
 4
 ```
 
-## Örnek 9
-
-Kolay.
-
-Ama platform büyüdü.
-
-Aynı anda
-
-birden fazla işlem
-
-yeni document oluşturmaya başladı.
-
-İki farklı işlem de
-
-şu soruyu soruyor:
-
-> Sıradaki numara kaç?
-
-İkisi de:
+## Örnek 9 — Birden Fazla İşlemde Kimlik Üretimi
 
 ```text
 4
 ```
 
-## Örnek 10
-
-cevabına ulaşırsa ne olacak?
-
-Kimlik üretimini
-
-bir yerde koordine etmemiz gerekir.
+## Örnek 10 — Birden Fazla İşlemde Kimlik Üretimi
 
 ```text
 Son kullanılan numara neydi?
@@ -161,43 +70,19 @@ Sıradaki numarayı kim alacak?
 Aynı numara iki kez üretildi mi?
 ```
 
-## Örnek 11
-
-gibi yeni sorunlar ortaya çıkar.
-
-Bu:
+## Örnek 11 — Birden Fazla İşlemde Kimlik Üretimi
 
 ```text
 1, 2, 3
 ```
 
-## Örnek 12
-
-kullanamayız demek değildir.
-
-Ama merkezi bir sıra üretmek
-
-ayrı bir mekanizma gerektirebilir.
-
-ObjectId'nin güçlü taraflarından biri
-
-tam burada ortaya çıkar.
-
-Kimlik,
-
-merkezi bir:
+## Örnek 12 — Birden Fazla İşlemde Kimlik Üretimi
 
 ```text
 1 → 2 → 3 → 4
 ```
 
-## Örnek 13
-
-sayacını beklemeden
-
-üretilebilir.
-
-Yani başlangıçta şöyle düşünebiliriz:
+## Örnek 13 — Birden Fazla İşlemde Kimlik Üretimi
 
 ```text
 Merkezi sıra numarası
@@ -209,67 +94,31 @@ ObjectId
 Yeni kimlik doğrudan üretilebilir.
 ```
 
-## Örnek 14
-
-Ama ObjectId'nin
-
-neden buna uygun olduğunu
-
-henüz görmedik.
-
-Şimdi o uzun değeri
-
-parçalara ayıralım.
-
----
-
-## O Uzun Değeri Masaya Yatıralım
-
-Karşımızda:
+## Örnek 14 — 12 Baytlık Değerin 24 Karakterle Gösterimi
 
 ```text
 507f191e810c19729de860ea
 ```
 
-## Örnek 15
-
-var.
-
-İlk bakışta:
+## Örnek 15 — 12 Baytlık Değerin 24 Karakterle Gösterimi
 
 ```text
 anlamsız bir karakter yığını
 ```
 
-## Örnek 16
-
-gibi görünüyor.
-
-Ama bu değer
-
-rastgele yazılmış bir metin değildir.
-
-Bir ObjectId:
+## Örnek 16 — 12 Baytlık Değerin 24 Karakterle Gösterimi
 
 ```text
 12 byte
 ```
 
-## Örnek 17
-
-uzunluğundadır.
-
-Ekranda ise çoğu zaman:
+## Örnek 17 — 12 Baytlık Değerin 24 Karakterle Gösterimi
 
 ```text
 24 hexadecimal karakter
 ```
 
-## Örnek 18
-
-olarak görürüz.
-
-Yani:
+## Örnek 18 — 12 Baytlık Değerin 24 Karakterle Gösterimi
 
 ```text
 ObjectId
@@ -281,33 +130,19 @@ Ekrandaki gösterimi
 24 hexadecimal karakter
 ```
 
-## Örnek 19
-
-Burada küçük bir ayrım yapalım.
+## Örnek 19 — 12 Baytlık Değerin 24 Karakterle Gösterimi
 
 ```text
 24 karakter
 ```
 
-## Örnek 20
-
-görmemiz,
-
-ObjectId'nin:
+## Örnek 20 — 12 Baytlık Değerin 24 Karakterle Gösterimi
 
 ```text
 24 byte
 ```
 
-## Örnek 21
-
-olduğu anlamına gelmez.
-
-Her byte
-
-iki hexadecimal karakterle
-
-gösterilebildiği için:
+## Örnek 21 — 12 Baytlık Değerin 24 Karakterle Gösterimi
 
 ```text
 12 byte
@@ -315,53 +150,19 @@ gösterilebildiği için:
 24 hexadecimal karakter
 ```
 
-## Örnek 22
-
-görürüz.
-
-Şimdilik bundan daha fazla
-
-hexadecimal matematiğine
-
-ihtiyacımız yok.
-
-Asıl ilginç kısım
-
-şimdi başlıyor.
-
----
-
-## ObjectId'yi Üç Parçaya Ayırsak?
-
-Şu ObjectId'yi yeniden alın:
+## Örnek 22 — ObjectId’nin Üç Bileşeni
 
 ```text
 507f191e810c19729de860ea
 ```
 
-## Örnek 23
-
-İlk bakışta
-
-tek parça ve anlamsız
-
-bir değer gibi görünüyor.
-
-Şimdi onu şöyle ayıralım:
+## Örnek 23 — ObjectId’nin Üç Bileşeni
 
 ```text
 507f191e | 810c19729d | e860ea
 ```
 
-## Örnek 24
-
-Bir anda görüntü değişti.
-
-Çünkü ObjectId'nin
-
-12 byte'lık yapısı
-
-üç bölümden oluşur:
+## Örnek 24 — ObjectId’nin Üç Bileşeni
 
 ```text
 4 byte
@@ -377,9 +178,7 @@ rastgele değer
 sayaç
 ```
 
-## Örnek 25
-
-Başka bir ifadeyle:
+## Örnek 25 — ObjectId’nin Üç Bileşeni
 
 ```text
 ObjectId
@@ -389,16 +188,7 @@ ObjectId
 └── 3 byte → aynı anda üretilen kimlikleri ayırmaya yardımcı olan sayaç
 ```
 
-## Örnek 26
-
-Bu üç parçanın
-
-byte sayılarını ezberlemeniz gerekmiyor.
-
-Asıl önemli soru şu:
-
-> Neden tek bir değer yerine
-> üç farklı parçaya ihtiyaç var?
+## Örnek 26 — ObjectId’nin Üç Bileşeni
 
 ```text
 Zaman bilgisi ne işe yarıyor?
@@ -408,49 +198,19 @@ Rastgele değer neden var?
 Sayaç neden gerekiyor?
 ```
 
-## Örnek 27
-
-Şimdi onları
-
-tek tek açalım.
-
----
-
-## İlk Parça: Bu Kimlik Ne Zaman Oluşturuldu?
-
-ObjectId'nin ilk:
+## Örnek 27 — Birinci Bileşen: Zaman Bilgisi
 
 ```text
 4 byte
 ```
 
-## Örnek 28
-
-bölümü
-
-bir:
+## Örnek 28 — Birinci Bileşen: Zaman Bilgisi
 
 ```text
 timestamp
 ```
 
-## Örnek 29
-
-taşır.
-
-Bu timestamp,
-
-ObjectId'nin oluşturulduğu zamanı
-
-Unix epoch'tan itibaren
-
-saniye cinsinden temsil eder.
-
-Şimdilik Unix epoch ayrıntısına
-
-takılmayalım.
-
-Bizim için önemli olan:
+## Örnek 29 — Birinci Bileşen: Zaman Bilgisi
 
 ```text
 ObjectId
@@ -459,49 +219,13 @@ Oluşturulma zamanıyla ilgili
 bir bilgi taşıyabilir.
 ```
 
-## Örnek 30
-
-olmasıdır.
-
-Yani ObjectId'nin
-
-ilk kısmı tamamen rastgele değildir.
-
-Zamanın da
-
-kimlik üretimine katkısı vardır.
-
-Ama burada önemli bir tuzak var.
-
-### ObjectId'nin Zamanı = `createdAt` mı?
-
-Hayır.
-
-ObjectId içindeki timestamp:
+## Örnek 30 — Kimliğin Üretilme Zamanı ve Kaydın Oluşturulma Zamanı
 
 ```text
 ObjectId'nin oluşturulduğu zamanı
 ```
 
-## Örnek 31
-
-temsil eder.
-
-Bu değer,
-
-document'ın veritabanına
-
-tam olarak ne zaman kaydedildiğini
-
-anlatmak zorunda değildir.
-
-Çünkü bir ObjectId
-
-document veritabanına eklenmeden önce de
-
-oluşturulabilir.
-
-Bu yüzden:
+## Örnek 31 — Kimliğin Üretilme Zamanı ve Kaydın Oluşturulma Zamanı
 
 ```text
 ObjectId timestamp'i
@@ -509,49 +233,19 @@ ObjectId timestamp'i
 uygulamadaki createdAt alanı
 ```
 
-## Örnek 32
-
-diye düşünmek daha güvenlidir.
-
-Gerçek bir uygulamada
-
-oluşturulma zamanını açıkça tutmak istiyorsak:
+## Örnek 32 — Kimliğin Üretilme Zamanı ve Kaydın Oluşturulma Zamanı
 
 ```text
 createdAt
 ```
 
-## Örnek 33
-
-gibi ayrı alanlar
-
-yine kullanılabilir.
-
-ObjectId'nin içindeki zamanı
-
-şimdilik yalnızca:
+## Örnek 33 — Kimliğin Üretilme Zamanı ve Kaydın Oluşturulma Zamanı
 
 ```text
 kimlik yapısının bir parçası
 ```
 
-## Örnek 34
-
-olarak görelim.
-
----
-
-## İkinci Parça: Zaman Bilgisi Tek Başına Yeter mi?
-
-Şimdi yalnızca zamanı
-
-kimlik üretmek için
-
-kullandığımızı düşünün.
-
-Aynı saniye içinde
-
-iki film document'ı oluşturuldu:
+## Örnek 34 — İkinci Bileşen: Sürece Ait Rastgele Değer
 
 ```text
 Interstellar
@@ -559,29 +253,13 @@ Interstellar
 Inception
 ```
 
-## Örnek 35
-
-İkisi de aynı saniyede
-
-oluşturulduysa,
-
-zaman bilgileri aynı olabilir.
-
-O hâlde yalnızca:
+## Örnek 35 — İkinci Bileşen: Sürece Ait Rastgele Değer
 
 ```text
 timestamp
 ```
 
-## Örnek 36
-
-bu iki kimliği
-
-ayırt etmeye yetmez.
-
-ObjectId'nin ikinci parçası
-
-tam burada devreye girer:
+## Örnek 36 — İkinci Bileşen: Sürece Ait Rastgele Değer
 
 ```text
 5 byte
@@ -589,85 +267,7 @@ tam burada devreye girer:
 rastgele değer
 ```
 
-## Örnek 37
-
-Bu değer,
-
-ObjectId'yi oluşturan
-
-çalışan uygulama örneği için
-
-üretilir.
-
-Şimdilik bunu şöyle düşünün:
-
-> Kimlik üreten çalışan uygulamanın
-> kendisine ait ek bir değer vardır.
-
-Bu ek değer,
-
-aynı zaman bilgisini taşıyan
-
-kimliklerin birbirine karışma
-
-olasılığını azaltmaya yardımcı olur.
-
-Teknik dokümantasyonda
-
-bu çalışan uygulama örneği için:
-
-```text
-process
-```
-
-## Örnek 38
-
-kelimesini görebilirsiniz.
-
-Yani ileride:
-
-```text
-client-side process
-```
-
-## Örnek 39
-
-ifadesiyle karşılaştığınızda
-
-bunu şimdilik:
-
-```text
-ObjectId'yi üreten
-çalışan uygulama örneği
-```
-
-## Örnek 40
-
-olarak okuyabilirsiniz.
-
-Burada önemli bir ayrıntı daha var.
-
-Bu 5 byte'lık değer:
-
-> Her yeni ObjectId için
-> baştan tamamen farklı
-> bir rastgele değer oluşturulur.
-
-anlamına gelmez.
-
-Aynı çalışan uygulama örneği
-
-ObjectId üretmeye devam ederken
-
-bu bölüm aynı kalabilir.
-
-Uygulama yeniden çalıştırıldığında ise
-
-yeni bir rastgele değer
-
-oluşturulabilir.
-
-Şimdilik şu fikir yeterli:
+## Örnek 37 — İkinci Bileşen: Sürece Ait Rastgele Değer
 
 ```text
 Timestamp
@@ -680,27 +280,7 @@ Kimlikleri ayırmaya
 ek katkı sağlar.
 ```
 
-## Örnek 41
-
-Ama yeni bir soru doğdu.
-
-Aynı çalışan uygulama,
-
-aynı saniye içinde
-
-birden fazla ObjectId üretirse
-
-ne olacak?
-
----
-
-## Üçüncü Parça: Sayaç Neden Gerekiyor?
-
-Şimdi aynı çalışan uygulamanın
-
-aynı saniye içinde
-
-birden fazla document oluşturduğunu düşünün.
+## Örnek 38 — Üçüncü Bileşen: Sayaç
 
 ```text
 Interstellar
@@ -710,13 +290,7 @@ Inception
 Arrival
 ```
 
-## Örnek 42
-
-Üçü de
-
-aynı saniyede oluşturuluyor.
-
-Bu durumda:
+## Örnek 39 — Üçüncü Bileşen: Sayaç
 
 ```text
 zaman bilgisi aynı olabilir.
@@ -724,15 +298,7 @@ zaman bilgisi aynı olabilir.
 rastgele değer aynı olabilir.
 ```
 
-## Örnek 43
-
-Peki ObjectId'ler
-
-birbirinden nasıl ayrılacak?
-
-Üçüncü parça
-
-burada devreye girer:
+## Örnek 40 — Üçüncü Bileşen: Sayaç
 
 ```text
 3 byte
@@ -740,15 +306,7 @@ burada devreye girer:
 sayaç
 ```
 
-## Örnek 44
-
-Sayaç,
-
-her yeni ObjectId üretildiğinde
-
-artan bir değer gibi düşünülebilir.
-
-Basitleştirerek:
+## Örnek 41 — Üçüncü Bileşen: Sayaç
 
 ```text
 İlk ObjectId
@@ -764,23 +322,7 @@ Sayaç: A + 1
 Sayaç: A + 2
 ```
 
-## Örnek 45
-
-şeklinde düşünebiliriz.
-
-Gerçekte sayaç
-
-rastgele bir başlangıç değerinden
-
-başlatılır.
-
-Ama başlangıç için
-
-bütün ayrıntıyı ezberlememize
-
-gerek yok.
-
-Asıl fikir:
+## Örnek 42 — Üçüncü Bileşen: Sayaç
 
 ```text
 Aynı saniye
@@ -792,15 +334,7 @@ farklı sayaç değeri
 farklı ObjectId'ler
 ```
 
-## Örnek 46
-
-şeklindedir.
-
-Artık üç parçanın
-
-neden birlikte kullanıldığını
-
-daha net görebiliyoruz:
+## Örnek 43 — Üçüncü Bileşen: Sayaç
 
 ```text
 Zaman bilgisi
@@ -816,71 +350,26 @@ Sayaç
 Aynı anda üretilenlerden hangisi?
 ```
 
-## Örnek 47
-
-Bu üç parça birlikte
-
-ObjectId'nin
-
-çakışma ihtimali çok düşük
-
-kimlikler üretmesine
-
-yardım eder.
-
----
-
-## ObjectId Gerçekten Benzersiz mi?
-
-Şimdi kritik soruya geldik.
-
-Bu kadar parçaya rağmen:
-
-> İki ObjectId
-> hiçbir zaman aynı olamaz mı?
-
-Burada dikkatli konuşmalıyız.
-
-ObjectId'ler:
+## Örnek 44 — ObjectId Gerçekten Benzersiz mi?
 
 ```text
 likely unique
 ```
 
-## Örnek 48
-
-yani aynı değerin oluşma olasılığı
-
-çok düşük olacak şekilde
-
-tasarlanmıştır.
-
-Fakat:
+## Örnek 45 — ObjectId Gerçekten Benzersiz mi?
 
 ```text
 Evrenin hiçbir yerinde
 asla aynı ObjectId oluşamaz.
 ```
 
-## Örnek 49
-
-demek doğru olmaz.
-
-Bizim uygulamamız açısından
-
-daha önemli bir garanti vardır.
-
-Standart bir MongoDB collection'ında:
+## Örnek 46 — ObjectId Gerçekten Benzersiz mi?
 
 ```text
 _id
 ```
 
-## Örnek 50
-
-alanı benzersiz olmalıdır.
-
-Örneğin:
+## Örnek 47 — ObjectId Gerçekten Benzersiz mi?
 
 ```text
 _id: A → Interstellar
@@ -888,11 +377,7 @@ _id: A → Interstellar
 _id: B → Inception
 ```
 
-## Örnek 51
-
-olabilir.
-
-Ama aynı collection içinde:
+## Örnek 48 — ObjectId Gerçekten Benzersiz mi?
 
 ```text
 _id: A → Interstellar
@@ -900,25 +385,7 @@ _id: A → Interstellar
 _id: A → Inception
 ```
 
-## Örnek 52
-
-şeklinde iki document
-
-bulunamaz.
-
-MongoDB,
-
-standart collection'larda `_id` için
-
-benzersiz bir index oluşturur.
-
-Bu yüzden aynı `_id` ile
-
-ikinci bir document eklemeye çalışırsak
-
-işlem kabul edilmez.
-
-Şimdilik:
+## Örnek 49 — ObjectId Gerçekten Benzersiz mi?
 
 ```text
 ObjectId
@@ -932,17 +399,7 @@ Aynı collection içinde
 benzersiz olmak zorundadır.
 ```
 
-## Örnek 53
-
-ayrımını bilmemiz yeterlidir.
-
----
-
-## Kritik Ayrım: `_id` ile ObjectId Aynı Şey Değil
-
-Burada yalnızca
-
-bir cümleyi net tutalım:
+## Örnek 50 — `_id` Alanı ve ObjectId Türü
 
 ```text
 _id
@@ -955,9 +412,7 @@ Bu field için yaygın kullanılan
 BSON value türü
 ```
 
-## Örnek 54
-
-Yani:
+## Örnek 51 — `_id` Alanı ve ObjectId Türü
 
 ```text
 _id
@@ -965,13 +420,7 @@ _id
 ObjectId
 ```
 
-## Örnek 55
-
-`_id` alanının değeri
-
-mutlaka ObjectId olmak zorunda değildir.
-
-Örneğin uygun bir tasarımda:
+## Örnek 52 — `_id` Alanı ve ObjectId Türü
 
 ```json
 {
@@ -980,31 +429,7 @@ mutlaka ObjectId olmak zorunda değildir.
 }
 ```
 
-## Örnek 56
-
-gibi başka benzersiz değerler de
-
-kullanılabilir.
-
-ObjectId,
-
-MongoDB ile çalışırken
-
-çok sık karşılaşacağımız
-
-varsayılan ve yaygın seçimdir.
-
----
-
-## Peki Biz `_id` Yazmazsak?
-
-Şimdi film platformumuza
-
-geri dönelim.
-
-Backend'den şu document'ı
-
-gönderdiğinizi düşünün:
+## Örnek 53 — Peki Biz `_id` Yazmazsak?
 
 ```json
 {
@@ -1014,69 +439,19 @@ gönderdiğinizi düşünün:
 }
 ```
 
-## Örnek 57
-
-Dikkat edin.
-
-Burada:
+## Örnek 54 — Peki Biz `_id` Yazmazsak?
 
 ```text
 _id
 ```
 
-## Örnek 58
-
-yok.
-
-Document MongoDB'ye ekleniyor.
-
-Sonra collection'ı açıyorsunuz.
-
-Ve karşınızda:
+## Örnek 55 — Peki Biz `_id` Yazmazsak?
 
 ```text
 _id: ObjectId("...")
 ```
 
-## Örnek 59
-
-alanını görüyorsunuz.
-
-Peki bunu kim ekledi?
-
-MongoDB driver'ları,
-
-document'ta `_id` yoksa
-
-çoğu standart kullanımda
-
-bir ObjectId üretip
-
-`_id` alanını ekler.
-
-Bizim kullanacağımız:
-
-```text
-Node.js MongoDB driver
-```
-
-## Örnek 60
-
-da bu davranışı gösterir.
-
-Eğer uygulama veya driver
-
-`_id` sağlamazsa,
-
-MongoDB sunucusu da
-
-gerekli `_id` alanını
-
-oluşturabilir.
-
-Başlangıçta akışımızı
-
-şöyle düşünebiliriz:
+## Örnek 56 — Peki Biz `_id` Yazmazsak?
 
 ```text
 Document hazırlanıyor.
@@ -1092,33 +467,13 @@ _id alanına yerleştiriliyor.
 Document kaydediliyor.
 ```
 
-## Örnek 61
-
-Bu yüzden MongoDB'yi
-
-ilk kez kullanan biri:
+## Örnek 57 — Peki Biz `_id` Yazmazsak?
 
 ```text
 Ben bunu yazmadım.
 ```
 
-## Örnek 62
-
-dediği hâlde
-
-document'ta `_id` görebilir.
-
-Artık nedenini biliyoruz.
-
----
-
-## ObjectId Aynı Filmin İki Kez Eklenmesini Engeller mi?
-
-Şimdi küçük bir tuzak.
-
-Aynı filmi yanlışlıkla
-
-iki kez eklediğimizi düşünün:
+## Örnek 58 — ObjectId Aynı Filmin İki Kez Eklenmesini Engeller mi?
 
 ```json
 {
@@ -1127,63 +482,39 @@ iki kez eklediğimizi düşünün:
 }
 ```
 
-## Örnek 63
-
-Birinci document:
+## Örnek 59 — ObjectId Aynı Filmin İki Kez Eklenmesini Engeller mi?
 
 ```text
 _id → A
 title → Interstellar
 ```
 
-## Örnek 64
-
-İkinci document:
+## Örnek 60 — ObjectId Aynı Filmin İki Kez Eklenmesini Engeller mi?
 
 ```text
 _id → B
 title → Interstellar
 ```
 
-## Örnek 65
-
-olabilir.
-
-Çünkü:
+## Örnek 61 — ObjectId Aynı Filmin İki Kez Eklenmesini Engeller mi?
 
 ```text
 A ≠ B
 ```
 
-## Örnek 66
-
-MongoDB açısından
-
-bunlar iki farklı document'tır.
-
-Yani ObjectId'nin görevi:
+## Örnek 62 — ObjectId Aynı Filmin İki Kez Eklenmesini Engeller mi?
 
 ```text
 Bu film daha önce eklendi mi?
 ```
 
-## Örnek 67
-
-sorusuna cevap vermek değildir.
-
-Görevi:
+## Örnek 63 — ObjectId Aynı Filmin İki Kez Eklenmesini Engeller mi?
 
 ```text
 Bu document hangisi?
 ```
 
-## Örnek 68
-
-sorusuna cevap verebilecek
-
-bir kimlik sağlamaktır.
-
-Bu ayrımı koruyalım:
+## Örnek 64 — ObjectId Aynı Filmin İki Kez Eklenmesini Engeller mi?
 
 ```text
 ObjectId
@@ -1197,43 +528,7 @@ iki kez eklenmesini
 tek başına engellemez.
 ```
 
-## Örnek 69
-
-Bir filmin iki kez eklenmesini
-
-engellemek istiyorsak
-
-başka kurallar tasarlamamız gerekir.
-
-Onlarla ileride karşılaşacağız.
-
----
-
-## ObjectId'yi Oluşturulma Tarihi Olarak Kullanabilir miyiz?
-
-Artık ObjectId'nin
-
-ilk dört byte'ında
-
-timestamp olduğunu biliyoruz.
-
-O zaman akla şu gelebilir:
-
-> Madem zaman bilgisi var,
-> document'ları `_id`ye göre sıralayıp
-> oluşturulma tarihini bulamaz mıyız?
-
-ObjectId'ler
-
-oluşturulma zamanına göre
-
-yaklaşık bir sıralama sağlayabilir.
-
-Fakat bu sıralama
-
-kusursuz bir zaman çizelgesi değildir.
-
-Çünkü:
+## Örnek 65 — `_id` ile Sıralamanın Sınırları
 
 ```text
 timestamp
@@ -1241,86 +536,13 @@ timestamp
 saniye hassasiyetindedir.
 ```
 
-## Örnek 70
-
-Aynı saniyede üretilen ObjectId'lerin
-
-kesin oluşturulma sırası
-
-yalnızca timestamp'e bakılarak
-
-garanti edilemez.
-
-Üstelik ObjectId'ler
-
-client tarafında üretilebildiği için
-
-farklı sistemlerin saatleri de
-
-etkili olabilir.
-
-Bu yüzden:
-
-```text
-ObjectId
-↓
-yaklaşık oluşturulma zamanı bilgisi
-
-createdAt
-↓
-uygulamanın açık tarih alanı
-```
-
-## Örnek 71
-
-ayrımını korumak daha doğrudur.
-
-Şimdilik ObjectId'yi
-
-bir zaman kayıt sistemi olarak değil,
-
-öncelikle:
-
-```text
-document kimliği için
-kullanılan BSON veri türü
-```
-
-## Örnek 72
-
-olarak düşünelim.
-
----
-
-## Şimdi Baştan Cevaplayalım: Neden `1` Değil?
-
-Bölümün başında
-
-şunu sormuştuk:
-
-> Neden `_id: 1` değil?
-
-Artık daha iyi bir cevap verebiliriz.
-
-Aslında:
+## Örnek 66 — Kimlik Üretiminde ObjectId’nin Sağladığı Kolaylık
 
 ```text
 _id: 1
 ```
 
-## Örnek 73
-
-kullanmak teknik olarak
-
-mümkün olabilir.
-
-Ama o kimlikleri
-
-biz üretmek ve
-
-benzersiz tutmak zorundayız.
-
-ObjectId ise:
+## Örnek 67 — Kimlik Üretiminde ObjectId’nin Sağladığı Kolaylık
 
 ```text
 küçük,
@@ -1333,27 +555,13 @@ merkezi bir sıra numarasına
 bağımlı olmayan
 ```
 
-## Örnek 74
-
-bir kimlik üretme yaklaşımı sunar.
-
-Ve MongoDB driver'ları
-
-bunu bizim için
-
-otomatik olarak üretebilir.
-
-Yani ObjectId'nin amacı:
+## Örnek 68 — Kimlik Üretiminde ObjectId’nin Sağladığı Kolaylık
 
 ```text
 Uzun ve karmaşık görünmek
 ```
 
-## Örnek 75
-
-değildir.
-
-Amaç:
+## Örnek 69 — Kimlik Üretiminde ObjectId’nin Sağladığı Kolaylık
 
 ```text
 Document'lar için
@@ -1361,51 +569,26 @@ Document'lar için
 kimlik değerleri üretmek
 ```
 
-## Örnek 76
-
-tir.
-
----
-## Bölüm Özeti
-
-Bu bölüme:
+## Örnek 70 — Bölüm Özeti
 
 ```text
 Neden _id değeri
 1, 2, 3 değil?
 ```
 
-## Örnek 77
-
-sorusuyla başladık.
-
-ObjectId'nin
-
-MongoDB'de yaygın kullanılan
-
-bir BSON kimlik türü olduğunu gördük.
-
-Bir ObjectId:
+## Örnek 71 — Bölüm Özeti
 
 ```text
 12 byte
 ```
 
-## Örnek 78
-
-uzunluğundadır.
-
-Ekranda ise genellikle:
+## Örnek 72 — Bölüm Özeti
 
 ```text
 24 hexadecimal karakter
 ```
 
-## Örnek 79
-
-olarak görünür.
-
-Yapısı:
+## Örnek 73 — Bölüm Özeti
 
 ```text
 ObjectId
@@ -1415,17 +598,7 @@ ObjectId
 └── 3 byte → sayaç
 ```
 
-## Örnek 80
-
-şeklindedir.
-
-Bu parçaların birlikte
-
-kimlik üretmeye yardımcı olduğunu
-
-öğrendik.
-
-Ayrıca:
+## Örnek 74 — Bölüm Özeti
 
 ```text
 _id
@@ -1433,9 +606,7 @@ _id
 ObjectId
 ```
 
-## Örnek 81
-
-ayrımını tekrar netleştirdik.
+## Örnek 75 — Bölüm Özeti
 
 ```text
 _id
@@ -1448,19 +619,7 @@ Bu field için
 yaygın kullanılan BSON value türü
 ```
 
-## Örnek 82
-
-ObjectId'nin
-
-`_id` için zorunlu olmadığını,
-
-fakat `_id` verilmediğinde
-
-MongoDB driver'ları tarafından
-
-çok sık otomatik üretildiğini gördük.
-
-Son olarak:
+## Örnek 76 — Bölüm Özeti
 
 ```text
 ObjectId
@@ -1473,97 +632,8 @@ Aynı verinin
 iki kez eklenmesini önleyen kural
 ```
 
-## Örnek 83
-
-ayrımını yaptık.
-
-Artık şu görüntüyü:
+## Örnek 77 — Bölüm Özeti
 
 ```text
 _id: ObjectId("507f191e810c19729de860ea")
-```
-
-## Örnek 84
-
-gördüğümüzde
-
-neye baktığımızı biliyoruz.
-
----
-
-## Sonraki Adım
-
-MongoDB'nin temel yapı taşlarını
-
-artık tanıyoruz.
-
-```text
-Database
-
-Collection
-
-Document
-
-Field
-
-Value
-
-_id
-
-ObjectId
-```
-
-## Örnek 85
-
-Ama fark ettiyseniz
-
-şimdiye kadar
-
-bunların hepsini:
-
-```text
-konuştuk,
-
-çizdik,
-
-örnekledik...
-```
-
-## Örnek 86
-
-fakat henüz
-
-gerçek bir MongoDB ortamına
-
-bağlanmadık.
-
-Şimdi teoriden
-
-uygulamaya geçme zamanı.
-
-Fakat önce bir karar vermeliyiz.
-
-MongoDB:
-
-```text
-kendi bilgisayarımızda mı
-çalışacak?
-```
-
-## Örnek 87
-
-Yoksa:
-
-```text
-bulutta mı?
-```
-
-## Örnek 88
-
-Bu noktada karşımıza MongoDB Atlas çıkar.
-
-Peki:
-
-```text
-MongoDB Atlas
 ```

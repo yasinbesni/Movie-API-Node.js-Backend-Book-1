@@ -1,9 +1,41 @@
 # 13. Bölüm — Express'i Projemize Eklemek
 
-Bu klasör, kitabın **13. bölümünü** takip eder.
+Express kurulumundan sonra `package.json` ve `package-lock.json` dosyalarına eklenen paket kayıtlarını inceleyin. Kendi projenizdeki dosyalarla karşılaştırın.
 
-`code/` klasörü, bu bölüm tamamlandığında **bölümde eklenen veya değiştirilen kodun son hâlini** gösterir.
+## Çalıştırma
 
-Kitaptaki ara adımlar ve küçük örnekler burada tekrar edilmez. Önce bölümdeki adımları kendiniz uygulayın; ardından bu klasördeki kodu bölüm sonu referansı olarak kullanın.
+[code/ klasörünü](code/) editörde açın ve terminali bu klasörde çalıştırın.
 
-> Bu klasör tek başına her zaman bağımsız bir proje değildir. Yalnızca bu bölümün sonunda ilgili dosya veya kodun ulaşması gereken hâli gösterir.
+Önce paketleri kilit dosyasındaki sürümlerle kurun:
+
+```bash
+npm ci
+```
+
+Ardından uygulamayı başlatın:
+
+```bash
+npm start
+```
+
+Bu aşamada programın çıktısını terminalde inceleyin. HTTP sunucusunu 14. bölümde başlatacaksınız.
+
+## Proje dosyaları
+
+Kendi projenizle karşılaştırırken dosyaları aynı yollar üzerinden açın:
+
+- [.gitignore](code/.gitignore)
+- [createMessage.js](code/createMessage.js)
+- [index.js](code/index.js)
+- [movieData.js](code/movieData.js)
+- [movieUtils.js](code/movieUtils.js)
+- [package-lock.json](code/package-lock.json)
+- [package.json](code/package.json)
+
+## Bölüm örnekleri
+
+[Kod, komut ve çıktı örnekleri](kod_ornekleri.md) dosyasında kitapta okuduğunuz başlığı bulun. Ara adımları ve örnek çıktıları ilgili açıklamayla birlikte inceleyin.
+
+---
+
+[← 12. bölüm](../12_Express_ile_Tanisma/README.md) · [Kitapla birlikte kullanım](../../README.md) · [14. bölüm →](../14_Express_Uygulamasinin_Temeli/README.md)

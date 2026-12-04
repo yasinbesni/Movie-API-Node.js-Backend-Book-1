@@ -1,32 +1,8 @@
-# Bölüm 52 — Kitaptaki örnekler
+# Bölüm 52 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Projection, select() ve lean() ile Sorgu Sonuçlarını Nasıl Sadeleştiririz?
-
-## Film Kartında Her Bilgiyi Göstermek Zorunda mıyız?
-
-Bu aşamadaki HTTP yanıtı ve sorgu örneklerini mevcut `src/controllers/movies.js` dosyasındaki Movie Controller üzerinden takip edeceğiz. Yeni dosya oluşturmadıkça aynı dosyanın ilgili fonksiyonunu güncelliyoruz.
-
-Movie API'mizde artık film arayabiliyor, sonuçları filtreleyebiliyor ve sayfalara bölebiliyoruz.
-
-Şimdi bu sonuçların bir film listesindeki kartlarda gösterileceğini düşünün. Kartta filmin **adı, yılı ve puanı** var. Kullanıcı bu üç bilgiye bakarak hangi filmin ayrıntılarını açacağına karar verecek.
-
-Fakat veritabanındaki Movie Document'ında başka alanlar da bulunuyor. Liste ekranı bunları kullanmayacaksa her filmle birlikte göndermemiz gerçekten gerekli mi?
-
-51. bölümde aradığımız filmi **hangi koşullarla bulacağımızı** belirlemiştik. Bu kez daha farklı bir soru soruyoruz:
-
-> Bulduğumuz film hakkında **hangi bilgileri göndermeliyiz?**
-
-Bu sorunun cevabı bizi sorgu sonucundaki alanları seçmeye götürüyor.
-
----
-
-## Neden Projection'a İhtiyaç Duyuyoruz?
-
-Bir Movie Document'ımız şöyle olsun:
+## Örnek 1 — Neden Projection'a İhtiyaç Duyuyoruz?
 
 ```json
 {
@@ -40,11 +16,7 @@ Bir Movie Document'ımız şöyle olsun:
 }
 ```
 
-## Örnek 2
-
-`GET /movies` gibi bir liste endpoint'inde her alanı istemciye göndermemiz gerekmeyebilir.
-
-Örneğin liste ekranı yalnızca şu alanları kullanıyor olabilir:
+## Örnek 2 — Neden Projection'a İhtiyaç Duyuyoruz?
 
 ```text
 _id
@@ -53,11 +25,7 @@ releaseYear
 voteAverage
 ```
 
-## Örnek 3
-
-Bu durumda `createdAt`, `updatedAt` ve `__v` gibi alanları her film için Response'a eklemek gereksizdir.
-
-İhtiyacımız şudur:
+## Örnek 3 — Neden Projection'a İhtiyaç Duyuyoruz?
 
 ```text
 Document'ları bul
@@ -65,17 +33,7 @@ Document'ları bul
 ama Response'a yalnızca gerekli alanları koy
 ```
 
-## Örnek 4
-
-MongoDB'de bu alan seçme işlemine **projection** denir.
-
----
-
-## Projection Nedir?
-
-Projection, bir sorgu sonucundaki Document'larda **hangi alanların yer alacağını** belirlememizi sağlar.
-
-Örneğin yalnızca:
+## Örnek 4 — Projection Nedir?
 
 ```text
 title
@@ -83,9 +41,7 @@ releaseYear
 voteAverage
 ```
 
-## Örnek 5
-
-alanlarını istiyorsak şöyle bir projection tanımlayabiliriz:
+## Örnek 5 — Projection Nedir?
 
 ```js
 {
@@ -95,9 +51,7 @@ alanlarını istiyorsak şöyle bir projection tanımlayabiliriz:
 }
 ```
 
-## Örnek 6
-
-Buradaki `1` şu anlama gelir:
+## Örnek 6 — Projection Nedir?
 
 ```text
 1
@@ -105,9 +59,7 @@ Buradaki `1` şu anlama gelir:
 bu alanı sonuca dahil et
 ```
 
-## Örnek 7
-
-Bu projection sonucunda bir film yaklaşık olarak şöyle dönebilir:
+## Örnek 7 — Projection Nedir?
 
 ```json
 {
@@ -118,13 +70,7 @@ Bu projection sonucunda bir film yaklaşık olarak şöyle dönebilir:
 }
 ```
 
-## Örnek 8
-
-Projection içinde `_id` yazmadığımız hâlde `_id` yine geldi.
-
-Bunun nedeni, inclusion projection kullanıldığında MongoDB'nin `_id` alanını varsayılan olarak sonuca dahil etmesidir.
-
-İstersek `_id` alanını açıkça hariç tutabiliriz:
+## Örnek 8 — Projection Nedir?
 
 ```js
 {
@@ -135,33 +81,19 @@ Bunun nedeni, inclusion projection kullanıldığında MongoDB'nin `_id` alanın
 }
 ```
 
-## Örnek 9
-
-Fakat Movie API'mizin liste sonucunda `_id` değerini koruyacağız. Çünkü istemci daha sonra belirli bir filme:
+## Örnek 9 — Projection Nedir?
 
 ```http
 GET /movies/:movieId
 ```
 
-## Örnek 10
-
-ile ulaşmak isteyebilir.
-
----
-
-## Filtering ile Projection'ın Görevleri Farklıdır
-
-Projection'ın ne yaptığını gördüğümüze göre, şimdi onu daha önce kullandığımız filtering ile ayıralım.
-
-Filtering şu soruya cevap verir:
+## Örnek 10 — Filtering ile Projection'ın Görevleri Farklıdır
 
 ```text
 hangi Document'lar sonuca girecek?
 ```
 
-## Örnek 11
-
-Örneğin:
+## Örnek 11 — Filtering ile Projection'ın Görevleri Farklıdır
 
 ```js
 {
@@ -169,21 +101,13 @@ hangi Document'lar sonuca girecek?
 }
 ```
 
-## Örnek 12
-
-şunu söyler:
-
-> `releaseYear` değeri 2021 olan Movie Document'larını getir.
-
-Projection ise farklı bir soruya cevap verir:
+## Örnek 12 — Filtering ile Projection'ın Görevleri Farklıdır
 
 ```text
 getirilen Document'ların hangi alanları sonuçta yer alacak?
 ```
 
-## Örnek 13
-
-Kısa ayrım:
+## Örnek 13 — Filtering ile Projection'ın Görevleri Farklıdır
 
 ```text
 filter
@@ -195,19 +119,42 @@ projection
 o Document'ların hangi alanları?
 ```
 
-## Örnek 14
+## Örnek 14 — Filtering ile Projection'ın Görevleri Farklıdır
 
-Örneğin filtering ile yalnızca 2021 filmlerini seçebilir, projection ile de bu filmlerden yalnızca `title`, `releaseYear` ve `voteAverage` alanlarını döndürebiliriz.
+```js
+const filter = {
+  releaseYear: 2021,
+};
 
-Yani filtering ile projection birbirinin yerine kullanılan iki özellik değildir; sorgunun farklı aşamalarını kontrol ederler.
+const projection = {
+  title: 1,
+  voteAverage: 1,
+};
 
----
+const movies = await Movie.find(
+  filter,
+  projection,
+).exec();
+```
 
-## Projection'da İki Yol: Alan Seçmek veya Alan Çıkarmak
+## Örnek 15 — Filtering ile Projection'ın Görevleri Farklıdır
 
-Projection kullanırken iki farklı yaklaşımımız vardır.
+```json
+[
+  {
+    "_id": "66d5f6c3e33c4f0012345678",
+    "title": "Dune",
+    "voteAverage": 8.3
+  },
+  {
+    "_id": "66d5f6c3e33c4f0012345679",
+    "title": "Luca",
+    "voteAverage": 7.4
+  }
+]
+```
 
-Örneğin veritabanındaki bir Movie Document'ının şu alanlara sahip olduğunu düşünelim:
+## Örnek 16 — Projection'da İki Yol: Alan Seçmek veya Alan Çıkarmak
 
 ```js
 {
@@ -221,11 +168,7 @@ Projection kullanırken iki farklı yaklaşımımız vardır.
 }
 ```
 
-## Örnek 15
-
-### 1. Sadece istediğimiz alanları seçmek
-
-Şöyle bir projection yazarsak:
+## Örnek 17 — 1. Sadece istediğimiz alanları seçmek
 
 ```js
 {
@@ -235,13 +178,7 @@ Projection kullanırken iki farklı yaklaşımımız vardır.
 }
 ```
 
-## Örnek 16
-
-MongoDB'ye şunu söylemiş oluruz:
-
-> Sonuçta yalnızca bu alanları tut.
-
-Sonuç yaklaşık olarak şöyle görünür:
+## Örnek 18 — 1. Sadece istediğimiz alanları seçmek
 
 ```js
 {
@@ -252,13 +189,7 @@ Sonuç yaklaşık olarak şöyle görünür:
 }
 ```
 
-## Örnek 17
-
-Buradaki `1`, alanın sonuca **dahil edilmesini** ister. Bu yaklaşıma **inclusion projection** denir.
-
-### 2. Sadece istemediğimiz alanları çıkarmak
-
-Bazen de hangi alanları göstereceğimizi tek tek saymak yerine, yalnızca istemediğimiz alanları çıkarabiliriz:
+## Örnek 19 — 2. Sadece istemediğimiz alanları çıkarmak
 
 ```js
 {
@@ -268,13 +199,7 @@ Bazen de hangi alanları göstereceğimizi tek tek saymak yerine, yalnızca iste
 }
 ```
 
-## Örnek 18
-
-Bu kez MongoDB'ye şunu söyleriz:
-
-> Bu alanları çıkar, diğer alanları bırak.
-
-Sonuç:
+## Örnek 20 — 2. Sadece istemediğimiz alanları çıkarmak
 
 ```js
 {
@@ -285,13 +210,7 @@ Sonuç:
 }
 ```
 
-## Örnek 19
-
-Buradaki `0`, alanın sonuçtan **hariç tutulmasını** ister. Bu yaklaşıma **exclusion projection** denir.
-
-### Neden `1` ve `0` kullanımını karıştırmıyoruz?
-
-Bir projection'da genel olarak tek bir yaklaşım seçeriz:
+## Örnek 21 — Neden `1` ve `0` kullanımını karıştırmıyoruz?
 
 ```text
 1 kullanıyorsak
@@ -303,9 +222,7 @@ hangi alanların kalacağını söylüyoruz
 hangi alanların çıkarılacağını söylüyoruz
 ```
 
-## Örnek 20
-
-Bu nedenle şu kullanım uygun değildir:
+## Örnek 22 — Neden `1` ve `0` kullanımını karıştırmıyoruz?
 
 ```js
 {
@@ -314,13 +231,7 @@ Bu nedenle şu kullanım uygun değildir:
 }
 ```
 
-## Örnek 21
-
-Çünkü aynı projection içinde bir yandan **yalnızca `title` alanını dahil et**, diğer yandan **`releaseYear` alanını çıkar** şeklinde iki farklı yaklaşım birlikte kullanılmış olur.
-
-Burada önemli bir istisna vardır: `_id`.
-
-Inclusion projection kullansak bile MongoDB `_id` alanını varsayılan olarak sonuca ekler. `_id` alanını istemiyorsak bunu ayrıca kapatabiliriz:
+## Örnek 23 — Neden `1` ve `0` kullanımını karıştırmıyoruz?
 
 ```js
 {
@@ -330,9 +241,7 @@ Inclusion projection kullansak bile MongoDB `_id` alanını varsayılan olarak s
 }
 ```
 
-## Örnek 22
-
-Bu kullanım geçerlidir. Sonuçta yalnızca:
+## Örnek 24 — Neden `1` ve `0` kullanımını karıştırmıyoruz?
 
 ```js
 {
@@ -341,29 +250,15 @@ Bu kullanım geçerlidir. Sonuçta yalnızca:
 }
 ```
 
-## Örnek 23
-
-kalır.
-
-Movie API'mizde response'ta hangi alanların yer alacağını açıkça görmek istediğimiz için inclusion yaklaşımını kullanacağız.
-
----
-
-## Mongoose'ta Projection'ı `select()` ile Tanımlayalım
-
-Projection MongoDB tarafındaki kavramdır.
-
-Mongoose Query üzerinde projection tanımlamak için:
+## Örnek 25 — Mongoose'ta Projection'ı `select()` ile Tanımlayalım
 
 ```js
-select()
+const movies = await Movie.find(filter)
+  .select(projection)
+  .exec();
 ```
 
-## Örnek 24
-
-metodunu kullanabiliriz.
-
-Örneğin:
+## Örnek 26 — Mongoose'ta Projection'ı `select()` ile Tanımlayalım
 
 ```js
 Movie.find(filter).select({
@@ -373,9 +268,7 @@ Movie.find(filter).select({
 });
 ```
 
-## Örnek 25
-
-Bunu şöyle okuyabiliriz:
+## Örnek 27 — Mongoose'ta Projection'ı `select()` ile Tanımlayalım
 
 ```text
 find(filter)
@@ -387,11 +280,7 @@ select(...)
 bu Document'ların hangi alanları?
 ```
 
-## Örnek 26
-
-`select()` Query'yi hemen çalıştırmaz.
-
-49. bölümden beri kullandığımız mantık değişmez:
+## Örnek 28 — Mongoose'ta Projection'ı `select()` ile Tanımlayalım
 
 ```text
 Query'yi hazırla
@@ -401,15 +290,7 @@ metotlarla geliştir
 exec() ile çalıştır
 ```
 
-## Örnek 27
-
-> **Bilgi Notu:** Mongoose `select("title releaseYear voteAverage")` gibi String kullanımına da izin verir. Bu kitapta hangi alanları seçtiğimizi daha açık görmek için nesne biçimini kullanacağız.
-
----
-
-## Liste Query'sine `select()` Ekleyelim
-
-51. bölümün sonunda liste Query'miz şöyleydi:
+## Örnek 29 — Liste Query'sine `select()` Ekleyelim
 
 ```js
 const moviesQuery = Movie.find(filter)
@@ -422,9 +303,7 @@ const moviesQuery = Movie.find(filter)
   .limit(limit);
 ```
 
-## Örnek 28
-
-Şimdi yalnızca ihtiyaç duyduğumuz alanları seçelim:
+## Örnek 30 — Liste Query'sine `select()` Ekleyelim
 
 ```js
 const moviesQuery = Movie.find(filter)
@@ -442,41 +321,19 @@ const moviesQuery = Movie.find(filter)
   .limit(limit);
 ```
 
-## Örnek 29
-
-Burada `_id` yazmadık.
-
-Çünkü inclusion projection'da `_id` varsayılan olarak sonuçta kalır.
-
-`countDocuments(filter)` tarafında ise `select()` kullanmamıza gerek yoktur.
-
-Çünkü:
+## Örnek 31 — Liste Query'sine `select()` Ekleyelim
 
 ```js
 const countQuery = Movie.countDocuments(filter);
 ```
 
-## Örnek 30
-
-bize Movie Document'larını değil, yalnızca filtreye uyan kayıt sayısını verir.
-
-Projection bu nedenle `moviesQuery` için anlamlıdır.
-
----
-
-## Postman'da Projection Farkını Görelim
-
-Örneğin:
+## Örnek 32 — Postman'da Projection Farkını Görelim
 
 ```http
 GET http://localhost:3000/movies?q=Dune&page=1&limit=5
 ```
 
-## Örnek 31
-
-Request'ini gönderelim.
-
-Projection eklenmeden önce `data` içindeki bir film şöyle görünebilir:
+## Örnek 33 — Postman'da Projection Farkını Görelim
 
 ```json
 {
@@ -490,9 +347,7 @@ Projection eklenmeden önce `data` içindeki bir film şöyle görünebilir:
 }
 ```
 
-## Örnek 32
-
-`select()` ekledikten sonra:
+## Örnek 34 — Postman'da Projection Farkını Görelim
 
 ```json
 {
@@ -503,11 +358,7 @@ Projection eklenmeden önce `data` içindeki bir film şöyle görünebilir:
 }
 ```
 
-## Örnek 33
-
-şeklinde dönebilir.
-
-Burada projection'ın etkisini doğrudan Response üzerinde görebiliyoruz:
+## Örnek 35 — Postman'da Projection Farkını Görelim
 
 ```text
 createdAt
@@ -515,39 +366,18 @@ updatedAt
 __v
 ```
 
-## Örnek 34
-
-artık liste sonucunda yoktur.
-
-Projection'ın temel görevi budur:
-
-> **Sorgu sonucunda hangi alanların bulunacağını belirlemek.**
-
-Biz Movie API'mizde bu özelliği liste Response'unu yalnızca ihtiyaç duyduğumuz alanlarla sınırlamak için kullanıyoruz.
-
----
-
-## Alanları Azalttık, Peki Elimizdeki Sonuç Tam Olarak Nedir?
-
-Projection ile artık Response'ta hangi alanların bulunacağını belirleyebiliyoruz.
-
-Örneğin Query sonucunda ilk film şu alanlarla gelsin:
+## Örnek 36 — Alanları Azalttık, Peki Elimizdeki Sonuç Tam Olarak Nedir?
 
 ```js
 {
+  _id: "66d5f6c3e33c4f0012345678",
   title: "Dune",
   releaseYear: 2021,
-  voteAverage: 8.1,
+  voteAverage: 8.3,
 }
 ```
 
-## Örnek 35
-
-İlk bakışta bu değer sıradan bir JavaScript nesnesi gibi görünür.
-
-Ama `find()` Query'sini normal şekilde çalıştırdığımızda Mongoose, MongoDB'den gelen sonucu yalnızca alanları olan sade bir nesne olarak bırakmaz. Onu kendi **Document** yapısına dönüştürür.
-
-Bu yüzden:
+## Örnek 37 — Alanları Azalttık, Peki Elimizdeki Sonuç Tam Olarak Nedir?
 
 ```js
 const movies = await Movie.find(filter)
@@ -559,41 +389,30 @@ const movies = await Movie.find(filter)
   .exec();
 ```
 
-## Örnek 36
-
-sonrasında:
+## Örnek 38 — Alanları Azalttık, Peki Elimizdeki Sonuç Tam Olarak Nedir?
 
 ```js
 movies[0]
 ```
 
-## Örnek 37
-
-veri olarak şuna benzer görünse de:
+## Örnek 39 — Alanları Azalttık, Peki Elimizdeki Sonuç Tam Olarak Nedir?
 
 ```js
 {
+  _id: "66d5f6c3e33c4f0012345678",
   title: "Dune",
   releaseYear: 2021,
-  voteAverage: 8.1,
+  voteAverage: 8.3,
 }
 ```
 
-## Örnek 38
-
-arka planda bir **Mongoose Document**'tır.
-
-Bunu daha önce kullandığımız şu davranıştan tanıyoruz:
+## Örnek 40 — Alanları Azalttık, Peki Elimizdeki Sonuç Tam Olarak Nedir?
 
 ```js
 document.save();
 ```
 
-## Örnek 39
-
-Sıradan bir JavaScript nesnesinde `save()` diye bir Mongoose metodu yoktur. Mongoose Document'ta ise bu tür Document özellikleri bulunabilir.
-
-Yani normal akış kabaca şöyledir:
+## Örnek 41 — Alanları Azalttık, Peki Elimizdeki Sonuç Tam Olarak Nedir?
 
 ```text
 MongoDB sonucu
@@ -603,48 +422,26 @@ Mongoose sonucu Document'a dönüştürür
 uygulama Mongoose Document alır
 ```
 
-## Örnek 40
-
-Burada yeni bir ihtiyaç doğuyor.
-
-`GET /movies` Route'unda bu filmleri yalnızca **okuyoruz** ve Response olarak gönderiyoruz. Bu sonuçlar üzerinde:
+## Örnek 42 — Alanları Azalttık, Peki Elimizdeki Sonuç Tam Olarak Nedir?
 
 ```js
 document.save();
 ```
 
-## Örnek 41
-
-gibi Document davranışlarını kullanmayacağız.
-
-Öyleyse yalnızca okunacak bir liste için her sonucu Mongoose Document olarak oluşturmamız şart mı?
-
-Hayır. Böyle bir durumda sonucu daha sade bir JavaScript nesnesi olarak alabiliriz.
-
-İşte `lean()` bu ihtiyacı karşılar.
-
----
-
-## `lean()` Nedir?
-
-`lean()`, Mongoose'a şu tercihi bildirir:
+## Örnek 43 — `lean()` Nedir?
 
 ```text
 Bu sonucu Mongoose Document'a dönüştürme.
 Bana sade JavaScript nesneleri ver.
 ```
 
-## Örnek 42
-
-Normal Query:
+## Örnek 44 — `lean()` Nedir?
 
 ```js
 const movies = await Movie.find(filter).exec();
 ```
 
-## Örnek 43
-
-şu akışı kullanır:
+## Örnek 45 — `lean()` Nedir?
 
 ```text
 MongoDB sonucu
@@ -654,11 +451,7 @@ hydration
 Mongoose Document
 ```
 
-## Örnek 44
-
-Buradaki **hydration**, veritabanından gelen ham sonucun Mongoose Document'a dönüştürülmesi adımıdır.
-
-`lean()` eklediğimizde:
+## Örnek 46 — `lean()` Nedir?
 
 ```js
 const movies = await Movie.find(filter)
@@ -666,9 +459,7 @@ const movies = await Movie.find(filter)
   .exec();
 ```
 
-## Örnek 45
-
-akış sadeleşir:
+## Örnek 47 — `lean()` Nedir?
 
 ```text
 MongoDB sonucu
@@ -678,23 +469,18 @@ Document'a dönüştürme adımını atla
 sade JavaScript nesnesi
 ```
 
-## Örnek 46
-
-Örneğin her iki durumda da Response'ta şu veriyi görebiliriz:
+## Örnek 48 — `lean()` Nedir?
 
 ```js
 {
+  _id: "66d5f6c3e33c4f0012345678",
   title: "Dune",
   releaseYear: 2021,
-  voteAverage: 8.1,
+  voteAverage: 8.3,
 }
 ```
 
-## Örnek 47
-
-Fark, alanların görünüşünde değil; uygulamanın elindeki nesnenin türündedir.
-
-Normal Query'de:
+## Örnek 49 — `lean()` Nedir?
 
 ```text
 movies[0]
@@ -704,9 +490,7 @@ Mongoose Document
 Document davranışları kullanılabilir
 ```
 
-## Örnek 48
-
-`lean()` ile:
+## Örnek 50 — `lean()` Nedir?
 
 ```text
 movies[0]
@@ -716,54 +500,26 @@ sade JavaScript nesnesi
 Mongoose Document davranışları yoktur
 ```
 
-## Örnek 49
-
-Bu nedenle `lean()`, özellikle veriyi yalnızca okuyup Response olarak gönderdiğimiz sorgularda yararlı olabilir. Mongoose'un Document oluşturmak için yaptığı ek işlemleri atladığı için uygulama tarafındaki işlem ve bellek kullanımını da azaltabilir.
-
-Bunun karşılığında `save()` gibi Document davranışlarını kullanamayız. Değişiklik takibi, getter/setter ve virtual gibi bazı Mongoose Document özellikleri de aynı şekilde kullanılamaz.
-
-Şimdilik karar verirken şu soruyu sormamız yeterlidir:
+## Örnek 51 — `lean()` Nedir?
 
 ```text
 Bu sonucu yalnızca okuyacak mıyım,
 yoksa Mongoose Document davranışlarına ihtiyacım var mı?
 ```
 
-## Örnek 50
-
----
-
-## `lean()`ın Farkını Gerçekten Görelim
-
-Burada önemli bir nokta vardır.
-
-Projection'ın etkisini Postman Response'unda hemen gördük.
-
-Fakat `lean()` eklediğimizde JSON Response çoğu durumda aynı görünebilir.
-
-Çünkü `lean()`:
+## Örnek 52 — `lean()`ın Farkını Gerçekten Görelim
 
 ```text
 hangi alanların döndüğünü
 ```
 
-## Örnek 51
-
-değil:
+## Örnek 53 — `lean()`ın Farkını Gerçekten Görelim
 
 ```text
 Mongoose'un uygulamaya hangi tür nesne verdiğini
 ```
 
-## Örnek 52
-
-değiştirir.
-
-Bunu küçük bir deneyle görelim.
-
-Önce `moviesQuery` içinde henüz `lean()` kullanmayalım.
-
-Query çalıştıktan sonra geçici olarak şu satırı ekleyin:
+## Örnek 54 — `lean()`ın Farkını Gerçekten Görelim
 
 ```js
 const movies = await moviesQuery.exec();
@@ -773,29 +529,19 @@ console.log(
 );
 ```
 
-## Örnek 53
-
-Veritabanında en az bir film varsa terminalde yaklaşık olarak:
+## Örnek 55 — `lean()`ın Farkını Gerçekten Görelim
 
 ```text
 function
 ```
 
-## Örnek 54
-
-görebiliriz.
-
-Çünkü `movies[0]` bir Mongoose Document'tır ve `save()` davranışına sahiptir.
-
-Şimdi Query'nin sonuna:
+## Örnek 56 — `lean()`ın Farkını Gerçekten Görelim
 
 ```js
 .lean()
 ```
 
-## Örnek 55
-
-ekleyelim:
+## Örnek 57 — `lean()`ın Farkını Gerçekten Görelim
 
 ```js
 const moviesQuery = Movie.find(filter)
@@ -814,19 +560,13 @@ const moviesQuery = Movie.find(filter)
   .lean();
 ```
 
-## Örnek 56
-
-Aynı `console.log()` bu kez:
+## Örnek 58 — `lean()`ın Farkını Gerçekten Görelim
 
 ```text
 undefined
 ```
 
-## Örnek 57
-
-yazabilir.
-
-Çünkü artık:
+## Örnek 59 — `lean()`ın Farkını Gerçekten Görelim
 
 ```text
 movies[0]
@@ -836,29 +576,7 @@ Mongoose Document değil
 sade JavaScript nesnesi
 ```
 
-## Örnek 58
-
-hâline gelmiştir.
-
-İşte `lean()`ın asıl farkı budur.
-
-Postman'daki JSON aynı görünebilir; ancak uygulamanın elindeki değer artık Mongoose Document değil, sade bir JavaScript nesnesidir.
-
-Deney tamamlandıktan sonra geçici `console.log()` satırını silebiliriz.
-
----
-
-## Sorguyu Üç Aşamada Şekillendirmek
-
-Buraya kadar kullandığımız araçlar sorgunun farklı bir kararını etkiliyor. Hepsini tek yerde görelim:
-
-| Araç | Cevap verdiği soru |
-|---|---|
-| `filter` | Hangi Document'lar seçilecek? |
-| projection / `select()` | Seçilen Document'ların hangi alanları dönecek? |
-| `lean()` | Sonuç Mongoose Document mı, sade JavaScript nesnesi mi olacak? |
-
-Bu nedenle `select()` ve `lean()` birlikte kullanılabilir.
+## Örnek 60 — Sorguyu Üç Aşamada Şekillendirmek
 
 ```text
 select()
@@ -870,9 +588,7 @@ lean()
 hangi tür nesne?
 ```
 
-## Örnek 59
-
-`lean()` tek başına:
+## Örnek 61 — Sorguyu Üç Aşamada Şekillendirmek
 
 ```text
 createdAt
@@ -880,17 +596,7 @@ updatedAt
 __v
 ```
 
-## Örnek 60
-
-alanlarını kaldırmaz.
-
-Bu alanları azaltan şey projection'dır.
-
----
-
-## `getMovies` Controller'ının Güncel Hâli
-
-Artık liste Query'mizi iki yeni kararla geliştirebiliriz:
+## Örnek 62 — `getMovies` Controller'ının Güncel Hâli
 
 ```js
 import {
@@ -968,11 +674,7 @@ export const getMovies = async (req, res) => {
 };
 ```
 
-## Örnek 61
-
-Controller'ın temel sorumluluğu değişmedi.
-
-Yalnızca `moviesQuery` artık şunları da söylüyor:
+## Örnek 63 — `getMovies` Controller'ının Güncel Hâli
 
 ```text
 select(...)
@@ -984,13 +686,7 @@ lean()
 sonuç Mongoose Document mı, sade JavaScript nesnesi mi olacak?
 ```
 
-## Örnek 62
-
----
-
-## Bütün Listeleme Akışını Birlikte Okuyalım
-
-Artık `GET /movies` Route'unda öğrendiğimiz kavramların her biri farklı bir sorumluluk taşıyor:
+## Örnek 64 — Bütün Listeleme Akışını Birlikte Okuyalım
 
 ```text
 req.query
@@ -1034,39 +730,13 @@ exec()
 Query'yi çalıştır
 ```
 
-## Örnek 63
-
-Zincir uzadı ama her parçanın görevi ayrıdır.
-
-Bu ayrımı kurabildiğimizde uzun Query zincirlerini okumak daha kolay hâle gelir.
-
----
-
-## Performans Hakkında Doğru Cümleyi Kuralım
-
-Projection'ın temel görevi şudur:
+## Örnek 65 — Projection ve `lean()` Performansı Nerede Etkiler?
 
 ```text
 sorgu sonucunda hangi alanların bulunacağını belirlemek
 ```
 
-## Örnek 64
-
-Movie API'mizde bu sayede ihtiyaç duymadığımız alanları Response'a taşımıyoruz.
-
-Bu, MongoDB'den uygulamaya taşınan veri miktarını azaltabilir.
-
-Fakat:
-
-> **Projection ekledim, dolayısıyla her sorgu otomatik olarak daha hızlıdır.**
-
-şeklinde bir kural kurmamalıyız.
-
-`lean()` ise farklı bir katmanda çalışır.
-
-Mongoose'un Query sonucunu Document'a dönüştürme adımını atlar. Böylece uygulama tarafındaki işlem ve bellek kullanımını azaltabilir.
-
-Yani:
+## Örnek 66 — Projection ve `lean()` Performansı Nerede Etkiler?
 
 ```text
 projection
@@ -1078,9 +748,7 @@ lean()
 Mongoose sonucu Document'a dönüştürecek mi?
 ```
 
-## Örnek 65
-
-Performans konusunda 45. bölümdeki yaklaşımımız değişmez:
+## Örnek 67 — Projection ve `lean()` Performansı Nerede Etkiler?
 
 ```text
 ihtiyacı doğru tasarla
@@ -1090,19 +758,7 @@ ihtiyacı doğru tasarla
 sonuca göre optimize et
 ```
 
-## Örnek 66
-
----
-
-## Bölüm Sonu Uygulaması
-
-Bu bölümü yalnızca okuyarak geçmeyin.
-
-İki farkı da kendi uygulamanız üzerinde görün.
-
-### 1. Projection'ı Gözlemleyin
-
-`moviesQuery` içine:
+## Örnek 68 — 1. Projection'ı Gözlemleyin
 
 ```js
 .select({
@@ -1112,37 +768,25 @@ Bu bölümü yalnızca okuyarak geçmeyin.
 })
 ```
 
-## Örnek 67
-
-ekleyin.
-
-Ardından Postman'da:
+## Örnek 69 — 1. Projection'ı Gözlemleyin
 
 ```http
 GET http://localhost:3000/movies
 ```
 
-## Örnek 68
-
-
+## Örnek 70 — 1. Projection'ı Gözlemleyin
 
 ```http
 GET http://localhost:3000/movies?year=2021
 ```
 
-## Örnek 69
-
-
+## Örnek 71 — 1. Projection'ı Gözlemleyin
 
 ```http
 GET http://localhost:3000/movies?q=Dune&page=1&limit=5
 ```
 
-## Örnek 70
-
-Request'lerini deneyin.
-
-`data` içindeki Movie nesnelerinde şu alanların bulunmadığını doğrulayın:
+## Örnek 72 — 1. Projection'ı Gözlemleyin
 
 ```text
 createdAt
@@ -1150,19 +794,7 @@ updatedAt
 __v
 ```
 
-## Örnek 71
-
-Sonra `select()` satırını geçici olarak kaldırıp aynı Request'i yeniden gönderin.
-
-Response farkını kendiniz görün.
-
-Ardından `select()` satırını geri ekleyin.
-
-### 2. `lean()` Farkını Gözlemleyin
-
-Önce Query'den `lean()` satırını geçici olarak kaldırın.
-
-`movies` sonucunu aldıktan sonra:
+## Örnek 73 — 2. `lean()` Farkını Gözlemleyin
 
 ```js
 console.log(
@@ -1170,21 +802,13 @@ console.log(
 );
 ```
 
-## Örnek 72
-
-ile terminal çıktısını inceleyin.
-
-Sonra Query'ye tekrar:
+## Örnek 74 — 2. `lean()` Farkını Gözlemleyin
 
 ```js
 .lean()
 ```
 
-## Örnek 73
-
-ekleyin ve aynı Request'i gönderin.
-
-Şu farkı kendiniz doğrulayın:
+## Örnek 75 — 2. `lean()` Farkını Gözlemleyin
 
 ```text
 lean() yok
@@ -1196,11 +820,7 @@ lean() var
 save → undefined
 ```
 
-## Örnek 74
-
-Bu deney bittikten sonra `console.log()` satırını silin ve proje kodunu bölümdeki güncel hâline döndürün.
-
-Bu uygulamanın sonunda şu iki cümleyi kendi kelimelerinizle açıklayabiliyor olmalısınız:
+## Örnek 76 — 2. `lean()` Farkını Gözlemleyin
 
 ```text
 select() hangi alanların döneceğini değiştirir.
@@ -1208,29 +828,19 @@ select() hangi alanların döneceğini değiştirir.
 lean() Mongoose'un bize Mongoose Document yerine sade bir JavaScript nesnesi vermesini sağlar.
 ```
 
-## Örnek 75
-
----
-
-## 🧠 Akılda Kalsın
-
-Filtering:
+## Örnek 77 — 🧠 Akılda Kalsın
 
 ```text
 hangi Document'lar?
 ```
 
-## Örnek 76
-
-Projection:
+## Örnek 78 — 🧠 Akılda Kalsın
 
 ```text
 hangi alanlar?
 ```
 
-## Örnek 77
-
-Mongoose'ta projection için:
+## Örnek 79 — 🧠 Akılda Kalsın
 
 ```js
 .select({
@@ -1240,13 +850,7 @@ Mongoose'ta projection için:
 })
 ```
 
-## Örnek 78
-
-kullanabiliriz.
-
-Inclusion projection'da `_id` varsayılan olarak sonuçta kalır.
-
-`lean()` ise:
+## Örnek 80 — 🧠 Akılda Kalsın
 
 ```text
 Mongoose Document'a dönüştürme
@@ -1256,11 +860,7 @@ atla
 sade JavaScript nesnesi döndür
 ```
 
-## Örnek 79
-
-mantığıyla çalışır.
-
-En önemli ayrım:
+## Örnek 81 — 🧠 Akılda Kalsın
 
 ```text
 select()
@@ -1272,17 +872,7 @@ lean()
 hangi tür nesne?
 ```
 
-## Örnek 80
-
-`lean()` kullandığımızda `save()` gibi Mongoose Document davranışlarını beklememeliyiz.
-
----
-
-## Sonraki Adım
-
-Movie API'mizin listeleme tarafı artık oldukça olgunlaştı.
-
-Kullanıcı:
+## Örnek 82 — Sonraki Adım
 
 ```text
 sayfalayabiliyor
@@ -1290,32 +880,20 @@ filtreleyebiliyor
 arayabiliyor
 ```
 
-## Örnek 81
-
-API ise:
+## Örnek 83 — Sonraki Adım
 
 ```text
 hangi alanları döndüreceğini seçebiliyor
 okuma sonuçlarını sade JavaScript nesneleri olarak alabiliyor
 ```
 
-## Örnek 82
-
-Şimdi yeniden güncelleme tarafına döneceğiz.
-
-35. bölümde bir Movie Document'ını önce bulup alanlarını değiştirdikten sonra:
+## Örnek 84 — Sonraki Adım
 
 ```js
 movie.save()
 ```
 
-## Örnek 83
-
-kullanmıştık.
-
-Fakat MongoDB ve Mongoose, Document'ı önce uygulamaya getirip sonra kaydetmek zorunda kalmadan doğrudan update sorguları da çalıştırabilir.
-
-53. bölümde:
+## Örnek 85 — Sonraki Adım
 
 ```text
 updateOne()

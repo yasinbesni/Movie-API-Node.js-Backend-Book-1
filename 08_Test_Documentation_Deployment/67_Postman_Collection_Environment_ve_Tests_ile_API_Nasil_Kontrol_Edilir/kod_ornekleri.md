@@ -1,22 +1,8 @@
-# Bölüm 67 — Kitaptaki örnekler
+# Bölüm 67 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Postman Collection, Environment ve Tests ile API Nasıl Kontrol Edilir?
-
-## Aynı Kontrolleri Her Değişiklikten Sonra Elle Yapmak Zorlaşıyor
-
-Movie API'de küçük bir değişiklik yaptığımızı düşünelim.
-
-Örneğin `getMoviesService()` içindeki Query'yi değiştirdik.
-
-Uygulama açılıyor. `GET /movies` Request'i de Response döndürüyor.
-
-Ama yalnızca buna bakarak bütün CRUD akışının hâlâ doğru çalıştığından emin olamayız.
-
-Kontrol etmek istersek Postman'de sırayla şunları deneyebiliriz:
+## Örnek 1 — Aynı Kontrolleri Her Değişiklikten Sonra Elle Yapmak Zorlaşıyor
 
 ```text
 GET /movies
@@ -40,21 +26,7 @@ DELETE /movies/:movieId
 doğru Movie siliniyor mu?
 ```
 
-## Örnek 2
-
-Bunu bir kez yapmak kolaydır.
-
-Fakat kod her değiştiğinde aynı Request'leri açıp `Send` butonuna basmak, status code'u ve Response Body'yi gözle kontrol etmek zamanla yorucu hâle gelir.
-
-Daha önemlisi bir adımı unutabiliriz.
-
-Örneğin:
-
-> "PATCH'i kontrol ettim ama geçersiz POST Request'ini denedim mi?"
-
-Bu bölümde amacımız Postman'de yaptığımız bu kontrolleri **kaydetmek** ve tekrar çalıştırılabilir hâle getirmektir.
-
-Bunun için üç Postman özelliğini birlikte kullanacağız:
+## Örnek 2 — Aynı Kontrolleri Her Değişiklikten Sonra Elle Yapmak Zorlaşıyor
 
 ```text
 Collection
@@ -63,26 +35,14 @@ Movie API Request'lerini bir arada tutacak
 
 Environment
 ↓
-localhost gibi değişebilen adresleri tek yerde tutacak
+localhost gibi değişebilen URL’leri tek yerde tutacak
 
 Post-response testleri
 ↓
 Response'un beklediğimiz gibi olup olmadığını otomatik kontrol edecek
 ```
 
-## Örnek 3
-
-Bunları sırayla kuralım.
-
----
-
-## Önce Movie API İçin Bir Collection Oluşturalım
-
-Bu bölümde `POST`, `PATCH` ve `DELETE` isteklerini bir zincir hâlinde çalıştıracağız. Denemeden önce **gerçek kayıtların değil, test amaçlı filmlerin bulunduğu bir veritabanına** bağlandığımızdan emin olalım. Yanlış ortamı seçmek, otomatik testlerin gerçek kayıtları değiştirmesine veya silmesine neden olabilir.
-
-Şimdiye kadar Postman'i çoğunlukla tek tek Request göndermek için kullandık.
-
-Fakat şu Request'lerin tamamı aynı projeye ait:
+## Örnek 3 — Önce Movie API İçin Bir Collection Oluşturalım
 
 ```text
 GET Movies
@@ -92,21 +52,7 @@ PATCH Movie
 DELETE Movie
 ```
 
-## Örnek 4
-
-Postman'de **Collection**, ilişkili Request'leri aynı yerde toplamamızı sağlar.
-
-Movie API için bir Collection oluşturalım.
-
-Postman'de:
-
-1. Sol taraftaki **Collections** bölümünü açın.
-2. Yeni bir Collection oluşturun.
-3. Adını `Movie API` yapın.
-
-Ardından daha önce kullandığımız Request'leri bu Collection içine kaydedebiliriz.
-
-İlk hâlimiz şöyle görünebilir:
+## Örnek 4 — Önce Movie API İçin Bir Collection Oluşturalım
 
 ```text
 Movie API
@@ -117,178 +63,92 @@ Movie API
 └── DELETE Movie
 ```
 
-## Örnek 5
-
-Şimdilik yalnızca Request'leri aynı yerde topladık.
-
-Henüz otomatik bir kontrol yapmıyoruz.
-
----
-
-## URL'nin Aynı Kısmını Her Request'te Tekrar Yazıyoruz
-
-`GET Movies` Request'imiz:
+## Örnek 5 — URL'nin Aynı Kısmını Her Request'te Tekrar Yazıyoruz
 
 ```http
 GET http://localhost:3000/movies
 ```
 
-## Örnek 6
-
-`POST Movie` Request'imiz:
+## Örnek 6 — URL'nin Aynı Kısmını Her Request'te Tekrar Yazıyoruz
 
 ```http
 POST http://localhost:3000/movies
 ```
 
-## Örnek 7
-
-`GET Movie By Id` Request'imiz de örneğin:
+## Örnek 7 — URL'nin Aynı Kısmını Her Request'te Tekrar Yazıyoruz
 
 ```http
-GET http://localhost:3000/movies/68c9...
+GET http://localhost:3000/movies/68c900000000000000000001
 ```
 
-## Örnek 8
-
-Üç Request'te de aynı bölüm tekrar ediyor:
+## Örnek 8 — URL'nin Aynı Kısmını Her Request'te Tekrar Yazıyoruz
 
 ```text
 http://localhost:3000
 ```
 
-## Örnek 9
-
-Şu an API kendi bilgisayarımızda çalıştığı için bu adres doğru.
-
-Ama ileride API canlı bir adrese taşındığında:
+## Örnek 9 — URL'nin Aynı Kısmını Her Request'te Tekrar Yazıyoruz
 
 ```text
 http://localhost:3000
 ```
 
-## Örnek 10
-
-yerine örneğin:
+## Örnek 10 — URL'nin Aynı Kısmını Her Request'te Tekrar Yazıyoruz
 
 ```text
 https://movie-api.example.com
 ```
 
-## Örnek 11
-
-kullanabiliriz.
-
-Her Request'in URL'sini tek tek değiştirmek yerine bu ortak değere bir isim verebiliriz.
-
-Postman'de bunu **Environment variable** ile yapacağız.
-
----
-
-## Postman Environment Nedir?
-
-Bu bölümde Environment'ı çok basit bir amaçla kullanacağız:
-
-> Request'lerde tekrar kullandığımız ve çalıştığımız ortama göre değişebilen değerleri tek yerde tutmak.
-
-Örneğin şu bilgiyi saklayabiliriz:
+## Örnek 11 — Postman Environment Nedir?
 
 ```text
 baseUrl = http://localhost:3000
 ```
 
-## Örnek 12
-
-Sonra Request URL'sini:
+## Örnek 12 — Postman Environment Nedir?
 
 ```http
 GET {{baseUrl}}/movies
 ```
 
-## Örnek 13
-
-şeklinde yazabiliriz.
-
-Buradaki:
+## Örnek 13 — Postman Environment Nedir?
 
 ```text
 {{baseUrl}}
 ```
 
-## Örnek 14
-
-Postman'e şunu söyler:
-
-> `baseUrl` adlı variable'ın değerini bul ve buraya yerleştir.
-
-Eğer aktif Environment içinde:
+## Örnek 14 — Postman Environment Nedir?
 
 ```text
 baseUrl = http://localhost:3000
 ```
 
-## Örnek 15
-
-varsa Postman gerçekte şu Request'i gönderir:
+## Örnek 15 — Postman Environment Nedir?
 
 ```http
 GET http://localhost:3000/movies
 ```
 
-## Örnek 16
-
-Yani `{{baseUrl}}` server'a aynen gönderilmez. Postman Request gönderilmeden önce variable'ın değerini yerine koyar.
-
----
-
-## `Local` Environment'ını Postman'de Oluşturalım
-
-Kavramı gördük. Şimdi Postman'de gerçekten oluşturalım.
-
-Güncel Postman arayüzünde Environment oluşturmanın birden fazla yolu bulunabilir. Temel akış şöyledir:
-
-1. **Environments** bölümünü açın veya üst taraftaki Environment seçicisinden yeni Environment oluşturun.
-2. Adını `Local` yapın.
-3. Yeni bir variable ekleyin.
-4. Variable adı olarak `baseUrl` yazın.
-5. Değer olarak `http://localhost:3000` yazın.
-
-Elimizde şu yapı vardır:
+## Örnek 16 — `Local` Environment'ını Postman'de Oluşturalım
 
 ```text
 Local
 └── baseUrl = http://localhost:3000
 ```
 
-## Örnek 17
-
-### `Local` Environment'ını Aktif Edelim
-
-Environment'ı oluşturmak yeterli değildir.
-
-Postman'in Request gönderirken hangi Environment'ı kullanacağını da bilmesi gerekir.
-
-Üst taraftaki Environment seçicisinden:
+## Örnek 17 — `Local` Environment'ını Aktif Edelim
 
 ```text
 Local
 ```
 
-## Örnek 18
-
-Environment'ını aktif hâle getirin.
-
-Şimdi `GET Movies` Request'inin URL'sini:
+## Örnek 18 — `Local` Environment'ını Aktif Edelim
 
 ```http
 GET {{baseUrl}}/movies
 ```
 
-## Örnek 19
-
-olarak değiştirip **Send** butonuna basın.
-
-API yine çalışıyorsa ilk bağlantıyı kurduk:
+## Örnek 19 — `Local` Environment'ını Aktif Edelim
 
 ```text
 {{baseUrl}}
@@ -300,9 +160,7 @@ http://localhost:3000
 GET http://localhost:3000/movies
 ```
 
-## Örnek 20
-
-Eğer Postman `baseUrl` değerini bulamıyorsa önce şunları kontrol edin:
+## Örnek 20 — `Local` Environment'ını Aktif Edelim
 
 ```text
 Local Environment var mı?
@@ -312,61 +170,26 @@ baseUrl değeri yazıldı mı?
 Local aktif mi?
 ```
 
-## Örnek 21
-
----
-
-## Node.js Environment ile Postman Environment Nerede Kullanılır?
-
-63. bölümde Node.js tarafında Environment Variables kullanmıştık:
+## Örnek 21 — Node.js Environment ile Postman Environment Nerede Kullanılır?
 
 ```env
 PORT=3000
 MONGODB_URL=...
 ```
 
-## Örnek 22
-
-Uygulamamız bu değerleri:
+## Örnek 22 — Node.js Environment ile Postman Environment Nerede Kullanılır?
 
 ```js
 process.env.PORT
 ```
 
-## Örnek 23
-
-üzerinden okuyabiliyordu.
-
-Postman Environment ise Node.js uygulamasının bir parçası değildir.
-
-İkisini yan yana koyalım:
-
-| Yapı | Kim kullanır? | Örnek |
-|---|---|---|
-| Node.js Environment Variable | Movie API | `PORT=3000` |
-| Postman Environment Variable | Postman Request'leri | `baseUrl=http://localhost:3000` |
-
-Node.js tarafındaki `PORT`, server'ın hangi portta dinleyeceğini belirler.
-
-Postman tarafındaki `baseUrl` ise Request'in hangi adrese gönderileceğini belirler.
-
----
-
-## Şimdi İlk Otomatik Kontrolümüzü Yazalım
-
-`GET Movies` Request'ini gönderdiğimizde gözümüzle şuna bakabiliriz:
+## Örnek 23 — Şimdi İlk Otomatik Kontrolümüzü Yazalım
 
 ```text
 Status: 200 OK
 ```
 
-## Örnek 24
-
-Fakat her seferinde gözümüzle kontrol etmek yerine Postman'e beklentimizi yazabiliriz:
-
-> `GET Movies` Request'i çalıştığında Response status code `200` olmalı.
-
-Bunun için `GET Movies` Request'ini açın ve:
+## Örnek 24 — Şimdi İlk Otomatik Kontrolümüzü Yazalım
 
 ```text
 Scripts
@@ -374,13 +197,7 @@ Scripts
 Post-response
 ```
 
-## Örnek 25
-
-alanına geçin.
-
-**Post-response**, Response geldikten sonra çalışan JavaScript kodudur.
-
-Akış şöyledir:
+## Örnek 25 — Şimdi İlk Otomatik Kontrolümüzü Yazalım
 
 ```text
 Send
@@ -394,9 +211,7 @@ Postman Response'u alır
 Post-response script çalışır
 ```
 
-## Örnek 26
-
-Şu testi yazalım:
+## Örnek 26 — Şimdi İlk Otomatik Kontrolümüzü Yazalım
 
 ```js
 pm.test(
@@ -407,41 +222,19 @@ pm.test(
 );
 ```
 
-## Örnek 27
-
-Bu kodda ilk kez:
+## Örnek 27 — Şimdi İlk Otomatik Kontrolümüzü Yazalım
 
 ```js
 pm
 ```
 
-## Örnek 28
-
-ile karşılaşıyoruz.
-
-Burada durup önce `pm`nin ne olduğunu anlayalım.
-
----
-
-## `pm` Nedir?
-
-`pm`, bizim tanımladığımız bir variable değildir.
-
-Şöyle bir kod yazmadık:
+## Örnek 28 — `pm` Nedir?
 
 ```js
 const pm = ...;
 ```
 
-## Örnek 29
-
-Bir npm package da import etmedik.
-
-Postman, kendi script alanında JavaScript çalıştırırken `pm` adlı nesneyi hazır olarak verir.
-
-Bu nesne üzerinden Postman'in o Request'le ilgili özelliklerine erişebiliriz.
-
-Bu bölümde kullanacağımız parçalar şunlardır:
+## Örnek 29 — `pm` Nedir?
 
 ```text
 pm.response
@@ -461,9 +254,7 @@ pm.collectionVariables
 Collection variable'larını okuma veya değiştirme
 ```
 
-## Örnek 30
-
-Kısaca:
+## Örnek 30 — `pm` Nedir?
 
 ```text
 pm
@@ -471,15 +262,7 @@ pm
 Postman'in script içinde kullanmamız için verdiği hazır nesne
 ```
 
-## Örnek 31
-
-`pm`yi biz oluşturmayız; Postman sağlar.
-
----
-
-## İlk Testi Satır Satır Okuyalım
-
-Kodumuz:
+## Örnek 31 — İlk Testi Satır Satır Okuyalım
 
 ```js
 pm.test(
@@ -490,77 +273,37 @@ pm.test(
 );
 ```
 
-## Örnek 32
-
-Şu bölüm:
+## Örnek 32 — İlk Testi Satır Satır Okuyalım
 
 ```js
 pm.test(...)
 ```
 
-## Örnek 33
-
-bir test tanımlar.
-
-İlk değer:
+## Örnek 33 — İlk Testi Satır Satır Okuyalım
 
 ```text
 Status 200 olmalı
 ```
 
-## Örnek 34
-
-testin adıdır.
-
-İçerideki:
+## Örnek 34 — İlk Testi Satır Satır Okuyalım
 
 ```js
 pm.response
 ```
 
-## Örnek 35
-
-mevcut Request'in Response'unu temsil eder.
-
-Son kısım:
+## Örnek 35 — İlk Testi Satır Satır Okuyalım
 
 ```js
 .to.have.status(200)
 ```
 
-## Örnek 36
-
-beklentimizi belirtir.
-
-Yani bütün kodu Türkçe okursak:
-
-> `Status 200 olmalı` adlı bir test çalıştır. Mevcut Response'un status code değeri 200 değilse test başarısız olsun.
-
-Request'i tekrar gönderdiğimizde Postman test sonucunu **Passed** veya **Failed** olarak gösterir.
-
-Artık sadece Response'a bakmıyoruz; beklentimizi de kaydetmiş oluyoruz.
-
----
-
-## Response Body'yi de Kontrol Edelim
-
-`200 OK` dönmesi tek başına listenin doğru yapıda olduğunu göstermez.
-
-61. bölümde liste Response'umuzun `data` alanında Movie listesini taşımasına karar vermiştik.
-
-Bu nedenle `data` değerinin Array olmasını da kontrol edebiliriz.
-
-Önce Response Body'yi JavaScript nesnesine çevirelim:
+## Örnek 36 — Response Body'yi de Kontrol Edelim
 
 ```js
 const body = pm.response.json();
 ```
 
-## Örnek 37
-
-`pm.response.json()` mevcut JSON Response Body'yi okumamızı sağlar.
-
-Sonra testimizi yazalım:
+## Örnek 37 — Response Body'yi de Kontrol Edelim
 
 ```js
 pm.test(
@@ -574,31 +317,19 @@ pm.test(
 );
 ```
 
-## Örnek 38
-
-Buradaki:
+## Örnek 38 — Response Body'yi de Kontrol Edelim
 
 ```js
 pm.expect(body.data)
 ```
 
-## Örnek 39
-
-şunu söyler:
-
-> `body.data` değeriyle ilgili bir beklenti yazacağım.
-
-Beklentimiz:
+## Örnek 39 — Response Body'yi de Kontrol Edelim
 
 ```js
 .to.be.an("array")
 ```
 
-## Örnek 40
-
-olduğu için test `data` alanının Array olup olmadığını kontrol eder.
-
-`GET Movies` Request'imiz artık iki şeyi otomatik kontrol ediyor:
+## Örnek 40 — Response Body'yi de Kontrol Edelim
 
 ```text
 status === 200
@@ -606,23 +337,30 @@ ve
 data bir Array
 ```
 
-## Örnek 41
+## Örnek 41 — Response Body'yi de Kontrol Edelim
 
----
+```js
+pm.test("Sayfalama bilgileri meta içinde olmalı", function () {
+  const body = pm.response.json();
 
-## Bir Sonraki Problem: POST'un Ürettiği `_id` Değeri
+  pm.expect(body.meta).to.be.an("object");
 
-Şimdi gerçek CRUD akışına geçelim.
+  for (const key of ["page", "limit", "totalItems", "totalPages"]) {
+    pm.expect(body.meta[key]).to.be.a("number");
+  }
 
-`POST Movie` ile yeni bir film oluşturduğumuzda MongoDB yeni bir `_id` üretir.
+  pm.expect(body.meta.hasNext).to.be.a("boolean");
+  pm.expect(body.meta.hasPrevious).to.be.a("boolean");
+});
+```
 
-Örneğin Response:
+## Örnek 42 — Bir Sonraki Problem: POST'un Ürettiği `_id` Değeri
 
 ```json
 {
   "message": "Film oluşturuldu.",
   "data": {
-    "_id": "68c9...",
+    "_id": "68c900000000000000000001",
     "title": "Postman Test",
     "releaseYear": 2024,
     "voteAverage": 8.4
@@ -630,19 +368,13 @@ data bir Array
 }
 ```
 
-## Örnek 42
-
-Sonraki Request'te aynı filmi getirmek için bu değere ihtiyacımız vardır:
+## Örnek 43 — Bir Sonraki Problem: POST'un Ürettiği `_id` Değeri
 
 ```http
-GET /movies/68c9...
+GET /movies/68c900000000000000000001
 ```
 
-## Örnek 43
-
-Her çalıştırmada `_id` değişeceği için değeri elle kopyalamak istemiyoruz.
-
-İstediğimiz akış şudur:
+## Örnek 44 — Bir Sonraki Problem: POST'un Ürettiği `_id` Değeri
 
 ```text
 POST Movie
@@ -658,17 +390,7 @@ PATCH /movies/{{movieId}}
 DELETE /movies/{{movieId}}
 ```
 
-## Örnek 44
-
-Bu kez değer çalıştığımız ortama ait değildir. Movie API Collection'ındaki test akışı sırasında oluşur.
-
-Bu nedenle `movieId` için **Collection variable** kullanacağız.
-
----
-
-## `baseUrl` ile `movieId` Neden Aynı Yerde Tutulmuyor?
-
-İki değerin görevi farklıdır.
+## Örnek 45 — `baseUrl` ile `movieId` Neden Aynı Yerde Tutulmuyor?
 
 ```text
 baseUrl
@@ -678,9 +400,7 @@ Local veya Production ortamına göre değişir
 Environment variable
 ```
 
-## Örnek 45
-
-
+## Örnek 46 — `baseUrl` ile `movieId` Neden Aynı Yerde Tutulmuyor?
 
 ```text
 movieId
@@ -692,27 +412,13 @@ aynı Collection'daki sonraki Request'lerde kullanılır
 Collection variable
 ```
 
-## Örnek 46
-
-Bu bölüm için bütün Postman variable scope'larını ezberlememiz gerekmiyor.
-
-Şu ayrım yeterlidir:
-
-> `baseUrl` çalıştığımız ortama ait; `movieId` ise bu Collection'ın CRUD akışı sırasında üretilen geçici bir değerdir.
-
----
-
-## POST Movie: Filmi Oluşturalım ve `movieId`yi Saklayalım
-
-`POST Movie` Request'i:
+## Örnek 47 — POST Movie: Filmi Oluşturalım ve `movieId`yi Saklayalım
 
 ```http
 POST {{baseUrl}}/movies
 ```
 
-## Örnek 47
-
-Body:
+## Örnek 48 — POST Movie: Filmi Oluşturalım ve `movieId`yi Saklayalım
 
 ```json
 {
@@ -722,75 +428,42 @@ Body:
 }
 ```
 
-## Örnek 48
-
-`{{$randomUUID}}`, Postman'in her çalıştırmada yeni bir UUID üretebilen dinamik variable'larından biridir.
-
-Bu sayede test filmi her çalıştırmada farklı bir başlıkla oluşturulabilir.
-
-Önce status code'u kontrol edelim:
+## Örnek 49 — POST Movie: Filmi Oluşturalım ve `movieId`yi Saklayalım
 
 ```js
-pm.test(
-  "Film 201 ile oluşturulmalı",
-  function () {
-    pm.response.to.have.status(201);
-  },
-);
+pm.collectionVariables.unset("movieId");
 ```
 
-## Örnek 49
-
-Aynı Post-response script'in devamında oluşan `_id` değerini saklayalım:
+## Örnek 50 — POST Movie: Filmi Oluşturalım ve `movieId`yi Saklayalım
 
 ```js
-const body = pm.response.json();
+let movieCreated = false;
 
-pm.collectionVariables.set(
-  "movieId",
-  body.data._id,
-);
+pm.test("Film 201 ile oluşturulmalı ve _id dönmeli", function () {
+  pm.response.to.have.status(201);
+
+  const body = pm.response.json();
+
+  pm.expect(body.data._id)
+    .to.be.a("string")
+    .and.match(/^[a-fA-F0-9]{24}$/);
+
+  pm.collectionVariables.set("movieId", body.data._id);
+  movieCreated = true;
+});
+
+if (!movieCreated) {
+  pm.execution.setNextRequest(null);
+}
 ```
 
-## Örnek 50
-
-Bu kodun yaptığı iş:
-
-```text
-pm.response.json()
-↓
-POST Response Body'sini oku
-↓
-body.data._id
-↓
-yeni Movie'nin id değerini al
-↓
-pm.collectionVariables.set(...)
-↓
-movieId adıyla Collection içinde sakla
-```
-
-## Örnek 51
-
-`set()` burada değeri kaydeder.
-
-Postman'de `Movie API` Collection'ının **Variables** bölümünü açarsanız `movieId` değerinin oluştuğunu görebilirsiniz.
-
-Bu kontrol özellikle ilk kurulumda faydalıdır. `movieId` boşsa sonraki GET Request'i de doğru çalışmayacaktır.
-
----
-
-## GET Movie By Id: Kaydettiğimiz `movieId`yi Kullanalım
-
-Request URL'si:
+## Örnek 51 — GET Movie By Id: Kaydettiğimiz `movieId`yi Kullanalım
 
 ```http
 GET {{baseUrl}}/movies/{{movieId}}
 ```
 
-## Örnek 52
-
-Burada Postman iki değeri farklı yerlerden bulur:
+## Örnek 52 — GET Movie By Id: Kaydettiğimiz `movieId`yi Kullanalım
 
 ```text
 {{baseUrl}}
@@ -802,9 +475,7 @@ aktif Local Environment
 Movie API Collection variable
 ```
 
-## Örnek 53
-
-Post-response testlerimiz:
+## Örnek 53 — GET Movie By Id: Kaydettiğimiz `movieId`yi Kullanalım
 
 ```js
 pm.test(
@@ -827,19 +498,13 @@ pm.test(
 );
 ```
 
-## Örnek 54
-
-Bu kez:
+## Örnek 54 — GET Movie By Id: Kaydettiğimiz `movieId`yi Kullanalım
 
 ```js
 pm.collectionVariables.get("movieId")
 ```
 
-## Örnek 55
-
-ile daha önce `set()` ile kaydettiğimiz değeri okuyoruz.
-
-Kısa bağlantı:
+## Örnek 55 — GET Movie By Id: Kaydettiğimiz `movieId`yi Kullanalım
 
 ```text
 set()
@@ -851,23 +516,13 @@ get()
 saklanan değeri oku
 ```
 
-## Örnek 56
-
-İkinci test yalnızca `200` dönmesini değil, gelen Movie'nin gerçekten POST ile oluşturduğumuz Movie olmasını da kontrol eder.
-
----
-
-## PATCH Movie: Status ile Birlikte Değişen Veriyi de Kontrol Edelim
-
-Request:
+## Örnek 56 — PATCH Movie: Status ile Birlikte Değişen Veriyi de Kontrol Edelim
 
 ```http
 PATCH {{baseUrl}}/movies/{{movieId}}
 ```
 
-## Örnek 57
-
-Body:
+## Örnek 57 — PATCH Movie: Status ile Birlikte Değişen Veriyi de Kontrol Edelim
 
 ```json
 {
@@ -875,9 +530,7 @@ Body:
 }
 ```
 
-## Örnek 58
-
-Post-response testleri:
+## Örnek 58 — PATCH Movie: Status ile Birlikte Değişen Veriyi de Kontrol Edelim
 
 ```js
 pm.test(
@@ -898,9 +551,7 @@ pm.test(
 );
 ```
 
-## Örnek 59
-
-Burada iki farklı soruya cevap alıyoruz:
+## Örnek 59 — PATCH Movie: Status ile Birlikte Değişen Veriyi de Kontrol Edelim
 
 ```text
 200 döndü mü?
@@ -909,36 +560,42 @@ Request başarıyla tamamlandı mı?
 
 voteAverage 9.1 oldu mu?
 ↓
-Movie gerçekten istediğimiz şekilde güncellendi mi?
+PATCH yanıtında beklediğimiz yeni değer var mı?
 ```
 
-## Örnek 60
+## Örnek 60 — Güncellemenin Kaydedildiğini Yeni Bir İstekle Doğrulayalım
 
-Bu ayrım önemlidir. Yalnızca status code'u kontrol etmek Response içindeki verinin doğru olduğunu garanti etmez.
+```http
+GET {{baseUrl}}/movies/{{movieId}}
+```
 
----
+## Örnek 61 — Güncellemenin Kaydedildiğini Yeni Bir İstekle Doğrulayalım
 
-## Geçersiz Body'yi de Test Edelim
+```js
+pm.test("Kaydedilen filmin puanı 9.1 olmalı", function () {
+  pm.response.to.have.status(200);
 
-Sadece başarılı senaryoları çalıştırmak validation katmanımızın doğru davrandığını göstermez.
+  const body = pm.response.json();
 
-Yeni bir Request kaydedelim:
+  pm.expect(body.data._id)
+    .to.eql(pm.collectionVariables.get("movieId"));
+  pm.expect(body.data.voteAverage).to.eql(9.1);
+});
+```
+
+## Örnek 62 — Geçersiz Body'yi de Test Edelim
 
 ```text
 POST Movie - Invalid Body
 ```
 
-## Örnek 61
-
-URL:
+## Örnek 63 — Geçersiz Body'yi de Test Edelim
 
 ```http
 POST {{baseUrl}}/movies
 ```
 
-## Örnek 62
-
-Body:
+## Örnek 64 — Geçersiz Body'yi de Test Edelim
 
 ```json
 {
@@ -947,21 +604,13 @@ Body:
 }
 ```
 
-## Örnek 63
-
-59 ve 60. bölümlerde kurduğumuz validation nedeniyle bu Request geçersizdir.
-
-Beklentimiz:
+## Örnek 65 — Geçersiz Body'yi de Test Edelim
 
 ```http
 400 Bad Request
 ```
 
-## Örnek 64
-
-ve hata ayrıntılarının `errors` Array'i içinde bulunmasıdır.
-
-Testler:
+## Örnek 66 — Geçersiz Body'yi de Test Edelim
 
 ```js
 pm.test(
@@ -983,9 +632,7 @@ pm.test(
 );
 ```
 
-## Örnek 65
-
-Burada daha önce kurduğumuz birkaç parça birlikte doğrulanmış oluyor:
+## Örnek 67 — Geçersiz Body'yi de Test Edelim
 
 ```text
 Joi Schema
@@ -999,21 +646,13 @@ Response sözleşmesi
 Postman testi
 ```
 
-## Örnek 66
-
----
-
-## DELETE Movie: Oluşturduğumuz Test Verisini Temizleyelim
-
-Request:
+## Örnek 68 — DELETE Movie: Oluşturduğumuz Test Verisini Temizleyelim
 
 ```http
 DELETE {{baseUrl}}/movies/{{movieId}}
 ```
 
-## Örnek 67
-
-61. bölümde başarılı DELETE Response'u için:
+## Örnek 69 — DELETE Movie: Oluşturduğumuz Test Verisini Temizleyelim
 
 ```text
 200 OK
@@ -1021,11 +660,7 @@ DELETE {{baseUrl}}/movies/{{movieId}}
 silinen Movie verisi
 ```
 
-## Örnek 68
-
-kararını vermiştik.
-
-Bu nedenle:
+## Örnek 70 — DELETE Movie: Oluşturduğumuz Test Verisini Temizleyelim
 
 ```js
 pm.test(
@@ -1048,127 +683,62 @@ pm.test(
 );
 ```
 
-## Örnek 69
-
-kullanabiliriz.
-
-İstersek DELETE Request'inden sonra bir `GET Movie By Id - After Delete` Request'i daha ekleyip:
+## Örnek 71 — DELETE Movie: Oluşturduğumuz Test Verisini Temizleyelim
 
 ```http
 GET {{baseUrl}}/movies/{{movieId}}
 ```
 
-## Örnek 70
+## Örnek 72 — DELETE Movie: Oluşturduğumuz Test Verisini Temizleyelim
 
-için:
+```js
+pm.test("Silinen film artık bulunamamalı", function () {
+  pm.response.to.have.status(404);
 
-```http
-404 Not Found
+  const body = pm.response.json();
+  pm.expect(body.message).to.eql("Film bulunamadı.");
+
+  pm.collectionVariables.unset("movieId");
+});
 ```
 
-## Örnek 71
-
-bekleyebiliriz.
-
-Bu ek kontrol yalnızca "DELETE 200 döndü" demekle kalmaz; Movie'nin gerçekten artık bulunamadığını da doğrular.
-
----
-
-## Artık Elimizde Bir CRUD Kontrol Zinciri Var
-
-Kurulan akışı tek yerde görelim:
-
-```text
-POST Movie
-↓
-201
-↓
-Response'taki _id → movieId
-
-GET Movie By Id
-↓
-200
-↓
-gelen _id === movieId
-
-PATCH Movie
-↓
-200
-↓
-voteAverage === 9.1
-
-POST Movie - Invalid Body
-↓
-400
-↓
-errors boş değil
-
-DELETE Movie
-↓
-200
-↓
-silinen _id === movieId
-```
-
-## Örnek 72
-
-Bu noktaya kadar Request'leri tek tek `Send` ile çalıştırabiliriz.
-
-Ama asıl hedefimiz bu zinciri tek seferde çalıştırmaktır.
-
----
-
-## Collection Runner ile Hepsini Sırayla Çalıştıralım
-
-Postman'in **Collection Runner** özelliği Collection içindeki Request'leri belirlediğimiz sırada çalıştırabilir ve test sonuçlarını birlikte gösterebilir.
-
-`Movie API` Collection'ını açın ve **Run** seçeneğini kullanın.
-
-Run başlamadan önce iki şeyi kontrol edin:
+## Örnek 73 — Collection Runner ile Hepsini Sırayla Çalıştıralım
 
 ```text
 Environment = Local
 
 Request sırası =
+GET Movies
 POST Movie
 GET Movie By Id
 PATCH Movie
+GET Movie By Id - After Update
 POST Movie - Invalid Body
 DELETE Movie
+GET Movie By Id - After Delete
 ```
 
-## Örnek 73
-
-Sıra burada önemlidir.
-
-Çünkü `GET Movie By Id`, `PATCH Movie` ve `DELETE Movie` Request'leri `POST Movie` tarafından oluşturulan `movieId` değerine ihtiyaç duyar.
-
-Runner çalıştığında Postman Request'leri sırayla gönderir ve Post-response testlerini çalıştırır.
-
-Örneğin sonuç:
+## Örnek 74 — Collection Runner ile Hepsini Sırayla Çalıştıralım
 
 ```text
-POST Movie             Passed
-GET Movie By Id        Passed
-PATCH Movie            Passed
-POST Movie - Invalid   Passed
-DELETE Movie           Passed
+GET Movies                      Passed
+POST Movie                      Passed
+GET Movie By Id                 Passed
+PATCH Movie                     Passed
+GET Movie By Id - After Update  Passed
+POST Movie - Invalid Body       Passed
+DELETE Movie                    Passed
+GET Movie By Id - After Delete  Passed
 ```
 
-## Örnek 74
-
-şeklinde olabilir.
-
-PATCH kodumuz yanlışlıkla veriyi değiştirmese ama yine de `200` dönse şu sonucu görebiliriz:
+## Örnek 75 — Collection Runner ile Hepsini Sırayla Çalıştıralım
 
 ```text
 Film 200 ile güncellenmeli     Passed
 voteAverage 9.1 olmalı         Failed
 ```
 
-## Örnek 75
-
-Bu sonuç bize problemi daraltır:
+## Örnek 76 — Collection Runner ile Hepsini Sırayla Çalıştıralım
 
 ```text
 Request çalıştı
@@ -1180,43 +750,27 @@ ama
 beklenen veri değişmedi
 ```
 
-## Örnek 76
-
-Artık kontrolü gözümüzle yapmak yerine beklentileri kaydetmiş durumdayız.
-
----
-
-## Local ve Production İçin Aynı Request'leri Kullanabiliriz
-
-Şu an:
+## Örnek 77 — Local ve Production İçin Aynı Request'leri Kullanabiliriz
 
 ```text
 Local
 └── baseUrl = http://localhost:3000
 ```
 
-## Örnek 77
-
-Environment'ını kullanıyoruz.
-
-69. bölümde API canlı bir adrese taşındığında ikinci bir Environment oluşturabiliriz:
+## Örnek 78 — Local ve Production İçin Aynı Request'leri Kullanabiliriz
 
 ```text
 Production
 └── baseUrl = https://movie-api.example.com
 ```
 
-## Örnek 78
-
-Request URL'si değişmez:
+## Örnek 79 — Local ve Production İçin Aynı Request'leri Kullanabiliriz
 
 ```http
 {{baseUrl}}/movies
 ```
 
-## Örnek 79
-
-Yalnızca aktif Environment değişir.
+## Örnek 80 — Local ve Production İçin Aynı Request'leri Kullanabiliriz
 
 ```text
 Local aktif
@@ -1228,32 +782,7 @@ Production aktif
 canlı API
 ```
 
-## Örnek 80
-
-Environment kullanmamızın gerçek faydası burada ortaya çıkar: aynı Collection ve aynı testler farklı API adreslerinde tekrar kullanılabilir.
-
----
-
-## Bu Bölümdeki Dört Parçanın Görevi
-
-Artık kavramları birbirinden ayırabiliriz:
-
-| Parça | Görevi |
-|---|---|
-| Collection | Movie API Request'lerini ve test akışını bir arada tutar |
-| Environment | `baseUrl` gibi ortama göre değişen değerleri tutar |
-| `pm` | Postman'in script içinde sağladığı nesnedir |
-| Collection Runner | Collection içindeki Request'leri ve testleri sırayla çalıştırır |
-
-`movieId` ise ayrı bir Postman özelliği değildir. Bizim verdiğimiz variable adıdır ve bu bölümde Collection variable olarak saklanır.
-
----
-
-## Postman Testleri Neyi Çözüyor, Neyi Çözmüyor?
-
-Bu bölümde yaptığımız testler çalışan API'ye gerçek HTTP Request gönderir ve HTTP Response'u kontrol eder.
-
-Yani örneğin:
+## Örnek 81 — Postman Testleri Neyi Çözüyor, Neyi Çözmüyor?
 
 ```text
 POST gerçekten 201 dönüyor mu?
@@ -1262,23 +791,7 @@ validation gerçekten 400 dönüyor mu?
 DELETE gerçekten doğru Movie'yi siliyor mu?
 ```
 
-## Örnek 81
-
-sorularını tekrar çalıştırılabilir hâle getirdik.
-
-Bu yaklaşım bütün yazılım testlerinin yerine geçmez.
-
-İleride unit test, integration test, CI ve load test gibi başka test türleriyle de karşılaşabiliriz.
-
-Buradaki hedefimiz daha sınırlıdır:
-
-> Movie API için Postman'de elle yaptığımız temel HTTP kontrollerini kaydedilmiş ve tekrar çalıştırılabilir bir akışa dönüştürmek.
-
----
-
-## 🧠 Akılda Kalsın
-
-Movie API için kurduğumuz akış şu şekildedir:
+## Örnek 82 — 🧠 Akılda Kalsın
 
 ```text
 Collection
@@ -1291,7 +804,7 @@ baseUrl değerini sağlar
 
 {{baseUrl}}
 ↓
-Request gönderilmeden önce gerçek adresle değiştirilir
+Request gönderilmeden önce gerçek URL ile değiştirilir
 
 Scripts → Post-response
 ↓
@@ -1322,9 +835,7 @@ Collection Runner
 CRUD akışını sırayla çalıştırır
 ```
 
-## Örnek 82
-
-En önemli değişim şudur:
+## Örnek 83 — 🧠 Akılda Kalsın
 
 ```text
 önce
@@ -1340,17 +851,7 @@ Send veya Runner
 önceden yazdığımız beklentiler otomatik kontrol edilsin
 ```
 
-## Örnek 83
-
----
-
-## Sonraki Adım
-
-Artık Movie API'nin temel CRUD davranışını Postman ile tekrar çalıştırılabilir şekilde kontrol edebiliyoruz.
-
-Fakat projeyi başka bir geliştirici açtığında yalnızca test sonucunu görmek yetmez.
-
-Şunları da bilmek ister:
+## Örnek 84 — Sonraki Adım
 
 ```text
 hangi endpoint'ler var?
@@ -1359,19 +860,13 @@ hangi query parameter'lar destekleniyor?
 hangi Response yapıları dönebilir?
 ```
 
-## Örnek 84
-
-Postman testleri bize:
+## Örnek 85 — Sonraki Adım
 
 ```text
 API beklediğimiz gibi çalışıyor mu?
 ```
 
-## Örnek 85
-
-sorusunda yardımcı oldu.
-
-68. bölümde ise:
+## Örnek 86 — Sonraki Adım
 
 ```text
 API nasıl kullanılmalı?

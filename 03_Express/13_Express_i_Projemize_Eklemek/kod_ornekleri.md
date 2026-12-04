@@ -1,90 +1,42 @@
-# Bölüm 13 — Kitaptaki örnekler
+# Bölüm 13 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Express'i Projemize Eklemek
-
-## Yeni Bir Proje mi Oluşturacağız?
-
-Hayır.
-
-Node.js bölümlerinde
-
-zaten bir proje oluşturmuştuk:
+## Örnek 1 — Yeni Bir Proje mi Oluşturacağız?
 
 ```text
 movie-api
 ```
 
-## Örnek 2
-
-Önce:
+## Örnek 2 — Yeni Bir Proje mi Oluşturacağız?
 
 ```bash
 npm init -y
 ```
 
-## Örnek 3
-
-komutuyla `package.json` dosyamızı hazırladık.
-
-Ardından programımızı çalıştırmak için:
+## Örnek 3 — Yeni Bir Proje mi Oluşturacağız?
 
 ```json
 "start": "node index.js"
 ```
 
-## Örnek 4
-
-script'ini ekledik.
-
-Modüller bölümünde ise
-
-ES Modules kullanabilmek için:
+## Örnek 4 — Yeni Bir Proje mi Oluşturacağız?
 
 ```json
 "type": "module"
 ```
 
-## Örnek 5
-
-ayarını yaptık.
-
-Yani elimizde
-
-hazır bir Node.js projesi zaten var.
-
-Şimdi baştan yeni bir proje oluşturmayacağız.
-
-Mevcut projemizi
-
-bir adım daha ileri taşıyacağız.
+## Örnek 5 — Yeni Bir Proje mi Oluşturacağız?
 
 ```text
 Node.js projemiz
 ↓
 Express eklenir.
 ↓
-Web uygulaması geliştirmeye başlarız.
+API'nin istek ve yanıt akışını geliştirmeye başlarız.
 ```
 
-## Örnek 6
-
-Bir önceki bölümde
-
-Express'in neden gerekli olduğunu öğrendik.
-
-Şimdi onu gerçekten
-
-projemizin bir parçası hâline getireceğiz.
-
-## Şu Anda Projemizde Neler Var?
-
-Node.js bölümlerinde oluşturduğumuz
-
-proje yapısını hatırlayalım:
+## Örnek 6 — Şu Anda Projemizde Neler Var?
 
 ```text
 movie-api/
@@ -95,15 +47,7 @@ movie-api/
 └── package.json
 ```
 
-## Örnek 7
-
-Bu dosyaların bazılarını
-
-modül sistemini öğrenmek için oluşturduk.
-
-Şimdilik onları silmemize gerek yok.
-
-Bu bölümde yapacağımız temel işlem:
+## Örnek 7 — Şu Anda Projemizde Neler Var?
 
 ```text
 movie-api
@@ -111,15 +55,7 @@ movie-api
 Express paketini ekle
 ```
 
-## Örnek 8
-
-olacak.
-
-`package.json` dosyamızda da
-
-daha önce eklediğimiz temel ayarlar bulunuyor.
-
-Örneğin:
+## Örnek 8 — Şu Anda Projemizde Neler Var?
 
 ```json
 {
@@ -132,27 +68,13 @@ daha önce eklediğimiz temel ayarlar bulunuyor.
 }
 ```
 
-## Örnek 9
-
-Bilgisayarınızdaki npm sürümüne göre
-
-dosyada başka alanlar da bulunabilir.
-
-Burada önemli olan,
-
-projemizin zaten npm ile hazırlanmış olmasıdır.
-
-Bu nedenle:
+## Örnek 9 — Şu Anda Projemizde Neler Var?
 
 ```bash
 npm init -y
 ```
 
-## Örnek 10
-
-komutunu yeniden çalıştırmamıza gerek yoktur.
-
-🧠 Akılda Kalsın
+## Örnek 10 — Şu Anda Projemizde Neler Var?
 
 ```text
 npm init -y
@@ -172,53 +94,25 @@ Zaten ekledik.
 Zaten hazır.
 ```
 
-## Örnek 11
-
-Sıradaki eksik parça:
+## Örnek 11 — Şu Anda Projemizde Neler Var?
 
 ```text
 Express
 ```
 
-## Örnek 12
-
-## Express'i Kuralım
-
-Terminalimizin:
-
-```text
-movie-api
-```
-
-## Örnek 13
-
-klasörünün içinde olduğundan emin olalım.
-
-Ardından şu komutu çalıştıralım:
+## Örnek 12 — Express'i Kuralım
 
 ```bash
 npm install express
 ```
 
-## Örnek 14
-
-Bu komutun yapısı
-
-bize artık yabancı değil.
-
-npm bölümünde paket kurmanın temel biçimini:
+## Örnek 13 — Express'i Kuralım
 
 ```bash
 npm install paket-adi
 ```
 
-## Örnek 15
-
-olarak öğrenmiştik.
-
-Şimdi genel bir örnek yerine
-
-gerçekten kullanacağımız paketi kuruyoruz:
+## Örnek 14 — Express'i Kuralım
 
 ```text
 paket-adi
@@ -226,85 +120,31 @@ paket-adi
 express
 ```
 
-## Örnek 16
-
-Yani:
+## Örnek 15 — Express'i Kuralım
 
 ```bash
 npm install express
 ```
 
-## Örnek 17
-
-npm'e şunu söyler:
-
-> Express paketini bu projeye ekle.
-
-Kurulum tamamlandığında
-
-Express artık projemizin
-
-kullanabileceği paketlerden biri olur.
-
-## Kurulumdan Sonra Ne Değişti?
-
-Express'i kurduktan sonra
-
-projemizde daha önce
-
-kavramsal olarak öğrendiğimiz
-
-bazı yapıları gerçekten görürüz.
-
-İlk olarak:
+## Örnek 16 — Kurulumdan Sonra Ne Değişti?
 
 ```text
 node_modules/
 ```
 
-## Örnek 18
-
-klasörü oluşur.
-
-Bu klasörde
-
-Express'in dosyaları
-
-ve Express'in ihtiyaç duyduğu
-
-diğer paketler bulunabilir.
-
-Ayrıca:
+## Örnek 17 — Kurulumdan Sonra Ne Değişti?
 
 ```text
 package-lock.json
 ```
 
-## Örnek 19
-
-dosyası oluşur.
-
-Bu dosya,
-
-kurulumda kullanılan paketlerin
-
-ve bağımlılıklarının
-
-sürüm yapısını ayrıntılı biçimde kaydeder.
-
-`package.json` dosyamız da güncellenir.
-
-Express artık:
+## Örnek 18 — Kurulumdan Sonra Ne Değişti?
 
 ```text
 dependencies
 ```
 
-## Örnek 20
-
-alanında görünür.
-
-Örneğin:
+## Örnek 19 — Kurulumdan Sonra Ne Değişti?
 
 ```json
 {
@@ -320,23 +160,13 @@ alanında görünür.
 }
 ```
 
-## Örnek 21
-
-Buradaki:
+## Örnek 20 — Kurulumdan Sonra Ne Değişti?
 
 ```text
 ...
 ```
 
-## Örnek 22
-
-gerçek bir sürüm numarasını temsil eder.
-
-Sürüm değeri
-
-Express'in kurulan sürümüne göre değişebilir.
-
-Bizim için şu anda önemli olan:
+## Örnek 21 — Kurulumdan Sonra Ne Değişti?
 
 ```text
 dependencies
@@ -344,17 +174,7 @@ dependencies
 express
 ```
 
-## Örnek 23
-
-bağlantısını görmektir.
-
-## Daha Önce Öğrendiklerimiz Şimdi Gerçekleşti
-
-npm bölümünde
-
-bir paket kurulduğunda karşılaşabileceğimiz
-
-üç önemli yapıyı öğrenmiştik:
+## Örnek 22 — Daha Önce Öğrendiklerimiz Şimdi Gerçekleşti
 
 ```text
 package.json
@@ -364,27 +184,13 @@ node_modules/
 package-lock.json
 ```
 
-## Örnek 24
-
-O bölümde
-
-belirli bir paketi gerçekten kurmamıştık.
-
-Şimdi ise:
+## Örnek 23 — Daha Önce Öğrendiklerimiz Şimdi Gerçekleşti
 
 ```bash
 npm install express
 ```
 
-## Örnek 25
-
-komutunu çalıştırdık
-
-ve bu yapıları
-
-gerçek bir paket kurulumu sonucunda gördük.
-
-Akışı birlikte okuyalım:
+## Örnek 24 — Daha Önce Öğrendiklerimiz Şimdi Gerçekleşti
 
 ```text
 npm install express
@@ -395,22 +201,10 @@ node_modules oluşur.
 ↓
 package.json güncellenir.
 ↓
-package-lock.json oluşur.
+package-lock.json oluşturulur veya güncellenir.
 ```
 
-## Örnek 26
-
-Burada yeni bir npm kavramı öğrenmiyoruz.
-
-Daha önce öğrendiğimiz bilgiyi
-
-gerçek projemizde uyguluyoruz.
-
-## Projemizin Güncel Yapısı
-
-Express kurulduktan sonra
-
-proje yapımız yaklaşık olarak şöyle görünür:
+## Örnek 25 — Projemizin Güncel Yapısı
 
 ```text
 movie-api/
@@ -423,21 +217,13 @@ movie-api/
 └── package-lock.json
 ```
 
-## Örnek 27
-
-Artık Express:
+## Örnek 26 — Projemizin Güncel Yapısı
 
 ```text
 movie-api
 ```
 
-## Örnek 28
-
-projemizin bir bağımlılığıdır.
-
-Fakat henüz
-
-Express'i kullanan bir uygulama yazmadık.
+## Örnek 27 — Projemizin Güncel Yapısı
 
 ```text
 Express kuruldu.
@@ -447,63 +233,25 @@ Paket projede hazır.
 Henüz Express uygulaması oluşturulmadı.
 ```
 
-## Örnek 29
-
-Bu ayrım önemlidir.
-
-Bir paketin projede kurulu olması,
-
-onun kodumuzda otomatik olarak
-
-kullanıldığı anlamına gelmez.
-
-Bir sonraki adımda
-
-Express'i `index.js` dosyamızın içine alacağız
-
-ve ilk uygulamamızı oluşturacağız.
-
-## Bölüm Özeti
-
-Bu bölümde
-
-yeni bir proje oluşturmadık.
-
-Node.js bölümlerinde hazırladığımız:
+## Örnek 28 — Bölüm Özeti
 
 ```text
 movie-api
 ```
 
-## Örnek 30
-
-projesini kullanmaya devam ettik.
-
-`package.json` dosyamız zaten vardı.
-
-`start` script'imiz zaten hazırdı.
-
-ES Modules için:
+## Örnek 29 — Bölüm Özeti
 
 ```json
 "type": "module"
 ```
 
-## Örnek 31
-
-ayarını da daha önce yapmıştık.
-
-Bu nedenle doğrudan:
+## Örnek 30 — Bölüm Özeti
 
 ```bash
 npm install express
 ```
 
-## Örnek 32
-
-komutunu çalıştırdık.
-
-Kurulumdan sonra:
+## Örnek 31 — Bölüm Özeti
 
 ```text
 dependencies
@@ -511,47 +259,13 @@ node_modules/
 package-lock.json
 ```
 
-## Örnek 33
-
-yapılarının
-
-gerçek bir paket kurulumu sırasında
-
-nasıl ortaya çıktığını gördük.
-
-Artık Express projemizde bulunuyor.
-
-## Sonraki Adım
-
-Express paketini kurduk.
-
-Şimdi onu
-
-JavaScript kodumuzun içinde kullanacağız.
-
-`index.js` dosyamız zaten var.
-
-Fakat şimdiye kadar
-
-onu basit Node.js örnekleri için kullandık.
-
-Bir sonraki bölümde
-
-bu dosyanın içeriğini
-
-ilk Express uygulamamızla değiştireceğiz.
-
-İlk satırımız:
+## Örnek 32 — Sonraki Adım
 
 ```js
 import express from "express";
 ```
 
-## Örnek 34
-
-olacak.
-
-Ardından:
+## Örnek 33 — Sonraki Adım
 
 ```js
 const app = express();

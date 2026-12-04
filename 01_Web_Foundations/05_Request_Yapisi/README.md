@@ -1,7 +1,7 @@
-# 5. Bölüm — Request Yapısı
+# 05. Bölüm — Request Yapısı
 
-Bu klasör, kitabın **5. bölümünü** takip eder.
+Request yapısını kitaptaki örnek üzerinden takip edin. Yöntem, URL, header ve body alanlarının istekte hangi görevi üstlendiğine odaklanın.
 
-Bu bölümde kalıcı proje koduna yeni bir dosya veya bölüm sonu değişikliği eklenmediği için ayrıca `code/` klasörü bulunmaz.
+---
 
-Bölümü kitaptaki anlatım ve uygulamalar üzerinden takip etmeniz yeterlidir.
+[← 4. bölüm](../04_Request_ve_Response/README.md) · [Kitapla birlikte kullanım](../../README.md) · [6. bölüm →](../06_Sunucu_Request_i_Nasil_Isler/README.md)

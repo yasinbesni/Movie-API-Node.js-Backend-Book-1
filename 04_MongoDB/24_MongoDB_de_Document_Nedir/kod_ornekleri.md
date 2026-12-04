@@ -1,69 +1,8 @@
-# Bölüm 24 — Kitaptaki örnekler
+# Bölüm 24 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# MongoDB'de Document Nedir?
-
-## Şimdi Tek Bir Filmin İçine Girelim
-
-Bir önceki bölümde
-
-platformumuza yukarıdan bakmıştık.
-
-Karşımızda:
-
-```text
-movieApp
-│
-└── movies
-    ├── Interstellar
-    ├── Inception
-    └── Arrival
-```
-
-## Örnek 2
-
-vardı.
-
-Artık:
-
-```text
-movieApp
-↓
-Database
-
-movies
-↓
-Collection
-```
-
-## Örnek 3
-
-ilişkisini biliyoruz.
-
-Şimdi biraz daha yaklaşalım.
-
-`movies` collection'ını açın.
-
-Karşınızda birçok film var.
-
-Ama bu kez
-
-hepsiyle ilgilenmeyeceğiz.
-
-Yalnızca:
-
-```text
-Interstellar
-```
-
-## Örnek 4
-
-kaydını seçin.
-
-Ekranda şöyle bir yapı gördüğünüzü düşünün:
+## Örnek 1 — Tek Bir Film Kaydının Yapısı
 
 ```json
 {
@@ -73,37 +12,7 @@ Ekranda şöyle bir yapı gördüğünüzü düşünün:
 }
 ```
 
-## Örnek 5
-
-Şimdi artık
-
-collection'a dışarıdan bakmıyoruz.
-
-Tek bir kaydın
-
-içindeyiz.
-
-Peki MongoDB'de
-
-bu tek kaydın adı ne?
-
-```text
-Document
-```
-
-## Örnek 6
-
----
-
-## Document Bize Neyi Temsil Ediyor?
-
-Film platformumuzda
-
-her film hakkında
-
-birden fazla bilgi tutmamız gerekir.
-
-Örneğin:
+## Örnek 2 — Aynı Kayda Ait Bilgileri Bir Arada Tutmak
 
 ```text
 filmin adı
@@ -117,33 +26,13 @@ türleri
 süresi
 ```
 
-## Örnek 7
-
-Bunları birbirinden kopuk
-
-beş ayrı veri olarak düşünmek
-
-çok kullanışlı olmazdı.
-
-Çünkü hepsi:
+## Örnek 3 — Aynı Kayda Ait Bilgileri Bir Arada Tutmak
 
 ```text
 aynı filme
 ```
 
-## Örnek 8
-
-aittir.
-
-MongoDB,
-
-aynı kayda ait bu bilgileri
-
-bir document içinde
-
-bir araya getirebilir.
-
-Örneğin:
+## Örnek 4 — Aynı Kayda Ait Bilgileri Bir Arada Tutmak
 
 ```json
 {
@@ -153,19 +42,13 @@ bir araya getirebilir.
 }
 ```
 
-## Örnek 9
-
-Bu yapının tamamı:
+## Örnek 5 — Aynı Kayda Ait Bilgileri Bir Arada Tutmak
 
 ```text
 bir document
 ```
 
-## Örnek 10
-
-olarak düşünülebilir.
-
-Yani:
+## Örnek 6 — Aynı Kayda Ait Bilgileri Bir Arada Tutmak
 
 ```text
 Interstellar
@@ -175,13 +58,7 @@ Tek bir film kaydı
 Document
 ```
 
-## Örnek 11
-
-Collection birçok document'ı tutuyordu.
-
-Document ise
-
-tek bir kaydı temsil ediyor.
+## Örnek 7 — Aynı Kayda Ait Bilgileri Bir Arada Tutmak
 
 ```text
 movies
@@ -193,15 +70,7 @@ Interstellar
 Document
 ```
 
-## Örnek 12
-
----
-
-## Peki Document'ın İçindeki Bu Bilgiler Nedir?
-
-Şimdi document'a
-
-biraz daha yakından bakalım.
+## Örnek 8 — Belgenin Yapı Taşları: Alan ve Değer
 
 ```json
 {
@@ -211,25 +80,13 @@ biraz daha yakından bakalım.
 }
 ```
 
-## Örnek 13
-
-Burada yalnızca
-
-üç bilgi görmüyoruz.
-
-Aslında üç ayrı:
+## Örnek 9 — Belgenin Yapı Taşları: Alan ve Değer
 
 ```text
 alan → değer
 ```
 
-## Örnek 14
-
-çifti görüyoruz.
-
-MongoDB'de bir document,
-
-temelde:
+## Örnek 10 — Belgenin Yapı Taşları: Alan ve Değer
 
 ```text
 field
@@ -237,11 +94,7 @@ field
 value
 ```
 
-## Örnek 15
-
-çiftlerinden oluşur.
-
-Örneğin:
+## Örnek 11 — Belgenin Yapı Taşları: Alan ve Değer
 
 ```text
 title
@@ -249,27 +102,19 @@ title
 Interstellar
 ```
 
-## Örnek 16
-
-Burada:
+## Örnek 12 — Belgenin Yapı Taşları: Alan ve Değer
 
 ```text
 title
 ```
 
-## Örnek 17
-
-bir **field**,
+## Örnek 13 — Belgenin Yapı Taşları: Alan ve Değer
 
 ```text
 Interstellar
 ```
 
-## Örnek 18
-
-ise o field'ın **value** değeridir.
-
-Aynı şekilde:
+## Örnek 14 — Belgenin Yapı Taşları: Alan ve Değer
 
 ```text
 releaseYear
@@ -277,9 +122,7 @@ releaseYear
 2014
 ```
 
-## Örnek 19
-
-ve:
+## Örnek 15 — Belgenin Yapı Taşları: Alan ve Değer
 
 ```text
 rating
@@ -287,13 +130,7 @@ rating
 8.7
 ```
 
-## Örnek 20
-
-çiftleri vardır.
-
-Document'ımızı artık
-
-şöyle okuyabiliriz:
+## Örnek 16 — Belgenin Yapı Taşları: Alan ve Değer
 
 ```text
 title       → Interstellar
@@ -303,11 +140,7 @@ releaseYear → 2014
 rating      → 8.7
 ```
 
-## Örnek 21
-
-İşte document yapısının
-
-temel mantığı budur:
+## Örnek 17 — Belgenin Yapı Taşları: Alan ve Değer
 
 ```text
 Document
@@ -315,21 +148,7 @@ Document
 Field + Value çiftleri
 ```
 
-## Örnek 22
-
----
-
-## Field Olmasaydı Ne Olurdu?
-
-`Interstellar` document'ını
-
-bir kez daha açalım.
-
-Ama bu kez
-
-field adlarını kaldırdığımızı düşünün.
-
-Elimizde yalnızca:
+## Örnek 18 — Alan Adlarının Veriye Kazandırdığı Anlam
 
 ```text
 Interstellar
@@ -339,43 +158,13 @@ Interstellar
 8.7
 ```
 
-## Örnek 23
-
-kaldı.
-
-Şimdi size sorsam:
-
-> 2014 neyi ifade ediyor?
-
-Filmin yayın yılı mı?
-
-Süresi mi?
-
-Bir kimlik numarası mı?
-
-Peki:
+## Örnek 19 — Alan Adlarının Veriye Kazandırdığı Anlam
 
 ```text
 8.7
 ```
 
-## Örnek 24
-
-nedir?
-
-Puan mı?
-
-Bilet fiyatı mı?
-
-Başka bir değer mi?
-
-Değerler elimizde.
-
-Ama ne anlama geldiklerini
-
-söyleyen bir şey yok.
-
-İşte document içindeki:
+## Örnek 20 — Alan Adlarının Veriye Kazandırdığı Anlam
 
 ```text
 title
@@ -385,15 +174,7 @@ releaseYear
 rating
 ```
 
-## Örnek 25
-
-alanlarına
-
-tam olarak bu yüzden ihtiyaç duyarız.
-
-Şimdi aynı verilere
-
-yeniden bakalım:
+## Örnek 21 — Alan Adlarının Veriye Kazandırdığı Anlam
 
 ```json
 {
@@ -403,11 +184,7 @@ yeniden bakalım:
 }
 ```
 
-## Örnek 26
-
-Artık hiçbir değer
-
-tek başına durmuyor.
+## Örnek 22 — Alan Adlarının Veriye Kazandırdığı Anlam
 
 ```text
 title
@@ -423,9 +200,7 @@ rating
 8.7
 ```
 
-## Örnek 27
-
-Soldaki isimler:
+## Örnek 23 — Alan Adlarının Veriye Kazandırdığı Anlam
 
 ```text
 title
@@ -435,17 +210,7 @@ releaseYear
 rating
 ```
 
-## Örnek 28
-
-birer **field**'dır.
-
-Field bize:
-
-> Bu bilgi neyi temsil ediyor?
-
-sorusunun cevabını verir.
-
-Karşısındaki:
+## Örnek 24 — Alan Adlarının Veriye Kazandırdığı Anlam
 
 ```text
 "Interstellar"
@@ -455,13 +220,7 @@ Karşısındaki:
 8.7
 ```
 
-## Örnek 29
-
-ise o field'a ait
-
-**value** değerleridir.
-
-Yani:
+## Örnek 25 — Alan Adlarının Veriye Kazandırdığı Anlam
 
 ```text
 Field
@@ -473,43 +232,25 @@ Value
 O bilginin gerçek değerini taşır.
 ```
 
-## Örnek 30
-
-Örneğin:
+## Örnek 26 — Alan Adlarının Veriye Kazandırdığı Anlam
 
 ```text
 releaseYear
 ```
 
-## Örnek 31
-
-olmasaydı:
+## Örnek 27 — Alan Adlarının Veriye Kazandırdığı Anlam
 
 ```text
 2014
 ```
 
-## Örnek 32
-
-yalnızca bir sayı olurdu.
-
-Ama ikisini bir araya getirdiğimizde:
+## Örnek 28 — Alan Adlarının Veriye Kazandırdığı Anlam
 
 ```text
 releaseYear → 2014
 ```
 
-## Örnek 33
-
-artık bunun:
-
-> Filmin yayın yılı 2014'tür.
-
-anlamına geldiğini biliyoruz.
-
-Document'ın temel yapı taşlarından biri
-
-işte bu ilişkidir:
+## Örnek 29 — Alan Adlarının Veriye Kazandırdığı Anlam
 
 ```text
 Field
@@ -517,13 +258,7 @@ Field
 Value
 ```
 
-## Örnek 34
-
-Bir document,
-
-bu field–value çiftlerinin
-
-bir araya gelmesiyle oluşur.
+## Örnek 30 — Alan Adlarının Veriye Kazandırdığı Anlam
 
 ```text
 Document
@@ -533,25 +268,7 @@ Document
 └── rating      → 8.7
 ```
 
-## Örnek 35
-
-Şimdi document'a baktığınızda
-
-yalnızca birkaç veri değil,
-
-**anlamı tanımlanmış bilgiler**
-
-görüyorsunuz.
-
----
-
-## Value Her Zaman Metin mi Olur?
-
-Hayır.
-
-Şimdi filmimizi
-
-biraz daha ayrıntılı hâle getirelim.
+## Örnek 31 — Bir Belgede Farklı Veri Türleri
 
 ```json
 {
@@ -563,11 +280,7 @@ biraz daha ayrıntılı hâle getirelim.
 }
 ```
 
-## Örnek 36
-
-Buradaki değerlerin
-
-hepsi aynı türde değildir.
+## Örnek 32 — Bir Belgede Farklı Veri Türleri
 
 ```text
 "Interstellar"
@@ -591,55 +304,19 @@ boolean
 array
 ```
 
-## Örnek 37
-
-BSON bölümünde
-
-MongoDB'nin
-
-farklı veri türlerini
-
-temsil edebildiğini görmüştük.
-
-Şimdi bunun
-
-document içinde neden önemli olduğunu
-
-görmeye başlıyoruz.
-
-Çünkü bir document:
+## Örnek 33 — Bir Belgede Farklı Veri Türleri
 
 ```text
 yalnızca metinlerden
 ```
 
-## Örnek 38
-
-oluşmak zorunda değildir.
-
-Farklı field'ların
-
-farklı türlerde value'ları olabilir.
-
----
-
-## Bir Field Birden Fazla Değeri Nasıl Taşır?
-
-Filmimizin:
+## Örnek 34 — Birden Fazla Bilgiyi Diziyle Tutmak
 
 ```text
 genres
 ```
 
-## Örnek 39
-
-alanına bakalım.
-
-Bir film
-
-tek bir türe ait olmak zorunda değildir.
-
-Örneğin:
+## Örnek 35 — Birden Fazla Bilgiyi Diziyle Tutmak
 
 ```json
 {
@@ -647,29 +324,7 @@ tek bir türe ait olmak zorunda değildir.
 }
 ```
 
-## Örnek 40
-
-Burada `genres` field'ının
-
-karşısında:
-
-```text
-tek bir değer
-```
-
-## Örnek 41
-
-yerine bir:
-
-```text
-array
-```
-
-## Örnek 42
-
-bulunuyor.
-
-Bu bize:
+## Örnek 36 — Birden Fazla Bilgiyi Diziyle Tutmak
 
 ```text
 genres
@@ -677,13 +332,7 @@ genres
 birden fazla tür
 ```
 
-## Örnek 43
-
-saklama imkânı verir.
-
-Şimdi document'ımız biraz daha
-
-gerçek bir film kaydına benzemeye başladı:
+## Örnek 37 — Birden Fazla Bilgiyi Diziyle Tutmak
 
 ```json
 {
@@ -694,23 +343,7 @@ gerçek bir film kaydına benzemeye başladı:
 }
 ```
 
-## Örnek 44
-
-Ama MongoDB document'ları
-
-bundan da fazlasını yapabilir.
-
----
-
-## Bir Document'ın İçinde Başka Bir Document Olabilir mi?
-
-Şimdi filmin
-
-bazı teknik bilgilerini
-
-saklamak istediğinizi düşünün.
-
-Örneğin:
+## Örnek 38 — İç İçe Belgeler
 
 ```text
 süre
@@ -718,9 +351,7 @@ süre
 orijinal dil
 ```
 
-## Örnek 45
-
-Bunları doğrudan:
+## Örnek 39 — İç İçe Belgeler
 
 ```json
 {
@@ -729,19 +360,7 @@ Bunları doğrudan:
 }
 ```
 
-## Örnek 46
-
-şeklinde ayrı field'lar olarak
-
-tutabilirsiniz.
-
-Ama bu bilgilerin
-
-aynı konuya ait olduğunu
-
-daha belirgin göstermek istediğinizi düşünün.
-
-O zaman şöyle bir yapı görebiliriz:
+## Örnek 40 — İç İçe Belgeler
 
 ```json
 {
@@ -753,23 +372,13 @@ O zaman şöyle bir yapı görebiliriz:
 }
 ```
 
-## Örnek 47
-
-Burada:
+## Örnek 41 — İç İçe Belgeler
 
 ```text
 details
 ```
 
-## Örnek 48
-
-field'ının value'su
-
-basit bir metin veya sayı değildir.
-
-Başka bir document'tır.
-
-Yani:
+## Örnek 42 — İç İçe Belgeler
 
 ```text
 Document
@@ -779,45 +388,19 @@ Field
 Başka bir document
 ```
 
-## Örnek 49
-
-yapısı mümkün olabilir.
-
-Buna:
+## Örnek 43 — İç İçe Belgeler
 
 ```text
 embedded document
 ```
 
-## Örnek 50
-
-veya:
+## Örnek 44 — İç İçe Belgeler
 
 ```text
 nested document
 ```
 
-## Örnek 51
-
-denildiğini görebiliriz.
-
-Başlangıçta bunu
-
-şöyle düşünmeniz yeterlidir:
-
-> Bir kaydın içinde,
-> o kayda ait daha küçük
-> bir yapı bulunabilir.
-
----
-
-## Neden İç İçe Document Kullanırız?
-
-Şimdi iki farklı görünümü
-
-yan yana düşünün.
-
-Birincisi:
+## Örnek 45 — Neden İç İçe Document Kullanırız?
 
 ```json
 {
@@ -827,9 +410,7 @@ Birincisi:
 }
 ```
 
-## Örnek 52
-
-İkincisi:
+## Örnek 46 — Neden İç İçe Document Kullanırız?
 
 ```json
 {
@@ -841,15 +422,7 @@ Birincisi:
 }
 ```
 
-## Örnek 53
-
-İkisinde de
-
-aynı türden bilgileri
-
-saklayabiliriz.
-
-Fakat ikinci yapıda:
+## Örnek 47 — Neden İç İçe Document Kullanırız?
 
 ```text
 runtime
@@ -857,64 +430,13 @@ runtime
 originalLanguage
 ```
 
-## Örnek 54
-
-bilgilerinin:
+## Örnek 48 — Neden İç İçe Document Kullanırız?
 
 ```text
 details
 ```
 
-## Örnek 55
-
-başlığı altında
-
-birbiriyle ilişkili olduğunu
-
-daha açık biçimde görebiliriz.
-
-Ama burada dikkat.
-
-Şu anda:
-
-> Her ilişkili bilgiyi
-> mutlaka iç içe document yapın.
-
-demiyoruz.
-
-Bunun ne zaman iyi bir tercih olduğu
-
-ileride:
-
-```text
-veri modelleme
-```
-
-## Örnek 56
-
-konusunun parçası olacak.
-
-Şimdilik yalnızca
-
-MongoDB document'larının
-
-iç içe yapılar
-
-barındırabildiğini öğreniyoruz.
-
----
-
-## Array İçinde Document Olabilir mi?
-
-Bir adım daha ileri gidelim.
-
-Filmin farklı platformlardaki
-
-gösterim bilgilerini
-
-sakladığınızı düşünün.
-
-Örneğin:
+## Örnek 49 — Belge İçeren Diziler
 
 ```json
 {
@@ -931,31 +453,19 @@ sakladığınızı düşünün.
 }
 ```
 
-## Örnek 57
-
-Burada:
+## Örnek 50 — Belge İçeren Diziler
 
 ```text
 availability
 ```
 
-## Örnek 58
-
-bir array'dir.
-
-Fakat array'in içindeki
-
-her eleman:
+## Örnek 51 — Belge İçeren Diziler
 
 ```text
 bir document
 ```
 
-## Örnek 59
-
-yapısındadır.
-
-Yani MongoDB'de:
+## Örnek 52 — Belge İçeren Diziler
 
 ```text
 Document
@@ -965,35 +475,7 @@ Array
 Document'lar
 ```
 
-## Örnek 60
-
-gibi yapılar da
-
-oluşturulabilir.
-
-Bu özellik
-
-gerçek uygulamalarda
-
-çok güçlü veri modelleri
-
-kurmamıza yardımcı olabilir.
-
-Ama henüz
-
-hangi durumda hangi yapıyı
-
-seçmemiz gerektiğine geçmiyoruz.
-
-Önce parçaları tanıyoruz.
-
----
-
-## Şimdi Document'ımızı Baştan Okuyalım
-
-Artık daha zengin
-
-bir film document'ımız olsun:
+## Örnek 53 — Film Belgesini Bütün Olarak Okumak
 
 ```json
 {
@@ -1008,9 +490,7 @@ bir film document'ımız olsun:
 }
 ```
 
-## Örnek 61
-
-Şimdi siz okuyun.
+## Örnek 54 — Film Belgesini Bütün Olarak Okumak
 
 ```text
 title
@@ -1022,9 +502,7 @@ field
 value
 ```
 
-## Örnek 62
-
-Sonra:
+## Örnek 55 — Film Belgesini Bütün Olarak Okumak
 
 ```text
 genres
@@ -1036,9 +514,7 @@ field
 array value
 ```
 
-## Örnek 63
-
-Son olarak:
+## Örnek 56 — Film Belgesini Bütün Olarak Okumak
 
 ```text
 details
@@ -1053,39 +529,30 @@ field
 embedded document
 ```
 
-## Örnek 64
-
-Bir süre önce
-
-bu yapıya yalnızca:
+## Örnek 57 — Film Belgesini Bütün Olarak Okumak
 
 ```text
 JSON'a benzeyen veri
 ```
 
-## Örnek 65
+## Örnek 58 — Eksik Alan ile Boş Değerin Farkı
 
-gözüyle bakıyorduk.
+```json
+{
+  "title": "Arrival"
+}
+```
 
-Şimdi ise
+## Örnek 59 — Eksik Alan ile Boş Değerin Farkı
 
-içindeki parçaları
+```json
+{
+  "title": "Arrival",
+  "rating": null
+}
+```
 
-ayırt etmeye başladık.
-
----
-
-## MongoDB Document ve JavaScript Object
-
-22. bölümde kurduğumuz ayrımı burada yalnızca yerine oturtalım: JavaScript Object uygulama belleğindeki veri yapısıdır; MongoDB Document ise veritabanında saklanan kayıttır ve BSON biçiminde temsil edilir.
-
-Görünümleri benzer olabilir, fakat farklı katmanlarda yaşarlar. Bu bölümde `Document` dediğimizde MongoDB'deki kaydı kastediyoruz.
-
-## Collection İçindeki Yerini Tekrar Görelim
-
-Şimdi yeniden
-
-bir adım geri çekilelim.
+## Örnek 60 — Collection İçindeki Yerini Tekrar Görelim
 
 ```text
 movieApp
@@ -1108,9 +575,7 @@ movieApp
         └── rating
 ```
 
-## Örnek 66
-
-Yani:
+## Örnek 61 — Collection İçindeki Yerini Tekrar Görelim
 
 ```text
 Database
@@ -1124,45 +589,25 @@ Fields
 Values
 ```
 
-## Örnek 67
-
-Artık MongoDB'nin
-
-veri yapısında
-
-bir katman daha aşağı indik.
-
-Önce:
+## Örnek 62 — Collection İçindeki Yerini Tekrar Görelim
 
 ```text
 Database
 ```
 
-## Örnek 68
-
-vardı.
-
-Sonra:
+## Örnek 63 — Collection İçindeki Yerini Tekrar Görelim
 
 ```text
 Collection
 ```
 
-## Örnek 69
-
-geldi.
-
-Şimdi:
+## Örnek 64 — Collection İçindeki Yerini Tekrar Görelim
 
 ```text
 Document
 ```
 
-## Örnek 70
-
-içine girdik.
-
-Ve document'ın içinde:
+## Örnek 65 — Collection İçindeki Yerini Tekrar Görelim
 
 ```text
 Field
@@ -1170,127 +615,19 @@ Field
 Value
 ```
 
-## Örnek 71
-
-çiftlerini gördük.
-
----
-
-## Ama Ekranda Bir Alan Daha Belirdi
-
-Şimdi `movies` collection'ına
-
-gerçekten yeni bir film
-
-eklendiğini düşünün.
-
-Siz şu veriyi
-
-göndermiş olun:
-
-```json
-{
-  "title": "Interstellar",
-  "releaseYear": 2014,
-  "rating": 8.7
-}
-```
-
-## Örnek 72
-
-Sonra kaydı
-
-MongoDB tarafında açıyorsunuz.
-
-Fakat document'ta
-
-sizin yazmadığınız
-
-bir alan görüyorsunuz:
-
-```text
-_id
-```
-
-## Örnek 73
-
-Ve karşısında
-
-şuna benzeyen bir değer var:
-
-```text
-ObjectId("...")
-```
-
-## Örnek 74
-
-Bir saniye.
-
-Biz:
-
-```text
-title
-
-releaseYear
-
-rating
-```
-
-## Örnek 75
-
-göndermiştik.
-
-Peki:
-
-```text
-_id
-```
-
-## Örnek 76
-
-nereden geldi?
-
-Ve daha da önemlisi:
-
-> MongoDB aynı collection içindeki
-> document'lardan tam olarak hangisiyle
-> çalıştığını nasıl kesin olarak biliyor?
-
-İşte yeni sorumuz artık açık.
-
-Bir document'ın içeriğini öğrendik.
-
-Şimdi onu diğer document'lardan
-
-**nasıl ayırdığımızı** anlamamız gerekiyor.
-
----
-
-## Bölüm Özeti
-
-Bu bölümde
-
-MongoDB'deki:
+## Örnek 66 — Bölüm Özeti
 
 ```text
 Document
 ```
 
-## Örnek 77
-
-kavramını öğrendik.
-
-Document'ın:
+## Örnek 67 — Bölüm Özeti
 
 ```text
 tek bir kaydı
 ```
 
-## Örnek 78
-
-temsil ettiğini gördük.
-
-Film platformumuzda:
+## Örnek 68 — Bölüm Özeti
 
 ```text
 movies
@@ -1302,11 +639,7 @@ Interstellar
 Document
 ```
 
-## Örnek 79
-
-ilişkisini kurduk.
-
-Bir document'ın temel yapısının:
+## Örnek 69 — Bölüm Özeti
 
 ```text
 Field
@@ -1314,11 +647,7 @@ Field
 Value
 ```
 
-## Örnek 80
-
-çiftlerinden oluştuğunu öğrendik.
-
-Örneğin:
+## Örnek 70 — Bölüm Özeti
 
 ```text
 title
@@ -1334,15 +663,7 @@ rating
 8.7
 ```
 
-## Örnek 81
-
-Ayrıca value'ların
-
-yalnızca metin olmak zorunda
-
-olmadığını gördük.
-
-Bir value:
+## Örnek 71 — Bölüm Özeti
 
 ```text
 metin
@@ -1356,31 +677,19 @@ array
 başka bir document
 ```
 
-## Örnek 82
-
-gibi farklı yapılarda olabilir.
-
-Document içinde:
+## Örnek 72 — Bölüm Özeti
 
 ```text
 embedded document
 ```
 
-## Örnek 83
-
-ve:
+## Örnek 73 — Bölüm Özeti
 
 ```text
 array
 ```
 
-## Örnek 84
-
-kullanılabileceğini de gördük.
-
-Böylece temel haritamız
-
-biraz daha büyüdü:
+## Örnek 74 — Bölüm Özeti
 
 ```text
 Database
@@ -1394,27 +703,13 @@ Field
 Value
 ```
 
-## Örnek 85
-
-Ama tam burada
-
-MongoDB document'ının
-
-üzerinde yeni bir şey fark ettik:
+## Örnek 75 — Bölüm Özeti
 
 ```text
 _id
 ```
 
-## Örnek 86
-
----
-
-## Sonraki Adım
-
-Şimdi `movies` collection'ında
-
-aynı ada sahip iki film olduğunu düşünün:
+## Örnek 76 — Sonraki Adım
 
 ```text
 Dune — 1984
@@ -1422,25 +717,13 @@ Dune — 1984
 Dune — 2021
 ```
 
-## Örnek 87
-
-İkisinin de:
+## Örnek 77 — Sonraki Adım
 
 ```text
 title → "Dune"
 ```
 
-## Örnek 88
-
-değeri aynı.
-
-O hâlde yalnızca film adına bakarak:
-
-> Tam olarak hangi document'ı güncelleyeceğiz?
-
-sorusuna kesin cevap veremeyiz.
-
-İşte sıradaki bölümün problemi bu:
+## Örnek 78 — Sonraki Adım
 
 ```text
 Document'ın bilgileri
@@ -1454,15 +737,7 @@ Document'ın kimliği
 onu diğerlerinden ayırmalı
 ```
 
-## Örnek 89
-
-Bir sonraki bölümde önce:
-
-> **MongoDB bir document'ı diğerinden nasıl ayırır?**
-
-sorusunu çözeceğiz.
-
-Böylece ekranda gördüğümüz:
+## Örnek 79 — Sonraki Adım
 
 ```text
 _id

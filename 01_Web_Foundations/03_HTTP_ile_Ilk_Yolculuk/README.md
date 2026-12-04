@@ -1,7 +1,7 @@
-# 3. Bölüm — HTTP ile İlk Yolculuk
+# 03. Bölüm — HTTP ile İlk Yolculuk
 
-Bu klasör, kitabın **3. bölümünü** takip eder.
+HTTP anlatımını kitaptaki istek örnekleriyle takip edin. Yöntem, URL ve yanıt arasındaki ilişki, Express uygulamasını geliştirirken başvuracağınız temel olacak.
 
-Bu bölümde kalıcı proje koduna yeni bir dosya veya bölüm sonu değişikliği eklenmediği için ayrıca `code/` klasörü bulunmaz.
+---
 
-Bölümü kitaptaki anlatım ve uygulamalar üzerinden takip etmeniz yeterlidir.
+[← 2. bölüm](../02_Neden_Backend_e_Ihtiyac_Duyduk/README.md) · [Kitapla birlikte kullanım](../../README.md) · [4. bölüm →](../04_Request_ve_Response/README.md)

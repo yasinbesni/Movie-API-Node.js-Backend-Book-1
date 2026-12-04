@@ -1,7 +1,7 @@
-# 1. Bölüm — Bir Web Uygulaması Nasıl Çalışır?
+# 01. Bölüm — Bir Web Uygulaması Nasıl Çalışır?
 
-Bu klasör, kitabın **1. bölümünü** takip eder.
+Bu bölümdeki istemci ve sunucu anlatımını kitaptan takip edin. Sonraki bölümlerde göndereceğiniz istekleri ve sunucudan dönen yanıtları bu ilişki üzerinden değerlendireceksiniz.
 
-Bu bölümde kalıcı proje koduna yeni bir dosya veya bölüm sonu değişikliği eklenmediği için ayrıca `code/` klasörü bulunmaz.
+---
 
-Bölümü kitaptaki anlatım ve uygulamalar üzerinden takip etmeniz yeterlidir.
+[Kitapla birlikte kullanım](../../README.md) · [2. bölüm →](../02_Neden_Backend_e_Ihtiyac_Duyduk/README.md)

@@ -1,6 +1,6 @@
-# Terminal Komutları — Geliştirici İçin Başvuru Rehberi
+# Terminal Komutları
 
-Bu rehber, kitap örneklerini uygularken veya kendi Node.js projenizde çalışırken ihtiyaç duyabileceğiniz yaygın terminal komutlarını açıklar. Baştan sona ezberlemeniz gerekmez; yapmak istediğiniz işlemin başlığına bakın.
+Yapmak istediğiniz işleme ait başlığı bulun ve kullandığınız terminale uygun komutu seçin.
 
 Komut bloklarını satır satır çalıştırın. Örneklerdeki klasör ve dosya adlarını kendi projenize göre değiştirin. `node-basics`, kitabın ilk Node.js denemesinin; `movie-api` ise geliştireceğimiz uygulamanın örnek klasör adıdır. Bu klasörler siz oluşturduktan veya ilgili kodları indirdikten sonra kullanılabilir.
 
@@ -86,7 +86,7 @@ Bu örnekler birbirinden bağımsızdır. Kopyalama, taşıma veya silme komutun
 
 Son satırdaki PowerShell örneğinde yalnız boş bir deneme klasörünü hedefleyin. Dolu bir klasör silinmek istendiğinde PowerShell onay isteyebilir. Silme komutları dosyaları geri dönüşüm kutusuna göndermeyebilir; örnekleri önemli dosyalarınız üzerinde denemeyin. Kopyalama veya yeniden adlandırmada hedef ad zaten varsa üzerine yazma ya da hata davranışı komuta göre değişir.
 
-Bu API deposundaki örnek ortam dosyasının adı **`example.env`**'dir. Kopyalama örneğini bu dosyanın bulunduğu uygulama klasöründe çalıştırın. Mevcut `.env` dosyanız kendi ayarlarınızı içeriyorsa onu yeniden kopyalayarak değiştirmeyin.
+`example.env` dosyasını kopyalarken komutu bu dosyanın bulunduğu uygulama klasöründe çalıştırın. Mevcut `.env` dosyanız kendi ayarlarınızı içeriyorsa onu yeniden kopyalayarak değiştirmeyin.
 
 ## 4. Node.js ve npm Komutları
 
@@ -102,18 +102,18 @@ Aşağıdaki komutlar, Node.js ve npm kuruluysa üç terminal ortamında da ayn�
 | `npm install` | `package.json` ve varsa kilit dosyasını kullanarak bağımlılıkları kurar. Kilit dosyasını güncelleyebilir. |
 | `npm ci` | Uyumlu `package-lock.json` bulunan projede kilit dosyasına göre temiz kurulum yapar. Mevcut `node_modules` klasörünü yeniden oluşturur; kilit dosyasını güncellemez. |
 | `npm install express` | Express'i projeye ekler; bağımlılık kayıtlarını günceller. |
-| `npm install --save-dev supertest` | Paketi geliştirme bağımlılığı olarak ekler. Bu, sözdizimini gösteren bir örnektir; kitabın her bölümünde kurmanız gerekmez. |
+| `npm install --save-dev nodemon` | nodemon'u geliştirme bağımlılığı olarak ekler; 14. bölümde kullanılır. |
 | `npm uninstall paket-adi` | Adını belirttiğiniz paketi projeden kaldırır. `paket-adi` yerine gerçek adı yazın. |
 | `npm run` | Projenin tanımlı script'lerini listeler. |
 | `npm start` | `package.json` içindeki `start` script'ini çalıştırır. |
 | `npm run dev` | Varsa `dev` script'ini çalıştırır. |
-| `npm test` | Projenin tanımladığı test komutunu çalıştırır. Test script'i bulunmayan bölüm klasörlerinde aynı sonuç beklenmez. |
+| `npm test` | `package.json` içinde bir `test` script'i tanımlıysa onu çalıştırır. |
 | `npm list --depth=0` | Projede kurulu doğrudan bağımlılıkları listeler. |
 | `npm list express` | Kurulu Express sürümünü ve bağımlılık ağacındaki yerini gösterir. |
 
-**Bu deponun final projesi için** kök `README.md` dosyasındaki kurulumu izleyin. Oradaki `npm ci --ignore-scripts`, kurulum sırasında paket yaşam döngüsü script'lerini çalıştırmadan kurulum yapar. Genel `npm ci` örneği ile projenin özel kurulum talimatını birbirinin yerine kullanmayın.
+**Kitabın tamamlanmış Movie API projesini çalıştırmak için** [kurulum rehberini](08_Test_Documentation_Deployment/70_Final_Proje_Movie_API_yi_Bastan_Sona_Nasil_Tamamlariz/code/README.md) izleyin. `npm ci` ve başlatma komutlarını 70. bölümün `code/` klasöründe çalıştırın.
 
-`npm start` çalışmıyorsa önce doğru uygulama klasöründe olduğunuzu ve `package.json` içindeki script adlarını kontrol edin. Deponun kökü ile 70. bölümün `code/movie-api/` uygulama klasörü aynı yer değildir. Final uygulamanın konumunu kök `README.md` ve bölüm klasörleri üzerinden bulabilirsiniz.
+`npm start` çalışmıyorsa önce doğru uygulama klasöründe olduğunuzu ve `package.json` içindeki script adlarını kontrol edin. Deponun kökü ile 70. bölümün `code/` uygulama klasörü aynı yer değildir. Final uygulamanın konumunu kök `README.md` ve bölüm klasörleri üzerinden bulabilirsiniz.
 
 ## 5. Çalışan Programı Durdurma ve Terminali Kullanma
 

@@ -1,20 +1,8 @@
-# Bölüm 37 — Kitaptaki örnekler
+# Bölüm 37 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# index.js Büyüdü: Express Projemizi Router ve Controller ile Nasıl Düzenleriz?
-
-## CRUD Tamamlandı. Ama `index.js` Dosyasını Açtığımızda Ne Görüyoruz?
-
-Yeni bir film eklemek, güncellemek veya silmek artık Movie API'mizin bildiği işler. Fakat şimdi küçük bir değişiklik yapmak için `index.js` dosyasını açtığımızı düşünün. Sunucu ayarları, MongoDB bağlantısı ve bütün HTTP yolları aynı dosyada. Aradığımız birkaç satıra ulaşmak bile eskisinden uzun sürüyor.
-
-İşlemler çalışıyor; sorun onların yanlış olması değil, kod büyüdükçe kimin ne yaptığını izlemenin zorlaşması.
-
-36. bölümde DELETE işlemini de tamamladık. 
-
-Artık API'miz:
+## Örnek 1 — CRUD Kodunun Dosyalara Ayrılması
 
 ```text
 POST
@@ -34,23 +22,13 @@ DELETE
 film siliyor
 ```
 
-## Örnek 2
-
-Yani ilk CRUD döngümüz çalışıyor.
-
-Fakat 36. bölümün sonunda başka bir şey dikkatimizi çekti.
-
-Bütün Route'larımız hâlâ:
+## Örnek 2 — CRUD Kodunun Dosyalara Ayrılması
 
 ```text
 index.js
 ```
 
-## Örnek 3
-
-dosyasının içinde.
-
-Şu anda aynı dosyada:
+## Örnek 3 — CRUD Kodunun Dosyalara Ayrılması
 
 ```text
 Express uygulamasının oluşturulması
@@ -74,29 +52,7 @@ MongoDB bağlantısı
 sunucunun başlatılması
 ```
 
-## Örnek 4
-
-gibi farklı görevler bulunuyor.
-
-Kodumuz yanlış değil.
-
-Çalışıyor.
-
-Ama uygulama büyüdükçe şu soru daha önemli hâle gelecek:
-
-> Hangi kodun görevi ne ve o kod hangi dosyada bulunmalı?
-
-Bu bölümde yeni bir özellik eklemeyeceğiz.
-
-Çalışan kodumuzu daha anlaşılır bir düzene taşıyacağız.
-
----
-
-## Bu Bölümde Neyi Ayıracağız?
-
-Şimdilik yalnızca bildiğimiz kavramlarla ilerleyeceğiz.
-
-Yeni yapımızın merkezinde dört parça olacak:
+## Örnek 4 — Görevleri Dosyalara Dağıtmak
 
 ```text
 routers
@@ -105,19 +61,13 @@ server.js
 index.js
 ```
 
-## Örnek 5
-
-Ve zaten var olan:
+## Örnek 5 — Görevleri Dosyalara Dağıtmak
 
 ```text
 db
 ```
 
-## Örnek 6
-
-klasörümüzü kullanmaya devam edeceğiz.
-
-Bölümün sonunda proje yapımız kabaca şöyle olacak:
+## Örnek 6 — Görevleri Dosyalara Dağıtmak
 
 ```text
 project
@@ -138,11 +88,7 @@ project
 └── package-lock.json
 ```
 
-## Örnek 7
-
-Bu bölümde yalnızca mevcut kodumuzun gerçekten ihtiyaç duyduğu parçaları oluşturacağız.
-
-Önce elimizdeki gerçek problemi çözeceğiz:
+## Örnek 7 — Görevleri Dosyalara Dağıtmak
 
 ```text
 Route tanımı
@@ -151,15 +97,7 @@ Route çalışınca yapılacak işlem
 aynı yerde duruyor
 ```
 
-## Örnek 8
-
-Yani proje yapısını bir anda büyütmek yerine, her dosyayı yaptığı işi anlayarak oluşturacağız.
-
----
-
-## Router ve Controller Neden Ayrı?
-
-Şu anki `index.js` içinden bir Route'a bakalım:
+## Örnek 8 — Router ve Controller Neden Ayrı?
 
 ```js
 app.get("/movies", async (req, res) => {
@@ -180,37 +118,25 @@ app.get("/movies", async (req, res) => {
 });
 ```
 
-## Örnek 9
-
-Bu kod tek parça gibi görünüyor.
-
-Ama aslında iki farklı soruya cevap veriyor.
-
-Birinci soru:
+## Örnek 9 — Router ve Controller Neden Ayrı?
 
 ```text
 Hangi Request?
 ```
 
-## Örnek 10
-
-Cevap:
+## Örnek 10 — Router ve Controller Neden Ayrı?
 
 ```text
 GET /movies
 ```
 
-## Örnek 11
-
-İkinci soru:
+## Örnek 11 — Router ve Controller Neden Ayrı?
 
 ```text
 Bu Request geldiğinde ne yapılacak?
 ```
 
-## Örnek 12
-
-Cevap:
+## Örnek 12 — Router ve Controller Neden Ayrı?
 
 ```text
 Movie.find({})
@@ -220,19 +146,7 @@ filmleri getir
 Response gönder
 ```
 
-## Örnek 13
-
-İşte bu iki sorumluluğu ayıracağız.
-
----
-
-## Router'ın Görevi Nedir?
-
-Router'ın görevi çok net:
-
-> Hangi HTTP yöntemi ve hangi yol geldiğinde hangi Controller çalışacak?
-
-Yani Router şu eşleştirmeyi bilir:
+## Örnek 13 — Router'ın Görevi Nedir?
 
 ```text
 GET /
@@ -248,30 +162,20 @@ PATCH /:movieId
 updateMovieById
 ```
 
-## Örnek 14
-
-Router'ın işi:
+## Örnek 14 — Router'ın Görevi Nedir?
 
 ```text
 MongoDB'den film getir
 ```
 
-## Örnek 15
-
-değildir.
-
-Router'ın işi:
+## Örnek 15 — Router'ın Görevi Nedir?
 
 ```text
 Bu Request'i
 hangi fonksiyona göndereceğim?
 ```
 
-## Örnek 16
-
-sorusunu cevaplamaktır.
-
-En kısa hâliyle:
+## Örnek 16 — Router'ın Görevi Nedir?
 
 ```text
 Router
@@ -279,15 +183,7 @@ Router
 YÖNLENDİRİR
 ```
 
-## Örnek 17
-
----
-
-## Controller'ın Görevi Nedir?
-
-Controller ise Router'ın yönlendirdiği Request'i işler.
-
-Controller'ın görevi:
+## Örnek 17 — Controller'ın Görevi Nedir?
 
 ```text
 Request'ten gereken bilgiyi al
@@ -299,9 +195,7 @@ gerekli kontrolü yap
 uygun HTTP Response'u gönder
 ```
 
-## Örnek 18
-
-Örneğin tek film Controller'ı şunlarla ilgilenebilir:
+## Örnek 18 — Controller'ın Görevi Nedir?
 
 ```text
 req.params.movieId
@@ -315,34 +209,20 @@ film yoksa 404
 film varsa 200
 ```
 
-## Örnek 19
-
-Dikkat edin.
-
-Controller:
+## Örnek 19 — Controller'ın Görevi Nedir?
 
 ```text
 GET /movies/:movieId
 ```
 
-## Örnek 20
-
-adresini tanımlamaz.
-
-O adres Router'ın sorumluluğudur.
-
-Controller ise:
+## Örnek 20 — Controller'ın Görevi Nedir?
 
 ```text
 Bu Route beni çağırdı.
 Şimdi ne yapmalıyım?
 ```
 
-## Örnek 21
-
-sorusunu cevaplar.
-
-En kısa hâliyle:
+## Örnek 21 — Controller'ın Görevi Nedir?
 
 ```text
 Controller
@@ -350,11 +230,7 @@ Controller
 İŞLER
 ```
 
-## Örnek 22
-
----
-
-## Router ve Controller'ı Yan Yana Koyalım
+## Örnek 22 — Router ve Controller'ı Yan Yana Koyalım
 
 ```text
 ROUTER
@@ -368,9 +244,7 @@ Hangi Controller?
 YÖNLENDİRİR
 ```
 
-## Örnek 23
-
-
+## Örnek 23 — Router ve Controller'ı Yan Yana Koyalım
 
 ```text
 CONTROLLER
@@ -385,9 +259,7 @@ Response ne olacak?
 İŞLER
 ```
 
-## Örnek 24
-
-Örneğin:
+## Örnek 24 — Router ve Controller'ı Yan Yana Koyalım
 
 ```text
 GET /movies
@@ -403,35 +275,19 @@ MongoDB
 200 Response
 ```
 
-## Örnek 25
-
-Bu akış mevcut uygulamamız için yeterli ve takip edilebilir.
-
-![Router ve Controller katmanları](images/37-katmanli-mimari-baski.svg)
-
----
-
-## İlk Controller Dosyamızı Oluşturalım
-
-Şimdi gerçekten dosyaları oluşturmaya başlayalım.
-
-Oluşturacağımız klasör:
+## Örnek 25 — İlk Controller Dosyamızı Oluşturalım
 
 ```text
 src/controllers
 ```
 
-## Örnek 26
-
-Dosya:
+## Örnek 26 — İlk Controller Dosyamızı Oluşturalım
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 27
-
-Tam yol:
+## Örnek 27 — İlk Controller Dosyamızı Oluşturalım
 
 ```text
 project
@@ -440,53 +296,31 @@ project
         └── movies.js
 ```
 
-## Örnek 28
-
-Bu dosyada film Route'larımız çalıştığında yapılacak işlemler bulunacak.
-
----
-
-### Controller Hangi Dosyayı Kullanacak?
-
-Film işlemlerimiz MongoDB'ye:
+## Örnek 28 — Controller Hangi Dosyayı Kullanacak?
 
 ```text
 Movie
 ```
 
-## Örnek 29
-
-Model'i üzerinden ulaşıyordu.
-
-Model'imiz zaten:
+## Örnek 29 — Controller Hangi Dosyayı Kullanacak?
 
 ```text
 src/db/models/movie.js
 ```
 
-## Örnek 30
-
-dosyasında.
-
-Controller dosyamız:
+## Örnek 30 — Controller Hangi Dosyayı Kullanacak?
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 31
-
-olduğu için import yolu:
+## Örnek 31 — Controller Hangi Dosyayı Kullanacak?
 
 ```js
 import { Movie } from "../db/models/movie.js";
 ```
 
-## Örnek 32
-
-olacak.
-
-Buradaki relative path'i bir kez daha net okuyalım:
+## Örnek 32 — Controller Hangi Dosyayı Kullanacak?
 
 ```text
 src/controllers/movies.js
@@ -498,49 +332,31 @@ src
 db/models/movie.js
 ```
 
-## Örnek 33
-
-Yani burada:
+## Örnek 33 — Controller Hangi Dosyayı Kullanacak?
 
 ```text
 ../
 ```
 
-## Örnek 34
-
-ile `controllers` klasöründen bir seviye yukarı çıkar,
-
-ardından:
+## Örnek 34 — Controller Hangi Dosyayı Kullanacak?
 
 ```text
 db/models/movie.js
 ```
 
-## Örnek 35
-
-yoluna ilerleriz.
-
-Dosyamızın adı:
+## Örnek 35 — Controller Hangi Dosyayı Kullanacak?
 
 ```text
 movie.js
 ```
 
-## Örnek 36
-
-olduğu için import yolunda da aynı büyük-küçük harf kullanımını koruyoruz.
-
-Ayrıca `_id` biçimini kontrol etmek için:
+## Örnek 36 — Controller Hangi Dosyayı Kullanacak?
 
 ```js
 import mongoose from "mongoose";
 ```
 
-## Örnek 37
-
-kullanıyoruz.
-
-Dosyanın başlangıcı:
+## Örnek 37 — Controller Hangi Dosyayı Kullanacak?
 
 ```js
 import mongoose from "mongoose";
@@ -548,27 +364,13 @@ import mongoose from "mongoose";
 import { Movie } from "../db/models/movie.js";
 ```
 
-## Örnek 38
-
-olur.
-
----
-
-## GET /movies İşlemini Controller'a Taşıyalım
-
-Eski `index.js` içinde `GET /movies` Route'u hem yolu hem de film getirme işlemini aynı yerde taşıyordu.
-
-Şimdi Route'un içindeki işlem mantığını ayrı bir fonksiyona taşıyoruz.
-
-Dosya:
+## Örnek 38 — GET /movies İşlemini Controller'a Taşıyalım
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 39
-
-Kod:
+## Örnek 39 — GET /movies İşlemini Controller'a Taşıyalım
 
 ```js
 export const getMovies = async (req, res) => {
@@ -589,84 +391,44 @@ export const getMovies = async (req, res) => {
 };
 ```
 
-## Örnek 40
-
-Burada:
+## Örnek 40 — GET /movies İşlemini Controller'a Taşıyalım
 
 ```js
 export
 ```
 
-## Örnek 41
-
-kullandık.
-
-Çünkü birazdan Router dosyamız:
+## Örnek 41 — GET /movies İşlemini Controller'a Taşıyalım
 
 ```js
 getMovies
 ```
 
-## Örnek 42
-
-fonksiyonunu import edecek.
-
----
-
-### Neden Controller'da `/movies` Yazmıyor?
-
-Dikkat edin.
-
-Controller artık `getMovies` adlı ayrı bir fonksiyon olarak çalışıyor.
-
-Route yolu ise Router dosyasında kalıyor.
-
-Burada:
+## Örnek 42 — Neden Controller'da `/movies` Yazmıyor?
 
 ```text
 GET
 ```
 
-## Örnek 43
-
-veya:
+## Örnek 43 — Neden Controller'da `/movies` Yazmıyor?
 
 ```text
 /movies
 ```
 
-## Örnek 44
-
-yazmıyor.
-
-Çünkü bunlar Controller'ın görevi değil.
-
-Controller yalnızca:
+## Örnek 44 — Neden Controller'da `/movies` Yazmıyor?
 
 ```text
 Beni çağırdın.
 Filmleri getirip Response göndereyim.
 ```
 
-## Örnek 45
-
-diyor.
-
-HTTP yöntemi ve yol eşleştirmesini birazdan Router yapacak.
-
----
-
-## GET /movies/:movieId Controller'ı
-
-Aynı dosyada devam ediyoruz:
+## Örnek 45 — GET /movies/:movieId Controller'ı
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 46
-
-Kod:
+## Örnek 46 — GET /movies/:movieId Controller'ı
 
 ```js
 export const getMovieById = async (req, res) => {
@@ -701,13 +463,7 @@ export const getMovieById = async (req, res) => {
 };
 ```
 
-## Örnek 47
-
-Burada önceki bölümlerde öğrendiğimiz hiçbir davranışı değiştirmedik.
-
-Sadece kodun bulunduğu dosyayı değiştirdik.
-
-Akış hâlâ:
+## Örnek 47 — GET /movies/:movieId Controller'ı
 
 ```text
 req.params.movieId
@@ -719,25 +475,23 @@ Movie.findById(movieId)
 404 veya 200
 ```
 
-## Örnek 48
-
----
-
-## POST /movies Controller'ı
-
-Aynı dosya:
+## Örnek 48 — POST /movies Controller'ı
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 49
-
-Kod:
+## Örnek 49 — POST /movies Controller'ı
 
 ```js
 export const createMovie = async (req, res) => {
   try {
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
+      });
+    }
+
     const {
       title,
       releaseYear,
@@ -757,6 +511,12 @@ export const createMovie = async (req, res) => {
       data: movie,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+      });
+    }
+
     console.error(error);
 
     res.status(500).json({
@@ -766,9 +526,7 @@ export const createMovie = async (req, res) => {
 };
 ```
 
-## Örnek 50
-
-Burada da:
+## Örnek 50 — POST /movies Controller'ı
 
 ```text
 req.body
@@ -780,23 +538,13 @@ save()
 201 Created
 ```
 
-## Örnek 51
-
-akışı aynı kaldı.
-
----
-
-## PATCH /movies/:movieId Controller'ı
-
-Dosya hâlâ:
+## Örnek 51 — PATCH /movies/:movieId Controller'ı
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 52
-
-Kod:
+## Örnek 52 — PATCH /movies/:movieId Controller'ı
 
 ```js
 export const updateMovieById = async (req, res) => {
@@ -806,6 +554,12 @@ export const updateMovieById = async (req, res) => {
     if (!mongoose.isObjectIdOrHexString(movieId)) {
       return res.status(400).json({
         message: "Geçersiz film kimliği.",
+      });
+    }
+
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
       });
     }
 
@@ -853,6 +607,12 @@ export const updateMovieById = async (req, res) => {
       data: movie,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+      });
+    }
+
     console.error(error);
 
     res.status(500).json({
@@ -862,9 +622,7 @@ export const updateMovieById = async (req, res) => {
 };
 ```
 
-## Örnek 53
-
-35. bölümde kullandığımız ana yöntem yine aynı:
+## Örnek 53 — PATCH /movies/:movieId Controller'ı
 
 ```text
 findById()
@@ -874,17 +632,7 @@ Document'ı değiştir
 save()
 ```
 
-## Örnek 54
-
-Bu bölümde update yöntemini değiştirmiyoruz.
-
-Dosya sorumluluklarını düzenliyoruz.
-
----
-
-## DELETE /movies/:movieId Controller'ı
-
-Aynı dosyada son işlemimiz:
+## Örnek 54 — DELETE /movies/:movieId Controller'ı
 
 ```js
 export const deleteMovieById = async (req, res) => {
@@ -920,31 +668,19 @@ export const deleteMovieById = async (req, res) => {
 };
 ```
 
-## Örnek 55
-
-Artık film işlemlerinin hepsi:
+## Örnek 55 — DELETE /movies/:movieId Controller'ı
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 56
-
-dosyasında bulunuyor.
-
----
-
-## controllers/movies.js Dosyasının Tam Hâli
-
-Dosya:
+## Örnek 56 — controllers/movies.js Dosyasının Tam Hâli
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 57
-
-
+## Örnek 57 — controllers/movies.js Dosyasının Tam Hâli
 
 ```js
 import mongoose from "mongoose";
@@ -1001,6 +737,12 @@ export const getMovieById = async (req, res) => {
 
 export const createMovie = async (req, res) => {
   try {
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
+      });
+    }
+
     const {
       title,
       releaseYear,
@@ -1020,6 +762,12 @@ export const createMovie = async (req, res) => {
       data: movie,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+      });
+    }
+
     console.error(error);
 
     res.status(500).json({
@@ -1035,6 +783,12 @@ export const updateMovieById = async (req, res) => {
     if (!mongoose.isObjectIdOrHexString(movieId)) {
       return res.status(400).json({
         message: "Geçersiz film kimliği.",
+      });
+    }
+
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
       });
     }
 
@@ -1082,6 +836,12 @@ export const updateMovieById = async (req, res) => {
       data: movie,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+      });
+    }
+
     console.error(error);
 
     res.status(500).json({
@@ -1123,35 +883,19 @@ export const deleteMovieById = async (req, res) => {
 };
 ```
 
-## Örnek 58
-
-Şimdi Controller'larımız hazır.
-
-Peki onları kim çağıracak?
-
-İşte sıra Router'da.
-
----
-
-## Router Dosyamızı Oluşturalım
-
-Oluşturacağımız klasör:
+## Örnek 58 — Router Dosyamızı Oluşturalım
 
 ```text
 src/routers
 ```
 
-## Örnek 59
-
-Dosya:
+## Örnek 59 — Router Dosyamızı Oluşturalım
 
 ```text
 src/routers/movies.js
 ```
 
-## Örnek 60
-
-Tam yol:
+## Örnek 60 — Router Dosyamızı Oluşturalım
 
 ```text
 project
@@ -1160,15 +904,7 @@ project
         └── movies.js
 ```
 
-## Örnek 61
-
----
-
-### Controller'ları Router'a Import Edelim
-
-Router'ın hangi fonksiyonu çalıştıracağını bilmesi gerekiyor.
-
-Bu nedenle:
+## Örnek 61 — Controller'ları Router'a Import Edelim
 
 ```js
 import {
@@ -1180,11 +916,7 @@ import {
 } from "../controllers/movies.js";
 ```
 
-## Örnek 62
-
-yazıyoruz.
-
-Dosya ilişkisi:
+## Örnek 62 — Controller'ları Router'a Import Edelim
 
 ```text
 src/routers/movies.js
@@ -1192,13 +924,7 @@ src/routers/movies.js
 src/controllers/movies.js
 ```
 
-## Örnek 63
-
----
-
-## express.Router() Nedir?
-
-Şimdiye kadar Route'ları:
+## Örnek 63 — express.Router() Nedir?
 
 ```js
 app.get(...)
@@ -1207,41 +933,25 @@ app.patch(...)
 app.delete(...)
 ```
 
-## Örnek 64
-
-şeklinde doğrudan Express uygulamasına ekliyorduk.
-
-Artık film Route'larını ayrı bir dosyada toplamak istiyoruz.
-
-Bunun için:
+## Örnek 64 — express.Router() Nedir?
 
 ```js
 express.Router()
 ```
 
-## Örnek 65
-
-kullanacağız.
-
-Önce Express'i import ederiz:
+## Örnek 65 — express.Router() Nedir?
 
 ```js
 import express from "express";
 ```
 
-## Örnek 66
-
-Sonra:
+## Örnek 66 — express.Router() Nedir?
 
 ```js
 const router = express.Router();
 ```
 
-## Örnek 67
-
-yazarız.
-
-Şöyle düşünebiliriz:
+## Örnek 67 — express.Router() Nedir?
 
 ```text
 app
@@ -1255,43 +965,25 @@ ayrı dosyada toplamak için
 kullandığımız yapı
 ```
 
-## Örnek 68
-
-Bizim Router'ımız:
+## Örnek 68 — express.Router() Nedir?
 
 ```text
 movies
 ```
 
-## Örnek 69
-
-Route grubunu taşıyacak.
-
----
-
-## İlk Route Eşleştirmemizi Yapalım
-
-Bütün filmleri getiren Controller:
+## Örnek 69 — İlk Route Eşleştirmemizi Yapalım
 
 ```js
 getMovies
 ```
 
-## Örnek 70
-
-idi.
-
-Router:
+## Örnek 70 — İlk Route Eşleştirmemizi Yapalım
 
 ```js
 router.get("/", getMovies);
 ```
 
-## Örnek 71
-
-şeklinde yazılabilir.
-
-Bunu şöyle okuyun:
+## Örnek 71 — İlk Route Eşleştirmemizi Yapalım
 
 ```text
 GET /
@@ -1300,73 +992,43 @@ geldiğinde
 getMovies çalıştır
 ```
 
-## Örnek 72
-
-Ama burada bir soru var.
-
-Bizim gerçek adresimiz:
+## Örnek 72 — İlk Route Eşleştirmemizi Yapalım
 
 ```text
 /movies
 ```
 
-## Örnek 73
-
-değil miydi?
-
-Neden Router içinde yalnızca:
+## Örnek 73 — İlk Route Eşleştirmemizi Yapalım
 
 ```text
 /
 ```
 
-## Örnek 74
-
-yazdık?
-
-Birazdan `server.js` içinde bunun nasıl `/movies` olduğuna geleceğiz.
-
-Şimdilik Router dosyasını tamamlayalım.
-
----
-
-## Diğer Film Route'larını Ekleyelim
-
-Tek filmi getirmek:
+## Örnek 74 — Diğer Film Route'larını Ekleyelim
 
 ```js
 router.get("/:movieId", getMovieById);
 ```
 
-## Örnek 75
-
-Film oluşturmak:
+## Örnek 75 — Diğer Film Route'larını Ekleyelim
 
 ```js
 router.post("/", createMovie);
 ```
 
-## Örnek 76
-
-Film güncellemek:
+## Örnek 76 — Diğer Film Route'larını Ekleyelim
 
 ```js
 router.patch("/:movieId", updateMovieById);
 ```
 
-## Örnek 77
-
-Film silmek:
+## Örnek 77 — Diğer Film Route'larını Ekleyelim
 
 ```js
 router.delete("/:movieId", deleteMovieById);
 ```
 
-## Örnek 78
-
-Dikkat edin.
-
-Router dosyasında:
+## Örnek 78 — Diğer Film Route'larını Ekleyelim
 
 ```text
 Movie.find()
@@ -1378,11 +1040,7 @@ save()
 res.status()
 ```
 
-## Örnek 79
-
-gibi işlem ayrıntıları yok.
-
-Yalnızca:
+## Örnek 79 — Diğer Film Route'larını Ekleyelim
 
 ```text
 HTTP yöntemi
@@ -1392,41 +1050,19 @@ yol
 Controller
 ```
 
-## Örnek 80
-
-eşleşmesi var.
-
-İşte Router'ın görevi bu.
-
----
-
-## Router'ı Export Edelim
-
-Dosyanın sonunda:
+## Örnek 80 — Router'ı Export Edelim
 
 ```js
 export default router;
 ```
 
-## Örnek 81
-
-yazalım.
-
-Çünkü birazdan `server.js` bu Router'ı import edecek.
-
----
-
-## routers/movies.js Dosyasının Tam Hâli
-
-Dosya:
+## Örnek 81 — routers/movies.js Dosyasının Tam Hâli
 
 ```text
 src/routers/movies.js
 ```
 
-## Örnek 82
-
-
+## Örnek 82 — routers/movies.js Dosyasının Tam Hâli
 
 ```js
 import express from "express";
@@ -1454,9 +1090,7 @@ router.delete("/:movieId", deleteMovieById);
 export default router;
 ```
 
-## Örnek 83
-
-Dosyaya yalnızca gözümüzle bakarak bile şunları görebiliyoruz:
+## Örnek 83 — routers/movies.js Dosyasının Tam Hâli
 
 ```text
 hangi Route'lar var?
@@ -1466,30 +1100,28 @@ hangi HTTP yöntemlerini kullanıyorlar?
 hangi Controller'ları çalıştırıyorlar?
 ```
 
-## Örnek 84
-
-Bu, Router dosyasının iyi yaptığı iştir.
-
----
-
-## Named Export ve Default Export'u Kısaca Hatırlayalım
-
-Controller fonksiyonlarımızı named export ile dışarı açtık:
+## Örnek 84 — Named Export ve Default Export'u Kısaca Hatırlayalım
 
 ```js
 export const getMovies = async (req, res) => {
-  const movies = await Movie.find({});
+  try {
+    const movies = await Movie.find({});
 
-  res.status(200).json({
-    message: "Filmler getirildi.",
-    data: movies,
-  });
+    res.status(200).json({
+      message: "Filmler getirildi.",
+      data: movies,
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      message: "Filmler getirilemedi.",
+    });
+  }
 };
 ```
 
-## Örnek 85
-
-Bu bir **named export** olduğu için Router dosyasında süslü parantezle import ediyoruz:
+## Örnek 85 — Named Export ve Default Export'u Kısaca Hatırlayalım
 
 ```js
 import {
@@ -1497,9 +1129,7 @@ import {
 } from "../controllers/movies.js";
 ```
 
-## Örnek 86
-
-Kısaca:
+## Örnek 86 — Named Export ve Default Export'u Kısaca Hatırlayalım
 
 ```text
 export const getMovies = ...
@@ -1507,27 +1137,19 @@ export const getMovies = ...
 import { getMovies } from ...
 ```
 
-## Örnek 87
-
-Router dosyasının sonunda ise:
+## Örnek 87 — Named Export ve Default Export'u Kısaca Hatırlayalım
 
 ```js
 export default router;
 ```
 
-## Örnek 88
-
-yazdık.
-
-Bu bir **default export** olduğu için birazdan `server.js` içinde süslü parantez kullanmadan import edeceğiz:
+## Örnek 88 — Named Export ve Default Export'u Kısaca Hatırlayalım
 
 ```js
 import moviesRouter from "./routers/movies.js";
 ```
 
-## Örnek 89
-
-Kısaca:
+## Örnek 89 — Named Export ve Default Export'u Kısaca Hatırlayalım
 
 ```text
 export default router
@@ -1535,63 +1157,37 @@ export default router
 import moviesRouter from ...
 ```
 
-## Örnek 90
-
-Burada bir ayrıntı daha var.
-
-Default export edilen değer:
+## Örnek 90 — Named Export ve Default Export'u Kısaca Hatırlayalım
 
 ```js
 export default router;
 ```
 
-## Örnek 91
-
-olmasına rağmen import ederken:
+## Örnek 91 — Named Export ve Default Export'u Kısaca Hatırlayalım
 
 ```js
 moviesRouter
 ```
 
-## Örnek 92
-
-adını verebildik.
-
-Default export'ta import eden dosya değere kendi seçtiği adı verebilir.
-
-Named export'ta ise:
+## Örnek 92 — Named Export ve Default Export'u Kısaca Hatırlayalım
 
 ```js
 export const getMovies = ...
 ```
 
-## Örnek 93
-
-şeklinde dışarı açılan değeri:
+## Örnek 93 — Named Export ve Default Export'u Kısaca Hatırlayalım
 
 ```js
 import { getMovies } from "...";
 ```
 
-## Örnek 94
-
-şeklinde adıyla alıyoruz.
-
----
-
-## Şimdi server.js Dosyasını Oluşturalım
-
-Şu ana kadar Express uygulamasını:
+## Örnek 94 — Şimdi server.js Dosyasını Oluşturalım
 
 ```text
 index.js
 ```
 
-## Örnek 95
-
-içinde oluşturuyorduk.
-
-Örneğin:
+## Örnek 95 — Şimdi server.js Dosyasını Oluşturalım
 
 ```js
 const app = express();
@@ -1599,21 +1195,13 @@ const app = express();
 app.use(express.json());
 ```
 
-## Örnek 96
-
-ve Route'larımız aynı dosyadaydı.
-
-Şimdi Express uygulamasını kuran kısmı ayrı bir dosyaya taşıyacağız.
-
-Dosya:
+## Örnek 96 — Şimdi server.js Dosyasını Oluşturalım
 
 ```text
 src/server.js
 ```
 
-## Örnek 97
-
-Tam yol:
+## Örnek 97 — Şimdi server.js Dosyasını Oluşturalım
 
 ```text
 project
@@ -1621,13 +1209,7 @@ project
     └── server.js
 ```
 
-## Örnek 98
-
----
-
-## server.js Ne İşe Yarayacak?
-
-Şimdilik görevi:
+## Örnek 98 — server.js Ne İşe Yarayacak?
 
 ```text
 Express uygulamasını oluştur
@@ -1639,39 +1221,19 @@ Router'ları uygulamaya bağla
 app'i export et
 ```
 
-## Örnek 99
-
-olacak.
-
-Burada henüz yeni bir kavram öğretmeye çalışmıyoruz.
-
-Önceden kullandığımız:
+## Örnek 99 — server.js Ne İşe Yarayacak?
 
 ```js
 app.use(express.json());
 ```
 
-## Örnek 100
-
-satırını da buraya taşıyacağız.
-
-Şimdilik bu satırı daha önce kullandığımız hâliyle koruyoruz.
-
-Request akışının nasıl ilerlediğini incelerken `app.use()` satırına yeniden döneceğiz.
-
----
-
-## server.js Dosyasını Yazalım
-
-Dosya:
+## Örnek 100 — server.js Dosyasını Yazalım
 
 ```text
 src/server.js
 ```
 
-## Örnek 101
-
-İlk olarak:
+## Örnek 101 — server.js Dosyasını Yazalım
 
 ```js
 import express from "express";
@@ -1679,31 +1241,19 @@ import express from "express";
 import moviesRouter from "./routers/movies.js";
 ```
 
-## Örnek 102
-
-yazalım.
-
-Sonra:
+## Örnek 102 — server.js Dosyasını Yazalım
 
 ```js
 export const app = express();
 ```
 
-## Örnek 103
-
-ile Express uygulamasını oluşturalım ve export edelim.
-
-Ardından:
+## Örnek 103 — server.js Dosyasını Yazalım
 
 ```js
 app.use(express.json());
 ```
 
-## Örnek 104
-
-satırımızı ekleyelim.
-
-Ana Route'umuzu da burada tutabiliriz:
+## Örnek 104 — server.js Dosyasını Yazalım
 
 ```js
 app.get("/", (req, res) => {
@@ -1711,47 +1261,25 @@ app.get("/", (req, res) => {
 });
 ```
 
-## Örnek 105
-
-Şimdi film Router'ımızı uygulamaya bağlayacağız.
-
----
-
-## app.use("/movies", moviesRouter) Ne Demek?
-
-Şu satırı yazalım:
+## Örnek 105 — app.use("/movies", moviesRouter) Ne Demek?
 
 ```js
 app.use("/movies", moviesRouter);
 ```
 
-## Örnek 106
-
-Bunu şimdilik şöyle okuyabiliriz:
-
-> `/movies` ile başlayan film Request'lerini `moviesRouter` içine gönder.
-
-Router dosyamızda:
+## Örnek 106 — app.use("/movies", moviesRouter) Ne Demek?
 
 ```js
 router.get("/", getMovies);
 ```
 
-## Örnek 107
-
-vardı.
-
-Server'da ise:
+## Örnek 107 — app.use("/movies", moviesRouter) Ne Demek?
 
 ```js
 app.use("/movies", moviesRouter);
 ```
 
-## Örnek 108
-
-var.
-
-İkisini birleştirelim:
+## Örnek 108 — app.use("/movies", moviesRouter) Ne Demek?
 
 ```text
 /movies
@@ -1761,59 +1289,37 @@ var.
 /movies
 ```
 
-## Örnek 109
-
-Yani:
+## Örnek 109 — app.use("/movies", moviesRouter) Ne Demek?
 
 ```js
 app.use("/movies", moviesRouter);
 ```
 
-## Örnek 110
-
-ile:
+## Örnek 110 — app.use("/movies", moviesRouter) Ne Demek?
 
 ```js
 router.get("/", getMovies);
 ```
 
-## Örnek 111
-
-birlikte:
+## Örnek 111 — app.use("/movies", moviesRouter) Ne Demek?
 
 ```http
 GET /movies
 ```
 
-## Örnek 112
-
-Route'unu oluşturur.
-
----
-
-## :movieId Nasıl Birleşiyor?
-
-Router'da:
+## Örnek 112 — :movieId Nasıl Birleşiyor?
 
 ```js
 router.get("/:movieId", getMovieById);
 ```
 
-## Örnek 113
-
-var.
-
-Server'da:
+## Örnek 113 — :movieId Nasıl Birleşiyor?
 
 ```js
 app.use("/movies", moviesRouter);
 ```
 
-## Örnek 114
-
-var.
-
-Birleştirirsek:
+## Örnek 114 — :movieId Nasıl Birleşiyor?
 
 ```text
 /movies
@@ -1823,19 +1329,13 @@ Birleştirirsek:
 /movies/:movieId
 ```
 
-## Örnek 115
-
-olur.
-
-Örneğin:
+## Örnek 115 — :movieId Nasıl Birleşiyor?
 
 ```http
 GET /movies/68ac1234abcd5678ef901234
 ```
 
-## Örnek 116
-
-Request'i geldiğinde:
+## Örnek 116 — :movieId Nasıl Birleşiyor?
 
 ```text
 /movies
@@ -1847,15 +1347,7 @@ moviesRouter
 getMovieById
 ```
 
-## Örnek 117
-
-eşleşmesi oluşur.
-
----
-
-## Bütün Route'ların Yeni Akışı
-
-Artık:
+## Örnek 117 — Bütün Route'ların Yeni Akışı
 
 ```text
 GET /movies
@@ -1879,13 +1371,7 @@ DELETE /movies/:movieId
 deleteMovieById
 ```
 
-## Örnek 118
-
-Route'larımızın dışarıdan görünen adresleri değişmedi.
-
-Sadece kodun hangi dosyada bulunduğu değişti.
-
-Bu çok önemli:
+## Örnek 118 — Bütün Route'ların Yeni Akışı
 
 ```text
 API davranışı aynı
@@ -1893,21 +1379,13 @@ API davranışı aynı
 kod düzeni değişti
 ```
 
-## Örnek 119
-
----
-
-## server.js Dosyasının Tam Hâli
-
-Dosya:
+## Örnek 119 — server.js Dosyasının Tam Hâli
 
 ```text
 src/server.js
 ```
 
-## Örnek 120
-
-
+## Örnek 120 — server.js Dosyasının Tam Hâli
 
 ```js
 import express from "express";
@@ -1925,9 +1403,7 @@ app.get("/", (req, res) => {
 app.use("/movies", moviesRouter);
 ```
 
-## Örnek 121
-
-Bu dosyanın görevi artık daha net:
+## Örnek 121 — server.js Dosyasının Tam Hâli
 
 ```text
 Express uygulamasını kur
@@ -1937,27 +1413,13 @@ film Router'ını bağla
 app'i export et
 ```
 
-## Örnek 122
-
----
-
-## Peki index.js Ne Yapacak?
-
-Şimdi eski büyük `index.js` dosyamıza dönelim.
-
-Route kodlarını Controller ve Router'a taşıdık.
-
-Express uygulamasını da:
+## Örnek 122 — Uygulamayı Başlatan index.js
 
 ```text
 server.js
 ```
 
-## Örnek 123
-
-içinde oluşturduk.
-
-O zaman `index.js` için geriye kalan asıl görev:
+## Örnek 123 — Uygulamayı Başlatan index.js
 
 ```text
 ortam değişkenlerini yükle
@@ -1967,11 +1429,7 @@ MongoDB'ye bağlan
 Express uygulamasını başlat
 ```
 
-## Örnek 124
-
-oldu.
-
-Bu ayrım önemli:
+## Örnek 124 — Uygulamayı Başlatan index.js
 
 ```text
 server.js
@@ -1983,31 +1441,19 @@ index.js
 uygulamayı BAŞLAT
 ```
 
-## Örnek 125
-
----
-
-## index.js Dosyasını src İçine Taşıyalım
-
-Şimdi proje kökündeki:
+## Örnek 125 — index.js Dosyasını src İçine Taşıyalım
 
 ```text
 index.js
 ```
 
-## Örnek 126
-
-dosyasını:
+## Örnek 126 — index.js Dosyasını src İçine Taşıyalım
 
 ```text
 src/index.js
 ```
 
-## Örnek 127
-
-konumuna taşıyalım.
-
-Tam yol:
+## Örnek 127 — index.js Dosyasını src İçine Taşıyalım
 
 ```text
 project
@@ -2015,9 +1461,7 @@ project
     └── index.js
 ```
 
-## Örnek 128
-
-Dosyanın yeni içeriği:
+## Örnek 128 — index.js Dosyasını src İçine Taşıyalım
 
 ```js
 import "dotenv/config";
@@ -2033,72 +1477,41 @@ const startServer = async () => {
       console.log("Server 3000 portunda çalışıyor.");
     });
   } catch (error) {
-    console.error("Uygulama başlatılamadı.");
+    console.error("Uygulama başlatılamadı:", error.message);
+    process.exitCode = 1;
   }
 };
 
 startServer();
 ```
 
-## Örnek 129
-
----
-
-## Import Yolu Neden Değişti?
-
-Eski root `index.js` dosyasında:
+## Örnek 129 — Import Yolu Neden Değişti?
 
 ```js
 import { initMongoConnection }
   from "./src/db/initMongoConnection.js";
 ```
 
-## Örnek 130
-
-kullanıyorduk.
-
-Ama `index.js` artık:
+## Örnek 130 — Import Yolu Neden Değişti?
 
 ```text
 src/index.js
 ```
 
-## Örnek 131
-
-konumunda.
-
-`db` klasörü de aynı `src` klasörünün içinde.
-
-Bu yüzden yeni yol:
+## Örnek 131 — Import Yolu Neden Değişti?
 
 ```js
 import { initMongoConnection }
   from "./db/initMongoConnection.js";
 ```
 
-## Örnek 132
-
-oldu.
-
-Aynı şekilde `app`:
+## Örnek 132 — Import Yolu Neden Değişti?
 
 ```js
 import { app } from "./server.js";
 ```
 
-## Örnek 133
-
-ile geliyor.
-
-Dosyanın yeri değişince göreli import yolu da değişebilir.
-
-Bunu her dosya taşıdığımızda kontrol edeceğiz.
-
----
-
-## server.js ile index.js'i Karıştırmayalım
-
-`server.js`:
+## Örnek 133 — Uygulamayı Kurmak ve Başlatmak
 
 ```text
 Express app oluşturur
@@ -2110,9 +1523,7 @@ Router'ları bağlar
 app'i export eder
 ```
 
-## Örnek 134
-
-`index.js`:
+## Örnek 134 — Uygulamayı Kurmak ve Başlatmak
 
 ```text
 .env değerlerini yükler
@@ -2122,9 +1533,7 @@ MongoDB bağlantısını başlatır
 app.listen() ile sunucuyu çalıştırır
 ```
 
-## Örnek 135
-
-Kısaca:
+## Örnek 135 — Uygulamayı Kurmak ve Başlatmak
 
 ```text
 server.js
@@ -2136,63 +1545,19 @@ index.js
 UYGULAMAYI BAŞLAT
 ```
 
-## Örnek 136
-
----
-
-## package.json da Yeni Dosya Yolunu Bilmelidir
-
-Burada küçük ama önemli bir devamlılık noktası var.
-
-Daha önce giriş dosyamız:
+## Örnek 136 — package.json da Yeni Dosya Yolunu Bilmelidir
 
 ```text
 index.js
 ```
 
-## Örnek 137
-
-idi.
-
-Şimdi:
+## Örnek 137 — package.json da Yeni Dosya Yolunu Bilmelidir
 
 ```text
 src/index.js
 ```
 
-## Örnek 138
-
-oldu.
-
-Eğer `package.json` içinde:
-
-```json
-{
-  "scripts": {
-    "start": "node index.js"
-  }
-}
-```
-
-## Örnek 139
-
-varsa bunu:
-
-```json
-{
-  "scripts": {
-    "start": "node src/index.js"
-  }
-}
-```
-
-## Örnek 140
-
-şeklinde güncellemeliyiz.
-
-Eğer daha önce bir `dev` komutunuz da varsa onun da yeni yolu göstermesi gerekir.
-
-Örneğin:
+## Örnek 138 — package.json da Yeni Dosya Yolunu Bilmelidir
 
 ```json
 {
@@ -2203,19 +1568,7 @@ Eğer daha önce bir `dev` komutunuz da varsa onun da yeni yolu göstermesi gere
 }
 ```
 
-## Örnek 141
-
-Burada yeni bir npm konusu öğrenmiyoruz.
-
-Yalnızca çalıştırılan dosyanın konumu değiştiği için komutu da güncelliyoruz.
-
----
-
-## .env Dosyasını src İçine Taşıyor muyuz?
-
-Hayır.
-
-Şimdilik:
+## Örnek 139 — Proje Kökünde Kalan Dosyalar
 
 ```text
 .env
@@ -2224,21 +1577,13 @@ package.json
 package-lock.json
 ```
 
-## Örnek 142
-
-gibi proje dosyaları kökte kalabilir.
-
-Biz JavaScript uygulama kodumuzu:
+## Örnek 140 — Proje Kökünde Kalan Dosyalar
 
 ```text
 src
 ```
 
-## Örnek 143
-
-altında düzenliyoruz.
-
-Son görünüm:
+## Örnek 141 — Proje Kökünde Kalan Dosyalar
 
 ```text
 project
@@ -2259,25 +1604,13 @@ project
 └── package-lock.json
 ```
 
-## Örnek 144
-
----
-
-## Bir GET Request Artık Hangi Dosyalardan Geçiyor?
-
-Şimdi en önemli resmi görelim.
-
-Postman'den:
+## Örnek 142 — Bir GET Request Artık Hangi Dosyalardan Geçiyor?
 
 ```http
 GET /movies
 ```
 
-## Örnek 145
-
-Request'i geldi.
-
-Akış:
+## Örnek 143 — Bir GET Request Artık Hangi Dosyalardan Geçiyor?
 
 ```text
 Request
@@ -2301,21 +1634,13 @@ MongoDB
 200 Response
 ```
 
-## Örnek 146
-
-Dosya isimlerini ezberlemek yerine bu yolculuğu anlamaya çalışın.
-
----
-
-## Tek Film Request'i Nasıl İlerliyor?
+## Örnek 144 — Tek Film Request'i Nasıl İlerliyor?
 
 ```http
 GET /movies/DUNE_ID
 ```
 
-## Örnek 147
-
-Akış:
+## Örnek 145 — Tek Film Request'i Nasıl İlerliyor?
 
 ```text
 src/server.js
@@ -2339,37 +1664,25 @@ MongoDB
 404 veya 200
 ```
 
-## Örnek 148
-
-Artık:
+## Örnek 146 — Tek Film Request'i Nasıl İlerliyor?
 
 ```text
 hangi Route?
 ```
 
-## Örnek 149
-
-sorusu Router'da,
+## Örnek 147 — Tek Film Request'i Nasıl İlerliyor?
 
 ```text
 Route çalışınca ne olacak?
 ```
 
-## Örnek 150
-
-sorusu Controller'da cevaplanıyor.
-
----
-
-## POST Request'i Nasıl İlerliyor?
+## Örnek 148 — POST Request'i Nasıl İlerliyor?
 
 ```http
 POST /movies
 ```
 
-## Örnek 151
-
-Akış:
+## Örnek 149 — POST Request'i Nasıl İlerliyor?
 
 ```text
 src/server.js
@@ -2395,17 +1708,7 @@ MongoDB
 201 Created
 ```
 
-## Örnek 152
-
-Önceki bölümlerde öğrendiğimiz davranış aynen korunuyor.
-
-Sadece kodun adresi artık belli.
-
----
-
-## Daha Fazla Dosya Daha Fazla Karmaşa mı?
-
-İlk bakışta:
+## Örnek 150 — Daha Fazla Dosya Daha Fazla Karmaşa mı?
 
 ```text
 önce
@@ -2417,15 +1720,7 @@ tek index.js
 birkaç dosya
 ```
 
-## Örnek 153
-
-olduğu için yapı daha karmaşıkmış gibi görünebilir.
-
-Ama önemli olan dosya sayısı değildir.
-
-Aradığımız kodun nerede olduğunu tahmin edebilmemizdir.
-
-Örneğin:
+## Örnek 151 — Daha Fazla Dosya Daha Fazla Karmaşa mı?
 
 ```text
 Film Route'ları nerede?
@@ -2449,127 +1744,43 @@ Uygulama nerede başlıyor?
 src/index.js
 ```
 
-## Örnek 154
-
-Dosya adı artık bize sorumluluk hakkında ipucu veriyor.
-
----
-
-## Peki try/catch'ler Neden Hâlâ Controller'larda?
-
-Controller dosyasına baktığınızda bir şey dikkatinizi çekmiş olabilir.
-
-Neredeyse bütün fonksiyonlarda aynı desen tekrar ediyor:
-
-```text
-try
-↓
-asıl işlem
-↓
-catch
-↓
-hatayı karşıla
-```
-
-## Örnek 155
-
-Örneğin:
-
-```text
-getMovies
-↓
-try/catch
-
-getMovieById
-↓
-try/catch
-
-createMovie
-↓
-try/catch
-
-updateMovieById
-↓
-try/catch
-
-deleteMovieById
-↓
-try/catch
-```
-
-## Örnek 156
-
-Bu tekrar gerçekten var.
-
-Fakat bu bölümde onu kaldırmayacağız.
-
-Çünkü bu tekrarı doğru biçimde ortaklaştırmadan önce Express'in Request akışında bir işlemin diğerine nasıl geçtiğini anlamamız gerekiyor.
-
-Şimdilik Controller'ların davranışı açık ve tanıdık kalsın.
-
-Bu noktada yalnızca tekrarı fark etmemiz yeterli. Henüz onu bir problem olarak çözmeye çalışmayacağız.
-
-38. bölümde önce middleware'in büyüyen proje mimarimizde nerede durduğunu ve Request akışına nasıl katıldığını netleştireceğiz. Bu temel hazır olduğunda, 39. bölümde Controller'lardaki `try/catch` tekrarına geri dönüp merkezi hata yönetimini kuracağız.
-
----
-
-## Şimdi Uygulamayı Çalıştıralım
-
-`package.json` giriş yolunu güncelledikten sonra:
+## Örnek 152 — Şimdi Uygulamayı Çalıştıralım
 
 ```bash
-npm start
+npm run dev
 ```
 
-## Örnek 157
-
-çalıştırın.
-
-Ardından daha önce kullandığımız Request'leri tekrar deneyin:
+## Örnek 153 — Şimdi Uygulamayı Çalıştıralım
 
 ```http
 GET http://localhost:3000/movies
 ```
 
-## Örnek 158
-
-
+## Örnek 154 — Şimdi Uygulamayı Çalıştıralım
 
 ```http
 GET http://localhost:3000/movies/SIZIN_FILM_ID_DEGERINIZ
 ```
 
-## Örnek 159
-
-
+## Örnek 155 — Şimdi Uygulamayı Çalıştıralım
 
 ```http
 POST http://localhost:3000/movies
 ```
 
-## Örnek 160
-
-
+## Örnek 156 — Şimdi Uygulamayı Çalıştıralım
 
 ```http
 PATCH http://localhost:3000/movies/SIZIN_FILM_ID_DEGERINIZ
 ```
 
-## Örnek 161
-
-
+## Örnek 157 — Şimdi Uygulamayı Çalıştıralım
 
 ```http
 DELETE http://localhost:3000/movies/SILINECEK_FILM_ID_DEGERINIZ
 ```
 
-## Örnek 162
-
-Adresler değişmedi.
-
-Response davranışları da değişmemeli.
-
-Yani:
+## Örnek 158 — Şimdi Uygulamayı Çalıştıralım
 
 ```text
 kodun düzenini değiştirdik
@@ -2577,25 +1788,13 @@ kodun düzenini değiştirdik
 API'nin dışarıdan görünen davranışını bozmadık
 ```
 
-## Örnek 163
-
----
-
-## Import Hatası Alırsak Nereye Bakacağız?
-
-Bu bölümde dosya taşıdığımız için en kolay hata kaynaklarından biri import yollarıdır.
-
-Tek tek kontrol edelim.
-
-`src/controllers/movies.js`:
+## Örnek 159 — Import Hatası Alırsak Nereye Bakacağız?
 
 ```js
 import { Movie } from "../db/models/movie.js";
 ```
 
-## Örnek 164
-
-`src/routers/movies.js`:
+## Örnek 160 — Import Hatası Alırsak Nereye Bakacağız?
 
 ```js
 import {
@@ -2607,83 +1806,51 @@ import {
 } from "../controllers/movies.js";
 ```
 
-## Örnek 165
-
-`src/server.js`:
+## Örnek 161 — Import Hatası Alırsak Nereye Bakacağız?
 
 ```js
 import moviesRouter from "./routers/movies.js";
 ```
 
-## Örnek 166
-
-`src/index.js`:
+## Örnek 162 — Import Hatası Alırsak Nereye Bakacağız?
 
 ```js
 import { initMongoConnection } from "./db/initMongoConnection.js";
 import { app } from "./server.js";
 ```
 
-## Örnek 167
-
-Bir dosyanın konumu değiştiğinde import yolunu da o dosyanın bulunduğu yere göre düşünmeliyiz.
-
-Bir de dosya adını kontrol ederiz:
+## Örnek 163 — Import Hatası Alırsak Nereye Bakacağız?
 
 ```text
 src/db/models/movie.js
 ```
 
-## Örnek 168
-
-ile:
+## Örnek 164 — Import Hatası Alırsak Nereye Bakacağız?
 
 ```text
 src/db/models/Movie.js
 ```
 
-## Örnek 169
-
-görsel olarak çok benzer olsa da büyük-küçük harf kullanımları aynı değildir.
-
-Kitap boyunca kullandığımız gerçek dosya adı:
+## Örnek 165 — Import Hatası Alırsak Nereye Bakacağız?
 
 ```text
 movie.js
 ```
 
-## Örnek 170
-
-olacak.
-
-Git kullanan bir projede dosyayı daha önce `Movie.js` adıyla oluşturduysanız ve yalnızca harf boyutunu değiştirdiyseniz Git bu değişikliği bazı sistemlerde hemen fark etmeyebilir.
-
-Böyle bir durumda dosya adını önce geçici başka bir ada, sonra tekrar `movie.js` adına çevirmek sorunu net biçimde çözer.
-
-Örneğin Git Bash'te:
+## Örnek 166 — Import Hatası Alırsak Nereye Bakacağız?
 
 ```bash
 git mv src/db/models/Movie.js src/db/models/movie-temp.js
 git mv src/db/models/movie-temp.js src/db/models/movie.js
 ```
 
-## Örnek 171
-
-Böylece Git de gerçek dosya adının artık:
+## Örnek 167 — Import Hatası Alırsak Nereye Bakacağız?
 
 ```text
 movie.js
 ```
 
-## Örnek 172
-
-olduğunu kaydeder.
-
----
-
-## 🧠 Akılda Kalsın
-
-Bu bölümün merkezindeki akış:
+## Örnek 168 — 🧠 Akılda Kalsın
 
 ```text
 Request
@@ -2699,9 +1866,7 @@ Movie Model
 MongoDB
 ```
 
-## Örnek 173
-
-Görevler:
+## Örnek 169 — 🧠 Akılda Kalsın
 
 ```text
 Router
@@ -2728,9 +1893,7 @@ MongoDB'ye bağlan
 ve uygulamayı başlat
 ```
 
-## Örnek 174
-
-En kısa ayrım:
+## Örnek 170 — 🧠 Akılda Kalsın
 
 ```text
 Router
@@ -2742,35 +1905,19 @@ Controller
 İŞLE
 ```
 
-## Örnek 175
-
----
-
-## Bölüm Özeti
-
-CRUD işlemlerimizi tamamladığımızda bütün kodumuzun:
+## Örnek 171 — Bölüm Özeti
 
 ```text
 index.js
 ```
 
-## Örnek 176
-
-içinde birikmeye başladığını fark ettik.
-
-İlk olarak Route tanımı ile Route'un yaptığı işlemin aynı sorumluluk olmadığını gördük.
-
-Bu nedenle:
+## Örnek 172 — Bölüm Özeti
 
 ```text
 src/routers/movies.js
 ```
 
-## Örnek 177
-
-dosyasını oluşturduk.
-
-Router'a:
+## Örnek 173 — Bölüm Özeti
 
 ```text
 HTTP yöntemi
@@ -2780,41 +1927,25 @@ Route
 Controller
 ```
 
-## Örnek 178
-
-eşleştirmelerini verdik.
-
-Film işlemlerini ise:
+## Örnek 174 — Bölüm Özeti
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 179
-
-dosyasına taşıdık.
-
-Express uygulamasının kurulmasını:
+## Örnek 175 — Bölüm Özeti
 
 ```text
 src/server.js
 ```
 
-## Örnek 180
-
-dosyasına ayırdık.
-
-Uygulamanın başlangıcını:
+## Örnek 176 — Bölüm Özeti
 
 ```text
 src/index.js
 ```
 
-## Örnek 181
-
-içinde tuttuk.
-
-Son yapımız:
+## Örnek 177 — Bölüm Özeti
 
 ```text
 src
@@ -2830,17 +1961,7 @@ src
 └── server.js
 ```
 
-## Örnek 182
-
-oldu.
-
-Bu klasör ağacını projenin değişmez son hâli gibi düşünmeyin.
-
-Uygulama büyüdükçe yeni bir sorumluluk gerçekten ortaya çıkarsa yeni klasörler ekleyeceğiz. Örneğin ortak sabit değerler için `constants`, Request doğrulama kuralları için `validation` veya tekrar kullanılabilir Middleware'ler için `middlewares` klasörü ancak ihtiyaç doğduğunda projeye girecek.
-
-Amacımız baştan çok sayıda boş klasör oluşturmak değil; her klasöre gerçek bir sorumluluk vermektir.
-
-Ve en önemlisi Request'in yolunu artık görebiliyoruz:
+## Örnek 178 — Bölüm Özeti
 
 ```text
 Request
@@ -2854,52 +1975,4 @@ Controller
 Movie Model
 ↓
 MongoDB
-```
-
-## Örnek 183
-
----
-
-## Sonraki Adım
-
-Kodumuz artık daha düzenli.
-
-Controller dosyasına tekrar baktığımızda aynı yapı hâlâ birkaç kez karşımıza çıkıyor:
-
-```text
-try/catch
-try/catch
-try/catch
-try/catch
-try/catch
-```
-
-## Örnek 184
-
-Bu tekrarı fark ettik; fakat bir sonraki bölümün amacı onu hemen ortadan kaldırmak değil. Önce ortak bir işlemin Request akışına nasıl yerleştiğini yeniden görmemiz gerekiyor.
-
-19. bölümde middleware'in temel mantığını görmüştük:
-
-```text
-Request
-↓
-middleware
-↓
-next()
-↓
-sonraki işlem
-```
-
-## Örnek 185
-
-O zaman projemiz çok daha küçüktü ve Route'larımız henüz Router ile Controller dosyalarına ayrılmamıştı.
-
-Şimdi ise elimizde:
-
-```text
-server.js
-↓
-Router
-↓
-Controller
 ```

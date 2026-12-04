@@ -2,34 +2,44 @@
 
 ## 1. Kitap — Movie API kodları
 
-Resmî depo: https://github.com/yasinbesni/Movie-API-Node.js-Backend-Book-1
+Kitabın Örnek Kodları (GitHub): [https://github.com/yasinbesni/Movie-API-Node.js-Backend-Book-1](https://github.com/yasinbesni/Movie-API-Node.js-Backend-Book-1)
 
-Bu paket kitapla birlikte kullanılır. 01–70 numaralı bölüm klasörleri öğrenme sırasını korur. Çoğu `code/` klasörü yalnız ilgili bölümde değişen dosyaları içerir; bunlar ayrı uygulamalar değildir. Kodları tek bir çalışma kopyasında birleştirin. `kod_ornekleri.md` içindeki tasarım karşılaştırmaları, HTTP örnekleri ve fonksiyon parçaları da bağımsız çalıştırılacak dosyalar değildir.
+## Kitapla birlikte nasıl kullanılır?
 
-## Terminal komutları için yardım
+1. Kitapta bulunduğunuz bölümün numarasıyla başlayan klasörü açın. Bölümün `README.md` dosyasındaki çalıştırma ve karşılaştırma adımlarını izleyin.
+2. Kitaptaki adımları kendi çalışma projenizde uygulayın. Bir kodu veya komutu kontrol etmek istediğinizde bölümün `kod_ornekleri.md` dosyasında ilgili başlığı bulun. Ara adımları ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin.
+3. 9. bölümden itibaren, ilgili bölümün `code/` klasörünü ayrı bir proje olarak açabilirsiniz. Bu klasörde bölüm sonunda ulaşılan uygulamanın dosyaları birlikte bulunur. Kendi kodunuzu aynı konumdaki dosyalarla karşılaştırın; örneğin `src/server.js` için o bölümün `code/src/server.js` dosyasını açın.
+4. Tamamlanmış Movie API’yi incelemek için [70. bölümün code/ klasörünü](08_Test_Documentation_Deployment/70_Final_Proje_Movie_API_yi_Bastan_Sona_Nasil_Tamamlariz/code/) açın ve [kurulum adımlarını](08_Test_Documentation_Deployment/70_Final_Proje_Movie_API_yi_Bastan_Sona_Nasil_Tamamlariz/code/README.md) izleyin.
 
-Bulunduğunuz klasörü kontrol etme, klasörler arasında geçiş yapma veya dosyalarla çalışma komutlarına ihtiyaç duyarsanız depo kökündeki **[TERMINAL_KOMUTLARI.md](TERMINAL_KOMUTLARI.md)** rehberine bakın. Rehber; Bash/Zsh, Windows PowerShell ve Komut İstemi karşılıklarının yanı sıra Node.js, npm, Git ve temel HTTP isteği örneklerini içerir.
+## Bir bölümün kodunu çalıştırma
 
-## Tam projeyi çalıştırma
+Node.js 24 kullanın. Çalıştıracağınız bölümün `code/` klasörünü editörde açın ve terminal komutlarını bu klasörde yürütün. Bölüm dosyalarını kendi projenize kopyalamadan da buradan çalıştırabilirsiniz.
 
-70. bölümün `code/movie-api/` klasörü birleştirilmiş final uygulamasıdır. Terminali burada açın. Node.js 22.12 veya üzeri gerekir; doğrulama Node.js 24 ile yapıldı.
+9. bölümde `node index.js` komutunu kullanın. 10. bölümden itibaren önce `npm ci` ile bağımlılıkları kurun, ardından bölümün `README.md` dosyasında gösterilen başlatma komutunu çalıştırın. Kitabı izleyerek kendi projenizi geliştirirken paketleri kitaptaki kurulum komutlarıyla ekleyin.
 
-```bash
-npm ci --ignore-scripts
-cp example.env .env
-```
+Farklı bir bölümün sunucusuna geçerken açık sunucuyu `Ctrl+C` ile durdurun; sonra yeni bölümün `code/` klasöründen başlatın.
 
-PowerShell kullanıyorsanız kopyalama komutu `Copy-Item example.env .env` olur. `.env` içindeki MongoDB adresini kendi deneme veritabanınızla değiştirin. Gizli değer içeren ayarlarda her değişken için ayrı bir değer üretin:
+## Veritabanı ve ortam ayarları
 
-```bash
-node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
-npm start
-```
+29. bölümden itibaren her bölümün `code/` klasöründe `example.env` bulunur. Çalıştıracağınız bölümde bu dosyayı aynı klasöre `.env` adıyla kopyalayın ve `MONGODB_URL` değerini kendi deneme veritabanınızın bağlantı URI’siyle doldurun. O bölümde kullanılan diğer ayarları da aynı şablondan takip edin.
 
-Tek örnek ortam dosyası `example.env` dosyasıdır. Kendi ayarlarınız için bu dosyayı `.env` adıyla kopyalayın. Örnek dosyalar gerçek şifre içermez. Bir bölümde yalnız değişen dosyalar varsa o bölümün `example.env` dosyasını çalışma projenizin `package.json` dosyasının yanında kullanın.
+GitHub’da `example.env` dosyasını paylaşın; kendi bağlantı bilgilerinizi `.env` içinde tutun. Kendi çalışma projenizde ilerlerken yeni ayarları mevcut `.env` dosyanıza ekleyerek bağlantı bilgilerinizi koruyun.
 
-## Kontrol
+## Bölüm klasörleri
 
-Depo kökünde `node tools/dogrula.mjs`, bölüm sayısını, JavaScript sözdizimini, tam projelerin importlarını ve örnek ortam ayarlarını denetler. Final proje klasöründe `npm test`, otomatik olarak ayrı ve geçici MongoDB replica set oluşturur; sizin MongoDB adresinizi kullanmaz. İlk testte MongoDB test ikilisi indirilir; internet erişimi gerekir. Bu test bağımlılıklarını canlı ortama yüklemek için kullanmayın; canlı kurulumda `npm ci --ignore-scripts --omit=dev` kullanılır.
+| Bölümler | İçerik |
+|---|---|
+| 01–07 | [İstemci, sunucu ve HTTP temelleri](01_Web_Foundations/) |
+| 08–11 | [Node.js, npm ve modüller](02_NodeJS/) |
+| 12–19 | [Express ile ilk uygulama](03_Express/) |
+| 20–29 | [MongoDB ve veritabanı bağlantısı](04_MongoDB/) |
+| 30–36 | [Mongoose ile film kayıtlarını yönetme](05_Mongoose/) |
+| 37–58 | [Proje yapısı, hata yönetimi ve Mongoose sorguları](06_Express_Architecture/) |
+| 59–66 | [Doğrulama, yapılandırma, güvenlik ve loglama](07_Professional_API/) |
+| 67–70 | [Test, dokümantasyon, yayımlama ve final proje](08_Test_Documentation_Deployment/) |
 
-Test kapsamı ve dış hizmet sınırları için `UYUMLULUK_RAPORU.md` dosyasına bakın.
+## Tamamlanmış projeyi çalıştırma
+
+[70. bölümün kurulum adımlarını](08_Test_Documentation_Deployment/70_Final_Proje_Movie_API_yi_Bastan_Sona_Nasil_Tamamlariz/code/README.md) izleyerek bağımlılıkları kurun, kendi veritabanınıza bağlanın ve API’yi başlatın. Ardından 67. bölümün Postman Collection dosyasını içe aktararak istekleri sırayla çalıştırın.
+
+Terminalde klasör bulma, klasör değiştirme veya komut kullanma konusunda yardıma ihtiyaç duyarsanız [Terminal Komutları Rehberi](TERMINAL_KOMUTLARI.md)’ne başvurabilirsiniz.

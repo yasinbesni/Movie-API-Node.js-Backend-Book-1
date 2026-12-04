@@ -1,98 +1,8 @@
-# Bölüm 39 — Kitaptaki örnekler
+# Bölüm 39 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Express'te Merkezi Hata Yönetimi Nasıl Kurulur?
-
-## Sinemada Bir Sorun Çıktı: Herkes Kendi Başına mı Çözecek?
-
-Middleware'i ilk öğrendiğimiz 19. bölümde, onu bir sinemanın girişindeki ara kontrol noktalarına benzetmiştik.
-
-38. bölümde ise middleware'in artık büyüyen proje mimarimizde nerede yaşayacağını ve `requestLogger` gibi ortak bir işin akışa nasıl yerleştirileceğini gördük.
-
-Şimdi aynı sinema benzetmesini hata yönetimini anlamak için biraz ileri taşıyalım.
-
-Normal yolculuk:
-
-```text
-seyirci gelir
-↓
-giriş görevlisi
-↓
-doğru salona yönlendirilir
-↓
-film başlar
-```
-
-## Örnek 2
-
-Backend karşılığı:
-
-```text
-Request
-↓
-Middleware
-↓
-Router
-↓
-Controller
-↓
-Response
-```
-
-## Örnek 3
-
-Şimdi film oynarken projeksiyon cihazının arızalandığını düşünün.
-
-Her çalışan kendi çözümünü üretirse:
-
-```text
-giriş görevlisi
-↓
-kendi çözümü
-
-salon görevlisi
-↓
-başka çözüm
-
-gişe görevlisi
-↓
-başka çözüm
-```
-
-## Örnek 4
-
-kısa sürede karmaşa çıkar.
-
-Daha mantıklı olan:
-
-```text
-sorun oluştu
-↓
-ortak bir yere bildir
-↓
-orada yönet
-```
-
-## Örnek 5
-
-yaklaşımıdır.
-
-Backend'imizde de benzer bir sorun var.
-
-Controller'larımızda tekrar tekrar:
-
-```text
-try/catch
-```
-
-## Örnek 6
-
-görüyoruz.
-
-Örneğin:
+## Örnek 1 — Hata Yanıtlarını Ortak Bir Yerde Yönetmek
 
 ```js
 export const getMovies = async (req, res) => {
@@ -113,47 +23,13 @@ export const getMovies = async (req, res) => {
 };
 ```
 
-## Örnek 7
-
-Burada iki iş aynı yerde:
-
-```text
-asıl iş
-↓
-filmleri getir
-
-beklenmeyen hata
-↓
-500 Response gönder
-```
-
-## Örnek 8
-
-Yeni sorumuz:
-
-> Beklenmeyen hataları her Controller'da ayrı ayrı yönetmek yerine tek bir yerde yönetebilir miyiz?
-
-Evet.
-
-Fakat önce küçük bir kapıyı açmamız gerekiyor:
-
-> Bir hata oluştuğunda Express'e "normal akıştan çık, hata yoluna geç" nasıl diyeceğiz?
-
-Cevap, aslında 38. bölümde `requestLogger` içinde yeniden kullandığımız `next` fonksiyonunun içinde saklı.
-
----
-
-## Bildiğimiz next() Bu Kez Bir Hata Taşırsa Ne Olur?
-
-38. bölümde `requestLogger` middleware'inde:
+## Örnek 2 — Bildiğimiz next() Bu Kez Bir Hata Taşırsa Ne Olur?
 
 ```js
 next();
 ```
 
-## Örnek 9
-
-için:
+## Örnek 3 — Bildiğimiz next() Bu Kez Bir Hata Taşırsa Ne Olur?
 
 ```text
 işim bitti
@@ -161,27 +37,13 @@ işim bitti
 normal akışa devam et
 ```
 
-## Örnek 10
-
-demiştik.
-
-Şimdi aynı fonksiyona bir hata verirsek:
+## Örnek 4 — Bildiğimiz next() Bu Kez Bir Hata Taşırsa Ne Olur?
 
 ```js
 next(error);
 ```
 
-## Örnek 11
-
-anlam değişir.
-
-Bu kez Express'e:
-
-> Bir hata oluştu. Hata işleme akışına geç.
-
-demiş oluruz.
-
-Yan yana:
+## Örnek 5 — Bildiğimiz next() Bu Kez Bir Hata Taşırsa Ne Olur?
 
 ```text
 next()
@@ -189,9 +51,7 @@ next()
 NORMAL AKIŞ
 ```
 
-## Örnek 12
-
-
+## Örnek 6 — Bildiğimiz next() Bu Kez Bir Hata Taşırsa Ne Olur?
 
 ```text
 next(error)
@@ -199,25 +59,13 @@ next(error)
 HATA AKIŞI
 ```
 
-## Örnek 13
-
-Bazı kodlarda:
+## Örnek 7 — Bildiğimiz next() Bu Kez Bir Hata Taşırsa Ne Olur?
 
 ```js
 next(err);
 ```
 
-## Örnek 14
-
-görebilirsiniz.
-
-`err` ve `error` burada yalnızca değişken adıdır.
-
-Mantık aynıdır.
-
-Bir şey dikkatinizi çekti mi?
-
-Aynı `next` fonksiyonu:
+## Örnek 8 — Bildiğimiz next() Bu Kez Bir Hata Taşırsa Ne Olur?
 
 ```text
 boş çağrıldığında
@@ -229,15 +77,7 @@ hata verilerek çağrıldığında
 akışın yönünü değiştirir
 ```
 
-## Örnek 15
-
-Bundan sonra `next()` ile `next(error)`ı iki farklı yol tabelası gibi düşünebiliriz.
-
----
-
-## Peki Hata Akışı Nereye Gidiyor?
-
-Şimdilik akışı şöyle düşünün:
+## Örnek 9 — Hatayı Karşılayan Middleware
 
 ```text
 Request
@@ -253,29 +93,19 @@ next(error)
 ???
 ```
 
-## Örnek 16
-
-Soru işaretinin olduğu yerde hatayı karşılayacak özel bir middleware gerekir.
-
-İşte merkezi hata yönetiminin ilk parçası burada ortaya çıkıyor.
-
-Normal middleware:
+## Örnek 10 — Hatayı Karşılayan Middleware
 
 ```js
 (req, res, next)
 ```
 
-## Örnek 17
-
-Hata işleyen middleware:
+## Örnek 11 — Hatayı Karşılayan Middleware
 
 ```js
 (error, req, res, next)
 ```
 
-## Örnek 18
-
-Aradaki fark:
+## Örnek 12 — Hatayı Karşılayan Middleware
 
 ```text
 NORMAL MIDDLEWARE
@@ -285,9 +115,7 @@ res
 next
 ```
 
-## Örnek 19
-
-
+## Örnek 13 — Hatayı Karşılayan Middleware
 
 ```text
 HATA MIDDLEWARE'İ
@@ -298,51 +126,38 @@ res
 next
 ```
 
-## Örnek 20
-
-İlk parametre olan:
+## Örnek 14 — Hatayı Karşılayan Middleware
 
 ```js
 error
 ```
 
-## Örnek 21
-
-oluşan hata bilgisini taşır.
-
-![Merkezi hata yönetimi akışı](images/39-merkezi-hata-akisi-baski.svg)
-
----
-
-## İlk Hata Middleware'imizi Yazalım
-
-38. bölümden şu klasörümüz vardı:
-
-```text
-src/middlewares
-```
-
-## Örnek 22
-
-İçine:
-
-```text
-src/middlewares/errorHandler.js
-```
-
-## Örnek 23
-
-dosyasını ekleyelim.
-
-Kod:
+## Örnek 15 — İlk Hata Middleware'imizi Yazalım
 
 ```js
-export const errorHandler = (
-  error,
-  req,
-  res,
-  next,
-) => {
+export const errorHandler = (error, req, res, next) => {
+  if (res.headersSent) {
+    return next(error);
+  }
+
+  if (error.type === "entity.parse.failed") {
+    return res.status(400).json({
+      message: "İstek gövdesi geçerli JSON olmalıdır.",
+    });
+  }
+
+  if (error.type === "entity.too.large") {
+    return res.status(413).json({
+      message: "İstek gövdesi izin verilen boyutu aşıyor.",
+    });
+  }
+
+  if (error.name === "ValidationError") {
+    return res.status(400).json({
+      message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+    });
+  }
+
   console.error(error);
 
   res.status(500).json({
@@ -351,54 +166,55 @@ export const errorHandler = (
 };
 ```
 
-## Örnek 24
-
-Bunu şöyle okuyun:
-
-```text
-hata geldi
-↓
-error parametresinde hata bilgisi var
-↓
-sunucuda logla
-↓
-500 JSON Response gönder
-```
-
-## Örnek 25
-
-Şimdilik `next` parametresini kullanmıyoruz.
-
-Ama hata middleware'inin dört parametreli yapısını koruyoruz:
+## Örnek 16 — 1. Yanıtın Başlayıp Başlamadığını Kontrol Etmek
 
 ```js
-(error, req, res, next)
+app.get("/headers-sent-test", (req, res) => {
+  console.log("Yanıttan önce:", res.headersSent);
+
+  res.status(200).json({
+    message: "Deneme yanıtı gönderildi.",
+  });
+
+  console.log("Yanıttan sonra:", res.headersSent);
+});
 ```
 
-## Örnek 26
+## Örnek 17 — 1. Yanıtın Başlayıp Başlamadığını Kontrol Etmek
 
----
+```text
+Yanıttan önce: false
+Yanıttan sonra: true
+```
 
-## errorHandler'ı Uygulamaya Bağlayalım
+## Örnek 18 — 1. Yanıtın Başlayıp Başlamadığını Kontrol Etmek
 
-Çalıştığımız dosya:
+```js
+if (res.headersSent) {
+  return next(error);
+}
+```
+
+## Örnek 19 — 1. Yanıtın Başlayıp Başlamadığını Kontrol Etmek
+
+```text
+Error [ERR_HTTP_HEADERS_SENT]: Cannot set headers after they are sent to the client
+```
+
+## Örnek 20 — errorHandler'ı Uygulamaya Bağlayalım
 
 ```text
 src/server.js
 ```
 
-## Örnek 27
-
-Önce import:
+## Örnek 21 — errorHandler'ı Uygulamaya Bağlayalım
 
 ```js
 import { errorHandler }
   from "./middlewares/errorHandler.js";
 ```
 
-## Örnek 28
-
-Sonra Router'ın altına ekleyelim:
+## Örnek 22 — errorHandler'ı Uygulamaya Bağlayalım
 
 ```js
 app.use("/movies", moviesRouter);
@@ -406,9 +222,7 @@ app.use("/movies", moviesRouter);
 app.use(errorHandler);
 ```
 
-## Örnek 29
-
-Akış:
+## Örnek 23 — errorHandler'ı Uygulamaya Bağlayalım
 
 ```text
 normal middleware'ler
@@ -422,13 +236,7 @@ hata olursa
 errorHandler
 ```
 
-## Örnek 30
-
-Bu nedenle hata middleware'ini Route ve Router'lardan sonra bağlıyoruz.
-
----
-
-## server.js Dosyasının Güncel Hâli
+## Örnek 24 — server.js Dosyasının Güncel Hâli
 
 ```js
 import express from "express";
@@ -441,9 +249,9 @@ import moviesRouter from "./routers/movies.js";
 
 export const app = express();
 
-app.use(express.json());
-
 app.use(requestLogger);
+
+app.use(express.json());
 
 app.get("/", (req, res) => {
   res.send("Merhaba Express!");
@@ -454,17 +262,13 @@ app.use("/movies", moviesRouter);
 app.use(errorHandler);
 ```
 
-## Örnek 31
-
-Artık hataların gidebileceği ortak bir yer var:
+## Örnek 25 — server.js Dosyasının Güncel Hâli
 
 ```text
 src/middlewares/errorHandler.js
 ```
 
-## Örnek 32
-
-Resim biraz daha netleşti:
+## Örnek 26 — server.js Dosyasının Güncel Hâli
 
 ```text
 hata için ortak adres
@@ -472,19 +276,7 @@ hata için ortak adres
 errorHandler
 ```
 
-## Örnek 33
-
-Ama adresi oluşturmak yetmez.
-
-Şimdi gerçek soru şu:
-
-> Async Controller'da oluşan hata bu adrese nasıl ulaşacak?
-
----
-
-## Önce Eski Yolu Görelim: Express 5'ten Önce Ne Yapılıyordu?
-
-Bizim Controller'larımız:
+## Örnek 27 — Önce Eski Yolu Görelim: Express 5'ten Önce Ne Yapılıyordu?
 
 ```js
 async (req, res) => {
@@ -492,25 +284,13 @@ async (req, res) => {
 }
 ```
 
-## Örnek 34
-
-şeklinde `async` fonksiyonlar.
-
-İçlerinde:
+## Örnek 28 — Önce Eski Yolu Görelim: Express 5'ten Önce Ne Yapılıyordu?
 
 ```js
 await Movie.find({});
 ```
 
-## Örnek 35
-
-gibi asenkron işlemler var.
-
-Uzun yıllar kullanılan Express 4'te böyle bir `async` işlem hata verdiğinde, hatayı merkezi hata middleware'ine kendimiz göndermemiz gerekiyordu.
-
-Bu yaklaşım, Express 5'in hangi tekrarı ortadan kaldırdığını anlamak için iyi bir karşılaştırma noktasıdır.
-
-Yaygın kullanım:
+## Örnek 29 — Önce Eski Yolu Görelim: Express 5'ten Önce Ne Yapılıyordu?
 
 ```js
 export const getMovies = async (
@@ -531,9 +311,7 @@ export const getMovies = async (
 };
 ```
 
-## Örnek 36
-
-Akış:
+## Örnek 30 — Önce Eski Yolu Görelim: Express 5'ten Önce Ne Yapılıyordu?
 
 ```text
 Movie.find({})
@@ -543,9 +321,7 @@ başarılı
 200 Response
 ```
 
-## Örnek 37
-
-veya:
+## Örnek 31 — Önce Eski Yolu Görelim: Express 5'ten Önce Ne Yapılıyordu?
 
 ```text
 Movie.find({})
@@ -561,9 +337,7 @@ errorHandler
 500 Response
 ```
 
-## Örnek 38
-
-Burada `next(error)` hatayı:
+## Örnek 32 — Önce Eski Yolu Görelim: Express 5'ten Önce Ne Yapılıyordu?
 
 ```text
 Controller'dan
@@ -571,15 +345,7 @@ Controller'dan
 ortak hata middleware'ine
 ```
 
-## Örnek 39
-
-taşıyan köprüydü.
-
----
-
-## Aynı Köprü Promise Yazımında Nasıl Kuruluyordu?
-
-`async/await` yerine Promise zinciri kullanılırsa:
+## Örnek 33 — Aynı Köprü Promise Yazımında Nasıl Kuruluyordu?
 
 ```js
 app.get("/movies", (req, res, next) => {
@@ -594,17 +360,13 @@ app.get("/movies", (req, res, next) => {
 });
 ```
 
-## Örnek 40
-
-Buradaki:
+## Örnek 34 — Aynı Köprü Promise Yazımında Nasıl Kuruluyordu?
 
 ```js
 .catch(next);
 ```
 
-## Örnek 41
-
-kabaca:
+## Örnek 35 — Aynı Köprü Promise Yazımında Nasıl Kuruluyordu?
 
 ```text
 Promise hata verdi
@@ -616,11 +378,7 @@ next(error)
 Express hata akışı
 ```
 
-## Örnek 42
-
-anlamına gelir.
-
-Yani eski yaklaşımın özü:
+## Örnek 36 — Aynı Köprü Promise Yazımında Nasıl Kuruluyordu?
 
 ```text
 asenkron hata
@@ -632,17 +390,7 @@ next(error)
 errorHandler
 ```
 
-## Örnek 43
-
-şeklindeydi.
-
----
-
-## Bir Şey Can Sıkmaya Başladı: Tekrar Geri Döndü
-
-Evet, 500 Response'u tek yerde topladık.
-
-Ama bir şey can sıkmaya başladı:
+## Örnek 37 — Express 4’te Tekrarlanan Hata Aktarımı
 
 ```text
 getMovies
@@ -664,39 +412,7 @@ try/catch
 next(error)
 ```
 
-## Örnek 44
-
-Controller'larda:
-
-```text
-try/catch + next(error)
-```
-
-## Örnek 45
-
-tekrarı hâlâ sürüyor.
-
-Bu tekrar özellikle Express 4 döneminde yeni bir soruyu doğurdu:
-
-> Her Controller'a aynı `try/catch` bloğunu yazmak yerine bunu tek bir yardımcı fonksiyona taşıyabilir miyiz?
-
-Evet.
-
-Eski Express projelerinde bunun için sık karşılaşacağınız yapılardan biri:
-
-```text
-ctrlWrapper
-```
-
-## Örnek 46
-
-gibi bir yardımcı fonksiyondur.
-
----
-
-## Bu Tekrarı Bir Kez Yazsak Olmaz mı? ctrlWrapper
-
-Önce ismine bakalım.
+## Örnek 38 — ctrlWrapper ile Ortak Hata Aktarımı
 
 ```text
 ctrl
@@ -708,17 +424,7 @@ wrapper
 saran yapı
 ```
 
-## Örnek 47
-
-Yani `ctrlWrapper`, Controller'ı saran yardımcı bir fonksiyon olarak düşünülebilir.
-
-Önemli nokta:
-
-> `ctrlWrapper`, Express'in hazır gelen bir fonksiyonu değildir.
-
-Uygulamada bizim yazdığımız bir yardımcıdır. Amacı, her Controller'da aynı `try/catch` yapısını tekrar etmemektir.
-
-Örneğin:
+## Örnek 39 — ctrlWrapper ile Ortak Hata Aktarımı
 
 ```js
 export const ctrlWrapper = (controller) => {
@@ -732,11 +438,7 @@ export const ctrlWrapper = (controller) => {
 };
 ```
 
-## Örnek 48
-
-İlk bakışta yoğun görünebilir.
-
-Ama aslında tek yaptığı şey şu:
+## Örnek 40 — ctrlWrapper ile Ortak Hata Aktarımı
 
 ```text
 Controller'ı çalıştır
@@ -746,29 +448,19 @@ hata olursa yakala
 next(error)
 ```
 
-## Örnek 49
-
-Şimdi parçalarına ayıralım.
-
-### 1. Bir Controller Alıyor
+## Örnek 41 — 1. Bir Controller Alıyor
 
 ```js
 (controller) => {
 ```
 
-## Örnek 50
-
-Örneğin:
+## Örnek 42 — 1. Bir Controller Alıyor
 
 ```js
 ctrlWrapper(getMovies)
 ```
 
-## Örnek 51
-
-yazarsak `controller` yerine `getMovies` gelir.
-
-### 2. Yeni Bir Middleware Döndürüyor
+## Örnek 43 — 2. Yeni Bir Middleware Döndürüyor
 
 ```js
 return async (req, res, next) => {
@@ -776,29 +468,19 @@ return async (req, res, next) => {
 };
 ```
 
-## Örnek 52
-
-Yani wrapper, Express'in çalıştırabileceği yeni bir middleware fonksiyonu üretir.
-
-### 3. Asıl Controller'ı Çalıştırıyor
+## Örnek 44 — 3. Asıl Controller'ı Çalıştırıyor
 
 ```js
 await controller(req, res, next);
 ```
 
-## Örnek 53
-
-`controller` bizim örneğimizde `getMovies` ise bunu zihnimizde şöyle okuyabiliriz:
+## Örnek 45 — 3. Asıl Controller'ı Çalıştırıyor
 
 ```js
 await getMovies(req, res, next);
 ```
 
-## Örnek 54
-
-Wrapper Controller'ın yerine geçmez; onu dışarıdan sarar.
-
-### 4. Hata Olursa next(error) Çağırıyor
+## Örnek 46 — 4. Hata Olursa next(error) Çağırıyor
 
 ```js
 try {
@@ -808,9 +490,7 @@ try {
 }
 ```
 
-## Örnek 55
-
-Akış:
+## Örnek 47 — 4. Hata Olursa next(error) Çağırıyor
 
 ```text
 Controller çalışır
@@ -828,25 +508,13 @@ next(error)
 errorHandler
 ```
 
-## Örnek 56
-
-Artık `try/catch` her Controller'ın içinde değil, tek bir wrapper içinde durur.
-
----
-
-## Router'da ctrlWrapper Nasıl Kullanılırdı?
-
-Normalde:
+## Örnek 48 — Router'da ctrlWrapper Nasıl Kullanılırdı?
 
 ```js
 router.get("/", getMovies);
 ```
 
-## Örnek 57
-
-yazıyorduk.
-
-Wrapper yaklaşımında:
+## Örnek 49 — Router'da ctrlWrapper Nasıl Kullanılırdı?
 
 ```js
 router.get(
@@ -855,11 +523,7 @@ router.get(
 );
 ```
 
-## Örnek 58
-
-yazılabilirdi.
-
-Akış:
+## Örnek 50 — Router'da ctrlWrapper Nasıl Kullanılırdı?
 
 ```text
 GET /
@@ -879,33 +543,13 @@ next(error)
 errorHandler
 ```
 
-## Örnek 59
-
-Aynı yaklaşım diğer Controller'lara da uygulanabilirdi.
-
-Böylece Express 4 döneminde tekrar eden:
+## Örnek 51 — Router'da ctrlWrapper Nasıl Kullanılırdı?
 
 ```text
 try/catch + next(error)
 ```
 
-## Örnek 60
-
-yapısı tek yerde toplanmış olurdu.
-
-Ama `ctrlWrapper` Express'in zorunlu bir parçası değildir; özellikle eski Express sürümlerinde async Controller hatalarını merkezi hata akışına taşımayı kolaylaştıran yaygın bir yardımcı desendir.
-
-`ctrlWrapper`ın hangi sorunu çözdüğünü artık biliyoruz. Şimdi Express 5'in aynı hata aktarımını nasıl sadeleştirdiğine bakalım.
-
----
-
-## Tam Bu Noktada Express 5 ile Ne Değişti?
-
-Express 5'te bir Route handler veya middleware bir Promise döndürüyorsa ve bu Promise reddedilirse Express hatayı otomatik olarak hata akışına aktarabilir.
-
-`async` fonksiyonlar da Promise döndürür.
-
-Bu nedenle şu Controller:
+## Örnek 52 — Express 5’te Otomatik Hata Aktarımı
 
 ```js
 export const getMovies = async (req, res) => {
@@ -918,21 +562,13 @@ export const getMovies = async (req, res) => {
 };
 ```
 
-## Örnek 61
-
-içinde:
+## Örnek 53 — Express 5’te Otomatik Hata Aktarımı
 
 ```js
 await Movie.find({});
 ```
 
-## Örnek 62
-
-hata verirse `async` fonksiyonun Promise'i reddedilir.
-
-Express 5 bu hatayı hata akışına aktarır.
-
-Artık sırf bu aktarım için:
+## Örnek 54 — Express 5’te Otomatik Hata Aktarımı
 
 ```js
 try {
@@ -942,11 +578,7 @@ try {
 }
 ```
 
-## Örnek 63
-
-yazmamız gerekmez.
-
-Yan yana:
+## Örnek 55 — Express 5’te Otomatik Hata Aktarımı
 
 ```text
 EXPRESS 4
@@ -962,9 +594,7 @@ next(error)
 errorHandler
 ```
 
-## Örnek 64
-
-
+## Örnek 56 — Express 5’te Otomatik Hata Aktarımı
 
 ```text
 EXPRESS 5
@@ -980,330 +610,27 @@ Express otomatik aktarır
 errorHandler
 ```
 
-## Örnek 65
-
-Fark tam olarak budur.
-
----
-
-## Kodu Değiştirmeden Önce: Biz Gerçekten Express 5 Kullanıyor muyuz?
-
-Express 5 kullanabilmek için Node.js sürümümüzün en az:
-
-```text
-Node.js 18
-```
-
-## Örnek 66
-
-olması gerekir.
-
-Önce terminalde:
+## Örnek 57 — Kullanılan Sürümleri Doğrulayalım
 
 ```bash
 node -v
+npm ls express mongoose
 ```
 
-## Örnek 67
-
-çalıştıralım.
-
-Örneğin:
-
-```text
-v22.16.0
-```
-
-## Örnek 68
-
-gibi bir sonuç görürsek baştaki ana sürüm numarasına bakarız:
-
-```text
-22
-```
-
-## Örnek 69
-
-Bu değer:
-
-```text
-18 veya daha büyük
-```
-
-## Örnek 70
-
-olduğu için Express 5 için uygundur.
-
-Ama örneğin:
-
-```text
-v16.20.2
-```
-
-## Örnek 71
-
-görürsek Node.js sürümümüz Express 5 için eski kalır.
-
-Yani ilk kontrolümüz çok basit:
-
-```text
-node -v
-↓
-18 veya üzeri mi?
-```
-
-## Örnek 72
-
-Bu kontrol, aşağıda kullanacağımız Express 5 davranışının proje ortamımızda gerçekten geçerli olduğunu doğrular.
-
----
-
-### Node.js Sürümüm 18'den Küçükse Ne Yapacağım?
-
-Başlangıç seviyesinde en kolay yol Node.js'in güncel **LTS** sürümünü kurmaktır.
-
-LTS, uzun süre desteklenen sürümü ifade eder.
-
-İzleyeceğimiz yol:
-
-```text
-Node.js resmi sitesi
-↓
-güncel LTS sürümünü indir
-↓
-kurulumu tamamla
-↓
-terminali kapatıp yeniden aç
-↓
-node -v
-```
-
-## Örnek 73
-
-Kurulumdan sonra tekrar:
-
-```bash
-node -v
-```
-
-## Örnek 74
-
-çalıştırın.
-
-Artık:
-
-```text
-v18...
-v20...
-v22...
-v24...
-```
-
-## Örnek 75
-
-gibi 18 veya daha yüksek bir ana sürüm görüyorsanız Express 5'in Node.js şartını karşılıyorsunuz.
-
-Ardından npm'in de kullanılabildiğini doğrulamak için:
-
-```bash
-npm -v
-```
-
-## Örnek 76
-
-çalıştırabilirsiniz.
-
-Önemli nokta:
-
-```text
-Node.js'i güncelledim
-↓
-eski terminal hâlâ açıksa
-↓
-eski sürümü göstermeye devam edebilir
-```
-
-## Örnek 77
-
-Bu nedenle kurulumdan sonra terminali kapatıp yeniden açın.
-
-Gerekirse bilgisayarı yeniden başlatın ve:
-
-```bash
-node -v
-```
-
-## Örnek 78
-
-ile tekrar kontrol edin.
-
----
-
-### Peki Express Sürümüm Kaç?
-
-Proje klasöründe:
-
-```bash
-npm list express
-```
-
-## Örnek 79
-
-çalıştırın.
-
-Örneğin:
-
-```text
-express@5.1.0
-```
-
-## Örnek 80
-
-gibi bir sonuç:
-
-```text
-Express 5 kullanıyoruz
-```
-
-## Örnek 81
-
-demektir.
-
-Ama:
-
-```text
-express@4.21.2
-```
-
-## Örnek 82
-
-gibi bir sonuç görürseniz proje Express 4 kullanıyordur.
-
-Kontrolümüz:
-
-```text
-npm list express
-↓
-5.x.x mi?
-```
-
-## Örnek 83
-
----
-
-### Express 4 Kuruluysa Express 5'e Nasıl Geçeriz?
-
-Önce Node.js sürümünün uygun olduğundan emin olun:
-
-```bash
-node -v
-```
-
-## Örnek 84
-
-Sonuç en az:
-
-```text
-v18...
-```
-
-## Örnek 85
-
-olmalı.
-
-Ardından proje klasöründe:
+## Örnek 58 — Express Sürümünü Güncellemek
 
 ```bash
 npm install express@5
+npm ls express
 ```
 
-## Örnek 86
-
-çalıştırabiliriz.
-
-Kurulum tamamlandıktan sonra tekrar:
-
-```bash
-npm list express
-```
-
-## Örnek 87
-
-çalıştırın.
-
-Bu kez:
-
-```text
-express@5.x.x
-```
-
-## Örnek 88
-
-gibi bir sonuç görmeyi bekleriz.
-
-Ayrıca `package.json` içindeki Express sürümü de npm tarafından güncellenir.
-
-Kısaca:
-
-```text
-node -v
-↓
-18 veya üzeri
-
-npm list express
-↓
-Express 4 mü?
-
-evet
-↓
-npm install express@5
-↓
-npm list express
-↓
-Express 5
-```
-
-## Örnek 89
-
-Burada küçük bir uyarı önemli:
-
-Express 4'ten Express 5'e geçiş bir **ana sürüm yükseltmesidir**.
-
-Yani eski ve büyük bir projede:
-
-```text
-npm install express@5
-```
-
-## Örnek 90
-
-yazıp hiçbir şeyi kontrol etmeden devam etmek doğru değildir.
-
-Express 5'te bazı eski kullanımlar değişmiştir.
-
-Geliştirdiğimiz Movie API'de Express 5 davranışını esas alacağız.
-
-Eski bir gerçek projeyi yükseltirken ise Express'in Express 5 geçiş rehberindeki değişiklikler ayrıca kontrol edilmelidir.
-
----
-
-## Burada İnce Bir Nokta Var: Express 5 Her Asenkron Hatayı Görür mü?
-
-Kısa cevap:
+## Örnek 59 — Burada İnce Bir Nokta Var: Express 5 Her Asenkron Hatayı Görür mü?
 
 ```text
 Hayır.
 ```
 
-## Örnek 91
-
-Bu cevabı ezberlemek yerine tek bir bağlantıyı takip etmek yeterlidir:
-
-> **Express bu Promise'i görebiliyor mu?**
-
-Bütün örnekleri bu soruyla çözeceğiz.
-
-Express 5'in otomatik hata aktarımının kalbi şu bağlantıdır:
+## Örnek 60 — Burada İnce Bir Nokta Var: Express 5 Her Asenkron Hatayı Görür mü?
 
 ```text
 Express'in çalıştırdığı handler
@@ -1317,25 +644,13 @@ Express bunu görüyor
 hatayı errorHandler'a aktarıyor
 ```
 
-## Örnek 92
-
-`async` fonksiyonlar otomatik olarak Promise döndürür.
-
-`getMovies` bir `async` handler olduğu için çağrıldığında bir Promise döndürür. Express de kendi çalıştırdığı handler'ın döndürdüğü bu Promise'i takip eder.
-
----
-
-### 1. await Edilen İşlem Hata Verirse — Express Zincirin İçinde
-
-Şu satıra bakalım:
+## Örnek 61 — 1. await Edilen İşlem Hata Verirse — Express Zincirin İçinde
 
 ```js
 const movies = await Movie.find({});
 ```
 
-## Örnek 93
-
-`Movie.find({})` tarafından döndürülen Promise reddedilirse:
+## Örnek 62 — 1. await Edilen İşlem Hata Verirse — Express Zincirin İçinde
 
 ```text
 Movie.find({})
@@ -1353,9 +668,7 @@ hata akışı
 errorHandler
 ```
 
-## Örnek 94
-
-Bu durumda bizim ayrıca:
+## Örnek 63 — 1. await Edilen İşlem Hata Verirse — Express Zincirin İçinde
 
 ```js
 try {
@@ -1365,11 +678,7 @@ try {
 }
 ```
 
-## Örnek 95
-
-yazmamız gerekmez.
-
-En kısa hali:
+## Örnek 64 — 1. await Edilen İşlem Hata Verirse — Express Zincirin İçinde
 
 ```text
 await edilen Promise
@@ -1381,13 +690,7 @@ async handler'ın Promise'i reddedilir
 Express 5 görür
 ```
 
-## Örnek 96
-
----
-
-### 2. async Fonksiyon İçinde throw Kullanırsak — Express Yine Haberdar
-
-Örneğin:
+## Örnek 65 — 2. async Fonksiyon İçinde throw Kullanırsak — Express Yine Haberdar
 
 ```js
 export const getMovies = async (req, res) => {
@@ -1395,11 +698,7 @@ export const getMovies = async (req, res) => {
 };
 ```
 
-## Örnek 97
-
-`getMovies` bir `async` fonksiyon olduğu için içeride fırlatılan hata, fonksiyonun döndürdüğü Promise'in reddedilmesine neden olur. Express 5 bu reddedilmeyi hata olarak devralır.
-
-Akış:
+## Örnek 66 — 2. async Fonksiyon İçinde throw Kullanırsak — Express Yine Haberdar
 
 ```text
 async getMovies
@@ -1413,13 +712,7 @@ Express 5 hata akışına aktarır
 errorHandler çalışır
 ```
 
-## Örnek 98
-
-Buradaki `throw new Error("Test hatası")` satırı yalnızca bu mekanizmayı görmek için kullandığımız geçici bir testtir; gerçek `GET /movies` davranışının parçası değildir. Test tamamlandığında bu satırı kaldırır ve `getMovies` fonksiyonunu yeniden veritabanından filmleri getirip response döndüren gerçek görevine bırakırız.
-
-Asıl öğrenmemiz gereken nokta şudur: `async` handler'ın döndürdüğü Promise reddedildiğinde Express 5 hatayı merkezi hata yönetimine aktarabildiği için sırf bu aktarım amacıyla ayrıca `try/catch` ve `next(error)` yazmamız gerekmez.
-
-Proje kodumuzun kalıcı davranışı:
+## Örnek 67 — 2. async Fonksiyon İçinde throw Kullanırsak — Express Yine Haberdar
 
 ```text
 GET /movies
@@ -1427,17 +720,7 @@ GET /movies
 filmleri getir
 ```
 
-## Örnek 99
-
-olmaya devam eder.
-
----
-
-### 3. Promise'i return Edersek — Express'e Teslim Etmiş Oluruz
-
-Her handler'ın `async` olması şart değildir.
-
-Örneğin:
+## Örnek 68 — 3. Promise'i return Edersek — Express'e Teslim Etmiş Oluruz
 
 ```js
 app.get("/test", (req, res) => {
@@ -1448,19 +731,13 @@ app.get("/test", (req, res) => {
 });
 ```
 
-## Örnek 100
-
-Burada önemli kelime:
+## Örnek 69 — 3. Promise'i return Edersek — Express'e Teslim Etmiş Oluruz
 
 ```js
 return
 ```
 
-## Örnek 101
-
-Çünkü Route handler oluşan Promise'i Express'e geri döndürüyor.
-
-Akış:
+## Örnek 70 — 3. Promise'i return Edersek — Express'e Teslim Etmiş Oluruz
 
 ```text
 handler
@@ -1474,15 +751,7 @@ Express 5 reddedilmeyi gördü
 hata akışı
 ```
 
-## Örnek 102
-
----
-
-### 4. Promise'i Ne await Ne de return Edersek?
-
-Fark, Promise'in Express'e geri döndürülmemesinde ortaya çıkar.
-
-Şöyle bir kod düşünün:
+## Örnek 71 — 4. Promise'i Ne await Ne de return Edersek?
 
 ```js
 app.get("/test", (req, res, next) => {
@@ -1494,37 +763,25 @@ app.get("/test", (req, res, next) => {
 });
 ```
 
-## Örnek 103
-
-Buradaki Promise:
+## Örnek 72 — 4. Promise'i Ne await Ne de return Edersek?
 
 ```text
 handler tarafından return edilmiyor
 ```
 
-## Örnek 104
-
-ve:
+## Örnek 73 — 4. Promise'i Ne await Ne de return Edersek?
 
 ```text
 await edilmiyor
 ```
 
-## Örnek 105
-
-Bu nedenle Express bu Promise'i kendi başına takip etmiyor.
-
-Biz hatayı:
+## Örnek 74 — 4. Promise'i Ne await Ne de return Edersek?
 
 ```js
 .catch(next);
 ```
 
-## Örnek 106
-
-ile kendimiz Express'e gönderiyoruz.
-
-Akış:
+## Örnek 75 — 4. Promise'i Ne await Ne de return Edersek?
 
 ```text
 ayrı Promise başladı
@@ -1540,25 +797,13 @@ hatayı Express'e biz verdik
 errorHandler
 ```
 
-## Örnek 107
-
-Eğer burada:
+## Örnek 76 — 4. Promise'i Ne await Ne de return Edersek?
 
 ```js
 .catch(next);
 ```
 
-## Örnek 108
-
-da olmazsa Express hatayı merkezi hata akışına otomatik olarak taşıyamaz.
-
----
-
-### someAsyncOperation() Neden Promise Döndürüyor?
-
-Aşağıdaki örneklerde `someAsyncOperation()` adlı örnek bir asenkron işlem kullanacağız. Önce bu çağrının neden bir Promise döndürdüğünü netleştirelim.
-
-Örnekte kullandığımız fonksiyon:
+## Örnek 77 — someAsyncOperation() Neden Promise Döndürüyor?
 
 ```js
 const someAsyncOperation = () => {
@@ -1566,9 +811,7 @@ const someAsyncOperation = () => {
 };
 ```
 
-## Örnek 109
-
-Burada:
+## Örnek 78 — someAsyncOperation() Neden Promise Döndürüyor?
 
 ```text
 someAsyncOperation
@@ -1576,29 +819,19 @@ someAsyncOperation
 bir fonksiyon
 ```
 
-## Örnek 110
-
-Fonksiyonu çağırdığımızda:
+## Örnek 79 — someAsyncOperation() Neden Promise Döndürüyor?
 
 ```js
 someAsyncOperation();
 ```
 
-## Örnek 111
-
-içerideki:
+## Örnek 80 — someAsyncOperation() Neden Promise Döndürüyor?
 
 ```js
 Promise.reject(...)
 ```
 
-## Örnek 112
-
-çalışır.
-
-`Promise.reject(...)` bize reddedilmiş bir Promise verir.
-
-Yani:
+## Örnek 81 — someAsyncOperation() Neden Promise Döndürüyor?
 
 ```text
 someAsyncOperation
@@ -1618,27 +851,14 @@ sonuç
 someAsyncOperation() bir Promise döndürür
 ```
 
-## Örnek 113
-
-Burada ince ama önemli ayrım şudur:
-
-> `someAsyncOperation` kendi başına bir Promise değildir.  
-> **Çağrıldığında Promise döndüren bir fonksiyondur.**
-
-Bu yüzden:
+## Örnek 82 — someAsyncOperation() Neden Promise Döndürüyor?
 
 ```js
 someAsyncOperation()
   .catch(...);
 ```
 
-## Örnek 114
-
-yazabiliriz.
-
-Çünkü `.catch()` metodunu fonksiyonun kendisine değil, fonksiyon çağrısından dönen Promise'e bağlıyoruz.
-
-Bu nedenle sonraki örneklerde `someAsyncOperation()` çağrısını şöyle okuyabiliriz:
+## Örnek 83 — someAsyncOperation() Neden Promise Döndürüyor?
 
 ```text
 someAsyncOperation()
@@ -1646,31 +866,13 @@ someAsyncOperation()
 Promise
 ```
 
-## Örnek 115
-
----
-
-### Tek Kuralımızı Yeniden Kullanalım
-
-Asenkron bir kod gördüğünüzde kendinize şu soruyu sorun:
-
-> **Express bu Promise'i görebiliyor mu?**
-
-Bunu biraz daha teknik söylersek:
-
-> Bu Promise, Express'in çalıştırdığı handler'ın döndürdüğü Promise'in parçası mı?
-
-Cevap:
+## Örnek 84 — Tek Kuralımızı Yeniden Kullanalım
 
 ```text
 EVET
 ```
 
-## Örnek 116
-
-ise Express 5 Promise reddedildiğinde hatayı otomatik olarak hata akışına aktarır.
-
-Örneğin:
+## Örnek 85 — Tek Kuralımızı Yeniden Kullanalım
 
 ```js
 app.get("/test", async (req, res) => {
@@ -1678,9 +880,7 @@ app.get("/test", async (req, res) => {
 });
 ```
 
-## Örnek 117
-
-veya:
+## Örnek 86 — Tek Kuralımızı Yeniden Kullanalım
 
 ```js
 app.get("/test", (req, res) => {
@@ -1688,41 +888,25 @@ app.get("/test", (req, res) => {
 });
 ```
 
-## Örnek 118
-
-Cevap:
+## Örnek 87 — Tek Kuralımızı Yeniden Kullanalım
 
 ```text
 HAYIR
 ```
 
-## Örnek 119
-
-ise bu Promise'in reddedilmesi otomatik olarak Express hata akışına bağlanmaz.
-
-Bu durumda hatayı:
+## Örnek 88 — Tek Kuralımızı Yeniden Kullanalım
 
 ```js
 next(error);
 ```
 
-## Örnek 120
-
-veya Promise zincirinde:
+## Örnek 89 — Tek Kuralımızı Yeniden Kullanalım
 
 ```js
 .catch(next);
 ```
 
-## Örnek 121
-
-ile kendimiz Express'e ulaştırmamız gerekebilir.
-
----
-
-### Şimdi Üç Örneğe Tek Bakışta Karar Verelim
-
-#### Express 5 otomatik aktarabilir
+## Örnek 90 — Express 5 otomatik aktarır
 
 ```js
 app.get("/test", async (req, res) => {
@@ -1730,9 +914,7 @@ app.get("/test", async (req, res) => {
 });
 ```
 
-## Örnek 122
-
-Çünkü:
+## Örnek 91 — Express 5 otomatik aktarır
 
 ```text
 async handler
@@ -1746,9 +928,7 @@ handler Promise'i reddedilir
 Express görür
 ```
 
-## Örnek 123
-
-#### Express 5 yine otomatik aktarabilir
+## Örnek 92 — Express 5 yine otomatik aktarır
 
 ```js
 app.get("/test", (req, res) => {
@@ -1756,9 +936,7 @@ app.get("/test", (req, res) => {
 });
 ```
 
-## Örnek 124
-
-Çünkü:
+## Örnek 93 — Express 5 yine otomatik aktarır
 
 ```text
 Promise return edildi
@@ -1766,9 +944,7 @@ Promise return edildi
 Express takip edebilir
 ```
 
-## Örnek 125
-
-#### Hatayı kendimiz aktarıyoruz
+## Örnek 94 — Hatayı kendimiz aktarıyoruz
 
 ```js
 app.get("/test", (req, res, next) => {
@@ -1777,9 +953,7 @@ app.get("/test", (req, res, next) => {
 });
 ```
 
-## Örnek 126
-
-Bu örneğin akışı şöyledir:
+## Örnek 95 — Hatayı kendimiz aktarıyoruz
 
 ```text
 someAsyncOperation()
@@ -1787,19 +961,13 @@ someAsyncOperation()
 Promise döner
 ```
 
-## Örnek 127
-
-Fakat handler bu Promise'i:
+## Örnek 96 — Hatayı kendimiz aktarıyoruz
 
 ```js
 return someAsyncOperation();
 ```
 
-## Örnek 128
-
-şeklinde Express'e döndürmüyor.
-
-Yani:
+## Örnek 97 — Hatayı kendimiz aktarıyoruz
 
 ```text
 Promise oluştu
@@ -1807,19 +975,13 @@ Promise oluştu
 ama handler'ın return değeri olmadı
 ```
 
-## Örnek 129
-
-Bu nedenle Express bu Promise'in reddedilmesini kendi başına takip eden taraf değildir.
-
-Biz:
+## Örnek 98 — Hatayı kendimiz aktarıyoruz
 
 ```js
 .catch(next);
 ```
 
-## Örnek 130
-
-ekleyerek şunu söylüyoruz:
+## Örnek 99 — Hatayı kendimiz aktarıyoruz
 
 ```text
 Promise reddedilirse
@@ -1829,34 +991,20 @@ hatayı next'e ver
 Express hata akışına geçsin
 ```
 
-## Örnek 131
-
-Buradaki `.catch()`:
+## Örnek 100 — Hatayı kendimiz aktarıyoruz
 
 ```text
 someAsyncOperation fonksiyonuna
 ```
 
-## Örnek 132
-
-değil:
+## Örnek 101 — Hatayı kendimiz aktarıyoruz
 
 ```text
 someAsyncOperation() çağrısından
 dönen Promise'e
 ```
 
-## Örnek 133
-
-bağlanır.
-
-Böylece hata bağlantısını kendimiz kurmuş oluruz.
-
----
-
-### O Hâlde "Express 5 Asenkron Hataları Yakalar" Cümlesini Nasıl Okuyacağız?
-
-Bundan sonra bu cümleyi:
+## Örnek 102 — O Hâlde "Express 5 Asenkron Hataları Yakalar" Cümlesini Nasıl Okuyacağız?
 
 ```text
 Express 5
@@ -1869,11 +1017,7 @@ next(error) çağrılmış gibi
 hata akışına aktarır
 ```
 
-## Örnek 134
-
-şeklinde anlayın.
-
-Şöyle anlamayın:
+## Örnek 103 — O Hâlde "Express 5 Asenkron Hataları Yakalar" Cümlesini Nasıl Okuyacağız?
 
 ```text
 uygulamanın herhangi bir yerinde
@@ -1883,19 +1027,14 @@ bir asenkron hata oluştu
 Express 5 mutlaka yakalar
 ```
 
-## Örnek 135
-
-Bu doğru değildir.
-
-En kısa kuralımız:
+## Örnek 104 — O Hâlde "Express 5 Asenkron Hataları Yakalar" Cümlesini Nasıl Okuyacağız?
 
 ```text
 Express Promise'i GÖRÜYOR mu?
 ↓
 EVET
 ↓
-reddedilmeyi hata akışına aktarabilir
-
+reddedilmeyi hata akışına aktarır
 
 Express Promise'i GÖRMÜYOR mu?
 ↓
@@ -1906,15 +1045,7 @@ veya .catch(next)
 ile biz ulaştırırız
 ```
 
-## Örnek 136
-
-Bu ayrım oturduğunda Express 5'in async hata davranışı ezber olmaktan çıkar.
-
----
-
-## Şimdi Baştaki Tekrarın Neden Kaybolduğunu Görebiliriz
-
-`getMovies` artık:
+## Örnek 105 — Şimdi Baştaki Tekrarın Neden Kaybolduğunu Görebiliriz
 
 ```js
 export const getMovies = async (req, res) => {
@@ -1927,11 +1058,7 @@ export const getMovies = async (req, res) => {
 };
 ```
 
-## Örnek 137
-
-olabilir.
-
-Burada:
+## Örnek 106 — Şimdi Baştaki Tekrarın Neden Kaybolduğunu Görebiliriz
 
 ```text
 try yok
@@ -1939,9 +1066,7 @@ catch yok
 next(error) yok
 ```
 
-## Örnek 138
-
-Ama `Movie.find()` beklenmeyen bir hata verirse:
+## Örnek 107 — Şimdi Baştaki Tekrarın Neden Kaybolduğunu Görebiliriz
 
 ```text
 getMovies
@@ -1955,17 +1080,7 @@ errorHandler
 500 Response
 ```
 
-## Örnek 139
-
-akışı oluşabilir.
-
----
-
-## Her Sorun errorHandler'a mı Gitmeli? 400 ve 404 Neden Kalıyor?
-
-Çünkü beklenen API durumları ile beklenmeyen teknik hatalar aynı değildir.
-
-Geçersiz `movieId`:
+## Örnek 108 — Her Sorun errorHandler'a mı Gitmeli? 400 ve 404 Neden Kalıyor?
 
 ```js
 if (!mongoose.isObjectIdOrHexString(movieId)) {
@@ -1975,19 +1090,13 @@ if (!mongoose.isObjectIdOrHexString(movieId)) {
 }
 ```
 
-## Örnek 140
-
-Bu bilinçli bir:
+## Örnek 109 — Her Sorun errorHandler'a mı Gitmeli? 400 ve 404 Neden Kalıyor?
 
 ```text
 400 Bad Request
 ```
 
-## Örnek 141
-
-kararıdır.
-
-Film bulunamadığında:
+## Örnek 110 — Her Sorun errorHandler'a mı Gitmeli? 400 ve 404 Neden Kalıyor?
 
 ```js
 if (movie === null) {
@@ -1997,19 +1106,13 @@ if (movie === null) {
 }
 ```
 
-## Örnek 142
-
-Bu da bilinçli bir:
+## Örnek 111 — Her Sorun errorHandler'a mı Gitmeli? 400 ve 404 Neden Kalıyor?
 
 ```text
 404 Not Found
 ```
 
-## Örnek 143
-
-kararıdır.
-
-Ama MongoDB beklenmeyen biçimde hata verirse:
+## Örnek 112 — Her Sorun errorHandler'a mı Gitmeli? 400 ve 404 Neden Kalıyor?
 
 ```text
 beklenmeyen teknik hata
@@ -2021,11 +1124,7 @@ errorHandler
 500
 ```
 
-## Örnek 144
-
-olur.
-
-Kısaca:
+## Örnek 113 — Her Sorun errorHandler'a mı Gitmeli? 400 ve 404 Neden Kalıyor?
 
 ```text
 GEÇERSİZ İSTEK
@@ -2035,9 +1134,7 @@ Controller
 400
 ```
 
-## Örnek 145
-
-
+## Örnek 114 — Her Sorun errorHandler'a mı Gitmeli? 400 ve 404 Neden Kalıyor?
 
 ```text
 FİLM YOK
@@ -2047,9 +1144,7 @@ Controller
 404
 ```
 
-## Örnek 146
-
-
+## Örnek 115 — Her Sorun errorHandler'a mı Gitmeli? 400 ve 404 Neden Kalıyor?
 
 ```text
 BEKLENMEYEN HATA
@@ -2059,11 +1154,7 @@ errorHandler
 500
 ```
 
-## Örnek 147
-
----
-
-## Şimdi Controller Dosyasına Bir Bütün Olarak Bakalım
+## Örnek 116 — Controller Dosyasının Güncel Hâli
 
 ```js
 import mongoose from "mongoose";
@@ -2103,6 +1194,12 @@ export const getMovieById = async (req, res) => {
 };
 
 export const createMovie = async (req, res) => {
+  if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+    return res.status(400).json({
+      message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
+    });
+  }
+
   const {
     title,
     releaseYear,
@@ -2129,6 +1226,12 @@ export const updateMovieById = async (req, res) => {
   if (!mongoose.isObjectIdOrHexString(movieId)) {
     return res.status(400).json({
       message: "Geçersiz film kimliği.",
+    });
+  }
+
+  if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+    return res.status(400).json({
+      message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
     });
   }
 
@@ -2202,9 +1305,7 @@ export const deleteMovieById = async (req, res) => {
 };
 ```
 
-## Örnek 148
-
-Merkezi hata yönetiminden önce Controller'ların yapısı şöyleydi:
+## Örnek 117 — Controller Dosyasının Güncel Hâli
 
 ```text
 asıl işlem
@@ -2214,23 +1315,7 @@ try/catch
 500 yönetimi
 ```
 
-## Örnek 149
-
-Şimdi dosyaya baktığımızda gözümüz doğrudan film işlemlerine gidiyor.
-
-Tekrar eden `try/catch` blokları artık Controller'ların asıl işini perdelemiyor.
-
----
-
-## next(error) Artık Gereksiz mi?
-
-Hayır.
-
-Express 5 `next(error)` kavramını kaldırmadı.
-
-Sadece handler'ın döndürdüğü Promise reddedildiğinde hatayı bizim yerimize hata akışına aktarabiliyor.
-
-Kısa ayrım:
+## Örnek 118 — next(error) Artık Gereksiz mi?
 
 ```text
 next()
@@ -2238,9 +1323,7 @@ next()
 normal akış
 ```
 
-## Örnek 150
-
-
+## Örnek 119 — next(error) Artık Gereksiz mi?
 
 ```text
 next(error)
@@ -2248,27 +1331,15 @@ next(error)
 hata akışı
 ```
 
-## Örnek 151
-
-
+## Örnek 120 — next(error) Artık Gereksiz mi?
 
 ```text
 Express 5 + reddedilen handler Promise'i
 ↓
-Express otomatik aktarabilir
+Express otomatik aktarır
 ```
 
-## Örnek 152
-
----
-
-## try/catch Artık Kullanılmayacak mı?
-
-Hayır.
-
-`try/catch` JavaScript'in önemli hata yönetimi araçlarından biridir.
-
-Biz yalnızca şu tekrarı kaldırdık:
+## Örnek 121 — try/catch Artık Kullanılmayacak mı?
 
 ```js
 try {
@@ -2278,15 +1349,7 @@ try {
 }
 ```
 
-## Örnek 153
-
-Eğer tek amaç reddedilen Promise'i Express hata akışına taşımaksa Express 5 bunu bizim için yapabilir.
-
-Ama hatayı Controller içinde özellikle yakalayıp farklı bir işlem yapmak istersek `try/catch` yine kullanılabilir.
-
----
-
-## Proje Yapımız Şimdi Nasıl?
+## Örnek 122 — Proje Yapımız Şimdi Nasıl?
 
 ```text
 src
@@ -2305,9 +1368,7 @@ src
 └── server.js
 ```
 
-## Örnek 154
-
-Akış:
+## Örnek 123 — Proje Yapımız Şimdi Nasıl?
 
 ```text
 Request
@@ -2327,37 +1388,25 @@ errorHandler
 500 Response
 ```
 
-## Örnek 155
-
----
-
-## 🧠 Akılda Kalsın
+## Örnek 124 — 🧠 Akılda Kalsın
 
 ```js
 next();
 ```
 
-## Örnek 156
-
-normal middleware akışını sürdürür.
+## Örnek 125 — 🧠 Akılda Kalsın
 
 ```js
 next(error);
 ```
 
-## Örnek 157
-
-hatayı Express'in hata akışına aktarır.
-
-Hata middleware'i dört parametreyle tanımlanır:
+## Örnek 126 — 🧠 Akılda Kalsın
 
 ```js
 (error, req, res, next)
 ```
 
-## Örnek 158
-
-Express 5'te temel kural şudur:
+## Örnek 127 — 🧠 Akılda Kalsın
 
 ```text
 Express'in çalıştırdığı handler
@@ -2369,57 +1418,10 @@ Promise reddedilir
 Express hatayı errorHandler'a aktarır
 ```
 
-## Örnek 159
-
-Handler'dan bağımsız başlatılan ve `return` ya da `await` ile bu zincire bağlanmayan bir Promise için aynı otomatik aktarım geçerli değildir. Böyle bir durumda hatayı `next(error)` veya `.catch(next)` ile hata akışına bağlamak gerekir.
-
-Beklenen API durumları ile beklenmeyen teknik hataları da ayırıyoruz:
+## Örnek 128 — 🧠 Akılda Kalsın
 
 ```text
 geçersiz istek → 400
 kaynak bulunamadı → 404
 beklenmeyen teknik hata → errorHandler → 500
-```
-
-## Örnek 160
-
----
-
-## Bölüm Özeti
-
-Bu bölümde tekrar eden `try/catch` bloklarını merkezi hata yönetimine taşıdık. `next(error)` ile normal `next()` çağrısının farklı akışlar başlattığını ve dört parametreli error middleware'in bu hataları karşıladığını gördük.
-
-Express 4 döneminde kullanılan `try/catch`, `.catch(next)` ve `ctrlWrapper` yaklaşımlarının neden gerekli olabildiğini öğrendik. Express 5'te ise Route veya Middleware'in döndürdüğü Promise reddedildiğinde hata otomatik olarak hata akışına aktarılır. Ancak Express'in görmediği, bağımsız başlatılmış asenkron işlemler için aynı garantiyi veremeyiz.
-
-Son olarak geçersiz kimlik gibi beklenen API durumlarını Controller'da `400` veya `404` ile karşılamaya devam ettik. Beklenmeyen hatalar ise merkezi `errorHandler` üzerinden yönetiliyor. Geçici hata testini kaldırıp çalışan `getMovies` fonksiyonunu geri getirdik.
-
----
-
-## Sonraki Adım
-
-Hata yolculuğunu düzene soktuk.
-
-Ama uygulamanın karşılaşacağı her problem bir sunucu hatası değildir.
-
-Bazen kodumuz çalışır, MongoDB'ye ulaşır, hiçbir şey çökmez... fakat gelen verinin kendisi sorunludur.
-
-Şu veriyi düşünün:
-
-```json
-{
-  "title": "",
-  "releaseYear": 1800,
-  "voteAverage": 25
-}
-```
-
-## Örnek 161
-
-Backend yalnızca veri geldi diye bunu kabul etmeli mi?
-
-Yoksa Movie Model'in:
-
-```text
-hangi değer geçerli?
-hangi değer geçersiz?
 ```

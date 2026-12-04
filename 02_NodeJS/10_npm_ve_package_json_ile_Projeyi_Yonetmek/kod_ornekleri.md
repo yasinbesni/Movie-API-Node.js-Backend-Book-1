@@ -1,28 +1,14 @@
-# Bölüm 10 — Kitaptaki örnekler
+# Bölüm 10 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# npm ve package.json ile Projeyi Yönetmek
-
-## Her Şeyi Kendimiz mi Yazacağız?
-
-Artık bir JavaScript dosyasını
-
-Node.js ile çalıştırabiliyoruz.
+## Örnek 1 — Her Şeyi Kendimiz mi Yazacağız?
 
 ```bash
 node index.js
 ```
 
-## Örnek 2
-
-Fakat gerçek bir backend uygulaması büyüdükçe
-
-ihtiyaçlarımız da artar.
-
-Örneğin ileride:
+## Örnek 2 — Her Şeyi Kendimiz mi Yazacağız?
 
 ```text
 web sunucusu oluşturmak,
@@ -31,38 +17,10 @@ verileri doğrulamak,
 
 veritabanıyla çalışmak,
 
-farklı servislerle iletişim kurmak
+hataları yönetmek
 ```
 
-## Örnek 3
-
-gibi işler yapacağız.
-
-Bu işlerin her biri için
-
-bütün kodu sıfırdan yazmak zorunda değiliz.
-
-JavaScript ekosisteminde
-
-başka geliştiricilerin hazırladığı
-
-kullanıma hazır paketler bulunur.
-
-Peki bu paketleri
-
-Node.js projemize nasıl ekleyeceğiz?
-
-İşte burada **npm** devreye girer.
-
-## npm Nedir?
-
-npm,
-
-Node.js projelerinde paketleri
-
-yönetmemizi sağlayan bir **paket yöneticisidir**.
-
-Basit bir akışla düşünelim:
+## Örnek 3 — npm Nedir?
 
 ```text
 Bir pakete ihtiyaç duyarız.
@@ -74,104 +32,39 @@ Paket projenin bir parçası olur.
 Kodumuzda kullanabiliriz.
 ```
 
-## Örnek 4
-
-Şimdi önce npm'in
-
-bir projeyi nasıl yönettiğini
-
-ve paketlerle ilgili bilgileri
-
-nerede tuttuğunu anlamamız gerekir.
-
-## npm Kullanılabiliyor mu?
-
-Terminalde şu komutu çalıştıralım:
+## Örnek 4 — npm Bilgisayarımıza Nasıl Kurulur?
 
 ```bash
-npm -v
-```
-
-## Örnek 5
-
-Bir sürüm numarası görüyorsak
-
-npm komutu kullanılabiliyor demektir.
-
-Node.js ve npm kontrolünü
-
-şöyle ayırabiliriz:
-
-```text
 node -v
-↓
-Node.js sürümünü gösterir.
-
 npm -v
-↓
-npm sürümünü gösterir.
 ```
 
-## Örnek 6
-
-Şimdilik sürüm numarasını ezberlememize gerek yok.
-
-Önemli olan her iki komutun da
-
-çalışıyor olmasıdır.
-
-## Bir Projeyi npm ile Nasıl Hazırlarız?
-
-Şimdi küçük bir çalışma klasörünü
-
-npm ile yönetilebilen
-
-bir proje hâline getirelim.
-
-Yeni bir klasör oluşturalım.
-
-Örneğin:
+## Örnek 5 — Bir Projeyi npm ile Nasıl Hazırlarız?
 
 ```text
 movie-api
 ```
 
-## Örnek 7
-
-Şimdi terminali bu klasörün içinde açalım
-
-ve şu komutu çalıştıralım:
+## Örnek 6 — Bir Projeyi npm ile Nasıl Hazırlarız?
 
 ```bash
 npm init -y
 ```
 
-## Örnek 8
-
-Komut tamamlandığında
-
-klasörün içinde yeni bir dosya oluşur:
+## Örnek 7 — Bir Projeyi npm ile Nasıl Hazırlarız?
 
 ```text
 package.json
 ```
 
-## Örnek 9
-
-Yapımız artık şöyle görünür:
+## Örnek 8 — Bir Projeyi npm ile Nasıl Hazırlarız?
 
 ```text
 movie-api/
 └── package.json
 ```
 
-## Örnek 10
-
-Önceki bölümden tanıdığımız
-
-`index.js` dosyasını da
-
-bu proje klasörünün içinde oluşturalım.
+## Örnek 9 — Bir Projeyi npm ile Nasıl Hazırlarız?
 
 ```text
 movie-api/
@@ -179,143 +72,24 @@ movie-api/
 └── package.json
 ```
 
-## Örnek 11
-
-`index.js` dosyasına şimdilik
-
-basit bir mesaj yazmamız yeterlidir:
+## Örnek 10 — Bir Projeyi npm ile Nasıl Hazırlarız?
 
 ```js
 console.log("Movie API projesi çalışıyor.");
 ```
 
-## Örnek 12
-
-Böylece birazdan oluşturacağımız
-
-`start` komutunu da
-
-gerçekten çalıştırabileceğiz.
-
-## package.json Nedir?
-
-`package.json`,
-
-proje hakkında önemli bilgileri tutar.
-
-Örneğin:
-
-```text
-projenin adı,
-
-sürümü,
-
-çalıştırma komutları,
-
-ve kullandığı paketler
-```
-
-## Örnek 13
-
-bu dosyada yer alabilir.
-
-Bunu şimdilik projemizin
-
-**kimlik kartı ve paket listesi** gibi düşünebiliriz.
-
-`npm init -y` sonrasında
-
-şuna benzer bir dosya görebiliriz:
+## Örnek 11 — npm init -y Komutu Ne Yaptı?
 
 ```json
 {
   "name": "movie-api",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {},
-  "keywords": [],
-  "author": "",
-  "license": "ISC"
+  "type": "commonjs"
 }
 ```
 
-## Örnek 14
-
-Bilgisayarınızdaki npm sürümüne göre
-
-oluşan alanlarda küçük farklılıklar olabilir.
-
-Bu bölümde bütün alanları
-
-ezberlemeye çalışmayacağız.
-
-Önce en çok kullanacağımız parçaları anlayacağız.
-
-## npm init -y Komutu Ne Yaptı?
-
-Komutu parçalayalım:
-
-```text
-npm
-↓
-Paket yöneticisini kullan.
-
-init
-↓
-Bu klasörde bir npm projesi başlat.
-
--y
-↓
-Başlangıç sorularını varsayılan cevaplarla geç.
-```
-
-## Örnek 15
-
-Yani:
-
-```bash
-npm init -y
-```
-
-## Örnek 16
-
-komutunu şu şekilde okuyabiliriz:
-
-> Bu klasörü hızlıca bir npm projesi olarak hazırla.
-
-Sonuçta:
-
-```text
-Proje klasörü
-↓
-npm init -y
-↓
-package.json
-```
-
-## Örnek 17
-
-oluşur.
-
-## scripts Alanı Ne İşe Yarar?
-
-Önceki bölümde programımızı:
-
-```bash
-node index.js
-```
-
-## Örnek 18
-
-komutuyla çalıştırdık.
-
-Bu komutu sık sık kullanacağımızı düşünelim.
-
-`package.json` içindeki `scripts` alanı sayesinde
-
-bu komuta bir isim verebiliriz.
-
-Örneğin:
+## Örnek 12 — scripts Alanı Ne İşe Yarar?
 
 ```json
 {
@@ -325,81 +99,25 @@ bu komuta bir isim verebiliriz.
 }
 ```
 
-## Örnek 19
-
-Artık terminalde:
-
-```bash
-npm start
-```
-
-## Örnek 20
-
-yazdığımızda npm,
-
-`start` adına karşılık gelen komutu bulur:
-
-```text
-npm start
-↓
-package.json içindeki start script'i
-↓
-node index.js
-```
-
-## Örnek 21
-
-Bu bize uzun veya sık kullandığımız komutları
-
-tek bir yerde düzenleme imkânı verir.
-
-🧠 Akılda Kalsın
-
-```text
-scripts
-↓
-Projede sık kullandığımız komutlara isim verebilir.
-```
-
-## Örnek 22
-
-## Bir Paket Nasıl Kurulur?
-
-npm ile paket kurmanın temel biçimi şöyledir:
+## Örnek 13 — Bir Paket Nasıl Kurulur?
 
 ```bash
 npm install paket-adi
 ```
 
-## Örnek 23
-
-Örneğin bir paketin adı:
+## Örnek 14 — Bir Paket Nasıl Kurulur?
 
 ```text
 ornek-paket
 ```
 
-## Örnek 24
-
-olsaydı kurulum komutu şöyle görünürdü:
+## Örnek 15 — Bir Paket Nasıl Kurulur?
 
 ```bash
 npm install ornek-paket
 ```
 
-## Örnek 25
-
-Şimdilik belirli bir paket kurmuyoruz.
-
-Önce bir paket kurulduğunda
-
-projemizde hangi yapıların değişebileceğini
-
-anlamamız gerekiyor.
-
-Bir paket kurulduğunda
-
-genellikle üç yerde değişiklik görürüz:
+## Örnek 16 — Bir Paket Nasıl Kurulur?
 
 ```text
 package.json
@@ -409,21 +127,7 @@ node_modules/
 package-lock.json
 ```
 
-## Örnek 26
-
-Şimdi bunların görevlerini ayıralım.
-
-## dependencies Nedir?
-
-Bir paket kurulduğunda
-
-`package.json` içinde
-
-`dependencies` adlı bir alan oluşabilir.
-
-Örneğin `ornek-paket` adlı bir paket kurulduğunda
-
-şuna benzer bir kayıt görebiliriz:
+## Örnek 17 — dependencies Nedir?
 
 ```json
 {
@@ -433,13 +137,7 @@ Bir paket kurulduğunda
 }
 ```
 
-## Örnek 27
-
-Buradaki sürüm değeri
-
-kurulan sürüme göre değişebilir.
-
-Bizim için önemli olan şudur:
+## Örnek 18 — dependencies Nedir?
 
 ```text
 dependencies
@@ -447,43 +145,13 @@ dependencies
 Projenin çalışmak için kullandığı paketleri belirtir.
 ```
 
-## Örnek 28
-
-Yani başka biri projemizin
-
-`package.json` dosyasına baktığında
-
-hangi paketlere ihtiyaç duyduğunu anlayabilir.
-
-## node_modules Nedir?
-
-Bir paket kurulduğunda
-
-paketin gerçek dosyaları
-
-projemize indirilmelidir.
-
-Bu dosyalar genellikle:
+## Örnek 19 — node_modules Nedir?
 
 ```text
 node_modules/
 ```
 
-## Örnek 29
-
-klasörü altında tutulur.
-
-Bir paket kurulduğunda
-
-yalnızca o paketin kendi dosyaları değil,
-
-çalışması için ihtiyaç duyduğu
-
-başka paketler de burada bulunabilir.
-
-Bu yüzden `node_modules`
-
-beklediğimizden daha büyük olabilir.
+## Örnek 20 — node_modules Nedir?
 
 ```text
 package.json
@@ -495,31 +163,13 @@ node_modules
 Kurulan paketlerin gerçek dosyalarını içerir.
 ```
 
-## Örnek 30
-
-`node_modules` içindeki paket dosyalarını
-
-normalde elle düzenlemeyiz.
-
-## package-lock.json Nedir?
-
-Bir paket kurduğumuzda
-
-npm genellikle şu dosyayı da oluşturur:
+## Örnek 21 — package-lock.json Nedir?
 
 ```text
 package-lock.json
 ```
 
-## Örnek 31
-
-Bu dosya,
-
-kurulan paketlerin ve onların bağımlılıklarının
-
-tam sürüm yapısını ayrıntılı biçimde kaydeder.
-
-Şimdilik şu ayrım yeterlidir:
+## Örnek 22 — package-lock.json Nedir?
 
 ```text
 package.json
@@ -531,165 +181,39 @@ package-lock.json
 Kurulumda kullanılan paket sürümlerini ayrıntılı biçimde kaydeder.
 ```
 
-## Örnek 32
+## Örnek 23 — node_modules Klasörünü Neden Git Deposuna Göndermiyoruz?
 
-`package-lock.json` dosyasını da
+```gitignore
+node_modules/
+```
 
-normalde elle hazırlamayız.
+## Örnek 24 — npm ci ile Temiz Kurulum Yapalım
 
-npm bizim için yönetir.
+```bash
+npm ci
+```
 
-## node_modules Neden Her Zaman Paylaşılmaz?
-
-`node_modules` klasörü
-
-çok sayıda dosya içerebilir.
-
-Bu yüzden bir proje Git ile paylaşılırken
-
-bu klasör çoğunlukla doğrudan depoya eklenmez.
-
-Peki başka biri paketleri nasıl elde eder?
-
-Projedeki:
+## Örnek 25 — npm ci ile Temiz Kurulum Yapalım
 
 ```text
-package.json
-
-ve
-
-package-lock.json
+package-lock.json → Kurulacak sürümleri gösterir.
+npm ci            → Paketleri bu sürümlere göre temizden kurar.
+node_modules/     → Kurulan paketlerin dosyalarını içerir.
 ```
 
-## Örnek 33
-
-dosyalarına bakılarak
-
-gerekli paketler yeniden kurulabilir.
-
-Bu aşamada Git ayrıntısına girmeyeceğiz.
-
-Önemli olan şu ilişkiyi görmektir:
-
-```text
-Paketlerin kendisi
-↓
-node_modules
-
-Paketlerin kaydı
-↓
-package.json + package-lock.json
-```
-
-## Örnek 34
-
-## type Alanı Neden Bir Sonraki Bölümde Önemli Olacak?
-
-Bir sonraki bölümde
-
-kodumuzu birden fazla dosyaya ayıracağız.
-
-Bir dosyadaki değeri
-
-başka bir dosyada kullanabilmek için:
-
-```js
-import
-```
-
-## Örnek 35
-
-ve:
-
-```js
-export
-```
-
-## Örnek 36
-
-sözdizimini kullanacağız.
-
-Node.js projemizde
-
-`.js` dosyalarında ES Module sistemini kullanacağımızı belirtmek için
-
-`package.json` dosyasına:
-
-```json
-{
-  "type": "module"
-}
-```
-
-## Örnek 37
-
-alanını ekleyeceğiz.
-
-Bu satırı burada yalnızca görüyoruz.
-
-Neden gerekli olduğunu
-
-ve `import` ile `export`un nasıl çalıştığını
-
-bir sonraki bölümde adım adım öğreneceğiz.
-
-🧠 Akılda Kalsın
-
-```text
-npm
-↓
-Paket yöneticisi
-
-npm init -y
-↓
-package.json oluşturur.
-
-package.json
-↓
-Projenin temel bilgilerini, script'lerini ve paket kayıtlarını tutar.
-
-node_modules
-↓
-Kurulan paketlerin dosyalarını içerir.
-
-package-lock.json
-↓
-Kurulan paket sürümlerini ayrıntılı biçimde kaydeder.
-```
-
-## Örnek 38
-
-## Bölüm Özeti
-
-Bu bölümde
-
-Node.js projelerinde paketlerin
-
-nasıl yönetildiğine giriş yaptık.
-
-Önce npm'i tanıdık.
-
-Ardından:
+## Örnek 26 — Bölüm Özeti
 
 ```bash
 npm init -y
 ```
 
-## Örnek 39
-
-komutuyla:
+## Örnek 27 — Bölüm Özeti
 
 ```text
 package.json
 ```
 
-## Örnek 40
-
-dosyasını oluşturduk.
-
-`scripts` alanı sayesinde
-
-bir komuta isim verebildiğimizi gördük:
+## Örnek 28 — Bölüm Özeti
 
 ```json
 {
@@ -699,21 +223,13 @@ bir komuta isim verebildiğimizi gördük:
 }
 ```
 
-## Örnek 41
-
-Paket kurma biçiminin:
+## Örnek 29 — Bölüm Özeti
 
 ```bash
 npm install paket-adi
 ```
 
-## Örnek 42
-
-olduğunu öğrendik.
-
-Ve paket kurulumu sırasında karşılaşacağımız
-
-üç önemli yapıyı ayırdık:
+## Örnek 30 — Bölüm Özeti
 
 ```text
 package.json
@@ -721,27 +237,7 @@ node_modules/
 package-lock.json
 ```
 
-## Örnek 43
-
-## Sonraki Adım
-
-Artık bir Node.js projesini
-
-npm ile hazırlayabiliyoruz.
-
-Fakat bütün kodumuzu
-
-tek bir `index.js` dosyasına yazarsak
-
-proje büyüdükçe dosyamız karmaşıklaşacaktır.
-
-Kodlarımızı farklı dosyalara ayırmamız gerekir.
-
-Peki bir dosyadaki değeri
-
-başka bir dosyada nasıl kullanacağız?
-
-Bir sonraki bölümde:
+## Örnek 31 — Sonraki Adım
 
 ```text
 modül

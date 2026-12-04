@@ -1,9 +1,12 @@
 import "dotenv/config";
 
-const getRequiredString = (name) => {
-  const value = process.env[name]?.trim();
+const getRequiredEnv = (name) => {
+  const value = process.env[name];
 
-  if (!value) {
+  if (
+    typeof value !== "string" ||
+    value.trim() === ""
+  ) {
     throw new Error(
       `${name} environment variable zorunludur.`,
     );
@@ -13,11 +16,7 @@ const getRequiredString = (name) => {
 };
 
 const parsePort = (value) => {
-  if (value === undefined) {
-    return 3000;
-  }
-
-  const port = Number(value);
+  const port = Number(value ?? 3000);
 
   if (
     !Number.isSafeInteger(port) ||
@@ -32,23 +31,20 @@ const parsePort = (value) => {
   return port;
 };
 
-const parsePositiveInteger = (
+const getPositiveIntegerEnv = (
   name,
-  value,
-  defaultValue,
+  max = Number.MAX_SAFE_INTEGER,
 ) => {
-  if (value === undefined) {
-    return defaultValue;
-  }
-
+  const value = getRequiredEnv(name);
   const number = Number(value);
 
   if (
     !Number.isSafeInteger(number) ||
-    number < 1
+    number <= 0 ||
+    number > max
   ) {
     throw new Error(
-      `${name} pozitif tam sayı olmalıdır.`,
+      `${name} 1 ile ${max} arasında tam sayı olmalıdır.`,
     );
   }
 
@@ -81,22 +77,17 @@ const parseLogLevel = (value) => {
 };
 
 export const env = {
-  mongodbUrl: getRequiredString(
+  mongodbUrl: getRequiredEnv(
     "MONGODB_URL",
   ),
   port: parsePort(process.env.PORT),
-  corsOrigin: getRequiredString(
-    "CORS_ORIGIN",
-  ),
-  rateLimitWindowMs: parsePositiveInteger(
+  corsOrigin: getRequiredEnv("CORS_ORIGIN"),
+  rateLimitWindowMs: getPositiveIntegerEnv(
     "RATE_LIMIT_WINDOW_MS",
-    process.env.RATE_LIMIT_WINDOW_MS,
-    60_000,
+    2147483647,
   ),
-  rateLimitLimit: parsePositiveInteger(
+  rateLimitLimit: getPositiveIntegerEnv(
     "RATE_LIMIT_LIMIT",
-    process.env.RATE_LIMIT_LIMIT,
-    100,
   ),
   logLevel: parseLogLevel(
     process.env.LOG_LEVEL,

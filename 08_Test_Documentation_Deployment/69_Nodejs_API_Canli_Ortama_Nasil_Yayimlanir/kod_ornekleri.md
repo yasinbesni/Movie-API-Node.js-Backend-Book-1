@@ -1,38 +1,20 @@
-# Bölüm 69 — Kitaptaki örnekler
+# Bölüm 69 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Node.js API Canlı Ortama Nasıl Yayımlanır?
-
-## Arkadaşımıza `localhost` Linkini Göndersek Neden Çalışmaz?
-
-Movie API'miz kendi bilgisayarımızda çalışıyor:
+## Örnek 1 — Arkadaşımıza `localhost` Linkini Göndersek Neden Çalışmaz?
 
 ```text
 http://localhost:3000
 ```
 
-## Örnek 2
-
-Bu adresi bir arkadaşımıza gönderdiğimizi düşünelim.
-
-O da browser'a:
+## Örnek 2 — Arkadaşımıza `localhost` Linkini Göndersek Neden Çalışmaz?
 
 ```text
 http://localhost:3000/movies
 ```
 
-## Örnek 3
-
-yazıyor.
-
-Ama bizim Movie API'mize ulaşamıyor.
-
-Neden?
-
-Çünkü onun bilgisayarında:
+## Örnek 3 — Arkadaşımıza `localhost` Linkini Göndersek Neden Çalışmaz?
 
 ```text
 localhost
@@ -40,13 +22,7 @@ localhost
 onun kendi bilgisayarı
 ```
 
-## Örnek 4
-
-anlamına gelir.
-
-Bizim Node.js process'imiz ise bizim bilgisayarımızda çalışıyor.
-
-Gerçek kullanıcıların API'ye ulaşabilmesi için uygulamanın:
+## Örnek 4 — Arkadaşımıza `localhost` Linkini Göndersek Neden Çalışmaz?
 
 ```text
 internetten erişilebilen bir server'da çalışması
@@ -54,94 +30,58 @@ internetten erişilebilen bir server'da çalışması
 public bir URL'ye sahip olması
 ```
 
-## Örnek 5
-
-gerekir.
-
-Bu sürece genel olarak **deployment**, yani uygulamayı çalışacağı ortama yayımlama diyeceğiz.
-
-Bu bölümde somut örnek olarak Render kullanacağız.
-
-Ama asıl hedef Render ekranlarını ezberlemek değil; Node.js API'nin başka bir makinede çalışması için neye ihtiyaç duyduğunu anlamaktır.
-
----
-
-## Projeyi Terminalden Başlatabildiğimizi Doğrulayalım
-
-Canlı platform bizim VS Code'umuzu açıp:
+## Örnek 5 — Projeyi Terminalden Başlatabildiğimizi Doğrulayalım
 
 ```text
 Run
 ```
 
-## Örnek 6
-
-butonuna basmayacak.
-
-Projeyi komutla başlatabilmeliyiz.
-
-`package.json`:
+## Örnek 6 — Projeyi Terminalden Başlatabildiğimizi Doğrulayalım
 
 ```json
 {
   "scripts": {
-    "dev": "node --watch src/index.js",
+    "dev": "nodemon src/index.js",
     "start": "node src/index.js"
   }
 }
 ```
 
-## Örnek 7
-
-Lokal terminalde:
+## Örnek 7 — Projeyi Terminalden Başlatabildiğimizi Doğrulayalım
 
 ```bash
 npm start
 ```
 
-## Örnek 8
-
-çalıştıralım.
-
-Ardından:
+## Örnek 8 — Projeyi Terminalden Başlatabildiğimizi Doğrulayalım
 
 ```http
 GET http://localhost:3000/movies
 ```
 
-## Örnek 9
-
-gönderelim.
-
-Bu adım geçmiyorsa deployment'a başlamayalım.
-
-Çünkü platformda çalıştıracağımız temel komut da aynı olacaktır:
+## Örnek 9 — Projeyi Terminalden Başlatabildiğimizi Doğrulayalım
 
 ```text
 npm start
 ```
 
-## Örnek 10
+## Örnek 10 — Node.js Sürümünü de Belirtelim
 
----
+```json
+{
+  "engines": {
+    "node": ">=24.0.0 <25.0.0"
+  }
+}
+```
 
-## Canlı Server Bizim `.env` Dosyamızı Nereden Bulacak?
-
-Lokal bilgisayarımızda:
+## Örnek 11 — Canlı Server Bizim `.env` Dosyamızı Nereden Bulacak?
 
 ```text
 .env
 ```
 
-## Örnek 11
-
-dosyası var.
-
-Ama bu dosyayı Git'e göndermiyoruz.
-
-Bu bilinçli bir güvenlik kararıdır.
-
-Peki canlı server:
+## Örnek 12 — Canlı Server Bizim `.env` Dosyamızı Nereden Bulacak?
 
 ```text
 MONGODB_URL
@@ -151,13 +91,7 @@ RATE_LIMIT_LIMIT
 LOG_LEVEL
 ```
 
-## Örnek 12
-
-değerlerini nereden alacak?
-
-Hosting platformunun environment variable ayarlarından.
-
-Yani:
+## Örnek 13 — Canlı Server Bizim `.env` Dosyamızı Nereden Bulacak?
 
 ```text
 lokal
@@ -169,9 +103,7 @@ canlı platform
 platformun environment variable ayarları
 ```
 
-## Örnek 13
-
-Aynı uygulama kodu iki ortamda da:
+## Örnek 14 — Canlı Server Bizim `.env` Dosyamızı Nereden Bulacak?
 
 ```js
 env.mongodbUrl
@@ -179,34 +111,16 @@ env.port
 env.corsOrigin
 ```
 
-## Örnek 14
-
-kullanır.
-
-63. bölümde config katmanını kurmamızın gerçek faydası burada görünür.
-
----
-
-## Portu Kodun İçine Yazmamak Neden Önemliydi?
-
-Lokal ortamda:
+## Örnek 15 — Portu Kodun İçine Yazmamak Neden Önemliydi?
 
 ```env
 PORT=3000
 ```
 
-## Örnek 15
-
-kullanabiliriz.
-
-Hosting platformu ise bize başka bir port verebilir.
-
-Render web service'in platformun sağladığı `PORT` environment variable değerine bağlanmasını önerir.
-
-`index.js` içinde:
+## Örnek 16 — Portu Kodun İçine Yazmamak Neden Önemliydi?
 
 ```js
-app.listen(
+const server = app.listen(
   env.port,
   "0.0.0.0",
   () => {
@@ -218,19 +132,13 @@ app.listen(
 );
 ```
 
-## Örnek 16
-
-kullanabiliriz.
-
-Buradaki:
+## Örnek 17 — Portu Kodun İçine Yazmamak Neden Önemliydi?
 
 ```text
 0.0.0.0
 ```
 
-## Örnek 17
-
-ifadesini basitçe şöyle düşünebiliriz:
+## Örnek 18 — Portu Kodun İçine Yazmamak Neden Önemliydi?
 
 ```text
 server yalnızca kendi makinesinden gelen bağlantıyı dinlemesin
@@ -238,19 +146,7 @@ server yalnızca kendi makinesinden gelen bağlantıyı dinlemesin
 platformun yönlendirdiği dış bağlantıları da kabul edebilsin
 ```
 
-## Örnek 18
-
-Render public web service için uygulamanın `0.0.0.0` üzerinde bir porta bağlanmasını bekler.
-
----
-
-## Canlıya Göndermeden Önce Basit Bir `/health` Endpoint'i Ekleyelim
-
-Hosting platformu düzenli olarak şu soruyu sorabilir:
-
-> Uygulama HTTP Request'e cevap verebiliyor mu?
-
-Bunun için:
+## Örnek 19 — Canlıya Göndermeden Önce Basit Bir `/health` Endpoint'i Ekleyelim
 
 ```js
 app.get("/health", (req, res) => {
@@ -260,11 +156,7 @@ app.get("/health", (req, res) => {
 });
 ```
 
-## Örnek 19
-
-kullanabiliriz.
-
-Response:
+## Örnek 20 — Canlıya Göndermeden Önce Basit Bir `/health` Endpoint'i Ekleyelim
 
 ```json
 {
@@ -272,32 +164,18 @@ Response:
 }
 ```
 
-## Örnek 20
-
-Bu endpoint Movie verisi döndürmez.
-
-Sadece operasyonel bir soru cevaplar:
+## Örnek 21 — Canlıya Göndermeden Önce Basit Bir `/health` Endpoint'i Ekleyelim
 
 ```text
 HTTP server ayakta mı?
 ```
 
-## Örnek 21
-
-`/health` Route'unu global API rate limiter'dan önce tanımlayabiliriz.
-
-Çünkü hosting platformunun otomatik health Request'lerinin normal kullanıcı rate limit sayacına dahil olmasını istemeyiz.
-
----
-
-## Deployment Öncesi Lokal Kontrol
-
-Canlı platforma geçmeden önce şu dört şey çalışmalı:
+## Örnek 22 — Deployment Öncesi Lokal Kontrol
 
 ```text
-npm install
+npm ci
 ↓
-package'lar kuruluyor mu?
+kilit dosyasındaki bağımlılıklar kuruluyor mu?
 
 npm start
 ↓
@@ -312,19 +190,7 @@ Postman Local Collection
 temel testler geçiyor mu?
 ```
 
-## Örnek 22
-
-Bu kontrol bize şunu sağlar:
-
-> Platforma taşıdığımız problemler ile zaten lokal ortamda var olan problemleri birbirine karıştırmayız.
-
----
-
-## Render'da İlk Web Service'i Oluşturalım
-
-Render Dashboard'da repository'mizi bağlayıp bir **Web Service** oluşturabiliriz.
-
-Genel akış:
+## Örnek 23 — Render'da İlk Web Service'i Oluşturalım
 
 ```text
 Git repository bağla
@@ -338,104 +204,26 @@ environment variables ekle
 deploy
 ```
 
-## Örnek 23
+## Örnek 24 — Build Command
 
-UI üzerindeki buton ve menü adları zamanla değişebilir.
-
-Bu yüzden ekran ezberlemek yerine alanların anlamını öğrenelim.
-
-**Kitabın kod deposundan yayımlıyorsanız:** GitHub deposunun kök dizininde değil, 70. bölümün altındaki `code/movie-api` klasöründe `package.json` bulunur. Render Web Service ayarlarında **Root Directory** alanını şu şekilde belirleyin:
-
-```text
-08_Test_Documentation_Deployment/70_Final_Proje_Movie_API_yi_Bastan_Sona_Nasil_Tamamlariz/code/movie-api
+```bash
+npm ci
 ```
 
-## Örnek 24
-
-Böylece aşağıdaki `npm install` ve `npm start` komutları doğru klasörde çalışır. Kendi uygulamanızı ayrı bir depo kökünden yayımlıyorsanız bu yolu kullanmanız gerekmez.
-
-### Build Command
-
-Uygulamanın dependency'leri hazırlanmalıdır.
-
-Basit bir Node.js projesinde örneğin:
-
-```text
-npm install
-```
-
-## Örnek 25
-
-kullanılabilir.
-
-### Start Command
-
-Bizim uygulamamız için:
+## Örnek 25 — Start Command
 
 ```text
 npm start
 ```
 
-## Örnek 26
-
-kullanabiliriz.
-
-Çünkü gerçek başlangıç dosyasını `package.json` içinde biz tanımladık.
-
----
-
-## Production Environment Variables'ı Ekleyelim
-
-Platformun environment variable bölümüne gerçek canlı değerleri ekleyelim:
-
-```text
-MONGODB_URL
-CORS_ORIGIN
-RATE_LIMIT_WINDOW_MS
-RATE_LIMIT_LIMIT
-LOG_LEVEL
-```
-
-## Örnek 27
-
-`PORT` değerini Render sağlayabilir.
-
-Burada `.env` dosyasını upload etmek veya repository'ye koymak zorunda değiliz.
-
-Mantık:
-
-```text
-secret değerler
-↓
-kodun dışında
-↓
-runtime sırasında platformdan gelir
-```
-
-## Örnek 28
-
----
-
-## İlk Deploy Başarısız Olursa Nereden Bakacağız?
-
-Deployment'ta ilk hata çıktığında rastgele ayar değiştirmek yerine logları okuyalım.
-
-Örneğin `MONGODB_URL` eklemeyi unutmuşsak bizim config kodumuz başlangıçta hata üretebilir.
-
-Bu durumda 66. bölümde kurduğumuz logger sayesinde başlangıç hatasını görebiliriz.
-
-Başka bir örnek:
+## Örnek 26 — İlk Deploy Başarısız Olursa Nereden Bakacağız?
 
 ```text
 uygulama başladı
 ama platform public URL'ye bağlanamıyor
 ```
 
-## Örnek 29
-
-ise port / host ayarlarını kontrol ederiz.
-
-Teşhis sırası şöyle olabilir:
+## Örnek 27 — İlk Deploy Başarısız Olursa Nereden Bakacağız?
 
 ```text
 build tamamlandı mı?
@@ -449,17 +237,7 @@ MongoDB bağlantısı kuruluyor mu?
 server doğru portta dinliyor mu?
 ```
 
-## Örnek 30
-
-Bu yaklaşım deployment'ı “butona bas ve um” işleminden çıkarır.
-
----
-
-## MongoDB Atlas Canlı Server'a İzin Veriyor mu?
-
-Render'da çalışan Node.js process de MongoDB Atlas'a bağlanmak zorundadır.
-
-Akış:
+## Örnek 28 — MongoDB Atlas Canlı Server'a İzin Veriyor mu?
 
 ```text
 Render Web Service
@@ -469,75 +247,37 @@ MONGODB_URL
 MongoDB Atlas
 ```
 
-## Örnek 31
-
-Connection string doğru olsa bile Atlas Network Access kuralları canlı ortamın bağlantısına izin vermiyorsa bağlantı kurulamaz.
-
-Burada şu kötü alışkanlığı edinmeyelim:
-
-> Sadece çalışsın diye veritabanı erişimini gereksiz yere herkese aç.
-
-Hosting sağlayıcınızın ağ yapısına ve Atlas'ın güncel Network Access seçeneklerine göre uygun kuralı seçin.
-
-Bu bölümde sabit bir IP ezberi yapmıyoruz; ağ özellikleri sağlayıcıya göre değişebilir.
-
----
-
-## Public URL Geldi: Gerçekten Çalışıyor mu?
-
-Deploy başarılı olduğunda Render bize public HTTPS URL verir.
-
-Örneğin:
+## Örnek 29 — Public URL Geldi: Gerçekten Çalışıyor mu?
 
 ```text
 https://movie-api-example.onrender.com
 ```
 
-## Örnek 32
-
-Bu yalnızca örnek bir URL'dir.
-
-Önce en basit kontrol:
+## Örnek 30 — Public URL Geldi: Gerçekten Çalışıyor mu?
 
 ```http
-GET https://.../health
+GET https://movie-api-example.onrender.com/health
 ```
 
-## Örnek 33
-
-Beklenti:
+## Örnek 31 — Public URL Geldi: Gerçekten Çalışıyor mu?
 
 ```http
 200 OK
 ```
 
-## Örnek 34
-
-Sonra:
+## Örnek 32 — Public URL Geldi: Gerçekten Çalışıyor mu?
 
 ```http
-GET https://.../movies
+GET https://movie-api-example.onrender.com/movies
 ```
 
-## Örnek 35
-
-ve:
+## Örnek 33 — Public URL Geldi: Gerçekten Çalışıyor mu?
 
 ```text
-https://.../docs
+https://movie-api-example.onrender.com/docs
 ```
 
-## Örnek 36
-
-adreslerini kontrol edelim.
-
-Burada ilk kez Movie API'miz kendi bilgisayarımız dışında gerçek bir URL'de çalışıyor.
-
----
-
-## Aynı Postman Testlerini Production'da Çalıştıralım
-
-67. bölümde:
+## Örnek 34 — Aynı Postman Testlerini Production'da Çalıştıralım
 
 ```text
 Local
@@ -545,35 +285,19 @@ Local
 baseUrl = http://localhost:3000
 ```
 
-## Örnek 37
-
-oluşturmuştuk.
-
-Şimdi `Production` Environment:
+## Örnek 35 — Aynı Postman Testlerini Production'da Çalıştıralım
 
 ```text
 baseUrl = https://movie-api-example.onrender.com
 ```
 
-## Örnek 38
-
-olsun.
-
-Request'leri değiştirmiyoruz:
+## Örnek 36 — Aynı Postman Testlerini Production'da Çalıştıralım
 
 ```http
 {{baseUrl}}/movies
 ```
 
-## Örnek 39
-
-Sadece Environment seçimini değiştiriyoruz.
-
-Collection Runner'ı tekrar çalıştırıyoruz.
-
-**Önemli:** Collection'ımız film oluşturma, güncelleme ve silme Request'leri de içeriyor. Bu nedenle Runner'ı gerçek kullanıcı kayıtlarının bulunduğu veritabanına karşı çalıştırmayalım. Önce ayrı bir test veritabanı veya yalnızca deneme kayıtları kullanan bir ortam hazırlayalım. Böylece kontrol ederken gerçek verileri değiştirmemiş oluruz.
-
-Bu çok güçlü bir final kontroldür:
+## Örnek 37 — Aynı Postman Testlerini Production'da Çalıştıralım
 
 ```text
 aynı test akışı
@@ -583,85 +307,67 @@ Local API'de geçti
 Production API'de de geçiyor mu?
 ```
 
-## Örnek 40
+## Örnek 38 — Proxy Üzerinden Gelen İsteklerde IP’yi Doğrulayalım
 
----
+```js
+const parseTrustProxyHops = (value) => {
+  const hops = Number(value ?? 0);
 
-## Rate Limiting Canlı Ortamda Aynı Kullanıcıyı mı Sayıyor?
+  if (!Number.isSafeInteger(hops) || hops < 0) {
+    throw new Error("TRUST_PROXY_HOPS sıfır veya pozitif tam sayı olmalıdır.");
+  }
 
-65. bölümde Request sayısını sınırlamıştık. Yerel bilgisayarımızda bu kontrolü kolayca test edebildik. Ancak canlı ortamda araya hosting platformunun **proxy** adı verilen yönlendirme katmanı girebilir.
+  return hops;
+};
+```
 
-Böyle bir durumda uygulama, farklı kullanıcıları aynı IP adresinden geliyormuş gibi görebilir. Sonuç olarak bir kişinin Request'leri başka kişilerin limitini de doldurabilir.
+## Örnek 39 — Proxy Üzerinden Gelen İsteklerde IP’yi Doğrulayalım
 
-Canlıya çıktığımızda yalnızca `429` Response'unun döndüğüne bakmayalım. Farklı bağlantılardan gelen Request'lerin doğru biçimde ayrı sayıldığını da kontrol edelim. Eğer loglarda `X-Forwarded-For` veya `trust proxy` ile ilgili bir uyarı görürsek Express'in proxy ayarlarını hosting platformunun ağ yapısına göre doğrulamamız gerekir.
+```js
+trustProxyHops: parseTrustProxyHops(
+  process.env.TRUST_PROXY_HOPS,
+),
+```
 
-**Burada herkese uyan sabit bir `trust proxy` değeri yoktur.** Değeri kontrol etmeden `true` yapmak güvenilir olmayan IP bilgisini kabul etme riskini doğurabilir. Amacımız bu aşamada karmaşık ağ ayarlarını ezberlemek değil, Rate Limiting'in canlı ortamda gerçekten beklediğimiz şekilde çalıştığını doğrulamaktır.
+## Örnek 40 — Proxy Üzerinden Gelen İsteklerde IP’yi Doğrulayalım
 
----
+```js
+app.set("trust proxy", env.trustProxyHops);
+```
 
-## CORS Neden Canlıda Tekrar Karşımıza Çıkabilir?
+## Örnek 41 — Proxy Üzerinden Gelen İsteklerde IP’yi Doğrulayalım
 
-Lokal frontend için:
+```js
+app.get("/ip-check", (req, res) => {
+  res.json({ ip: req.ip });
+});
+```
+
+## Örnek 42 — CORS Neden Canlıda Tekrar Karşımıza Çıkabilir?
 
 ```env
 CORS_ORIGIN=http://localhost:5173
 ```
 
-## Örnek 41
-
-kullanmış olabiliriz.
-
-Canlı frontend daha sonra:
+## Örnek 43 — CORS Neden Canlıda Tekrar Karşımıza Çıkabilir?
 
 ```text
 https://movies.example.com
 ```
 
-## Örnek 42
-
-adresinde çalışırsa production config'teki `CORS_ORIGIN` değeri de değişmelidir.
-
-Kod değişmez.
-
-Environment variable değişir.
-
-Bu da config katmanının neden önemli olduğunu yeniden gösterir.
-
----
-
-## Render Health Check'i `/health` Üzerinden Yapabilir
-
-Render'da HTTP health check path olarak:
+## Örnek 44 — Render Health Check'i `/health` Üzerinden Yapabilir
 
 ```text
 /health
 ```
 
-## Örnek 43
-
-belirleyebiliriz.
-
-Render, HTTP health check için `2xx` veya `3xx` Response'u healthy kabul edebilir.
-
-Biz:
+## Örnek 45 — Render Health Check'i `/health` Üzerinden Yapabilir
 
 ```http
 200 OK
 ```
 
-## Örnek 44
-
-döndürüyoruz.
-
-Böylece platform yalnızca portun açık olup olmadığını değil, HTTP uygulamasının cevap verip vermediğini de kontrol edebilir.
-
----
-
-## Yeni Commit Gönderdiğimizde Ne Olur?
-
-Git tabanlı deployment kullanıyorsak bağlı branch'e yeni commit gönderildiğinde provider yeni deploy başlatabilir.
-
-Kabaca:
+## Örnek 46 — Yeni Commit Gönderdiğimizde Ne Olur?
 
 ```text
 Git push
@@ -675,19 +381,7 @@ health check geçer
 yeni sürüm trafik alır
 ```
 
-## Örnek 45
-
-Bu yüzden üretime gönderilecek her değişiklikten önce Postman testlerini çalıştırmak iyi bir alışkanlıktır.
-
----
-
-## Deployment Mantığı Platformdan Bağımsızdır
-
-Bu bölümde Render kullandık.
-
-Başka platformlarda ekranlar ve ayar adları farklı olabilir.
-
-Ama şu sorular yine karşımıza çıkar:
+## Örnek 47 — Deployment Mantığı Platformdan Bağımsızdır
 
 ```text
 uygulama nasıl kurulacak?
@@ -707,31 +401,7 @@ health check nasıl yapılacak?
 public URL nedir?
 ```
 
-## Örnek 46
-
-Bunları anlayabiliyorsak başka bir provider'a geçmek daha kolay olur.
-
----
-
-## Bölüm Sonu Uygulaması
-
-1. `package.json` içinde `start` script'ini doğrulayın.
-2. `npm start` ile uygulamayı lokal ortamda başlatın.
-3. `.env` dosyasının Git'e gitmediğini ve `example.env` dosyasının güncel olduğunu kontrol edin.
-4. `/health` endpoint'ini ekleyip lokal ortamda `200` döndüğünü görün.
-5. Render'da repository'yi bağlayıp Web Service oluşturun.
-6. Start Command olarak `npm start` kullanın.
-7. Production environment variable değerlerini platforma ekleyin.
-8. Deploy loglarını okuyup uygulamanın başarılı başladığını doğrulayın.
-9. Canlı `/health`, `/movies` ve `/docs` adreslerini kontrol edin.
-10. Postman `Production` Environment oluşturun; veri değiştiren Collection testlerini gerçek kayıtlar yerine ayrılmış test ortamında çalıştırın.
-11. Canlı ortamda farklı kullanıcıların Rate Limiting sayacını yanlışlıkla paylaşmadığını doğrulayın.
-
----
-
-## 🧠 Akılda Kalsın
-
-Deployment:
+## Örnek 48 — 🧠 Akılda Kalsın
 
 ```text
 aynı uygulama kodunu
@@ -741,11 +411,7 @@ başka bir çalışma ortamında
 public URL ile çalıştırmak
 ```
 
-## Örnek 47
-
-olarak düşünülebilir.
-
-Canlı ortamda özellikle şu parçalar birleşir:
+## Örnek 49 — 🧠 Akılda Kalsın
 
 ```text
 npm start
@@ -758,9 +424,7 @@ Postman tests
 OpenAPI docs
 ```
 
-## Örnek 48
-
-En önemli fikir:
+## Örnek 50 — 🧠 Akılda Kalsın
 
 ```text
 production için kodu elle yeniden yazma
@@ -768,19 +432,7 @@ production için kodu elle yeniden yazma
 aynı kodu doğru config ile çalıştır
 ```
 
-## Örnek 49
-
-olmalıdır.
-
----
-
-## Sonraki Adım
-
-Movie API artık canlı URL'de çalışıyor.
-
-Bu noktada yeni özellik eklemek kolayca cazip gelebilir.
-
-Ama final teslim öncesi daha önemli bir iş var:
+## Örnek 51 — Sonraki Adım
 
 ```text
 temiz kurulum çalışıyor mu?

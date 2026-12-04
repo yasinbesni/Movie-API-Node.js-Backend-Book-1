@@ -1,18 +1,8 @@
-# Bölüm 47 — Kitaptaki örnekler
+# Bölüm 47 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Pagination'ın İlk Adımı: limit() ve skip() ile Büyük Listeleri Nasıl Böleriz?
-
-## 10.000 Filmi Tek Response İçinde mi Göndereceğiz?
-
-46. bölümde filmleri istediğimiz sırada getirmeyi öğrendik. Şimdi katalogda on bin film olduğunu, kullanıcınınsa yalnızca ilk on filmi görmek istediğini düşünelim. Hepsini tek yanıtta gönderirsek kullanıcı gereksiz yere büyük bir veri bekleyecek.
-
-Sorunumuz artık yalnızca filmleri **hangi sırada** göstereceğimiz değil, **kaçını** göndereceğimiz. Bunu Movie API'nin mevcut `src/controllers/movies.js` dosyasındaki Controller üzerinde çözeceğiz; yeni bir dosya oluşturmuyoruz.
-
-Örneğin:
+## Örnek 1 — 10.000 Filmi Tek Response İçinde mi Göndereceğiz?
 
 ```js
 Movie.find({}).sort({
@@ -22,9 +12,7 @@ Movie.find({}).sort({
 });
 ```
 
-## Örnek 2
-
-ile:
+## Örnek 2 — 10.000 Filmi Tek Response İçinde mi Göndereceğiz?
 
 ```text
 önce yüksek puan
@@ -34,11 +22,7 @@ eşitse daha yeni yıl
 o da eşitse _id
 ```
 
-## Örnek 3
-
-şeklinde tutarlı bir sıra oluşturabiliyoruz.
-
-Ama collection büyüsün:
+## Örnek 3 — 10.000 Filmi Tek Response İçinde mi Göndereceğiz?
 
 ```text
 10 film
@@ -50,52 +34,26 @@ Ama collection büyüsün:
 10.000 film
 ```
 
-## Örnek 4
-
-Kullanıcı ana sayfayı açtığında gerçekten:
+## Örnek 4 — 10.000 Filmi Tek Response İçinde mi Göndereceğiz?
 
 ```text
 10.000 filmi
 tek Response içinde
 ```
 
-## Örnek 5
-
-göndermek ister miyiz?
-
-Muhtemelen hayır.
-
-Kullanıcı ekranda belki yalnızca:
+## Örnek 5 — 10.000 Filmi Tek Response İçinde mi Göndereceğiz?
 
 ```text
 10 film
 ```
 
-## Örnek 6
-
-görecek.
-
-O hâlde yeni ihtiyacımız şu:
-
-> **MongoDB'den dönecek Document sayısını nasıl sınırlandıracağız?**
-
-İşte burada:
+## Örnek 6 — 10.000 Filmi Tek Response İçinde mi Göndereceğiz?
 
 ```text
 limit()
 ```
 
-## Örnek 7
-
-devreye girer.
-
----
-
-## limit() Ne Yapar?
-
-`limit()` bir sorgunun en fazla kaç Document döndüreceğini belirler.
-
-Örneğin:
+## Örnek 7 — limit() Ne Yapar?
 
 ```js
 const movies = await Movie.find({})
@@ -107,81 +65,51 @@ const movies = await Movie.find({})
   .limit(10);
 ```
 
-## Örnek 8
-
-Buradaki:
+## Örnek 8 — limit() Ne Yapar?
 
 ```js
 .limit(10)
 ```
 
-## Örnek 9
-
-şunu söyler:
+## Örnek 9 — limit() Ne Yapar?
 
 ```text
 en fazla
 10 Document döndür
 ```
 
-## Örnek 10
-
-Collection'da:
+## Örnek 10 — limit() Ne Yapar?
 
 ```text
 10.000 film
 ```
 
-## Örnek 11
-
-olsa bile bu sorgudan en fazla:
+## Örnek 11 — limit() Ne Yapar?
 
 ```text
 10 film
 ```
 
-## Örnek 12
-
-döner.
-
----
-
-## Ama Hangi 10 Film?
-
-Burada önemli bir soru var:
-
-> İlk karşılaştığın herhangi 10 filmi mi getir, yoksa en yüksek puanlı 10 filmi mi?
-
-Bizim istediğimiz:
+## Örnek 12 — Ama Hangi 10 Film?
 
 ```text
 en yüksek puanlı
 ilk 10 film
 ```
 
-## Örnek 13
-
-Bu yüzden `sort()` ile:
+## Örnek 13 — Ama Hangi 10 Film?
 
 ```text
 hangi sırayı istediğimizi
 ```
 
-## Örnek 14
-
-belirliyoruz.
-
-`limit()` ise bu sıralı sonuçlardan:
+## Örnek 14 — Ama Hangi 10 Film?
 
 ```text
 en fazla kaç tane
 ```
 
-## Örnek 15
-
-alacağımızı belirliyor.
-
-Kod:
+## Örnek 15 — Ama Hangi 10 Film?
 
 ```js
 Movie.find({})
@@ -193,9 +121,7 @@ Movie.find({})
   .limit(10);
 ```
 
-## Örnek 16
-
-Bunu şöyle okuyabiliriz:
+## Örnek 16 — Ama Hangi 10 Film?
 
 ```text
 filmleri istediğim sıraya göre düşün
@@ -203,11 +129,7 @@ filmleri istediğim sıraya göre düşün
 bu sıradan en fazla 10 tane döndür
 ```
 
-## Örnek 17
-
-Burada önemli olan kod satırlarını ezberlemek değil.
-
-İki görevi ayırmak:
+## Örnek 17 — Ama Hangi 10 Film?
 
 ```text
 sort()
@@ -215,9 +137,7 @@ sort()
 hangi sırayla?
 ```
 
-## Örnek 18
-
-
+## Örnek 18 — Ama Hangi 10 Film?
 
 ```text
 limit()
@@ -225,63 +145,31 @@ limit()
 kaç tane?
 ```
 
-## Örnek 19
-
----
-
-## İlk 10 Geldi. Peki Sonraki 10?
-
-İlk ekranda:
+## Örnek 19 — İlk 10 Geldi. Peki Sonraki 10?
 
 ```text
 1 – 10
 ```
 
-## Örnek 20
-
-arasındaki filmleri gösterdik.
-
-Kullanıcı şimdi devamını istiyor:
+## Örnek 20 — İlk 10 Geldi. Peki Sonraki 10?
 
 ```text
 11 – 20
 ```
 
-## Örnek 21
-
-Bu kez yalnızca:
+## Örnek 21 — İlk 10 Geldi. Peki Sonraki 10?
 
 ```text
 10 tane getir
 ```
 
-## Örnek 22
-
-demek yetmez.
-
-Çünkü yine ilk 10 filmi alırız.
-
-MongoDB'ye şunu da söylemeliyiz:
-
-> **İlk 10 sonucu geç.**
-
-İşte burada:
+## Örnek 22 — İlk 10 Geldi. Peki Sonraki 10?
 
 ```text
 skip()
 ```
 
-## Örnek 23
-
-devreye girer.
-
----
-
-## skip() Ne Yapar?
-
-`skip()` sonuçların başından kaç Document'ın atlanacağını belirler.
-
-İkinci 10 filmi almak için:
+## Örnek 23 — skip() Ne Yapar?
 
 ```js
 const movies = await Movie.find({})
@@ -294,41 +182,31 @@ const movies = await Movie.find({})
   .limit(10);
 ```
 
-## Örnek 24
-
-Buradaki:
+## Örnek 24 — skip() Ne Yapar?
 
 ```js
 .skip(10)
 ```
 
-## Örnek 25
-
-şunu söyler:
+## Örnek 25 — skip() Ne Yapar?
 
 ```text
 ilk 10 sonucu geç
 ```
 
-## Örnek 26
-
-Ardından:
+## Örnek 26 — skip() Ne Yapar?
 
 ```js
 .limit(10)
 ```
 
-## Örnek 27
-
-şunu söyler:
+## Örnek 27 — skip() Ne Yapar?
 
 ```text
 en fazla 10 sonuç döndür
 ```
 
-## Örnek 28
-
-Akış:
+## Örnek 28 — skip() Ne Yapar?
 
 ```text
 sıralı sonuçlar
@@ -338,39 +216,25 @@ ilk 10'u geç
 sonraki 10'u al
 ```
 
-## Örnek 29
-
-Artık büyük listeyi parçalara ayırmaya başladık.
-
-Bu yaklaşımın adı:
+## Örnek 29 — skip() Ne Yapar?
 
 ```text
 pagination
 ```
 
-## Örnek 30
-
-Türkçe:
+## Örnek 30 — skip() Ne Yapar?
 
 ```text
 sayfalama
 ```
 
-## Örnek 31
-
----
-
-## İlk Üç Sayfada skip Nasıl Değişir?
-
-Her sayfada:
+## Örnek 31 — İlk Üç Sayfada skip Nasıl Değişir?
 
 ```text
 10 film
 ```
 
-## Örnek 32
-
-göstereceğimizi düşünelim.
+## Örnek 32 — İlk Üç Sayfada skip Nasıl Değişir?
 
 ```text
 1. sayfa
@@ -380,9 +244,7 @@ skip 0
 1 – 10
 ```
 
-## Örnek 33
-
-
+## Örnek 33 — İlk Üç Sayfada skip Nasıl Değişir?
 
 ```text
 2. sayfa
@@ -392,9 +254,7 @@ skip 10
 11 – 20
 ```
 
-## Örnek 34
-
-
+## Örnek 34 — İlk Üç Sayfada skip Nasıl Değişir?
 
 ```text
 3. sayfa
@@ -404,9 +264,7 @@ skip 20
 21 – 30
 ```
 
-## Örnek 35
-
-Bir düzen oluştu:
+## Örnek 35 — İlk Üç Sayfada skip Nasıl Değişir?
 
 ```text
 1. sayfa → 0 atla
@@ -414,39 +272,19 @@ Bir düzen oluştu:
 3. sayfa → 20 atla
 ```
 
-## Örnek 36
-
-Peki bu sayıyı her seferinde elle mi hesaplayacağız?
-
-Hayır.
-
----
-
-## skip Değerini Nasıl Hesaplarız?
-
-3. sayfaya gitmek istiyoruz.
-
-Her sayfada:
+## Örnek 36 — skip Değerini Nasıl Hesaplarız?
 
 ```text
 10 film
 ```
 
-## Örnek 37
-
-var.
-
-3. sayfadan önce tamamlanmış:
+## Örnek 37 — skip Değerini Nasıl Hesaplarız?
 
 ```text
 2 sayfa
 ```
 
-## Örnek 38
-
-bulunuyor.
-
-Yani:
+## Örnek 38 — skip Değerini Nasıl Hesaplarız?
 
 ```text
 2 × 10
@@ -454,28 +292,20 @@ Yani:
 20 film
 ```
 
-## Örnek 39
-
-atlamamız gerekiyor.
-
-Genel formül:
+## Örnek 39 — skip Değerini Nasıl Hesaplarız?
 
 ```text
 skip = (page - 1) × limit
 ```
 
-## Örnek 40
-
-Örneğin:
+## Örnek 40 — skip Değerini Nasıl Hesaplarız?
 
 ```text
 page = 3
 limit = 10
 ```
 
-## Örnek 41
-
-ise:
+## Örnek 41 — skip Değerini Nasıl Hesaplarız?
 
 ```text
 skip
@@ -485,9 +315,7 @@ skip
 20
 ```
 
-## Örnek 42
-
-Kodda:
+## Örnek 42 — skip Değerini Nasıl Hesaplarız?
 
 ```js
 const page = 3;
@@ -496,11 +324,7 @@ const limit = 10;
 const skip = (page - 1) * limit;
 ```
 
-## Örnek 43
-
----
-
-## Hesabı Sorguya Bağlayalım
+## Örnek 43 — Hesabı Sorguya Bağlayalım
 
 ```js
 const page = 3;
@@ -518,9 +342,7 @@ const movies = await Movie.find({})
   .limit(limit);
 ```
 
-## Örnek 44
-
-Şimdi üç değişkenimizin görevi açık:
+## Örnek 44 — Hesabı Sorguya Bağlayalım
 
 ```text
 page
@@ -528,9 +350,7 @@ page
 hangi sayfa?
 ```
 
-## Örnek 45
-
-
+## Örnek 45 — Hesabı Sorguya Bağlayalım
 
 ```text
 limit
@@ -538,9 +358,7 @@ limit
 bir sayfada kaç film?
 ```
 
-## Örnek 46
-
-
+## Örnek 46 — Hesabı Sorguya Bağlayalım
 
 ```text
 skip
@@ -549,9 +367,7 @@ o sayfaya ulaşmadan önce
 kaç film geçilecek?
 ```
 
-## Örnek 47
-
-Sorgudaki üç metot da başka sorulara cevap veriyor:
+## Örnek 47 — Hesabı Sorguya Bağlayalım
 
 ```text
 sort()
@@ -559,9 +375,7 @@ sort()
 hangi sırayla?
 ```
 
-## Örnek 48
-
-
+## Örnek 48 — Hesabı Sorguya Bağlayalım
 
 ```text
 skip()
@@ -569,9 +383,7 @@ skip()
 nereden başla?
 ```
 
-## Örnek 49
-
-
+## Örnek 49 — Hesabı Sorguya Bağlayalım
 
 ```text
 limit()
@@ -579,15 +391,7 @@ limit()
 kaç tane getir?
 ```
 
-## Örnek 50
-
-Pagination'ın temel mekanizması burada ortaya çıkıyor.
-
----
-
-## Neden 46. Bölümde _id Ekledik?
-
-46. bölümde sıralamamızı:
+## Örnek 50 — Neden 46. Bölümde _id Ekledik?
 
 ```js
 .sort({
@@ -597,13 +401,7 @@ Pagination'ın temel mekanizması burada ortaya çıkıyor.
 })
 ```
 
-## Örnek 51
-
-şeklinde kesinleştirmiştik.
-
-Şimdi bunun neden önemli olduğunu daha net görebiliriz.
-
-İki film aynı değerlere sahip olsun:
+## Örnek 51 — Neden 46. Bölümde _id Ekledik?
 
 ```text
 Film A
@@ -612,9 +410,7 @@ voteAverage: 8.3
 releaseYear: 2021
 ```
 
-## Örnek 52
-
-
+## Örnek 52 — Neden 46. Bölümde _id Ekledik?
 
 ```text
 Film B
@@ -623,9 +419,7 @@ voteAverage: 8.3
 releaseYear: 2021
 ```
 
-## Örnek 53
-
-Yalnızca:
+## Örnek 53 — Neden 46. Bölümde _id Ekledik?
 
 ```text
 voteAverage
@@ -633,11 +427,7 @@ voteAverage
 releaseYear
 ```
 
-## Örnek 54
-
-ile sıralarsak bu iki Document'ın kendi arasındaki sıra kesin değildir.
-
-Ama pagination yaparken:
+## Örnek 54 — Neden 46. Bölümde _id Ekledik?
 
 ```text
 1. sayfa
@@ -649,23 +439,13 @@ ilk 10
 sonraki 10
 ```
 
-## Örnek 55
-
-diyoruz.
-
-Bu yüzden aynı veri kümesi için sıralamanın tutarlı olması önemlidir.
-
-Son karar verici olarak benzersiz:
+## Örnek 55 — Neden 46. Bölümde _id Ekledik?
 
 ```text
 _id
 ```
 
-## Örnek 56
-
-alanını eklediğimizde eşitliği bozmuş oluruz.
-
-Yani:
+## Örnek 56 — Neden 46. Bölümde _id Ekledik?
 
 ```text
 puan eşit
@@ -677,29 +457,13 @@ yıl da eşit
 _id'ye bak
 ```
 
-## Örnek 57
-
-Bu, aynı veriler üzerinde pagination yaparken sayfaların dayandığı sırayı kesinleştirir.
-
-Burada küçük bir sınırı da bilelim:
+## Örnek 57 — Neden 46. Bölümde _id Ekledik?
 
 ```text
 _id ile tutarlı sort
 ```
 
-## Örnek 58
-
-sonuç sırasını kesinleştirir.
-
-Ama iki Request arasında collection'a yeni Document eklenirse, bir Document silinirse veya sıralamayı etkileyen değerler değişirse `skip()` tabanlı sayfaların konumu yine kayabilir.
-
-Şimdilik aynı veri kümesi üzerinden temel pagination mantığını öğreniyoruz.
-
----
-
-## Değişken ile Query Metodu Aynı Şey Değil
-
-Şu kod ilk bakışta biraz garip görünebilir:
+## Örnek 58 — Değişken ile Query Metodu Aynı Şey Değil
 
 ```js
 const limit = 10;
@@ -710,27 +474,19 @@ Movie.find({})
   .limit(limit);
 ```
 
-## Örnek 59
-
-Çünkü:
+## Örnek 59 — Değişken ile Query Metodu Aynı Şey Değil
 
 ```text
 limit
 ```
 
-## Örnek 60
-
-ve:
+## Örnek 60 — Değişken ile Query Metodu Aynı Şey Değil
 
 ```text
 .limit()
 ```
 
-## Örnek 61
-
-çok benziyor.
-
-Ama aynı şey değiller.
+## Örnek 61 — Değişken ile Query Metodu Aynı Şey Değil
 
 ```text
 limit
@@ -740,9 +496,7 @@ JavaScript değişkeni
 örneğin 10 değerini tutar
 ```
 
-## Örnek 62
-
-
+## Örnek 62 — Değişken ile Query Metodu Aynı Şey Değil
 
 ```text
 .limit()
@@ -752,9 +506,7 @@ Mongoose Query metodu
 dönecek Document sayısını sınırlar
 ```
 
-## Örnek 63
-
-Aynı ayrım `skip` için de geçerli:
+## Örnek 63 — Değişken ile Query Metodu Aynı Şey Değil
 
 ```text
 skip
@@ -762,9 +514,7 @@ skip
 hesapladığımız sayı
 ```
 
-## Örnek 64
-
-
+## Örnek 64 — Değişken ile Query Metodu Aynı Şey Değil
 
 ```text
 .skip()
@@ -774,39 +524,25 @@ Mongoose Query metodu
 o kadar sonucu atlar
 ```
 
-## Örnek 65
-
-Örneğin:
+## Örnek 65 — Değişken ile Query Metodu Aynı Şey Değil
 
 ```text
 skip = 20
 ```
 
-## Örnek 66
-
-ise:
+## Örnek 66 — Değişken ile Query Metodu Aynı Şey Değil
 
 ```js
 .skip(skip)
 ```
 
-## Örnek 67
-
-aslında:
+## Örnek 67 — Değişken ile Query Metodu Aynı Şey Değil
 
 ```js
 .skip(20)
 ```
 
-## Örnek 68
-
-anlamına gelir.
-
----
-
-## skip() ile limit() Hangi Sırada Yazılmalı?
-
-Biz kodumuzu:
+## Örnek 68 — skip() ile limit() Hangi Sırada Yazılmalı?
 
 ```js
 .sort(...)
@@ -814,11 +550,7 @@ Biz kodumuzu:
 .limit(limit)
 ```
 
-## Örnek 69
-
-şeklinde yazıyoruz.
-
-Bu sıra insan gözüyle okumayı kolaylaştırıyor:
+## Örnek 69 — skip() ile limit() Hangi Sırada Yazılmalı?
 
 ```text
 sırayı belirle
@@ -828,33 +560,21 @@ sırayı belirle
 gereken kadarını al
 ```
 
-## Örnek 70
-
-Ama burada metodların yazılma sırasını bir MongoDB kuralı sanmayalım.
-
-`skip()` ve `limit()` aynı sorguda birlikte kullanıldığında:
+## Örnek 70 — skip() ile limit() Hangi Sırada Yazılmalı?
 
 ```js
 .skip(10)
 .limit(10)
 ```
 
-## Örnek 71
-
-ile:
+## Örnek 71 — skip() ile limit() Hangi Sırada Yazılmalı?
 
 ```js
 .limit(10)
 .skip(10)
 ```
 
-## Örnek 72
-
-aynı veri kümesi ve aynı sort için aynı sonucu verir.
-
-MongoDB sonuç sırasına göre önce atlanacak kısmı belirler, sonra dönecek Document sayısını sınırlar.
-
-Biz kitap boyunca yalnızca daha kolay okunması için:
+## Örnek 72 — skip() ile limit() Hangi Sırada Yazılmalı?
 
 ```js
 .sort(...)
@@ -862,17 +582,7 @@ Biz kitap boyunca yalnızca daha kolay okunması için:
 .limit(...)
 ```
 
-## Örnek 73
-
-biçimini kullanacağız.
-
----
-
-## Mevcut Controller'a page Değerini Hemen Ekliyor muyuz?
-
-Henüz hayır.
-
-Şu anda pagination'ın MongoDB tarafındaki temelini öğrendik:
+## Örnek 73 — Mevcut Controller'a page Değerini Hemen Ekliyor muyuz?
 
 ```text
 sort()
@@ -880,38 +590,20 @@ skip()
 limit()
 ```
 
-## Örnek 74
-
-Biraz önce kullandığımız:
+## Örnek 74 — Mevcut Controller'a page Değerini Hemen Ekliyor muyuz?
 
 ```js
 const page = 3;
 const limit = 10;
 ```
 
-## Örnek 75
-
-değerlerini biz kodun içine yazdık.
-
-Gerçek API'de ise kullanıcı:
+## Örnek 75 — Mevcut Controller'a page Değerini Hemen Ekliyor muyuz?
 
 ```text
 hangi sayfayı istediğini
 ```
 
-## Örnek 76
-
-Request ile bildirecek.
-
-Ama bunun için önce URL üzerinden gönderilen değerleri nasıl okuyacağımızı öğrenmemiz gerekiyor.
-
-Şimdilik yeni bir kavram eklemeden `skip()` ve `limit()` mantığını sağlamlaştırıyoruz.
-
----
-
-## Peki skip Çok Büyürse?
-
-Şimdilik:
+## Örnek 76 — Peki skip Çok Büyürse?
 
 ```text
 1. sayfa
@@ -927,27 +619,13 @@ skip 10
 skip 990
 ```
 
-## Örnek 77
-
-gayet anlaşılır.
-
-Ama çok ileri bir sayfaya gidersek:
+## Örnek 77 — Peki skip Çok Büyürse?
 
 ```text
 skip 100000
 ```
 
-## Örnek 78
-
-gibi büyük bir değer oluşabilir.
-
-MongoDB `skip()` kullanırken başlangıçtan atlanacak sonuçlar üzerinden ilerlemek zorundadır.
-
-Bu yüzden offset büyüdükçe `skip()` tabanlı pagination daha yavaş hâle gelebilir.
-
-Bu, öğrendiğimiz yöntemin yanlış olduğu anlamına gelmez.
-
-Başlangıç seviyesinde:
+## Örnek 78 — Peki skip Çok Büyürse?
 
 ```text
 page
@@ -957,19 +635,7 @@ skip
 limit
 ```
 
-## Örnek 79
-
-pagination mantığını anlamak için çok uygun bir yöntemdir.
-
-Daha büyük veri setlerinde neden başka pagination yaklaşımlarının kullanılabildiğini ileride ayrıca değerlendirebiliriz.
-
----
-
-## Neden Bütün Veriyi Tek Seferde Göndermiyoruz?
-
-Başlangıçtaki 10.000 film örneğine dönelim.
-
-Hepsini tek Response içinde gönderirsek:
+## Örnek 79 — Neden Bütün Veriyi Tek Seferde Göndermiyoruz?
 
 ```text
 MongoDB
@@ -977,9 +643,7 @@ MongoDB
 çok fazla Document getirir
 ```
 
-## Örnek 80
-
-
+## Örnek 80 — Neden Bütün Veriyi Tek Seferde Göndermiyoruz?
 
 ```text
 Backend
@@ -987,9 +651,7 @@ Backend
 çok fazla veriyi işler
 ```
 
-## Örnek 81
-
-
+## Örnek 81 — Neden Bütün Veriyi Tek Seferde Göndermiyoruz?
 
 ```text
 Network
@@ -997,9 +659,7 @@ Network
 daha büyük Response taşır
 ```
 
-## Örnek 82
-
-
+## Örnek 82 — Neden Bütün Veriyi Tek Seferde Göndermiyoruz?
 
 ```text
 Frontend
@@ -1008,19 +668,13 @@ kullanıcının aynı anda
 görmeyeceği veriyi de alır
 ```
 
-## Örnek 83
-
-Pagination'ın amacı yalnızca ekrana:
+## Örnek 83 — Neden Bütün Veriyi Tek Seferde Göndermiyoruz?
 
 ```text
 1 2 3 4 5
 ```
 
-## Örnek 84
-
-gibi sayfa numaraları koymak değildir.
-
-Asıl fikir:
+## Örnek 84 — Neden Bütün Veriyi Tek Seferde Göndermiyoruz?
 
 ```text
 büyük sonuç kümesi
@@ -1028,52 +682,32 @@ büyük sonuç kümesi
 ihtiyaç duyulan parçayı getir
 ```
 
-## Örnek 85
-
-dir.
-
----
-
-## 🧠 Akılda Kalsın
-
-`limit()`:
+## Örnek 85 — 🧠 Akılda Kalsın
 
 ```text
 en fazla kaç Document dönecek?
 ```
 
-## Örnek 86
-
-sorusuna cevap verir.
-
-`skip()`:
+## Örnek 86 — 🧠 Akılda Kalsın
 
 ```text
 kaç Document atlanacak?
 ```
 
-## Örnek 87
-
-sorusuna cevap verir.
-
-Sayfa tabanlı hesap:
+## Örnek 87 — 🧠 Akılda Kalsın
 
 ```text
 skip = (page - 1) × limit
 ```
 
-## Örnek 88
-
-Örneğin:
+## Örnek 88 — 🧠 Akılda Kalsın
 
 ```text
 page = 4
 limit = 10
 ```
 
-## Örnek 89
-
-ise:
+## Örnek 89 — 🧠 Akılda Kalsın
 
 ```text
 skip
@@ -1081,11 +715,7 @@ skip
 30
 ```
 
-## Örnek 90
-
-olur.
-
-Ve üç temel görev:
+## Örnek 90 — 🧠 Akılda Kalsın
 
 ```text
 sort()
@@ -1093,9 +723,7 @@ sort()
 hangi sırayla?
 ```
 
-## Örnek 91
-
-
+## Örnek 91 — 🧠 Akılda Kalsın
 
 ```text
 skip()
@@ -1103,9 +731,7 @@ skip()
 nereden başla?
 ```
 
-## Örnek 92
-
-
+## Örnek 92 — 🧠 Akılda Kalsın
 
 ```text
 limit()
@@ -1113,44 +739,26 @@ limit()
 kaç tane getir?
 ```
 
-## Örnek 93
-
----
-
-## Sonraki Adım
-
-Şu anda:
+## Örnek 93 — Sonraki Adım
 
 ```js
 const page = 3;
 const limit = 10;
 ```
 
-## Örnek 94
-
-değerlerini kendimiz yazıyoruz.
-
-Ama gerçek bir API'de kullanıcı:
+## Örnek 94 — Sonraki Adım
 
 ```text
 2. sayfayı getir
 ```
 
-## Örnek 95
-
-veya:
+## Örnek 95 — Sonraki Adım
 
 ```text
 sayfada 20 film göster
 ```
 
-## Örnek 96
-
-demek isteyecek.
-
-Peki bu değerleri Request ile nasıl gönderecek?
-
-Backend URL'den gelen:
+## Örnek 96 — Sonraki Adım
 
 ```text
 page

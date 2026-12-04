@@ -1,32 +1,14 @@
-# Bölüm 11 — Kitaptaki örnekler
+# Bölüm 11 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Modüller ile Kodu Dosyalara Ayırmak
-
-## Bütün Kod Tek Dosyada mı Kalacak?
-
-Şimdiye kadar küçük örneklerimizi
-
-tek bir dosyada çalıştırdık:
+## Örnek 1 — Bütün Kod Tek Dosyada mı Kalacak?
 
 ```text
 index.js
 ```
 
-## Örnek 2
-
-Küçük bir program için
-
-bu yeterli olabilir.
-
-Fakat gerçek bir backend uygulaması büyüdükçe
-
-aynı dosyada farklı görevler birikmeye başlar.
-
-Örneğin ileride:
+## Örnek 2 — Bütün Kod Tek Dosyada mı Kalacak?
 
 ```text
 Request'leri karşılayan kodlar,
@@ -40,17 +22,7 @@ veritabanı işlemleri,
 uygulama ayarları
 ```
 
-## Örnek 3
-
-aynı projede bulunabilir.
-
-Bütün bunları tek dosyada tutarsak
-
-kodun okunması ve yönetilmesi zorlaşır.
-
-Bu yüzden kodumuzu
-
-sorumluluklarına göre farklı dosyalara ayırırız.
+## Örnek 3 — Bütün Kod Tek Dosyada mı Kalacak?
 
 ```text
 Tek büyük dosya
@@ -60,19 +32,7 @@ Görevleri ayır.
 Daha küçük ve anlamlı dosyalar
 ```
 
-## Örnek 4
-
-Bu noktada **modül** kavramıyla tanışırız.
-
-## Modül Nedir?
-
-Bu kitapta başlangıç düzeyinde
-
-bir JavaScript dosyasını
-
-kendi görevi olan bir modül gibi düşünebiliriz.
-
-Örneğin:
+## Örnek 4 — Modül Nedir?
 
 ```text
 movieData.js
@@ -88,17 +48,7 @@ index.js
 Programın başlangıç noktasıdır.
 ```
 
-## Örnek 5
-
-Fakat kodları ayrı dosyalara koymak
-
-tek başına yeterli değildir.
-
-Bir dosyada oluşturduğumuz değeri
-
-başka bir dosyada kullanabilmemiz gerekir.
-
-Bunun için iki önemli sözcük kullanacağız:
+## Örnek 5 — Modül Nedir?
 
 ```text
 export
@@ -110,29 +60,7 @@ import
 Başka bir modülün dışa açtığı değeri kullan.
 ```
 
-## Örnek 6
-
-## ES Modules İçin Projemizi Hazırlayalım
-
-Önceki bölümde
-
-`package.json` dosyasını oluşturmuştuk.
-
-Node.js projemizde
-
-`import` ve `export` sözdizimini kullanabilmek için
-
-`package.json` dosyamıza şu alanı ekleyelim:
-
-```json
-{
-  "type": "module"
-}
-```
-
-## Örnek 7
-
-Örneğin dosyamız şöyle görünebilir:
+## Örnek 6 — ES Modules İçin Projemizi Hazırlayalım
 
 ```json
 {
@@ -145,27 +73,7 @@ Node.js projemizde
 }
 ```
 
-## Örnek 8
-
-Buradaki:
-
-```json
-"type": "module"
-```
-
-## Örnek 9
-
-Node.js'e şunu söyler:
-
-> Bu projedeki `.js` dosyalarında ES Module sistemini kullanacağız.
-
-Artık `.js` dosyalarımızda
-
-`import` ve `export` kullanabiliriz.
-
-## İlk Değeri Başka Bir Dosyaya Taşıyalım
-
-Klasör yapımızı şöyle hazırlayalım:
+## Örnek 7 — İlk Değeri Başka Bir Dosyaya Taşıyalım
 
 ```text
 movie-api/
@@ -174,9 +82,7 @@ movie-api/
 └── package.json
 ```
 
-## Örnek 10
-
-`movieData.js` dosyasına:
+## Örnek 8 — İlk Değeri Başka Bir Dosyaya Taşıyalım
 
 ```js
 export const movies = [
@@ -186,21 +92,13 @@ export const movies = [
 ];
 ```
 
-## Örnek 11
-
-kodunu yazalım.
-
-Buradaki:
+## Örnek 9 — İlk Değeri Başka Bir Dosyaya Taşıyalım
 
 ```js
 export
 ```
 
-## Örnek 12
-
-`movies` değerinin
-
-bu dosyanın dışından da kullanılabilmesini sağlar.
+## Örnek 10 — İlk Değeri Başka Bir Dosyaya Taşıyalım
 
 ```text
 movieData.js
@@ -210,17 +108,7 @@ movies oluşturulur.
 export edilir.
 ```
 
-## Örnek 13
-
-Fakat `index.js` henüz
-
-bu değeri kendiliğinden göremez.
-
-Onu içeri almamız gerekir.
-
-## Başka Dosyadaki Değeri import Edelim
-
-`index.js` içine:
+## Örnek 11 — Başka Dosyadaki Değeri import Edelim
 
 ```js
 import { movies } from "./movieData.js";
@@ -228,35 +116,19 @@ import { movies } from "./movieData.js";
 console.log(movies);
 ```
 
-## Örnek 14
-
-kodunu yazalım.
-
-Programı çalıştıralım:
+## Örnek 12 — Başka Dosyadaki Değeri import Edelim
 
 ```bash
 npm start
 ```
 
-## Örnek 15
-
-veya:
+## Örnek 13 — Başka Dosyadaki Değeri import Edelim
 
 ```bash
 node index.js
 ```
 
-## Örnek 16
-
-Terminalde film listesini görürüz.
-
-Artık bir modülde
-
-dışa açılan değeri
-
-başka bir modülde kullanabiliyoruz.
-
-Akış şöyle gerçekleşir:
+## Örnek 14 — Başka Dosyadaki Değeri import Edelim
 
 ```text
 movieData.js
@@ -270,81 +142,43 @@ movies değerini import eder.
 Kod değeri kullanır.
 ```
 
-## Örnek 17
-
-## import Satırını Parçalara Ayıralım
-
-Şu satıra bakalım:
+## Örnek 15 — import Satırını Parçalara Ayıralım
 
 ```js
 import { movies } from "./movieData.js";
 ```
 
-## Örnek 18
-
-İlk bölüm:
+## Örnek 16 — import Satırını Parçalara Ayıralım
 
 ```js
 import
 ```
 
-## Örnek 19
-
-başka bir modülden değer alacağımızı söyler.
-
-Sonra:
+## Örnek 17 — import Satırını Parçalara Ayıralım
 
 ```js
 { movies }
 ```
 
-## Örnek 20
-
-hangi değeri istediğimizi belirtir.
-
-Ardından:
+## Örnek 18 — import Satırını Parçalara Ayıralım
 
 ```js
 from
 ```
 
-## Örnek 21
-
-bu değerin nereden geleceğini bağlar.
-
-Son olarak:
+## Örnek 19 — import Satırını Parçalara Ayıralım
 
 ```js
 "./movieData.js"
 ```
 
-## Örnek 22
-
-hangi dosyadan import yaptığımızı belirtir.
-
-Satırı şöyle okuyabiliriz:
-
-> `movieData.js` dosyasının dışa açtığı `movies` değerini bu dosyada kullan.
-
-## Neden ./ Kullanıyoruz?
-
-Şu ifade:
+## Örnek 20 — Neden ./ Kullanıyoruz?
 
 ```js
 "./movieData.js"
 ```
 
-## Örnek 23
-
-`./` ile başlar.
-
-Bu bize
-
-kendi proje dosyalarımızdan birine
-
-göreli bir yol kullandığımızı gösterir.
-
-Örneğin:
+## Örnek 21 — Neden ./ Kullanıyoruz?
 
 ```text
 movie-api/
@@ -352,21 +186,13 @@ movie-api/
 └── movieData.js
 ```
 
-## Örnek 24
-
-iki dosya aynı klasördeyse
-
-`index.js` içinden:
+## Örnek 22 — Neden ./ Kullanıyoruz?
 
 ```js
 "./movieData.js"
 ```
 
-## Örnek 25
-
-yolunu kullanabiliriz.
-
-Şimdilik şöyle hatırlayabiliriz:
+## Örnek 23 — Neden ./ Kullanıyoruz?
 
 ```text
 "./movieData.js"
@@ -374,47 +200,25 @@ yolunu kullanabiliriz.
 Projede bizim oluşturduğumuz yerel bir dosya
 ```
 
-## Örnek 26
-
-Bu ayrım, 14. bölümde Express'i kodumuza `import` ettiğimizde
-
-çok önemli hâle gelecek.
-
-## Named Export Nedir?
-
-Şu kullanım:
+## Örnek 24 — Named Export Nedir?
 
 ```js
 export const movies = [];
 ```
 
-## Örnek 27
-
-bir **named export** örneğidir.
-
-Çünkü dışa açılan değerin
-
-belirli bir adı vardır:
+## Örnek 25 — Named Export Nedir?
 
 ```text
 movies
 ```
 
-## Örnek 28
-
-Import ederken de
-
-bu adı süslü parantez içinde kullanırız:
+## Örnek 26 — Named Export Nedir?
 
 ```js
 import { movies } from "./movieData.js";
 ```
 
-## Örnek 29
-
-Bir dosyadan birden fazla named export da yapabiliriz.
-
-Örneğin `movieUtils.js` oluşturalım:
+## Örnek 27 — Named Export Nedir?
 
 ```js
 export const getMovieCount = (movies) => {
@@ -426,9 +230,7 @@ export const getFirstMovie = (movies) => {
 };
 ```
 
-## Örnek 30
-
-Bunları `index.js` içinde şöyle alabiliriz:
+## Örnek 28 — Named Export Nedir?
 
 ```js
 import {
@@ -437,9 +239,7 @@ import {
 } from "./movieUtils.js";
 ```
 
-## Örnek 31
-
-Burada:
+## Örnek 29 — Named Export Nedir?
 
 ```text
 getMovieCount
@@ -449,17 +249,7 @@ ve
 getFirstMovie
 ```
 
-## Örnek 32
-
-iki ayrı named export'tur.
-
-## Default Export Nedir?
-
-Bir başka export biçimi de
-
-**default export**tur.
-
-Örneğin `createMessage.js` dosyasına:
+## Örnek 30 — Default Export Nedir?
 
 ```js
 const createMessage = () => {
@@ -469,33 +259,19 @@ const createMessage = () => {
 export default createMessage;
 ```
 
-## Örnek 33
-
-kodunu yazalım.
-
-Bu değeri başka bir dosyada:
+## Örnek 31 — Default Export Nedir?
 
 ```js
 import createMessage from "./createMessage.js";
 ```
 
-## Örnek 34
-
-şeklinde alabiliriz.
-
-Burada süslü parantez kullanmadık.
-
-Çünkü değer:
+## Örnek 32 — Default Export Nedir?
 
 ```js
 export default
 ```
 
-## Örnek 35
-
-ile dışa açılmıştır.
-
-İki yapıyı yan yana görelim:
+## Örnek 33 — Default Export Nedir?
 
 ```text
 Named export
@@ -511,61 +287,25 @@ export default createMessage
 import createMessage from ...
 ```
 
-## Örnek 36
-
-Şimdilik bu farkı tanımamız yeterlidir.
-
-İlerleyen bölümlerde
-
-çok sayıda gerçek örnek göreceğiz.
-
-## Yerel Dosya ile npm Paketi Aynı Şekilde mi Gösterilir?
-
-Kendi oluşturduğumuz bir dosyayı
-
-şöyle import ettik:
+## Örnek 34 — Yerel Dosya ile npm Paketi Aynı Şekilde mi Gösterilir?
 
 ```js
 import { movies } from "./movieData.js";
 ```
 
-## Örnek 37
-
-Buradaki:
+## Örnek 35 — Yerel Dosya ile npm Paketi Aynı Şekilde mi Gösterilir?
 
 ```text
 ./movieData.js
 ```
 
-## Örnek 38
-
-bir dosya yoludur.
-
-npm ile kurulan paketleri import ederken ise
-
-paketin adını doğrudan kullanabiliriz.
-
-Örneğin genel bir kullanım
-
-şöyle görünebilir:
+## Örnek 36 — Yerel Dosya ile npm Paketi Aynı Şekilde mi Gösterilir?
 
 ```js
 import packageName from "paket-adi";
 ```
 
-## Örnek 39
-
-Burada dikkat etmemiz gereken nokta,
-
-import satırının başındaki isim veya
-
-süslü parantez kullanımı değildir.
-
-Bir npm paketinin nasıl import edileceği,
-
-paketin değerlerini nasıl dışa açtığına bağlıdır.
-
-Bizim şu anda görmek istediğimiz fark şudur:
+## Örnek 37 — Yerel Dosya ile npm Paketi Aynı Şekilde mi Gösterilir?
 
 ```text
 "./movieData.js"
@@ -577,37 +317,13 @@ Yerel dosya yolu
 Kurulu npm paketinin adı
 ```
 
-## Örnek 40
-
-Dikkat edersek
-
-npm paketinin adının başında:
+## Örnek 38 — Yerel Dosya ile npm Paketi Aynı Şekilde mi Gösterilir?
 
 ```text
 ./
 ```
 
-## Örnek 41
-
-bulunmaz.
-
-Çünkü burada
-
-kendi oluşturduğumuz bir dosyaya değil,
-
-projemize kurulmuş bir pakete
-
-ulaşmaya çalışıyoruz.
-
-İlerleyen bölümde
-
-gerçek bir npm paketini kurduğumuzda
-
-bu farkı uygulamalı olarak göreceğiz.
-
-## Kodları Dosyalara Ayırmak Neden Önemli?
-
-Şu yapıyı düşünelim:
+## Örnek 39 — Kodları Dosyalara Ayırmak Neden Önemli?
 
 ```text
 movie-api/
@@ -618,9 +334,7 @@ movie-api/
 └── package.json
 ```
 
-## Örnek 42
-
-Her dosyanın görevi daha açık hâle gelir.
+## Örnek 40 — Kodları Dosyalara Ayırmak Neden Önemli?
 
 ```text
 movieData.js
@@ -640,18 +354,7 @@ index.js
 Modülleri bir araya getirir ve programı başlatır.
 ```
 
-## Örnek 43
-
-İleride backend projemiz büyüdükçe
-
-çok daha düzenli klasör yapıları oluşturacağız.
-
-Ancak temel düşünce değişmeyecek:
-
-> Her sorumluluğu mümkün olduğunca
-> anlamlı bir yerde tut.
-
-🧠 Akılda Kalsın
+## Örnek 41 — Kodları Dosyalara Ayırmak Neden Önemli?
 
 ```text
 export
@@ -671,51 +374,25 @@ Yerel bir dosyayı gösterir.
 Kurulu bir npm paketini gösterebilir.
 ```
 
-## Örnek 44
-
-## Bölüm Özeti
-
-Bu bölümde
-
-kodlarımızı farklı dosyalara ayırmanın
-
-neden gerekli olduğunu gördük.
-
-ES Modules kullanmak için
-
-`package.json` içine:
+## Örnek 42 — Bölüm Özeti
 
 ```json
 "type": "module"
 ```
 
-## Örnek 45
-
-alanını ekledik.
-
-Bir değeri dışa açmak için:
+## Örnek 43 — Bölüm Özeti
 
 ```js
 export
 ```
 
-## Örnek 46
-
-başka bir modüldeki değeri kullanmak için:
+## Örnek 44 — Bölüm Özeti
 
 ```js
 import
 ```
 
-## Örnek 47
-
-kullandık.
-
-Named export ile default export
-
-arasındaki temel farkı gördük.
-
-Ve ayrıca:
+## Örnek 45 — Bölüm Özeti
 
 ```text
 "./movieData.js"
@@ -727,15 +404,7 @@ Yerel dosya
 npm paketi
 ```
 
-## Örnek 48
-
-ayrımını kurduk.
-
-## Sonraki Adım
-
-Artık Node.js tarafında
-
-ihtiyacımız olan temel araçları tanıyoruz.
+## Örnek 46 — Sonraki Adım
 
 ```text
 JavaScript
@@ -751,25 +420,7 @@ package.json
 import / export
 ```
 
-## Örnek 49
-
-Şimdi yeni bir soruya geçebiliriz.
-
-Node.js,
-
-JavaScript kodlarımızı
-
-sunucu tarafında çalıştırmamızı sağlıyor.
-
-Peki web uygulaması geliştirirken
-
-Request ve Response akışını
-
-daha kolay nasıl yöneteceğiz?
-
-Bir sonraki bölümde
-
-bu işi kolaylaştıran bir araçla tanışacağız:
+## Örnek 47 — Sonraki Adım
 
 ```text
 Express

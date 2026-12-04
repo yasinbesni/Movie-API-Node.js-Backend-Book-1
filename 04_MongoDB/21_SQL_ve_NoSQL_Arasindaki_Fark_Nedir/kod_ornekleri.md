@@ -1,45 +1,15 @@
-# Bölüm 21 — Kitaptaki örnekler
+# Bölüm 21 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# SQL ve NoSQL Arasındaki Fark Nedir?
-
-## Veriyi Hangi Modelle Düzenleyeceğiz?
-
-Bir önceki bölümde
-
-veritabanına neden ihtiyaç duyduğumuzu gördük.
-
-Artık verinin:
+## Örnek 1 — Veriyi Hangi Modelle Düzenleyeceğiz?
 
 ```text
 uygulama kapansa da
 var olmaya devam etmesi
 ```
 
-## Örnek 2
-
-gerektiğini biliyoruz.
-
-Şimdi bir adım ileri gidebiliriz.
-
-Veriyi kalıcı olarak saklamak
-
-tek başına yeterli değildir.
-
-Onu nasıl düzenleyeceğimize de
-
-karar vermemiz gerekir.
-
-Veritabanı sistemleri
-
-bu konuda aynı modeli kullanmaz.
-
-İşte bu noktada
-
-iki kavramla karşılaşacağız:
+## Örnek 2 — Veriyi Hangi Modelle Düzenleyeceğiz?
 
 ```text
 İlişkisel veritabanları
@@ -49,65 +19,19 @@ ve
 NoSQL veritabanları
 ```
 
-## Örnek 3
-
-Bu bölümün amacı
-
-bu iki yaklaşımı ezberletmek değil,
-
-MongoDB'nin neden
-
-```text
-belge tabanlı NoSQL veritabanı
-```
-
-## Örnek 4
-
-olarak tanımlandığını anlayacağımız
-
-zihinsel modeli kurmaktır.
-
----
-
-## SQL Aslında Nedir?
-
-Burada önce
-
-önemli bir kavram ayrımı yapalım.
-
-**SQL**,
-
-bir veritabanının adı değildir.
-
-SQL'in açılımı:
+## Örnek 3 — SQL Aslında Nedir?
 
 ```text
 Structured Query Language
 ```
 
-## Örnek 5
-
-şeklindedir.
-
-Türkçede:
+## Örnek 4 — SQL Aslında Nedir?
 
 ```text
 Yapılandırılmış Sorgu Dili
 ```
 
-## Örnek 6
-
-olarak ifade edilebilir.
-
-SQL,
-
-ilişkisel veritabanlarındaki
-
-verilerle çalışmak için
-
-yaygın olarak kullanılan bir sorgu dilidir.
-
-Örneğin SQL kullanarak:
+## Örnek 5 — SQL Aslında Nedir?
 
 ```text
 veri ekleyebilir,
@@ -119,13 +43,7 @@ veri güncelleyebilir,
 veri silebiliriz.
 ```
 
-## Örnek 7
-
-Bu kitapta
-
-SQL komutlarını öğrenmeyeceğiz.
-
-Şimdilik şu ayrım yeterlidir:
+## Örnek 6 — SQL Aslında Nedir?
 
 ```text
 SQL
@@ -138,47 +56,31 @@ Verileri ilişkisel modelle
 düzenleyen veritabanı sistemi
 ```
 
-## Örnek 8
-
-Günlük kullanımda:
+## Örnek 7 — SQL Aslında Nedir?
 
 ```text
 SQL veritabanı
 ```
 
-## Örnek 9
-
-ifadesini sıkça duyabiliriz.
-
-Bu ifade çoğunlukla:
+## Örnek 8 — SQL Aslında Nedir?
 
 ```text
 ilişkisel veritabanı
 ```
 
-## Örnek 10
-
-anlamında kullanılır.
-
-Fakat teknik olarak:
+## Örnek 9 — SQL Aslında Nedir?
 
 ```text
 SQL
 ```
 
-## Örnek 11
-
-ile:
+## Örnek 10 — SQL Aslında Nedir?
 
 ```text
 veritabanının kendisi
 ```
 
-## Örnek 12
-
-aynı şey değildir.
-
-🧠 Akılda Kalsın
+## Örnek 11 — SQL Aslında Nedir?
 
 ```text
 SQL
@@ -191,37 +93,19 @@ Verilerle çalışmak için
 kullanılan sorgu dili
 ```
 
-## Örnek 13
-
----
-
-## İlişkisel Veritabanı Nedir?
-
-İlişkisel veritabanlarında
-
-veriler çoğunlukla:
+## Örnek 12 — İlişkisel Veritabanı Nedir?
 
 ```text
 tablolar
 ```
 
-## Örnek 14
-
-içinde düzenlenir.
-
-Bir film uygulamasını düşünelim.
-
-Filmleri saklamak için:
+## Örnek 13 — İlişkisel Veritabanı Nedir?
 
 ```text
 movies
 ```
 
-## Örnek 15
-
-adında bir tablomuz olabilir.
-
-Bu tablonun sütunları:
+## Örnek 14 — İlişkisel Veritabanı Nedir?
 
 ```text
 id
@@ -233,26 +117,7 @@ releaseYear
 rating
 ```
 
-## Örnek 16
-
-olabilir.
-
-Veriler ise
-
-satırlar hâlinde tutulabilir:
-
-```text
-movies
-
-id | title        | releaseYear | rating
----|--------------|-------------|-------
-1  | Interstellar | 2014        | 8.7
-2  | Inception    | 2010        | 8.8
-```
-
-## Örnek 17
-
-Burada:
+## Örnek 15 — İlişkisel Veritabanı Nedir?
 
 ```text
 Sütun
@@ -264,21 +129,13 @@ Satır
 Tek bir kaydı temsil eder.
 ```
 
-## Örnek 18
-
-Örneğin:
+## Örnek 16 — İlişkisel Veritabanı Nedir?
 
 ```text
 Interstellar
 ```
 
-## Örnek 19
-
-filmi,
-
-tablodaki bir satırdır.
-
-Bu filmin:
+## Örnek 17 — İlişkisel Veritabanı Nedir?
 
 ```text
 title
@@ -288,95 +145,37 @@ releaseYear
 rating
 ```
 
-## Örnek 20
-
-bilgileri ise
-
-farklı sütunlarda bulunur.
-
----
-
-## Neden “İlişkisel” Deniyor?
-
-Çünkü farklı veriler
-
-birbirleriyle ilişkilendirilebilir.
-
-Örneğin uygulamamızda:
+## Örnek 18 — Tablolar Arasında Bağlantı Nasıl Kurulur?
 
 ```text
 users
 ```
 
-## Örnek 21
-
-ve:
+## Örnek 19 — Tablolar Arasında Bağlantı Nasıl Kurulur?
 
 ```text
 reviews
 ```
 
-## Örnek 22
-
-adında iki tablo olduğunu düşünelim.
-
-Kullanıcılarımız:
-
-```text
-users
-
-id | name
----|------
-1  | Ada
-```
-
-## Örnek 23
-
-şeklinde tutulabilir.
-
-Yorumlarımız ise:
-
-```text
-reviews
-
-id | userId | movieId | comment
----|--------|---------|----------------
-1  | 1      | 42      | Harika bir film.
-```
-
-## Örnek 24
-
-şeklinde olabilir.
-
-Buradaki:
+## Örnek 20 — Tablolar Arasında Bağlantı Nasıl Kurulur?
 
 ```text
 userId = 1
 ```
 
-## Örnek 25
-
-bilgisi,
-
-yorumun:
+## Örnek 21 — Tablolar Arasında Bağlantı Nasıl Kurulur?
 
 ```text
 users
 ```
 
-## Örnek 26
-
-tablosundaki:
+## Örnek 22 — Tablolar Arasında Bağlantı Nasıl Kurulur?
 
 ```text
 id = 1
 ```
 
-## Örnek 27
-
-olan kullanıcıyla
-
-ilişkili olduğunu gösterebilir.
+## Örnek 23 — Tablolar Arasında Bağlantı Nasıl Kurulur?
 
 ```text
 users
@@ -388,57 +187,25 @@ reviews
 userId = 1
 ```
 
-## Örnek 28
-
-İlişkisel modelin
-
-önemli fikirlerinden biri budur.
-
-Veriler:
+## Örnek 24 — Tablolar Arasında Bağlantı Nasıl Kurulur?
 
 ```text
 farklı tablolar
 ```
 
-## Örnek 29
+## Örnek 25 — SQL ile Bu Veriden Ne İsteriz?
 
-içinde tutulabilir
+```sql
+SELECT title, releaseYear FROM movies;
+```
 
-ve aralarında ilişkiler kurulabilir.
-
----
-
-## NoSQL Nedir?
-
-Şimdi diğer büyük yaklaşıma geçelim.
-
-**NoSQL**,
-
-ilişkisel tablo modelinden farklı
-
-veri modelleri kullanan
-
-veritabanı sistemleri için kullanılan
-
-genel bir ifadedir.
-
-Burada önemli bir ayrım vardır.
-
-NoSQL:
+## Örnek 26 — NoSQL Nedir?
 
 ```text
 tek bir veritabanı türü
 ```
 
-## Örnek 30
-
-değildir.
-
-NoSQL dünyasında
-
-farklı veri modelleri bulunur.
-
-Örneğin:
+## Örnek 27 — NoSQL Nedir?
 
 ```text
 belge tabanlı
@@ -450,25 +217,13 @@ graf
 geniş sütun
 ```
 
-## Örnek 31
-
-gibi yaklaşımlar vardır.
-
-Bu kitapta
-
-bunların tamamını incelemeyeceğiz.
-
-Bizim kullanacağımız MongoDB:
+## Örnek 28 — NoSQL Nedir?
 
 ```text
 belge tabanlı
 ```
 
-## Örnek 32
-
-bir NoSQL veritabanıdır.
-
-Şimdilik bağlantımız şöyle olsun:
+## Örnek 29 — NoSQL Nedir?
 
 ```text
 NoSQL
@@ -483,15 +238,7 @@ Belge tabanlı
 NoSQL veritabanı
 ```
 
-## Örnek 33
-
----
-
-## Belge Tabanlı Veri Ne Demek?
-
-İlişkisel modelde
-
-bir filmi:
+## Örnek 30 — Belge Tabanlı Veri Ne Demek?
 
 ```text
 Tablo
@@ -501,17 +248,7 @@ Satır
 Sütunlar
 ```
 
-## Örnek 34
-
-şeklinde düşünmüştük.
-
-Belge tabanlı yaklaşımda ise
-
-bir filme ait bilgiler
-
-aynı belge içinde bulunabilir.
-
-Örneğin:
+## Örnek 31 — Belge Tabanlı Veri Ne Demek?
 
 ```json
 {
@@ -521,15 +258,7 @@ aynı belge içinde bulunabilir.
 }
 ```
 
-## Örnek 35
-
-İlk bakışta bu yapı
-
-bize oldukça tanıdık gelebilir.
-
-Çünkü JavaScript'te de
-
-şöyle nesneler oluşturabiliyoruz:
+## Örnek 32 — Belge Tabanlı Veri Ne Demek?
 
 ```js
 const movie = {
@@ -539,25 +268,7 @@ const movie = {
 };
 ```
 
-## Örnek 36
-
-Fakat önemli bir noktayı
-
-şimdiden ayıralım.
-
-MongoDB'de saklanan veri
-
-doğrudan bir JavaScript nesnesi değildir.
-
-MongoDB,
-
-belgeleri kendi veri biçimiyle saklar.
-
-Bir sonraki bölümde
-
-bu konuya geri döneceğiz.
-
-Şimdilik temel fikir:
+## Örnek 33 — Belge Tabanlı Veri Ne Demek?
 
 ```text
 Bir film
@@ -567,19 +278,7 @@ Bir belge
 Filmin alanları
 ```
 
-## Örnek 37
-
-şeklindedir.
-
----
-
-## MongoDB Bu Yaklaşımda Nerede Duruyor?
-
-MongoDB,
-
-belge tabanlı bir NoSQL veritabanıdır.
-
-Başlangıç için şu ilişkiyi bilmemiz yeterlidir:
+## Örnek 34 — MongoDB Bu Yaklaşımda Nerede Duruyor?
 
 ```text
 MongoDB
@@ -587,35 +286,7 @@ MongoDB
 Belgelerle çalışır.
 ```
 
-## Örnek 38
-
-MongoDB'de bu belgelerin
-
-nasıl gruplandığını
-
-ve hangi yapılar içinde tutulduğunu
-
-ilerleyen bölümlerde
-
-ayrıntılı olarak öğreneceğiz.
-
-Şimdilik yalnızca
-
-ilişkisel tablo modeliyle
-
-belge tabanlı modelin
-
-aynı şey olmadığını ayıralım.
-
-## SQL ve NoSQL Arasındaki Temel Fark Nedir?
-
-Başlangıç düzeyinde
-
-en görünür farklardan biri
-
-verinin nasıl modellendiğidir.
-
-İlişkisel yaklaşım:
+## Örnek 35 — SQL ve NoSQL Arasındaki Temel Fark Nedir?
 
 ```text
 Tablolar
@@ -627,9 +298,7 @@ Sütunlar
 Tablolar arasındaki ilişkiler
 ```
 
-## Örnek 39
-
-Belge tabanlı yaklaşımda ise:
+## Örnek 36 — SQL ve NoSQL Arasındaki Temel Fark Nedir?
 
 ```text
 Belgeler
@@ -637,9 +306,7 @@ Belgeler
 Belge içindeki alanlar
 ```
 
-## Örnek 40
-
-Örneğin ilişkisel bir sistemde:
+## Örnek 37 — SQL ve NoSQL Arasındaki Temel Fark Nedir?
 
 ```text
 movies tablosu
@@ -647,13 +314,7 @@ movies tablosu
 Interstellar satırı
 ```
 
-## Örnek 41
-
-bulunabilir.
-
-Belge tabanlı bir sistemde ise
-
-aynı film:
+## Örnek 38 — SQL ve NoSQL Arasındaki Temel Fark Nedir?
 
 ```text
 Film belgesi
@@ -661,43 +322,7 @@ Film belgesi
 Interstellar
 ```
 
-## Örnek 42
-
-şeklinde temsil edilebilir.
-
-Buradan şu sonucu çıkarmamalıyız:
-
-> NoSQL veritabanlarında ilişkiler yoktur.
-
-Bu doğru değildir.
-
-NoSQL sistemlerinde de
-
-veriler arasında bağlantılar kurulabilir.
-
-Fark,
-
-verinin ve bu bağlantıların
-
-nasıl modellendiğidir.
-
-![SQL ve NoSQL veri modelleri karşılaştırması](images/21-sql-nosql-veri-modeli-baski.svg)
-
----
-
-## NoSQL “Kuralsız Veri” mi Demek?
-
-Hayır.
-
-Bu oldukça önemli bir yanlış anlamadır.
-
-MongoDB'de
-
-aynı collection içindeki belgelerin
-
-alanları farklılık gösterebilir.
-
-Örneğin:
+## Örnek 39 — NoSQL “Kuralsız Veri” mi Demek?
 
 ```json
 {
@@ -706,9 +331,7 @@ alanları farklılık gösterebilir.
 }
 ```
 
-## Örnek 43
-
-ve:
+## Örnek 40 — NoSQL “Kuralsız Veri” mi Demek?
 
 ```json
 {
@@ -718,47 +341,25 @@ ve:
 }
 ```
 
-## Örnek 44
-
-aynı collection içinde bulunabilir.
-
-İkinci belgede:
+## Örnek 41 — NoSQL “Kuralsız Veri” mi Demek?
 
 ```text
 director
 ```
 
-## Örnek 45
-
-alanı varken
-
-ilk belgede bulunmayabilir.
-
-Bu bize bir esneklik sağlar.
-
-Fakat:
+## Örnek 42 — NoSQL “Kuralsız Veri” mi Demek?
 
 ```text
 Esnek yapı
 ```
 
-## Örnek 46
-
-şu anlama gelmez:
+## Örnek 43 — NoSQL “Kuralsız Veri” mi Demek?
 
 ```text
 Hiçbir kural yok.
 ```
 
-## Örnek 47
-
-Gerçek bir backend uygulamasında
-
-verilerin belirli kurallara uymasını
-
-çoğu zaman isteriz.
-
-Örneğin:
+## Örnek 44 — NoSQL “Kuralsız Veri” mi Demek?
 
 ```text
 title boş olmasın.
@@ -768,21 +369,7 @@ rating sayı olsun.
 releaseYear belirli bir aralıkta olsun.
 ```
 
-## Örnek 48
-
-gibi kurallarımız olabilir.
-
-MongoDB tarafında
-
-veri doğrulama mekanizmaları bulunabilir.
-
-Daha sonra Mongoose kullandığımızda da
-
-veri yapımızı tanımladığımız
-
-çok daha belirgin kurallarla karşılaşacağız.
-
-Şimdilik:
+## Örnek 45 — NoSQL “Kuralsız Veri” mi Demek?
 
 ```text
 Esnek yapı
@@ -790,17 +377,7 @@ Esnek yapı
 Kuralsız yapı
 ```
 
-## Örnek 49
-
-ayrımını bilmemiz yeterlidir.
-
----
-
-## NoSQL Her Zaman Daha Hızlı mı?
-
-Hayır.
-
-Şöyle bir kural yoktur:
+## Örnek 46 — NoSQL Her Zaman Daha Hızlı mı?
 
 ```text
 NoSQL her zaman hızlıdır.
@@ -808,13 +385,7 @@ NoSQL her zaman hızlıdır.
 SQL her zaman yavaştır.
 ```
 
-## Örnek 50
-
-Aynı şekilde
-
-bunun tersi de doğru değildir.
-
-Bir veritabanının performansı:
+## Örnek 47 — NoSQL Her Zaman Daha Hızlı mı?
 
 ```text
 veri modeline,
@@ -830,19 +401,7 @@ uygulama tasarımına,
 kullanılan altyapıya
 ```
 
-## Örnek 51
-
-ve başka birçok etkene bağlı olabilir.
-
-Bu nedenle:
-
-> Hangisi daha hızlı?
-
-sorusu tek başına
-
-veritabanı seçmek için yeterli değildir.
-
-Aynı şekilde:
+## Örnek 48 — NoSQL Her Zaman Daha Hızlı mı?
 
 ```text
 Yeni proje
@@ -850,19 +409,7 @@ Yeni proje
 Mutlaka NoSQL kullan.
 ```
 
-## Örnek 52
-
-gibi bir kural da yoktur.
-
-Veritabanı seçimi
-
-uygulamanın ihtiyaçlarına göre yapılır.
-
----
-
-## Peki Biz Neden MongoDB Kullanacağız?
-
-Backend tarafında:
+## Örnek 49 — Peki Biz Neden MongoDB Kullanacağız?
 
 ```text
 JavaScript
@@ -872,17 +419,7 @@ Node.js
 Express
 ```
 
-## Örnek 53
-
-kullanıyoruz.
-
-MongoDB'nin belge yapısı da
-
-alan ve değerlerden oluşan
-
-tanıdık bir yapı sunar.
-
-Örneğin uygulamamızda:
+## Örnek 50 — Peki Biz Neden MongoDB Kullanacağız?
 
 ```js
 const movie = {
@@ -892,17 +429,7 @@ const movie = {
 };
 ```
 
-## Örnek 54
-
-şeklinde düşündüğümüz veri,
-
-MongoDB'de de
-
-belge biçiminde
-
-benzer bir yapıyla temsil edilebilir.
-
-Bu sayede ilerleyen bölümlerde:
+## Örnek 51 — Peki Biz Neden MongoDB Kullanacağız?
 
 ```text
 Postman
@@ -916,11 +443,7 @@ JavaScript
 MongoDB
 ```
 
-## Örnek 55
-
-akışını daha rahat takip edebileceğiz.
-
-Fakat MongoDB kullanmamız:
+## Örnek 52 — Peki Biz Neden MongoDB Kullanacağız?
 
 ```text
 MongoDB
@@ -928,31 +451,13 @@ MongoDB
 Her proje için en iyi seçim
 ```
 
-## Örnek 56
-
-anlamına gelmez.
-
-Amacımız:
+## Örnek 53 — Peki Biz Neden MongoDB Kullanacağız?
 
 ```text
 tek bir veritabanını ezberlemek
 ```
 
-## Örnek 57
-
-değil,
-
-bir backend uygulamasının
-
-veritabanıyla nasıl çalıştığını
-
-sağlam bir örnek üzerinden öğrenmektir.
-
----
-
-## İki Yaklaşımı Yan Yana Görelim
-
-Elimizde şu film olsun:
+## Örnek 54 — İki Yaklaşımı Yan Yana Görelim
 
 ```text
 Interstellar
@@ -960,21 +465,7 @@ Interstellar
 8.7
 ```
 
-## Örnek 58
-
-İlişkisel yaklaşımda:
-
-```text
-movies tablosu
-
-id | title        | releaseYear | rating
----|--------------|-------------|-------
-1  | Interstellar | 2014        | 8.7
-```
-
-## Örnek 59
-
-Belge tabanlı yaklaşımda:
+## Örnek 55 — İki Yaklaşımı Yan Yana Görelim
 
 ```json
 {
@@ -984,63 +475,19 @@ Belge tabanlı yaklaşımda:
 }
 ```
 
-## Örnek 60
-
-İki yapı da
-
-aynı gerçek dünyadaki filmi
-
-temsil edebilir.
-
-Fakat bunu
-
-farklı veri modelleriyle yaparlar.
-
-Bu nedenle temel soru:
-
-> Hangisi doğru?
-
-değildir.
-
-Daha doğru soru:
-
-> Uygulamamızın verisini
-> hangi modelle düzenlemek
-> ihtiyaçlarımıza daha uygun?
-
-olmalıdır.
-
----
-
-## Bölüm Özeti
-
-Bu bölümde
-
-bütün veritabanlarının
-
-veriyi aynı şekilde
-
-düzenlemediğini gördük.
-
-Önce:
+## Örnek 56 — Bölüm Özeti
 
 ```text
 SQL
 ```
 
-## Örnek 61
-
-ile:
+## Örnek 57 — Bölüm Özeti
 
 ```text
 ilişkisel veritabanı
 ```
 
-## Örnek 62
-
-arasındaki farkı ayırdık.
-
-SQL'in:
+## Örnek 58 — Bölüm Özeti
 
 ```text
 bir veritabanı değil,
@@ -1048,13 +495,7 @@ bir veritabanı değil,
 bir sorgu dili
 ```
 
-## Örnek 63
-
-olduğunu öğrendik.
-
-İlişkisel veritabanlarında
-
-verilerin çoğunlukla:
+## Örnek 59 — Bölüm Özeti
 
 ```text
 tablolar
@@ -1064,38 +505,20 @@ satırlar
 sütunlar
 ```
 
-## Örnek 64
-
-üzerinden düzenlendiğini gördük.
-
-Ardından NoSQL kavramına geçtik.
-
-NoSQL'in:
+## Örnek 60 — Bölüm Özeti
 
 ```text
 tek bir veri modeli
 ```
 
-## Örnek 65
-
-olmadığını,
-
-farklı veri modellerini kapsayan
-
-genel bir kategori olduğunu öğrendik.
-
-MongoDB'nin ise:
+## Örnek 61 — Bölüm Özeti
 
 ```text
 belge tabanlı
 bir NoSQL veritabanı
 ```
 
-## Örnek 66
-
-olduğunu gördük.
-
-Temel karşılaştırmamız:
+## Örnek 62 — Bölüm Özeti
 
 ```text
 İlişkisel yaklaşım
@@ -1107,27 +530,7 @@ Belge tabanlı yaklaşım
 Belgeler ve alanlar
 ```
 
-## Örnek 67
-
-şeklinde oldu.
-
-MongoDB'deki:
-
-```text
-collection
-
-document
-```
-
-## Örnek 68
-
-kavramlarını ise
-
-ilerleyen bölümlerde
-
-ayrı ayrı inceleyeceğiz.
-
-Ayrıca iki önemli yanlış anlamayı ayırdık:
+## Örnek 63 — Bölüm Özeti
 
 ```text
 Esnek yapı
@@ -1135,9 +538,7 @@ Esnek yapı
 Kuralsız yapı
 ```
 
-## Örnek 69
-
-ve:
+## Örnek 64 — Bölüm Özeti
 
 ```text
 NoSQL
@@ -1145,15 +546,7 @@ NoSQL
 Her zaman daha hızlı
 ```
 
-## Örnek 70
-
----
-
-## Sonraki Adım
-
-Artık MongoDB'nin
-
-veritabanı dünyasındaki yerini biliyoruz.
+## Örnek 65 — Sonraki Adım
 
 ```text
 Veritabanları
@@ -1167,15 +560,7 @@ Belge tabanlı
 MongoDB
 ```
 
-## Örnek 71
-
-Fakat henüz
-
-MongoDB'deki bir belgenin
-
-gerçekte nasıl saklandığını bilmiyoruz.
-
-Biraz önce şöyle bir yapı gördük:
+## Örnek 66 — Sonraki Adım
 
 ```json
 {
@@ -1185,29 +570,7 @@ Biraz önce şöyle bir yapı gördük:
 }
 ```
 
-## Örnek 72
-
-Bu görünüm
-
-JSON'a çok benziyor.
-
-Peki MongoDB
-
-veriyi gerçekten JSON olarak mı saklıyor?
-
-Yoksa arka planda
-
-başka bir veri biçimi mi kullanıyor?
-
-Bir sonraki bölümde
-
-MongoDB'deki verinin
-
-JSON'a neden benzediğini
-
-ama neden tam olarak JSON olmadığını göreceğiz.
-
-Bu bizi önemli bir kavrama götürecek:
+## Örnek 67 — Sonraki Adım
 
 ```text
 BSON

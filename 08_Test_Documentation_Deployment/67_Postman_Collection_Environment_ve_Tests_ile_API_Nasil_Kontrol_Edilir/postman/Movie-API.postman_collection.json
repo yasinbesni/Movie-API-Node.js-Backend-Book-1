@@ -27,19 +27,34 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(",
-              "  \"GET Movies 200 olmali\",",
+              "  \"Status 200 olmalı\",",
               "  function () {",
               "    pm.response.to.have.status(200);",
               "  },",
               ");",
               "",
               "pm.test(",
-              "  \"Film listesi Array olmali\",",
+              "  \"data bir Array olmalı\",",
               "  function () {",
               "    const body = pm.response.json();",
-              "    pm.expect(body.data).to.be.an(\"array\");",
+              "",
+              "    pm.expect(body.data)",
+              "      .to.be.an(\"array\");",
               "  },",
-              ");"
+              ");",
+              "",
+              "pm.test(\"Sayfalama bilgileri meta içinde olmalı\", function () {",
+              "  const body = pm.response.json();",
+              "",
+              "  pm.expect(body.meta).to.be.an(\"object\");",
+              "",
+              "  for (const key of [\"page\", \"limit\", \"totalItems\", \"totalPages\"]) {",
+              "    pm.expect(body.meta[key]).to.be.a(\"number\");",
+              "  }",
+              "",
+              "  pm.expect(body.meta.hasNext).to.be.a(\"boolean\");",
+              "  pm.expect(body.meta.hasPrevious).to.be.a(\"boolean\");",
+              "});"
             ]
           }
         }
@@ -81,7 +96,6 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "// Eski çalıştırmadan kalan kimliğin yanlışlıkla kullanılmasını önle.",
               "pm.collectionVariables.unset(\"movieId\");"
             ]
           }
@@ -91,15 +105,24 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(",
-              "  \"Film 201 ile oluşturulmalı\",",
-              "  function () {",
-              "    pm.response.to.have.status(201);",
-              "  },",
-              ");",
+              "let movieCreated = false;",
               "",
-              "const body = pm.response.json();",
-              "pm.collectionVariables.set(\"movieId\", body.data._id);"
+              "pm.test(\"Film 201 ile oluşturulmalı ve _id dönmeli\", function () {",
+              "  pm.response.to.have.status(201);",
+              "",
+              "  const body = pm.response.json();",
+              "",
+              "  pm.expect(body.data._id)",
+              "    .to.be.a(\"string\")",
+              "    .and.match(/^[a-fA-F0-9]{24}$/);",
+              "",
+              "  pm.collectionVariables.set(\"movieId\", body.data._id);",
+              "  movieCreated = true;",
+              "});",
+              "",
+              "if (!movieCreated) {",
+              "  pm.execution.setNextRequest(null);",
+              "}"
             ]
           }
         }
@@ -138,8 +161,11 @@
               "  \"Dönen id oluşturulan filmle aynı olmalı\",",
               "  function () {",
               "    const body = pm.response.json();",
-              "    const movieId = pm.collectionVariables.get(\"movieId\");",
-              "    pm.expect(body.data._id).to.eql(movieId);",
+              "    const movieId =",
+              "      pm.collectionVariables.get(\"movieId\");",
+              "",
+              "    pm.expect(body.data._id)",
+              "      .to.eql(movieId);",
               "  },",
               ");"
             ]
@@ -195,9 +221,47 @@
               "  \"voteAverage 9.1 olmalı\",",
               "  function () {",
               "    const body = pm.response.json();",
-              "    pm.expect(body.data.voteAverage).to.eql(9.1);",
+              "",
+              "    pm.expect(body.data.voteAverage)",
+              "      .to.eql(9.1);",
               "  },",
               ");"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET Movie By Id - After Update",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/movies/{{movieId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "movies",
+            "{{movieId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Kaydedilen filmin puanı 9.1 olmalı\", function () {",
+              "  pm.response.to.have.status(200);",
+              "",
+              "  const body = pm.response.json();",
+              "",
+              "  pm.expect(body.data._id)",
+              "    .to.eql(pm.collectionVariables.get(\"movieId\"));",
+              "  pm.expect(body.data.voteAverage).to.eql(9.1);",
+              "});"
             ]
           }
         }
@@ -250,7 +314,10 @@
               "  \"Validation errors boş olmamalı\",",
               "  function () {",
               "    const body = pm.response.json();",
-              "    pm.expect(body.errors).to.be.an(\"array\").that.is.not.empty;",
+              "",
+              "    pm.expect(body.errors)",
+              "      .to.be.an(\"array\")",
+              "      .that.is.not.empty;",
               "  },",
               ");"
             ]
@@ -288,11 +355,14 @@
               ");",
               "",
               "pm.test(",
-              "  \"Silinen film doğru idye sahip olmalı\",",
+              "  \"Silinen film doğru id'ye sahip olmalı\",",
               "  function () {",
               "    const body = pm.response.json();",
-              "    const movieId = pm.collectionVariables.get(\"movieId\");",
-              "    pm.expect(body.data._id).to.eql(movieId);",
+              "    const movieId =",
+              "      pm.collectionVariables.get(\"movieId\");",
+              "",
+              "    pm.expect(body.data._id)",
+              "      .to.eql(movieId);",
               "  },",
               ");"
             ]
@@ -322,12 +392,14 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(",
-              "  \"Silinen film 404 ile bulunamamalı\",",
-              "  function () {",
-              "    pm.response.to.have.status(404);",
-              "  },",
-              ");"
+              "pm.test(\"Silinen film artık bulunamamalı\", function () {",
+              "  pm.response.to.have.status(404);",
+              "",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.message).to.eql(\"Film bulunamadı.\");",
+              "",
+              "  pm.collectionVariables.unset(\"movieId\");",
+              "});"
             ]
           }
         }

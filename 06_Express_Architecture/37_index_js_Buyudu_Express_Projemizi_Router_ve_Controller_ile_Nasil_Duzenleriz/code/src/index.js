@@ -11,7 +11,8 @@ const startServer = async () => {
       console.log("Server 3000 portunda çalışıyor.");
     });
   } catch (error) {
-    console.error("Uygulama başlatılamadı.");
+    console.error("Uygulama başlatılamadı:", error.message);
+    process.exitCode = 1;
   }
 };
 

@@ -1,18 +1,8 @@
-# Bölüm 48 — Kitaptaki örnekler
+# Bölüm 48 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Query Parameters Nedir? req.query ile page ve limit Değerlerini Request'ten Nasıl Alırız?
-
-## Film Listesinde Sonraki Sayfaya Geçmek
-
-Movie API'mizin bir film sitesindeki listeyi beslediğini düşünün.
-
-İlk on film ekranda. Kullanıcı listenin devamını görmek istiyor ve **Sonraki** düğmesine basıyor.
-
-47. bölümde bunu yapacak hesabı kurmuştuk:
+## Örnek 1 — Film Listesinde Sonraki Sayfaya Geçmek
 
 ```js
 const page = 3;
@@ -21,69 +11,37 @@ const limit = 10;
 const skip = (page - 1) * limit;
 ```
 
-## Örnek 2
-
-Ardından `skip()` ve `limit()` ile doğru kayıtları getirebiliyorduk. Ancak küçük bir sorun var: `page` ve `limit` değerlerini **biz kodun içine yazmıştık**.
-
-Kullanıcı ikinci sayfayı isterse kodu açıp `page` değerini değiştiremeyiz. Sayfada yirmi film görmek isterse de aynı sorunla karşılaşırız.
-
-O hâlde bu iki bilgiyi, kullanıcının gönderdiği istekle birlikte almamız gerekiyor.
-
-Peki bir Request bize **hangi sayfanın** ve **kaç filmin** istendiğini nasıl söyleyebilir?
-
----
-
-## Query Parameter Nedir?
-
-Kullanıcı şu Request'i göndersin:
+## Örnek 2 — Query Parameter Nedir?
 
 ```http
 GET /movies?page=3&limit=10
 ```
 
-## Örnek 3
-
-Burada Route yolu:
+## Örnek 3 — Query Parameter Nedir?
 
 ```text
 /movies
 ```
 
-## Örnek 4
-
-bölümüdür.
-
-`?` işaretinden sonraki:
+## Örnek 4 — Query Parameter Nedir?
 
 ```text
 page=3&limit=10
 ```
 
-## Örnek 5
-
-bölümüne **query string** denir.
-
-İçindeki:
+## Örnek 5 — Query Parameter Nedir?
 
 ```text
 page=3
 ```
 
-## Örnek 6
-
-ve:
+## Örnek 6 — Query Parameter Nedir?
 
 ```text
 limit=10
 ```
 
-## Örnek 7
-
-ifadeleri ise query parameter'lardır.
-
-`&` işareti birden fazla query parameter'ı birbirinden ayırır.
-
-Yani Request'i zihnimizde şöyle okuyabiliriz:
+## Örnek 7 — Query Parameter Nedir?
 
 ```text
 GET /movies
@@ -99,39 +57,25 @@ limit=10
 Sayfada en fazla 10 film istiyorum.
 ```
 
-## Örnek 8
-
----
-
-## Express Query Değerlerini Nerede Tutar?
-
-Express query parameter'lara:
+## Örnek 8 — Express Query Değerlerini Nerede Tutar?
 
 ```js
 req.query
 ```
 
-## Örnek 9
-
-üzerinden ulaşmamızı sağlar.
-
-Örneğin:
+## Örnek 9 — Express Query Değerlerini Nerede Tutar?
 
 ```http
 GET /movies?page=3&limit=10
 ```
 
-## Örnek 10
-
-Request'i geldiğinde sadeleştirilmiş olarak:
+## Örnek 10 — Express Query Değerlerini Nerede Tutar?
 
 ```js
 req.query
 ```
 
-## Örnek 11
-
-şöyle düşünülebilir:
+## Örnek 11 — Express Query Değerlerini Nerede Tutar?
 
 ```js
 {
@@ -140,43 +84,31 @@ req.query
 }
 ```
 
-## Örnek 12
-
-Bu yüzden:
+## Örnek 12 — Express Query Değerlerini Nerede Tutar?
 
 ```js
 req.query.page
 ```
 
-## Örnek 13
-
-değeri:
+## Örnek 13 — Express Query Değerlerini Nerede Tutar?
 
 ```js
 "3"
 ```
 
-## Örnek 14
-
-ve:
+## Örnek 14 — Express Query Değerlerini Nerede Tutar?
 
 ```js
 req.query.limit
 ```
 
-## Örnek 15
-
-değeri:
+## Örnek 15 — Express Query Değerlerini Nerede Tutar?
 
 ```js
 "10"
 ```
 
-## Örnek 16
-
-olabilir.
-
-Burada ilk önemli ayrım ortaya çıkıyor:
+## Örnek 16 — Express Query Değerlerini Nerede Tutar?
 
 ```text
 URL'de 3 görüyoruz.
@@ -184,62 +116,38 @@ URL'de 3 görüyoruz.
 Ama req.query.page çoğunlukla "3" String'idir.
 ```
 
-## Örnek 17
-
-Bizim `skip` hesabımızda ise sayıya ihtiyacımız var.
-
----
-
-## O Zaman String'i Sayıya Çevirelim
-
-İlk akla gelen çözüm:
+## Örnek 17 — O Zaman String'i Sayıya Çevirelim
 
 ```js
 const page = Number(req.query.page);
 const limit = Number(req.query.limit);
 ```
 
-## Örnek 18
-
-olabilir.
-
-Örneğin:
+## Örnek 18 — O Zaman String'i Sayıya Çevirelim
 
 ```js
 Number("3");
 ```
 
-## Örnek 19
-
-sonucu:
+## Örnek 19 — O Zaman String'i Sayıya Çevirelim
 
 ```js
 3
 ```
 
-## Örnek 20
-
-olur.
-
-Fakat yeni bir problem ortaya çıkar.
-
-Kullanıcı hiç query göndermeyebilir:
+## Örnek 20 — O Zaman String'i Sayıya Çevirelim
 
 ```http
 GET /movies
 ```
 
-## Örnek 21
-
-veya geçersiz bir değer gönderebilir:
+## Örnek 21 — O Zaman String'i Sayıya Çevirelim
 
 ```http
 GET /movies?page=abc
 ```
 
-## Örnek 22
-
-Böyle durumlarda Controller'ın her defasında:
+## Örnek 22 — O Zaman String'i Sayıya Çevirelim
 
 ```text
 değer geldi mi?
@@ -249,29 +157,13 @@ pozitif tam sayı mı?
 gelmediyse hangi varsayılan kullanılacak?
 ```
 
-## Örnek 23
-
-sorularını tek tek çözmesini istemiyoruz.
-
-Bu işin tek bir görevi var:
-
-> Pagination için kullanılabilir bir sayı üretmek.
-
-O hâlde bu işi küçük bir yardımcı fonksiyona verelim.
-
----
-
-## İlk Yardımcı Fonksiyonumuz: `parseNumber`
-
-Yeni bir dosya oluşturacağız:
+## Örnek 23 — İlk Yardımcı Fonksiyonumuz: `parseNumber`
 
 ```text
 src/utils/parsePaginationParams.js
 ```
 
-## Örnek 24
-
-Önce dosyanın içinde yalnızca şu küçük fonksiyonu yazalım:
+## Örnek 24 — İlk Yardımcı Fonksiyonumuz: `parseNumber`
 
 ```js
 const parseNumber = (value, defaultValue) => {
@@ -292,9 +184,7 @@ const parseNumber = (value, defaultValue) => {
 };
 ```
 
-## Örnek 25
-
-Fonksiyonun görevi çok nettir:
+## Örnek 25 — İlk Yardımcı Fonksiyonumuz: `parseNumber`
 
 ```text
 value kullanılabilir mi?
@@ -304,69 +194,43 @@ Evet → sayıya çevir ve döndür.
 Hayır → defaultValue döndür.
 ```
 
-## Örnek 26
-
-Örneğin:
+## Örnek 26 — İlk Yardımcı Fonksiyonumuz: `parseNumber`
 
 ```js
 parseNumber("3", 1);
 ```
 
-## Örnek 27
-
-sonucu:
+## Örnek 27 — İlk Yardımcı Fonksiyonumuz: `parseNumber`
 
 ```js
 3
 ```
 
-## Örnek 28
-
-olur.
-
-Ama:
+## Örnek 28 — İlk Yardımcı Fonksiyonumuz: `parseNumber`
 
 ```js
 parseNumber(undefined, 1);
 ```
 
-## Örnek 29
-
-sonucu:
+## Örnek 29 — İlk Yardımcı Fonksiyonumuz: `parseNumber`
 
 ```js
 1
 ```
 
-## Örnek 30
-
-olur.
-
-Aynı şekilde:
+## Örnek 30 — İlk Yardımcı Fonksiyonumuz: `parseNumber`
 
 ```js
 parseNumber("abc", 1);
 ```
 
-## Örnek 31
-
-sonucu da:
+## Örnek 31 — İlk Yardımcı Fonksiyonumuz: `parseNumber`
 
 ```js
 1
 ```
 
-## Örnek 32
-
-olur.
-
----
-
-## `defaultValue` Neden Parametre Olarak Geliyor?
-
-Fonksiyonumuzu yalnızca `page` için yazmıyoruz.
-
-Pagination'da iki farklı varsayılanımız var:
+## Örnek 32 — `defaultValue` Neden Parametre Olarak Geliyor?
 
 ```text
 page
@@ -378,53 +242,31 @@ limit
 10
 ```
 
-## Örnek 33
-
-Eğer fonksiyonun içine doğrudan:
+## Örnek 33 — `defaultValue` Neden Parametre Olarak Geliyor?
 
 ```js
 return 1;
 ```
 
-## Örnek 34
-
-yazsaydık aynı fonksiyonu `limit` için kullanmak zorlaşırdı.
-
-Bunun yerine:
+## Örnek 34 — `defaultValue` Neden Parametre Olarak Geliyor?
 
 ```js
 defaultValue
 ```
 
-## Örnek 35
-
-parametresi kullanıyoruz.
-
-Böylece:
+## Örnek 35 — `defaultValue` Neden Parametre Olarak Geliyor?
 
 ```js
 parseNumber(page, 1);
 ```
 
-## Örnek 36
-
-sayfa için varsayılan `1` değerini,
+## Örnek 36 — `defaultValue` Neden Parametre Olarak Geliyor?
 
 ```js
 parseNumber(limit, 10);
 ```
 
-## Örnek 37
-
-ise limit için varsayılan `10` değerini kullanabilir.
-
-Aynı yardımcı fonksiyon iki farklı ihtiyaca hizmet eder.
-
----
-
-## Kodun İçini Adım Adım Okuyalım
-
-İlk kontrol:
+## Örnek 37 — Kodun İçini Adım Adım Okuyalım
 
 ```js
 if (typeof value !== "string") {
@@ -432,23 +274,13 @@ if (typeof value !== "string") {
 }
 ```
 
-## Örnek 38
-
-şunu söyler:
-
-> Gelen değer String değilse onu pagination sayısı olarak kullanma.
-
-Sonra:
+## Örnek 38 — Kodun İçini Adım Adım Okuyalım
 
 ```js
 const parsedNumber = Number(value);
 ```
 
-## Örnek 39
-
-ile String değeri sayıya dönüştürmeye çalışıyoruz.
-
-Örneğin:
+## Örnek 39 — Kodun İçini Adım Adım Okuyalım
 
 ```text
 "3"
@@ -458,58 +290,40 @@ Number("3")
 3
 ```
 
-## Örnek 40
-
-Sonra şu kontrol geliyor:
+## Örnek 40 — Kodun İçini Adım Adım Okuyalım
 
 ```js
 !Number.isSafeInteger(parsedNumber)
 ```
 
-## Örnek 41
-
-`Number.isSafeInteger()` değerin JavaScript tarafından güvenli biçimde temsil edilebilen bir tam sayı olup olmadığını kontrol eder.
-
-Örneğin:
+## Örnek 41 — Kodun İçini Adım Adım Okuyalım
 
 ```js
 Number.isSafeInteger(3);
 // true
 ```
 
-## Örnek 42
-
-ama:
+## Örnek 42 — Kodun İçini Adım Adım Okuyalım
 
 ```js
 Number.isSafeInteger(2.5);
 // false
 ```
 
-## Örnek 43
-
-ve:
+## Örnek 43 — Kodun İçini Adım Adım Okuyalım
 
 ```js
 Number.isSafeInteger(NaN);
 // false
 ```
 
-## Örnek 44
-
-olur.
-
-Pagination'da ayrıca:
+## Örnek 44 — Kodun İçini Adım Adım Okuyalım
 
 ```js
 parsedNumber < 1
 ```
 
-## Örnek 45
-
-değerlerini de istemiyoruz.
-
-Çünkü:
+## Örnek 45 — Kodun İçini Adım Adım Okuyalım
 
 ```text
 page = 0
@@ -517,99 +331,55 @@ limit = 0
 page = -2
 ```
 
-## Örnek 46
-
-bizim pagination kurallarımıza uygun değildir.
-
-Bu yüzden geçersiz değerlerde:
+## Örnek 46 — Kodun İçini Adım Adım Okuyalım
 
 ```js
 return defaultValue;
 ```
 
-## Örnek 47
-
-diyoruz.
-
----
-
-## Neden `parseInt()` Yerine `Number()` Kullanıyoruz?
-
-Şöyle bir kod da görebilirsiniz:
+## Örnek 47 — Neden `parseInt()` Yerine `Number()` Kullanıyoruz?
 
 ```js
 parseInt("3");
 ```
 
-## Örnek 48
-
-Bu da `3` sonucunu verebilir.
-
-Fakat `parseInt()` metnin başındaki sayısal kısmı okuyabildiği için:
+## Örnek 48 — Neden `parseInt()` Yerine `Number()` Kullanıyoruz?
 
 ```js
 parseInt("3abc");
 ```
 
-## Örnek 49
-
-sonucunda:
+## Örnek 49 — Neden `parseInt()` Yerine `Number()` Kullanıyoruz?
 
 ```js
 3
 ```
 
-## Örnek 50
-
-dönebilir.
-
-Biz pagination parametresinde:
+## Örnek 50 — Neden `parseInt()` Yerine `Number()` Kullanıyoruz?
 
 ```text
 "3abc"
 ```
 
-## Örnek 51
-
-değerini geçerli kabul etmek istemiyoruz.
-
-`Number("3abc")` ise:
+## Örnek 51 — Neden `parseInt()` Yerine `Number()` Kullanıyoruz?
 
 ```js
 NaN
 ```
 
-## Örnek 52
-
-üretir.
-
-Ardından:
+## Örnek 52 — Neden `parseInt()` Yerine `Number()` Kullanıyoruz?
 
 ```js
 Number.isSafeInteger(NaN);
 ```
 
-## Örnek 53
-
-`false` olduğu için yardımcı fonksiyon varsayılan değere döner.
-
-Bu nedenle burada:
+## Örnek 53 — Neden `parseInt()` Yerine `Number()` Kullanıyoruz?
 
 ```js
 Number()
 ```
 
-## Örnek 54
-
-kullanımı bizim seçtiğimiz kurala daha uygundur.
-
----
-
-## Şimdi `page` ve `limit` Değerlerini Birlikte Hazırlayalım
-
-`parseNumber()` küçük bir yardımcıdır.
-
-Controller'ın ise şöyle bir şey yapmak zorunda kalmasını istemiyoruz:
+## Örnek 54 — Şimdi `page` ve `limit` Değerlerini Birlikte Hazırlayalım
 
 ```js
 const page = parseNumber(req.query.page, 1);
@@ -617,11 +387,7 @@ const page = parseNumber(req.query.page, 1);
 const limit = parseNumber(req.query.limit, 10);
 ```
 
-## Örnek 55
-
-Bu kod yanlış değildir.
-
-Ama burada üç değerin uygulamamız için özel bir anlamı vardır:
+## Örnek 55 — Şimdi `page` ve `limit` Değerlerini Birlikte Hazırlayalım
 
 ```text
 1
@@ -637,11 +403,7 @@ varsayılan limit
 izin verdiğimiz en büyük limit
 ```
 
-## Örnek 56
-
-Bunlar MongoDB'nin zorunlu değerleri değildir. Bizim API'mizin aldığı kararlardır.
-
-Üstelik yarın:
+## Örnek 56 — Şimdi `page` ve `limit` Değerlerini Birlikte Hazırlayalım
 
 ```text
 varsayılan limit
@@ -651,23 +413,13 @@ maximum limit
 50 → 100
 ```
 
-## Örnek 57
-
-gibi bir değişiklik yapmak isteyebiliriz.
-
-Bu tür uygulama kurallarını sayıların kullanıldığı her yere dağıtmak yerine isim vererek tek yerde tutmak daha anlaşılırdır.
-
-37. bölümde proje yapısının ihtiyaç oldukça büyüyeceğini söylemiştik. Şimdi ilk kez ortak sabit değerler için yeni bir sorumluluk doğdu.
-
-Yeni dosyamız:
+## Örnek 57 — Şimdi `page` ve `limit` Değerlerini Birlikte Hazırlayalım
 
 ```text
 src/constants/pagination.js
 ```
 
-## Örnek 58
-
-olsun:
+## Örnek 58 — Şimdi `page` ve `limit` Değerlerini Birlikte Hazırlayalım
 
 ```js
 export const DEFAULT_PAGE = 1;
@@ -675,11 +427,7 @@ export const DEFAULT_LIMIT = 10;
 export const MAX_LIMIT = 50;
 ```
 
-## Örnek 59
-
-Artık sayıların ne anlattığını isimlerinden görebiliyoruz.
-
-Projemizin ilgili kısmı da şöyle büyür:
+## Örnek 59 — Şimdi `page` ve `limit` Değerlerini Birlikte Hazırlayalım
 
 ```text
 src
@@ -694,9 +442,7 @@ src
 └── server.js
 ```
 
-## Örnek 60
-
-Şimdi `parsePaginationParams.js` içinde bu sabitleri kullanalım:
+## Örnek 60 — Şimdi `page` ve `limit` Değerlerini Birlikte Hazırlayalım
 
 ```js
 import {
@@ -725,9 +471,7 @@ export const parsePaginationParams = (query) => {
 };
 ```
 
-## Örnek 61
-
-Şimdi bütün pagination giriş kurallarımız tek yerde tanımlanıyor ve yardımcı fonksiyon bu isimlendirilmiş kuralları kullanıyor:
+## Örnek 61 — Şimdi `page` ve `limit` Değerlerini Birlikte Hazırlayalım
 
 ```text
 page geçersiz veya yok
@@ -743,65 +487,39 @@ limit 50'den büyük
 50
 ```
 
-## Örnek 62
-
-Buradaki:
+## Örnek 62 — Şimdi `page` ve `limit` Değerlerini Birlikte Hazırlayalım
 
 ```js
 Math.min(parsedLimit, MAX_LIMIT)
 ```
 
-## Örnek 63
-
-iki sayıdan küçük olanı döndürür. `MAX_LIMIT` değerimiz şu anda `50` olduğu için davranış değişmez.
-
-Örneğin:
+## Örnek 63 — Şimdi `page` ve `limit` Değerlerini Birlikte Hazırlayalım
 
 ```js
 Math.min(20, 50);
 // 20
 ```
 
-## Örnek 64
-
-ama:
+## Örnek 64 — Şimdi `page` ve `limit` Değerlerini Birlikte Hazırlayalım
 
 ```js
 Math.min(500, 50);
 // 50
 ```
 
-## Örnek 65
-
-olur.
-
-Yani kullanıcı:
+## Örnek 65 — Şimdi `page` ve `limit` Değerlerini Birlikte Hazırlayalım
 
 ```http
 GET /movies?limit=500
 ```
 
-## Örnek 66
-
-gönderse bile API'miz en fazla 50 film döndürür.
-
-`50` MongoDB'nin zorunlu sınırı değildir.
-
-Bu, bizim API için belirlediğimiz sınırdır.
-
----
-
-## Yardımcı Dosyanın Tam Hâli
-
-Artık:
+## Örnek 66 — Yardımcı Dosyanın Tam Hâli
 
 ```text
 src/utils/parsePaginationParams.js
 ```
 
-## Örnek 67
-
-dosyamızın tamamı şöyle:
+## Örnek 67 — Yardımcı Dosyanın Tam Hâli
 
 ```js
 import {
@@ -847,37 +565,19 @@ export const parsePaginationParams = (query) => {
 };
 ```
 
-## Örnek 68
-
-Burada yalnızca:
+## Örnek 68 — Yardımcı Dosyanın Tam Hâli
 
 ```js
 parsePaginationParams
 ```
 
-## Örnek 69
-
-fonksiyonunu export ediyoruz.
-
-`parseNumber` ise bu dosyanın kendi içindeki yardımcı fonksiyondur.
-
-Controller'ın `parseNumber` fonksiyonunu doğrudan bilmesine gerek yoktur.
-
----
-
-## Controller Bu Yardımcı Fonksiyonu Nasıl Kullanacak?
-
-Şimdi:
+## Örnek 69 — Controller Bu Yardımcı Fonksiyonu Nasıl Kullanacak?
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 70
-
-dosyasına dönelim.
-
-Üste şu import'u ekleyelim:
+## Örnek 70 — Controller Bu Yardımcı Fonksiyonu Nasıl Kullanacak?
 
 ```js
 import {
@@ -885,9 +585,7 @@ import {
 } from "../utils/parsePaginationParams.js";
 ```
 
-## Örnek 71
-
-`getMovies` içinde artık:
+## Örnek 71 — Controller Bu Yardımcı Fonksiyonu Nasıl Kullanacak?
 
 ```js
 const {
@@ -896,11 +594,7 @@ const {
 } = parsePaginationParams(req.query);
 ```
 
-## Örnek 72
-
-yazabiliriz.
-
-Bu satırın anlamı:
+## Örnek 72 — Controller Bu Yardımcı Fonksiyonu Nasıl Kullanacak?
 
 ```text
 req.query
@@ -910,33 +604,19 @@ pagination yardımcısına gönder
 kullanılabilir page ve limit değerlerini al
 ```
 
-## Örnek 73
-
-olur.
-
-Sonra 47. bölümde zaten bildiğimiz hesabı kullanırız:
+## Örnek 73 — Controller Bu Yardımcı Fonksiyonu Nasıl Kullanacak?
 
 ```js
 const skip = (page - 1) * limit;
 ```
 
-## Örnek 74
-
-Yani yeni konu eski konuyu değiştirmedi.
-
-Sadece:
+## Örnek 74 — Controller Bu Yardımcı Fonksiyonu Nasıl Kullanacak?
 
 ```text
 page ve limit nereden geliyor?
 ```
 
-## Örnek 75
-
-sorusunu çözdü.
-
----
-
-## `getMovies` Controller'ının Güncel Hâli
+## Örnek 75 — `getMovies` Controller'ının Güncel Hâli
 
 ```js
 import {
@@ -969,9 +649,7 @@ export const getMovies = async (req, res) => {
 };
 ```
 
-## Örnek 76
-
-Burada görevler artık daha açık ayrılmış durumda:
+## Örnek 76 — `getMovies` Controller'ının Güncel Hâli
 
 ```text
 parsePaginationParams()
@@ -987,9 +665,7 @@ Mongoose sorgusunu çalıştır
 Response gönder
 ```
 
-## Örnek 77
-
-Controller'ın içinde tekrar tekrar:
+## Örnek 77 — `getMovies` Controller'ının Güncel Hâli
 
 ```text
 typeof
@@ -999,25 +675,13 @@ default değer
 limit üst sınırı
 ```
 
-## Örnek 78
-
-kontrolleri yazmıyoruz.
-
-Bu ayrım kodun okunmasını kolaylaştırır.
-
----
-
-## Birkaç Request ile Davranışı Görelim
-
-### Query yoksa
+## Örnek 78 — Query yoksa
 
 ```http
 GET /movies
 ```
 
-## Örnek 79
-
-sonuç:
+## Örnek 79 — Query yoksa
 
 ```text
 page = 1
@@ -1025,19 +689,13 @@ limit = 10
 skip = 0
 ```
 
-## Örnek 80
-
-olur.
-
-### Geçerli değerler gelirse
+## Örnek 80 — Geçerli değerler gelirse
 
 ```http
 GET /movies?page=3&limit=20
 ```
 
-## Örnek 81
-
-sonuç:
+## Örnek 81 — Geçerli değerler gelirse
 
 ```text
 page = 3
@@ -1045,79 +703,49 @@ limit = 20
 skip = 40
 ```
 
-## Örnek 82
-
-olur.
-
-### page geçersizse
+## Örnek 82 — page geçersizse
 
 ```http
 GET /movies?page=abc
 ```
 
-## Örnek 83
-
-`page` için varsayılan değer kullanılır:
+## Örnek 83 — page geçersizse
 
 ```text
 page = 1
 ```
 
-## Örnek 84
-
-### limit geçersizse
+## Örnek 84 — limit geçersizse
 
 ```http
 GET /movies?limit=abc
 ```
 
-## Örnek 85
-
-sonuç:
+## Örnek 85 — limit geçersizse
 
 ```text
 limit = 10
 ```
 
-## Örnek 86
-
-olur.
-
-### limit çok büyükse
+## Örnek 86 — limit çok büyükse
 
 ```http
 GET /movies?limit=500
 ```
 
-## Örnek 87
-
-sonuç:
+## Örnek 87 — limit çok büyükse
 
 ```text
 limit = 50
 ```
 
-## Örnek 88
-
-olur.
-
-Bu bölümde pagination parametreleri için şu API kararını aldık:
-
-> Kullanılamayan değerlerde güvenli varsayılanlara dön.
-
-İleride başka query parameter'larda farklı bir politika seçebiliriz.
-
-Örneğin bir filtre değeri geçersizse:
+## Örnek 88 — limit çok büyükse
 
 ```text
 400 Bad Request
 ```
 
-## Örnek 89
-
-döndürmek daha uygun olabilir.
-
-Yani:
+## Örnek 89 — limit çok büyükse
 
 ```text
 her query parameter
@@ -1125,58 +753,38 @@ her query parameter
 aynı hata politikasını kullanmak zorunda değildir
 ```
 
-## Örnek 90
-
----
-
-## `req.params` ile `req.query` Aynı Şey Değil
-
-Şu Request:
+## Örnek 90 — `req.params` ile `req.query` Aynı Şey Değil
 
 ```http
 GET /movies/abc123
 ```
 
-## Örnek 91
-
-ve Route:
+## Örnek 91 — `req.params` ile `req.query` Aynı Şey Değil
 
 ```js
 /movies/:movieId
 ```
 
-## Örnek 92
-
-için:
+## Örnek 92 — `req.params` ile `req.query` Aynı Şey Değil
 
 ```js
 req.params.movieId
 ```
 
-## Örnek 93
-
-kullanırız.
-
-Ama:
+## Örnek 93 — `req.params` ile `req.query` Aynı Şey Değil
 
 ```http
 GET /movies?page=2&limit=10
 ```
 
-## Örnek 94
-
-için:
+## Örnek 94 — `req.params` ile `req.query` Aynı Şey Değil
 
 ```js
 req.query.page
 req.query.limit
 ```
 
-## Örnek 95
-
-kullanırız.
-
-Kısaca:
+## Örnek 95 — `req.params` ile `req.query` Aynı Şey Değil
 
 ```text
 req.params
@@ -1188,13 +796,7 @@ req.query
 ? işaretinden sonraki ek bilgiler
 ```
 
-## Örnek 96
-
----
-
-## Peki Toplam Sayfa Bilgileri Nerede?
-
-Şu anda Response'umuz:
+## Örnek 96 — Peki Toplam Sayfa Bilgileri Nerede?
 
 ```text
 page
@@ -1202,11 +804,7 @@ limit
 data
 ```
 
-## Örnek 97
-
-bilgilerini içeriyor.
-
-Ama henüz:
+## Örnek 97 — Peki Toplam Sayfa Bilgileri Nerede?
 
 ```text
 toplam kaç film var?
@@ -1215,35 +813,19 @@ sonraki sayfa var mı?
 önceki sayfa var mı?
 ```
 
-## Örnek 98
-
-sorularını cevaplamıyoruz.
-
-Bunun için önce collection'daki toplam kayıt sayısını bilmemiz gerekir.
-
-O yüzden:
+## Örnek 98 — Peki Toplam Sayfa Bilgileri Nerede?
 
 ```js
 calculatePaginationData()
 ```
 
-## Örnek 99
-
-gibi ikinci bir yardımcı fonksiyonu bu bölüme sıkıştırmayacağız.
-
-Önce ihtiyaç ortaya çıkacak.
-
-49. bölümde:
+## Örnek 99 — Peki Toplam Sayfa Bilgileri Nerede?
 
 ```js
 countDocuments()
 ```
 
-## Örnek 100
-
-ile toplam kayıt sayısını öğrendikten sonra pagination metadata hesaplarını ayrı bir yardımcı fonksiyona taşıyacağız.
-
-Akışımız:
+## Örnek 100 — Peki Toplam Sayfa Bilgileri Nerede?
 
 ```text
 47. bölüm
@@ -1263,62 +845,38 @@ toplam kayıt sayısı
 calculatePaginationData()
 ```
 
-## Örnek 101
-
-şeklinde ilerleyecek.
-
----
-
-## 🧠 Akılda Kalsın
-
-Query parameter'lara:
+## Örnek 101 — 🧠 Akılda Kalsın
 
 ```js
 req.query
 ```
 
-## Örnek 102
-
-üzerinden ulaşırız.
-
-Örneğin:
+## Örnek 102 — 🧠 Akılda Kalsın
 
 ```http
 GET /movies?page=3&limit=10
 ```
 
-## Örnek 103
-
-için:
+## Örnek 103 — 🧠 Akılda Kalsın
 
 ```text
 page
 limit
 ```
 
-## Örnek 104
-
-değerleri Request'ten gelir.
-
-Bu değerleri Controller içinde tekrar tekrar işlemek yerine:
+## Örnek 104 — 🧠 Akılda Kalsın
 
 ```text
 src/utils/parsePaginationParams.js
 ```
 
-## Örnek 105
-
-dosyasına taşıdık.
-
-İçerideki:
+## Örnek 105 — 🧠 Akılda Kalsın
 
 ```js
 parseNumber()
 ```
 
-## Örnek 106
-
-fonksiyonu:
+## Örnek 106 — 🧠 Akılda Kalsın
 
 ```text
 değer kullanılabilir mi?
@@ -1327,19 +885,13 @@ evet → sayıya çevir
 hayır → default kullan
 ```
 
-## Örnek 107
-
-görevini yapar.
-
-Pagination için uygulama seviyesindeki sabit kararları:
+## Örnek 107 — 🧠 Akılda Kalsın
 
 ```text
 src/constants/pagination.js
 ```
 
-## Örnek 108
-
-içinde tuttuk:
+## Örnek 108 — 🧠 Akılda Kalsın
 
 ```text
 DEFAULT_PAGE = 1
@@ -1347,11 +899,7 @@ DEFAULT_LIMIT = 10
 MAX_LIMIT = 50
 ```
 
-## Örnek 109
-
-`parsePaginationParams()` ise bu kuralları kullanarak Request'ten gelen değerleri hazırlar.
-
-Controller yalnızca hazır değerleri kullanır:
+## Örnek 109 — 🧠 Akılda Kalsın
 
 ```js
 const {
@@ -1360,25 +908,13 @@ const {
 } = parsePaginationParams(req.query);
 ```
 
-## Örnek 110
-
-Ardından 47. bölümde öğrendiğimiz:
+## Örnek 110 — 🧠 Akılda Kalsın
 
 ```js
 const skip = (page - 1) * limit;
 ```
 
-## Örnek 111
-
-hesabı aynen devam eder.
-
----
-
-## Sonraki Adım
-
-Artık kullanıcı hangi sayfayı istediğini Request ile gönderebiliyor.
-
-Backend de:
+## Örnek 111 — Sonraki Adım
 
 ```text
 page
@@ -1386,35 +922,19 @@ limit
 skip
 ```
 
-## Örnek 112
-
-bilgilerini oluşturabiliyor.
-
-Ama kullanıcı hâlâ şunu bilmiyor:
-
-> Toplam kaç sayfa var?
-
-Bu sorunun cevabı için önce:
+## Örnek 112 — Sonraki Adım
 
 ```text
 MongoDB'de toplam kaç Movie Document var?
 ```
 
-## Örnek 113
-
-bilgisini bulmamız gerekir.
-
-Bir sonraki bölümde:
+## Örnek 113 — Sonraki Adım
 
 ```js
 countDocuments()
 ```
 
-## Örnek 114
-
-ile bu sayıyı öğreneceğiz.
-
-Sonra pagination hesaplarını büyüyen Controller'ın içine yığmak yerine:
+## Örnek 114 — Sonraki Adım
 
 ```js
 calculatePaginationData()

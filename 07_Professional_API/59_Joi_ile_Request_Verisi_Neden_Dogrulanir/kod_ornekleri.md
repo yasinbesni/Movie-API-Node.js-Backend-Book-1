@@ -1,16 +1,8 @@
-# Bölüm 59 — Kitaptaki örnekler
+# Bölüm 59 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Joi ile Request Verisi Neden Doğrulanır?
-
-## Önce Nerede Olduğumuzu Netleştirelim
-
-Bu bölümde geçersiz veri problemiyle **ilk kez karşılaşmıyoruz**.
-
-40. bölümde Movie Schema'ya validation kuralları eklemiştik:
+## Örnek 1 — Gelen İsteğin Veri Biçimini Doğrulamak
 
 ```text
 title
@@ -26,9 +18,7 @@ voteAverage
 0 ile 10 arasında
 ```
 
-## Örnek 2
-
-Böylece örneğin:
+## Örnek 2 — Gelen İsteğin Veri Biçimini Doğrulamak
 
 ```json
 {
@@ -38,19 +28,7 @@ Böylece örneğin:
 }
 ```
 
-## Örnek 3
-
-gibi bir veri Mongoose validation'ı geçemiyor ve MongoDB'ye yazılmıyordu.
-
-Yani burada amacımız aynı kontrolleri yeniden keşfetmek değildir. Mongoose, **veritabanına yazılacak Document'ın Schema kurallarına uygunluğunu** zaten kontrol ediyor.
-
-59. bölümde farklı bir soruya geçiyoruz:
-
-> **HTTP Request, Mongoose'a ulaşmadan önce API'nin kabul ettiği veri biçimine uygun mu?**
-
-Bu farkı görmek için mevcut `POST /movies` akışımıza bakalım.
-
-Bir film oluştururken `releaseYear` alanına yanlışlıkla `"2014"` yazdığımızı düşünelim. Bu değeri bir metin olarak kabul etmek istemiyorsak isteği daha veritabanına ulaşmadan reddedebiliriz. Bu bölümde kullanacağımız **Joi**, HTTP isteklerini bizim belirlediğimiz kurallara göre denetleyen bir kütüphanedir. Örneğimizde dönüşümü kapattığımızda (`convert: false`) metin olarak gelen yılı reddeder. **Mongoose ise belgenin veritabanına yazılırken model kurallarını sağlayıp sağlamadığını** denetler. Aynı alanı kontrol etseler de bu iki katmanın sorumluluğu farklıdır.
+## Örnek 3 — Gelen İsteğin Veri Biçimini Doğrulamak
 
 ```text
 HTTP Request
@@ -64,15 +42,7 @@ Mongoose validation
 MongoDB
 ```
 
-## Örnek 4
-
-Şu ana kadar asıl korumamız Mongoose katmanındaydı. Şimdi Request ile Mongoose arasındaki sınırı da açıkça tanımlayacağız.
-
----
-
-## Mongoose'un Kabul Edebildiği Ama API'de İstemeyebileceğimiz Değerler
-
-`createMovie` Controller'ımız Body'den alanları alıyor:
+## Örnek 4 — Mongoose'un Kabul Edebildiği Ama API'de İstemeyebileceğimiz Değerler
 
 ```js
 export const createMovie = async (req, res) => {
@@ -97,9 +67,7 @@ export const createMovie = async (req, res) => {
 };
 ```
 
-## Örnek 5
-
-Şimdi şu Body'yi düşünelim:
+## Örnek 5 — Mongoose'un Kabul Edebildiği Ama API'de İstemeyebileceğimiz Değerler
 
 ```json
 {
@@ -109,13 +77,7 @@ export const createMovie = async (req, res) => {
 }
 ```
 
-## Örnek 6
-
-Bu örneği seçmemizin nedeni, 40. bölümdeki validation'ın yetersiz olduğunu söylemek değildir. Burada **iki katmanın farklı sorular sorduğunu** görmek istiyoruz.
-
-### `title: "   "`
-
-40. bölümde şunu görmüştük:
+## Örnek 6 — `title: "   "`
 
 ```json
 {
@@ -123,11 +85,7 @@ Bu örneği seçmemizin nedeni, 40. bölümdeki validation'ın yetersiz olduğun
 }
 ```
 
-## Örnek 7
-
-boş String olduğu için `required: true` kontrolünü geçmez.
-
-Fakat:
+## Örnek 7 — `title: "   "`
 
 ```json
 {
@@ -135,11 +93,7 @@ Fakat:
 }
 ```
 
-## Örnek 8
-
-aynı şey değildir. String'in içinde karakter vardır; sadece bu karakterlerin tamamı boşluktur.
-
-API sözleşmemizde daha kesin bir kural koymak isteyebiliriz:
+## Örnek 8 — `title: "   "`
 
 ```text
 title
@@ -149,11 +103,7 @@ yalnızca gönderilmiş olmak yetmez
 en az bir gerçek karakter içermeli
 ```
 
-## Örnek 9
-
-### `releaseYear: "2014"`
-
-Schema'da `releaseYear` alanımız `Number` olsa da Mongoose bazı değerleri uygun türe **cast** etmeye çalışabilir:
+## Örnek 9 — `releaseYear: "2014"`
 
 ```text
 "2014"
@@ -163,9 +113,7 @@ Mongoose casting
 2014
 ```
 
-## Örnek 10
-
-Bu, Mongoose açısından yararlı bir davranıştır. Fakat API sözleşmemiz daha katı olabilir:
+## Örnek 10 — `releaseYear: "2014"`
 
 ```text
 releaseYear
@@ -173,27 +121,19 @@ releaseYear
 JSON Body içinde gerçekten Number olarak gönderilmeli
 ```
 
-## Örnek 11
-
-Yani şu iki değer bizim API tasarımımız açısından aynı olmayabilir:
+## Örnek 11 — `releaseYear: "2014"`
 
 ```json
 { "releaseYear": 2014 }
 ```
 
-## Örnek 12
-
-
+## Örnek 12 — `releaseYear: "2014"`
 
 ```json
 { "releaseYear": "2014" }
 ```
 
-## Örnek 13
-
-İlkinde istemci Number gönderir; ikincisinde String gönderir.
-
-Buradaki yeni ihtiyaç şudur:
+## Örnek 13 — `releaseYear: "2014"`
 
 ```text
 Mongoose
@@ -205,17 +145,7 @@ Request validation
 İstemci endpoint'in beklediği veri biçimini gönderdi mi?
 ```
 
-## Örnek 14
-
----
-
-## Önce Aynı Kontrolü `if` ile Yapalım
-
-Request sınırında kontrol yapmak için yeni bir kütüphane kullanmak zorunda değiliz.
-
-Mevcut JavaScript bilgimizle bunu doğrudan `if` bloklarıyla yazabiliriz.
-
-`POST /movies` için istediğimiz kurallar şunlar olsun:
+## Örnek 14 — Önce Aynı Kontrolü `if` ile Yapalım
 
 ```text
 title
@@ -226,19 +156,18 @@ yalnızca boşluklardan oluşmamalı
 
 releaseYear
 ↓
-Number olmalı
-tam sayı olmalı
+gönderilmesi isteğe bağlı
+gönderildiyse Number ve tam sayı olmalı
 1888 veya daha büyük olmalı
 
 voteAverage
 ↓
-Number olmalı
+gönderilmesi isteğe bağlı
+gönderildiyse Number olmalı
 0–10 arasında olmalı
 ```
 
-## Örnek 15
-
-Controller'ın başında bu kontrolleri elle yazabiliriz:
+## Örnek 15 — Önce Aynı Kontrolü `if` ile Yapalım
 
 ```js
 const {
@@ -257,9 +186,12 @@ if (
 }
 
 if (
-  typeof releaseYear !== "number" ||
-  !Number.isSafeInteger(releaseYear) ||
-  releaseYear < 1888
+  releaseYear !== undefined &&
+  (
+    typeof releaseYear !== "number" ||
+    !Number.isSafeInteger(releaseYear) ||
+    releaseYear < 1888
+  )
 ) {
   return res.status(400).json({
     message: "releaseYear geçerli bir yıl olmalı.",
@@ -267,10 +199,13 @@ if (
 }
 
 if (
-  typeof voteAverage !== "number" ||
-  !Number.isFinite(voteAverage) ||
-  voteAverage < 0 ||
-  voteAverage > 10
+  voteAverage !== undefined &&
+  (
+    typeof voteAverage !== "number" ||
+    !Number.isFinite(voteAverage) ||
+    voteAverage < 0 ||
+    voteAverage > 10
+  )
 ) {
   return res.status(400).json({
     message: "voteAverage 0 ile 10 arasında olmalı.",
@@ -278,11 +213,7 @@ if (
 }
 ```
 
-## Örnek 16
-
-Bu kod yanlış değildir.
-
-Hatta üç alan için baktığımızda oldukça anlaşılırdır:
+## Örnek 16 — Önce Aynı Kontrolü `if` ile Yapalım
 
 ```text
 Request geldi
@@ -294,29 +225,7 @@ hata varsa 400 döndür
 geçerliyse kayıt işlemine devam et
 ```
 
-## Örnek 17
-
-Dolayısıyla Joi'ye ihtiyacımızı yalnızca:
-
-```text
-if kullanmak kötü
-```
-
-## Örnek 18
-
-gibi bir düşünceyle açıklayamayız.
-
-Asıl ihtiyaç proje büyüdüğünde ortaya çıkar.
-
----
-
-## `if` Kontrolleri Büyümeye Başladığında Ne Olur?
-
-Şu anda yalnızca `POST /movies` için üç alanı kontrol ettik.
-
-Fakat aynı Movie verisini `PATCH /movies/:movieId` içinde de kabul ediyoruz. PATCH'te bu kez alanların tamamı zorunlu değildir; yalnızca gönderilen alanları kontrol etmemiz gerekir.
-
-Örneğin `voteAverage` için yeniden şöyle bir kontrol gerekir:
+## Örnek 17 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
 
 ```js
 if (voteAverage !== undefined) {
@@ -333,11 +242,7 @@ if (voteAverage !== undefined) {
 }
 ```
 
-## Örnek 19
-
-Aynı durum `title` ve `releaseYear` için de oluşur.
-
-Böylece aynı kurallar farklı Controller'larda tekrar etmeye başlar:
+## Örnek 18 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
 
 ```text
 POST /movies
@@ -353,32 +258,20 @@ releaseYear kontrolü
 voteAverage kontrolü
 ```
 
-## Örnek 20
-
-Bir süre sonra Controller yalnızca:
+## Örnek 19 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
 
 ```text
 film oluştur
 film güncelle
 ```
 
-## Örnek 21
-
-işini anlatmaz; validation ayrıntılarıyla da dolmaya başlar.
-
-Yeni bir kural eklediğimizi düşünelim:
+## Örnek 20 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
 
 ```text
 title en fazla 120 karakter olsun
 ```
 
-## Örnek 22
-
-Bu kuralı kullanan her yerde ilgili `if` bloğunu bulup değiştirmemiz gerekir. Bir yerde unutursak aynı alan farklı endpoint'lerde farklı davranabilir.
-
-Sorun artık tek bir `if` değildir. Sorun, **aynı veri sözleşmesinin birçok koşul bloğuna dağılmasıdır**.
-
-İhtiyacımız şu hâle gelir:
+## Örnek 21 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
 
 ```text
 Request Body kuralları
@@ -392,13 +285,7 @@ aynı kurallar tekrar kullanılabilsin
 validation sonucu düzenli biçimde alınabilsin
 ```
 
-## Örnek 23
-
-İşte Joi bu ihtiyaca cevap verir.
-
-Joi ile kuralları tek tek `if` blokları olarak yazmak yerine, verinin nasıl görünmesi gerektiğini bir **schema** ile tarif ederiz.
-
-Örneğin birazdan yazacağımız yapı kavramsal olarak şunu söyleyecek:
+## Örnek 22 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
 
 ```text
 createMovieSchema
@@ -408,17 +295,7 @@ releaseYear nasıl olmalı?
 voteAverage nasıl olmalı?
 ```
 
-## Örnek 24
-
-Sonra gelen `req.body` bu schema'ya göre tek adımda doğrulanabilir.
-
-Böylece Joi, daha önce yapabildiğimiz bir kontrolü sihirli biçimde mümkün hâle getirmez. **Dağılmaya başlayan validation kurallarını daha okunabilir, tekrar kullanılabilir ve merkezi bir yapıya taşır.**
-
----
-
-## Request Doğrulaması Akışta Nereye Oturacak?
-
-Joi eklendiğinde akışımız şu hâle gelir:
+## Örnek 23 — Request Doğrulaması Akışta Nereye Oturacak?
 
 ```text
 HTTP Request
@@ -434,19 +311,7 @@ Mongoose validation
 MongoDB
 ```
 
-## Örnek 25
-
-Burada önemli nokta şudur: Joi, Mongoose'un yerine geçmez. Request sınırındaki kuralları düzenli biçimde yönetir.
-
----
-
-## Joi Geldiğinde Mongoose Validation Neden Hâlâ Kalıyor?
-
-Joi'yi eklememizin nedeni Mongoose validation'ı kaldırmak değildir.
-
-Bir Request Joi kontrolünü geçtikten sonra uygulama içinde başka bir kod yolu da Movie Document oluşturabilir veya güncelleyebilir. Bu nedenle Model kendi kurallarını korumaya devam etmelidir.
-
-Akış iki ayrı sınırda korunur:
+## Örnek 24 — Joi Geldiğinde Mongoose Validation Neden Hâlâ Kalıyor?
 
 ```text
 HTTP Request
@@ -462,60 +327,32 @@ Movie Document'ın Schema kuralları
 MongoDB
 ```
 
-## Örnek 26
-
-Örneğin `voteAverage` için `0–10` kuralı iki yerde benzer görünse de amacı farklıdır: Joi hatalı Request'i API girişinde reddeder; Mongoose ise hangi kod yolundan gelirse gelsin geçersiz bir Movie Document'ın kaydedilmesini engeller.
-
----
-
-## Joi'yi Projeye Ekleyelim
-
-Terminalde proje klasöründe:
+## Örnek 25 — Joi'yi Projeye Ekleyelim
 
 ```bash
 npm install joi
 ```
 
-## Örnek 27
-
-çalıştıralım.
-
-Ardından Joi'yi ES Module yapımızda:
+## Örnek 26 — Joi'yi Projeye Ekleyelim
 
 ```js
 import Joi from "joi";
 ```
 
-## Örnek 28
-
-şeklinde kullanabiliriz.
-
-Yeni paket:
+## Örnek 27 — Joi'yi Projeye Ekleyelim
 
 ```text
 package.json
 package-lock.json
 ```
 
-## Örnek 29
-
-dosyalarımıza da kaydedilir.
-
----
-
-## İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
-
-Yeni dosyamız:
+## Örnek 28 — İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
 
 ```text
 src/validation/movieSchemas.js
 ```
 
-## Örnek 30
-
-olsun.
-
-POST Request'i için:
+## Örnek 29 — İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
 
 ```js
 import Joi from "joi";
@@ -532,12 +369,10 @@ export const createMovieSchema = Joi.object({
   voteAverage: Joi.number()
     .min(0)
     .max(10),
-});
+}).required();
 ```
 
-## Örnek 31
-
-Önce dış yapıyı okuyalım:
+## Örnek 30 — İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
 
 ```js
 Joi.object({
@@ -545,9 +380,7 @@ Joi.object({
 })
 ```
 
-## Örnek 32
-
-şunu söyler:
+## Örnek 31 — İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
 
 ```text
 doğrulayacağımız değer
@@ -557,11 +390,7 @@ bir object olmalı
 object içindeki alanların kuralları burada tanımlanacak
 ```
 
-## Örnek 33
-
-Bizim örneğimizde bu object, `req.body` içindeki Movie verisidir.
-
-İçerideki:
+## Örnek 32 — İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
 
 ```text
 title
@@ -569,17 +398,7 @@ releaseYear
 voteAverage
 ```
 
-## Örnek 34
-
-key'lerinin her biri için ayrı Joi kuralı yazıyoruz.
-
-Bu kodu ezberlemeye çalışmayalım.
-
-Biz az önce bir Request sözleşmesi yazmıştık.
-
-Şimdi onun Joi karşılığını görüyoruz.
-
-### `title`
+## Örnek 33 — `title`
 
 ```js
 title: Joi.string()
@@ -587,9 +406,7 @@ title: Joi.string()
   .required(),
 ```
 
-## Örnek 35
-
-şunu söyler:
+## Örnek 34 — `title`
 
 ```text
 title
@@ -601,45 +418,25 @@ içinde en az bir boşluk olmayan karakter bulunmalı
 alan mutlaka gönderilmeli
 ```
 
-## Örnek 36
-
-Buradaki yeni kısım:
+## Örnek 35 — `title`
 
 ```js
 .pattern(/\S/)
 ```
 
-## Örnek 37
-
-ifadesidir.
-
-`pattern()` bir String'in verdiğimiz **regular expression**, yani düzenli ifade desenine uyup uymadığını kontrol eder.
-
-51. bölümde MongoDB'nin `$regex` operatörüyle düzenli ifadelerden yararlanmıştık. Burada ise MongoDB Query yazmıyoruz; JavaScript tarafında bir regular expression veriyoruz.
-
-Şu yazım:
+## Örnek 36 — `title`
 
 ```js
 /\S/
 ```
 
-## Örnek 38
-
-bir JavaScript regular expression literal'ıdır.
-
-İçindeki:
+## Örnek 37 — `title`
 
 ```text
 \S
 ```
 
-## Örnek 39
-
-şu anlama gelir:
-
-> boşluk, tab veya satır sonu gibi whitespace karakterleri **dışındaki** herhangi bir karakter
-
-Dolayısıyla Joi şu soruyu sorar:
+## Örnek 38 — `title`
 
 ```text
 title içinde
@@ -647,9 +444,7 @@ title içinde
 en az bir whitespace olmayan karakter var mı?
 ```
 
-## Örnek 40
-
-Örneğin:
+## Örnek 39 — `title`
 
 ```text
 "   "
@@ -659,9 +454,7 @@ sadece whitespace
 pattern eşleşmez
 ```
 
-## Örnek 41
-
-Ama:
+## Örnek 40 — `title`
 
 ```text
 "Dune"
@@ -671,11 +464,7 @@ D, u, n, e whitespace değildir
 pattern eşleşir
 ```
 
-## Örnek 42
-
-Önemli bir ayrıntı: `.pattern(/\S/)` String'i temizlemez veya başındaki/sonundaki boşlukları silmez. Yalnızca en az bir uygun karakter bulunup bulunmadığını kontrol eder.
-
-Bu nedenle:
+## Örnek 41 — `title`
 
 ```json
 {
@@ -683,11 +472,7 @@ Bu nedenle:
 }
 ```
 
-## Örnek 43
-
-geçmez.
-
-Ama:
+## Örnek 42 — `title`
 
 ```json
 {
@@ -695,11 +480,7 @@ Ama:
 }
 ```
 
-## Örnek 44
-
-geçebilir.
-
-### `releaseYear`
+## Örnek 43 — `releaseYear`
 
 ```js
 releaseYear: Joi.number()
@@ -707,9 +488,7 @@ releaseYear: Joi.number()
   .min(1888),
 ```
 
-## Örnek 45
-
-şunu söyler:
+## Örnek 44 — `releaseYear`
 
 ```text
 Number
@@ -719,9 +498,7 @@ tam sayı
 1888 veya daha büyük
 ```
 
-## Örnek 46
-
-### `voteAverage`
+## Örnek 45 — `voteAverage`
 
 ```js
 voteAverage: Joi.number()
@@ -729,31 +506,13 @@ voteAverage: Joi.number()
   .max(10),
 ```
 
-## Örnek 47
-
-ise:
+## Örnek 46 — `voteAverage`
 
 ```text
 0 <= voteAverage <= 10
 ```
 
-## Örnek 48
-
-kuralını oluşturur.
-
-`8.3` gibi ondalıklı değerler geçerli olduğu için `.integer()` kullanmıyoruz.
-
-`releaseYear` ve `voteAverage` alanlarını POST'ta zorunlu yapmadık.
-
-Çünkü mevcut Movie Schema'mızda da yalnızca `title` zorunlu.
-
-Request sözleşmemiz ile Mongoose Schema'mızın birbiriyle çelişmemesi önemlidir.
-
----
-
-## Az Önceki Hatalı Body'yi Joi ile Deneyelim
-
-Şu veriyi yeniden kullanalım:
+## Örnek 47 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```js
 const body = {
@@ -763,9 +522,7 @@ const body = {
 };
 ```
 
-## Örnek 49
-
-Doğrulama:
+## Örnek 48 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```js
 const result = createMovieSchema.validate(
@@ -777,19 +534,13 @@ const result = createMovieSchema.validate(
 );
 ```
 
-## Örnek 50
-
-Joi bize yalnızca:
+## Örnek 49 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```text
 true / false
 ```
 
-## Örnek 51
-
-döndürmez.
-
-Sonuçta özellikle iki bilgiyle ilgileniyoruz:
+## Örnek 50 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```js
 const {
@@ -804,9 +555,7 @@ const {
 );
 ```
 
-## Örnek 52
-
-Burada:
+## Örnek 51 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```text
 error
@@ -814,9 +563,7 @@ error
 validation başarısızsa hata bilgisi
 ```
 
-## Örnek 53
-
-
+## Örnek 52 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```text
 value
@@ -824,13 +571,7 @@ value
 validation sonucundaki kullanılabilir değer
 ```
 
-## Örnek 54
-
-anlamına gelir.
-
-Bizim örneğimizde `error` oluşur.
-
-Çünkü:
+## Örnek 53 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```text
 title = "   "
@@ -844,9 +585,7 @@ String
 Number bekleniyor
 ```
 
-## Örnek 55
-
-Tam olarak istediğimiz şeyi yaptık:
+## Örnek 54 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```text
 Request
@@ -856,39 +595,19 @@ Controller'ın asıl işine geçmeden önce
 API sözleşmesine göre kontrol edildi
 ```
 
-## Örnek 56
-
----
-
-## `convert: false` Neden Özellikle Önemli?
-
-Joi varsayılan davranışında bazı değerleri beklenen tipe dönüştürmeye çalışabilir.
-
-Örneğin uygun bir Numeric String:
+## Örnek 55 — `convert: false` Neden Özellikle Önemli?
 
 ```text
 "2014"
 ```
 
-## Örnek 57
-
-Number'a dönüştürülebilir.
-
-Ama bizim bu API için verdiğimiz karar şu olsun:
-
-> `releaseYear` JSON Body içinde gerçekten Number olarak gönderilmeli.
-
-Bu nedenle:
+## Örnek 56 — `convert: false` Neden Özellikle Önemli?
 
 ```js
 convert: false
 ```
 
-## Örnek 58
-
-kullanıyoruz.
-
-Böylece:
+## Örnek 57 — `convert: false` Neden Özellikle Önemli?
 
 ```json
 {
@@ -896,9 +615,7 @@ Böylece:
 }
 ```
 
-## Örnek 59
-
-ile:
+## Örnek 58 — `convert: false` Neden Özellikle Önemli?
 
 ```json
 {
@@ -906,23 +623,7 @@ ile:
 }
 ```
 
-## Örnek 60
-
-aynı şey sayılmaz.
-
-Burada önemli olan `convert: false` seçeneğinin her projede zorunlu olması değildir.
-
-Bu, bizim API sözleşmesi kararımızdır.
-
-Başka bir API gelen değerleri dönüştürmeyi tercih edebilir.
-
----
-
-## `abortEarly: false` Neden Kullanıyoruz?
-
-Varsayılan davranışta Joi ilk validation hatasında durabilir.
-
-Fakat kullanıcı şöyle bir Body gönderdiyse:
+## Örnek 59 — `abortEarly: false` Neden Kullanıyoruz?
 
 ```json
 {
@@ -932,21 +633,13 @@ Fakat kullanıcı şöyle bir Body gönderdiyse:
 }
 ```
 
-## Örnek 61
-
-ona yalnızca ilk problemi söylemek yerine, Body'de bulduğumuz hataları birlikte göstermek daha kullanışlı olabilir.
-
-Bu nedenle:
+## Örnek 60 — `abortEarly: false` Neden Kullanıyoruz?
 
 ```js
 abortEarly: false
 ```
 
-## Örnek 62
-
-kullanıyoruz.
-
-Akış:
+## Örnek 61 — `abortEarly: false` Neden Kullanıyoruz?
 
 ```text
 ilk hata
@@ -958,15 +651,7 @@ diğer alanları da kontrol et
 bulunan validation hatalarını birlikte döndür
 ```
 
-## Örnek 63
-
-olur.
-
----
-
-## API'nin Tanımadığı Bir Alan Gönderilirse Ne Olacak?
-
-Şu Request'i düşünelim:
+## Örnek 62 — API'nin Tanımadığı Bir Alan Gönderilirse Ne Olacak?
 
 ```json
 {
@@ -977,23 +662,13 @@ olur.
 }
 ```
 
-## Örnek 64
-
-Movie oluşturma endpoint'imizin:
+## Örnek 63 — API'nin Tanımadığı Bir Alan Gönderilirse Ne Olacak?
 
 ```text
 isAdmin
 ```
 
-## Örnek 65
-
-diye bir alanı yok.
-
-`Joi.object({ ... })` içinde tanımlamadığımız alanları varsayılan olarak kabul etmiyoruz.
-
-Bu nedenle bu Body validation'dan geçmez.
-
-Bu bize önemli bir kontrol sağlar:
+## Örnek 64 — API'nin Tanımadığı Bir Alan Gönderilirse Ne Olacak?
 
 ```text
 Request Body
@@ -1001,47 +676,25 @@ Request Body
 yalnızca endpoint'in bildiği alanlar
 ```
 
-## Örnek 66
-
-Fakat yine de ileride göreceğimiz gibi, veritabanına gönderilecek alanları Controller tarafında açıkça seçme alışkanlığımızı bırakmayacağız.
-
-Request validation ile field whitelist birbirini tamamlayan iki farklı kontroldür.
-
----
-
-## Joi Hata Mesajlarını Nereden Getiriyor?
-
-Şimdi önemli bir noktayı tamamlayalım.
-
-Joi bir kural başarısız olduğunda yalnızca:
+## Örnek 65 — Joi Hata Mesajlarını Nereden Getiriyor?
 
 ```text
 hata var
 ```
 
-## Örnek 67
-
-demez.
-
-Kendi **varsayılan hata mesajını** da üretir.
-
-Örneğin şu alan hiç gönderilmezse:
+## Örnek 66 — Joi Hata Mesajlarını Nereden Getiriyor?
 
 ```json
 {}
 ```
 
-## Örnek 68
-
-`title` için Joi'nin varsayılan mesajı buna benzer olabilir:
+## Örnek 67 — Joi Hata Mesajlarını Nereden Getiriyor?
 
 ```text
 "title" is required
 ```
 
-## Örnek 69
-
-`releaseYear` String gönderilirse:
+## Örnek 68 — Joi Hata Mesajlarını Nereden Getiriyor?
 
 ```json
 {
@@ -1050,53 +703,31 @@ Kendi **varsayılan hata mesajını** da üretir.
 }
 ```
 
-## Örnek 70
-
-`convert: false` kullandığımız için buna benzer bir mesaj görebiliriz:
+## Örnek 69 — Joi Hata Mesajlarını Nereden Getiriyor?
 
 ```text
 "releaseYear" must be a number
 ```
 
-## Örnek 71
-
-`voteAverage` değeri 10'dan büyükse:
+## Örnek 70 — Joi Hata Mesajlarını Nereden Getiriyor?
 
 ```text
 "voteAverage" must be less than or equal to 10
 ```
 
-## Örnek 72
-
-gibi bir mesaj oluşabilir.
-
-> Joi'nin tam varsayılan mesaj metni kullanılan kurala ve Joi sürümüne göre küçük farklılıklar gösterebilir. Burada önemli olan, mesajın Joi tarafından otomatik üretildiğini görmektir.
-
-Yani şu ana kadar ayrıca mesaj yazmamış olsak bile Joi bize kullanılabilir bir hata açıklaması verir.
-
-### Joi Hangi Kuralın Hata Verdiğini de Söyler
-
-Joi'nin `error.details` içindeki her hata kaydında yalnızca `message` yoktur.
-
-Hatanın türünü belirten bir:
+## Örnek 71 — Joi Hangi Kuralın Hata Verdiğini de Söyler
 
 ```text
 type
 ```
 
-## Örnek 73
-
-değeri de bulunur.
-
-Örneğin `title` şu kurala takılırsa:
+## Örnek 72 — Joi Hangi Kuralın Hata Verdiğini de Söyler
 
 ```js
 .pattern(/\S/)
 ```
 
-## Örnek 74
-
-hata kaydında kabaca:
+## Örnek 73 — Joi Hangi Kuralın Hata Verdiğini de Söyler
 
 ```js
 {
@@ -1106,21 +737,13 @@ hata kaydında kabaca:
 }
 ```
 
-## Örnek 75
-
-gibi bir bilgi görebiliriz.
-
-Buradaki:
+## Örnek 74 — Joi Hangi Kuralın Hata Verdiğini de Söyler
 
 ```text
 string.pattern.base
 ```
 
-## Örnek 76
-
-Joi'nin bu validation hatası için kullandığı **hata kodudur**.
-
-Başka örnekler:
+## Örnek 75 — Joi Hangi Kuralın Hata Verdiğini de Söyler
 
 ```text
 any.required
@@ -1148,17 +771,7 @@ object.unknown
 Schema'da tanımlanmayan bir alan gönderildi
 ```
 
-## Örnek 77
-
-Bu kodlar birazdan kendi mesajlarımızı yazarken işimize yarayacak.
-
-### Kendi Hata Mesajımızı Yazabilir miyiz?
-
-Evet.
-
-Örneğin `title` için Joi'nin İngilizce varsayılan mesajlarını kullanmak yerine API'mize daha uygun mesajlar yazmak isteyelim.
-
-Bunun için:
+## Örnek 76 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```js
 .messages({
@@ -1166,11 +779,7 @@ Bunun için:
 })
 ```
 
-## Örnek 78
-
-kullanabiliriz.
-
-Örneğin:
+## Örnek 77 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```js
 title: Joi.string()
@@ -1179,6 +788,8 @@ title: Joi.string()
   .messages({
     "string.base":
       "title String olmalıdır.",
+    "string.empty":
+      "title boş bırakılamaz.",
     "string.pattern.base":
       "title yalnızca boşluklardan oluşamaz.",
     "any.required":
@@ -1186,9 +797,7 @@ title: Joi.string()
   }),
 ```
 
-## Örnek 79
-
-Bunu şöyle okuyalım:
+## Örnek 78 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```text
 string.base hatası oluşursa
@@ -1204,29 +813,19 @@ any.required hatası oluşursa
 "title zorunludur."
 ```
 
-## Örnek 80
-
-Yani `.messages()` validation kuralını değiştirmez.
-
-Şunu değiştirmez:
+## Örnek 79 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```text
 hangi veri geçerli?
 ```
 
-## Örnek 81
-
-Yalnızca şunu özelleştirir:
+## Örnek 80 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```text
 kural başarısız olduğunda hangi mesaj gösterilecek?
 ```
 
-## Örnek 82
-
-Aynı yaklaşımı diğer alanlarda da kullanabiliriz.
-
-Örneğin:
+## Örnek 81 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```js
 releaseYear: Joi.number()
@@ -1254,11 +853,7 @@ voteAverage: Joi.number()
   }),
 ```
 
-## Örnek 83
-
-Burada önemli olan bütün Joi mesajlarını mutlaka değiştirmek değildir.
-
-İki yaklaşım da geçerlidir:
+## Örnek 82 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```text
 Joi default mesajları
@@ -1270,11 +865,7 @@ kendi .messages() tanımlarımız
 API dilimize ve sözleşmemize göre özelleştirilebilir
 ```
 
-## Örnek 84
-
-Movie API'mizde hata mesajlarını daha açık ve tutarlı tutmak için bu alanlarda kendi mesajlarımızı tanımlayacağız.
-
-Böylece `src/validation/movieSchemas.js` içindeki POST Schema'mız artık şöyle olabilir:
+## Örnek 83 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```js
 export const createMovieSchema = Joi.object({
@@ -1284,6 +875,8 @@ export const createMovieSchema = Joi.object({
     .messages({
       "string.base":
         "title String olmalıdır.",
+      "string.empty":
+        "title boş bırakılamaz.",
       "string.pattern.base":
         "title yalnızca boşluklardan oluşamaz.",
       "any.required":
@@ -1313,26 +906,16 @@ export const createMovieSchema = Joi.object({
       "number.max":
         "voteAverage 10 veya daha küçük olmalıdır.",
     }),
-});
+}).required();
 ```
 
-## Örnek 85
-
-Artık `error.details` içindeki `message` değeri ilgili kural için kendi yazdığımız mesaj olabilir.
-
----
-
-## Şimdi Joi'yi Gerçek `createMovie` Controller'ında Kullanalım
-
-Çalıştığımız dosya:
+## Örnek 84 — Şimdi Joi'yi Gerçek `createMovie` Controller'ında Kullanalım
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 86
-
-Önce Schema'yı import edelim:
+## Örnek 85 — Şimdi Joi'yi Gerçek `createMovie` Controller'ında Kullanalım
 
 ```js
 import {
@@ -1340,9 +923,7 @@ import {
 } from "../validation/movieSchemas.js";
 ```
 
-## Örnek 87
-
-Ardından Controller'ın başında Body'yi doğrulayalım:
+## Örnek 86 — Şimdi Joi'yi Gerçek `createMovie` Controller'ında Kullanalım
 
 ```js
 export const createMovie = async (req, res) => {
@@ -1387,11 +968,7 @@ export const createMovie = async (req, res) => {
 };
 ```
 
-## Örnek 88
-
-### `error.details.map(...)` Ne Yapıyor?
-
-Controller'daki şu bölüm ilk bakışta yoğun görünebilir:
+## Örnek 87 — `error.details.map(...)` Ne Yapıyor?
 
 ```js
 errors: error.details.map(
@@ -1399,11 +976,7 @@ errors: error.details.map(
 ),
 ```
 
-## Örnek 89
-
-Joi validation başarısız olduğunda `error.details` içinde bulunan validation problemlerini bir liste hâlinde verir.
-
-Kabaca şöyle düşünebiliriz:
+## Örnek 88 — `error.details.map(...)` Ne Yapıyor?
 
 ```text
 error.details
@@ -1415,19 +988,13 @@ error.details
 ]
 ```
 
-## Örnek 90
-
-Her hata bilgisinin içinde kullanıcıya gösterebileceğimiz bir:
+## Örnek 89 — `error.details.map(...)` Ne Yapıyor?
 
 ```text
 message
 ```
 
-## Örnek 91
-
-değeri bulunur.
-
-40. bölümde `.map()` ile bir listedeki her elemandan istediğimiz bilgiyi seçmiştik. Burada aynı fikri kullanıyoruz:
+## Örnek 90 — `error.details.map(...)` Ne Yapıyor?
 
 ```js
 error.details.map(
@@ -1435,9 +1002,7 @@ error.details.map(
 )
 ```
 
-## Örnek 92
-
-şöyle okunabilir:
+## Örnek 91 — `error.details.map(...)` Ne Yapıyor?
 
 ```text
 her validation hatasını al
@@ -1447,11 +1012,7 @@ onun message değerini seç
 yalnızca mesajlardan oluşan yeni listeyi oluştur
 ```
 
-## Örnek 93
-
-Yani Response'a Joi'nin bütün hata nesnesini değil, API istemcisinin doğrudan kullanabileceği anlaşılır validation mesajlarını gönderiyoruz.
-
-Burada akış artık çok daha görünür:
+## Örnek 92 — `error.details.map(...)` Ne Yapıyor?
 
 ```text
 req.body
@@ -1465,25 +1026,13 @@ error var mı?
              Movie oluştur
 ```
 
-## Örnek 94
-
-### Neden `req.body` Yerine `value` Kullanıyoruz?
-
-Validation başarılı olduğunda Joi bize doğrulamadan geçmiş değeri `value` içinde verir.
-
-Bu nedenle Controller'ın devamında:
+## Örnek 93 — Neden `req.body` Yerine `value` Kullanıyoruz?
 
 ```js
 value
 ```
 
-## Örnek 95
-
-üzerinden çalışıyoruz.
-
-Biz `convert: false` kullandığımız için bu bölümde Joi'nin tipi dönüştürmesini istemiyoruz.
-
-Yine de kodun söylediği şey nettir:
+## Örnek 94 — Neden `req.body` Yerine `value` Kullanıyoruz?
 
 ```text
 Controller'ın asıl işi
@@ -1491,21 +1040,13 @@ Controller'ın asıl işi
 validation'dan geçmiş veriyle devam et
 ```
 
-## Örnek 96
-
----
-
-## Postman'de Farkı Gerçekten Görelim
-
-### 1. Geçerli Request
+## Örnek 95 — 1. Geçerli Request
 
 ```http
 POST http://localhost:3000/movies
 ```
 
-## Örnek 97
-
-Body:
+## Örnek 96 — 1. Geçerli Request
 
 ```json
 {
@@ -1515,9 +1056,7 @@ Body:
 }
 ```
 
-## Örnek 98
-
-Beklentimiz:
+## Örnek 97 — 1. Geçerli Request
 
 ```text
 Joi geçer
@@ -1531,9 +1070,7 @@ film kaydedilir
 201 Created
 ```
 
-## Örnek 99
-
-### 2. `releaseYear` String Gönderelim
+## Örnek 98 — 2. `releaseYear` String Gönderelim
 
 ```json
 {
@@ -1543,9 +1080,7 @@ film kaydedilir
 }
 ```
 
-## Örnek 100
-
-Bu kez:
+## Örnek 99 — 2. `releaseYear` String Gönderelim
 
 ```text
 convert: false
@@ -1557,11 +1092,7 @@ Joi Number bekler
 400 Bad Request
 ```
 
-## Örnek 101
-
-İşte Joi eklemeden önce Mongoose casting nedeniyle kolayca gözden kaçabilecek Request sözleşmesi farkını burada açıkça görüyoruz.
-
-### 3. Birden Fazla Hata Gönderelim
+## Örnek 100 — 3. Birden Fazla Hata Gönderelim
 
 ```json
 {
@@ -1571,13 +1102,7 @@ Joi Number bekler
 }
 ```
 
-## Örnek 102
-
-`abortEarly: false` sayesinde Response'ta birden fazla validation problemi görebiliriz.
-
-Bu noktada `title`, `releaseYear` ve `voteAverage` için `.messages()` ile yazdığımız kendi hata mesajlarımızın Response'a geldiğini de kontrol edin.
-
-### 4. Tanımadığımız Alanı Gönderelim
+## Örnek 101 — 4. Tanımadığımız Alanı Gönderelim
 
 ```json
 {
@@ -1586,31 +1111,13 @@ Bu noktada `title`, `releaseYear` ve `voteAverage` için `.messages()` ile yazd�
 }
 ```
 
-## Örnek 103
-
-`isAdmin` Schema'da olmadığı için Request reddedilir.
-
-Bu dört deneyi gerçekten yapmak, Joi'nin neden eklendiğini ezberlemekten daha değerlidir.
-
----
-
-## PATCH Aynı Sözleşmeyi Kullanabilir mi?
-
-Hayır.
-
-`POST /movies` ile yeni bir Movie oluştururken `title` zorunlu.
-
-Ama:
+## Örnek 102 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
 
 ```http
 PATCH /movies/:movieId
 ```
 
-## Örnek 104
-
-Request'inde yalnızca değiştirmek istediğimiz alanı gönderebilmeliyiz.
-
-Örneğin:
+## Örnek 103 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
 
 ```json
 {
@@ -1618,13 +1125,7 @@ Request'inde yalnızca değiştirmek istediğimiz alanı gönderebilmeliyiz.
 }
 ```
 
-## Örnek 105
-
-geçerli olmalıdır.
-
-Bu nedenle PATCH için ayrı bir Schema oluşturacağız.
-
-Aynı dosyaya:
+## Örnek 104 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
 
 ```js
 export const updateMovieSchema = Joi.object({
@@ -1633,6 +1134,8 @@ export const updateMovieSchema = Joi.object({
     .messages({
       "string.base":
         "title String olmalıdır.",
+      "string.empty":
+        "title boş bırakılamaz.",
       "string.pattern.base":
         "title yalnızca boşluklardan oluşamaz.",
     }),
@@ -1661,6 +1164,7 @@ export const updateMovieSchema = Joi.object({
         "voteAverage 10 veya daha küçük olmalıdır.",
     }),
 })
+  .required()
   .min(1)
   .messages({
     "object.min":
@@ -1668,51 +1172,25 @@ export const updateMovieSchema = Joi.object({
   });
 ```
 
-## Örnek 106
-
-ekleyelim.
-
-Burada dikkat edin:
-
-```js
-.required()
-```
-
-## Örnek 107
-
-yok.
-
-Çünkü PATCH'te hangi alanın güncelleneceğini kullanıcı seçebilir.
-
-Ama şu Body'yi de kabul etmek istemiyoruz:
+## Örnek 105 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
 
 ```json
 {}
 ```
 
-## Örnek 108
-
-Bu nedenle:
+## Örnek 106 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
 
 ```js
 .min(1)
 ```
 
-## Örnek 109
-
-kullanıyoruz.
-
-Bunu tek başına:
+## Örnek 107 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
 
 ```text
 "en az bir desteklenen alan gönder"
 ```
 
-## Örnek 110
-
-diye okumak eksik olur.
-
-Doğru düşünce şudur:
+## Örnek 108 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
 
 ```text
 .min(1)
@@ -1724,15 +1202,7 @@ Joi Schema
 tanımadığımız key'leri reddet
 ```
 
-## Örnek 111
-
-Bu iki davranış birlikte çalıştığında boş PATCH Body'si kabul edilmez ve yalnızca desteklediğimiz alanlarla çalışırız.
-
----
-
-## PATCH Controller'da Ne Değişiyor?
-
-`updateMovieById` Controller'ının başında:
+## Örnek 109 — PATCH Controller'da Ne Değişiyor?
 
 ```js
 const {
@@ -1756,11 +1226,7 @@ if (error !== undefined) {
 }
 ```
 
-## Örnek 112
-
-kullanabiliriz.
-
-Ardından alanları:
+## Örnek 110 — PATCH Controller'da Ne Değişiyor?
 
 ```js
 const {
@@ -1770,11 +1236,7 @@ const {
 } = value;
 ```
 
-## Örnek 113
-
-üzerinden alırız.
-
-53. bölümdeki şu kontrol artık gereksiz hâle gelir:
+## Örnek 111 — PATCH Controller'da Ne Değişiyor?
 
 ```js
 const hasUpdate =
@@ -1783,19 +1245,13 @@ const hasUpdate =
   voteAverage !== undefined;
 ```
 
-## Örnek 114
-
-Çünkü boş Body'yi artık Joi Schema:
+## Örnek 112 — PATCH Controller'da Ne Değişiyor?
 
 ```js
 .min(1)
 ```
 
-## Örnek 115
-
-ile reddediyor.
-
-Fakat şu yapı kalır:
+## Örnek 113 — PATCH Controller'da Ne Değişiyor?
 
 ```js
 const fieldsToSet = {};
@@ -1813,11 +1269,7 @@ if (voteAverage !== undefined) {
 }
 ```
 
-## Örnek 116
-
-Neden?
-
-Çünkü bu kodun görevi farklıdır:
+## Örnek 114 — PATCH Controller'da Ne Değişiyor?
 
 ```text
 Joi
@@ -1829,15 +1281,7 @@ fieldsToSet
 veritabanı update işlemine hangi alanlar gidecek?
 ```
 
-## Örnek 117
-
-Bir kontrol diğerinin yerine geçmiyor.
-
----
-
-## Joi Ekledik, Mongoose Validation'ı Neden Hâlâ Tutuyoruz?
-
-Şöyle düşünelim:
+## Örnek 115 — PATCH Doğrulamasını Mevcut Model Kuralıyla Birleştirelim
 
 ```text
 HTTP Request
@@ -1851,23 +1295,7 @@ Mongoose
 MongoDB
 ```
 
-## Örnek 118
-
-Joi ilk kapıdır.
-
-Mongoose ise veritabanına yazılan Document için hâlâ kendi kurallarını uygular.
-
-Örneğin PATCH tarafında 53. bölümden kalan:
-
-```js
-runValidators: true
-```
-
-## Örnek 119
-
-seçeneğini kaldırmıyoruz.
-
-Çünkü:
+## Örnek 116 — PATCH Doğrulamasını Mevcut Model Kuralıyla Birleştirelim
 
 ```text
 Request validation var
@@ -1875,11 +1303,7 @@ Request validation var
 Mongoose validation gereksiz
 ```
 
-## Örnek 120
-
-sonucu doğru değildir.
-
-Daha doğru mental model:
+## Örnek 117 — PATCH Doğrulamasını Mevcut Model Kuralıyla Birleştirelim
 
 ```text
 Joi
@@ -1891,93 +1315,7 @@ Mongoose
 veritabanına yazılan Document
 ```
 
-## Örnek 121
-
-şeklindedir.
-
----
-
-## Bu Bölümde Bilerek Ne Yapmadık?
-
-Şimdilik yalnızca:
-
-```text
-req.body
-```
-
-## Örnek 122
-
-validation'ına odaklandık.
-
-Henüz:
-
-```text
-req.params
-req.query
-```
-
-## Örnek 123
-
-için Joi Schema oluşturmadık.
-
-Ayrıca validation kodunu Controller'dan çıkarmadık.
-
-Bu bilinçli bir karar.
-
-Çünkü önce şu kodu görmemiz gerekiyordu:
-
-```js
-createMovieSchema.validate(...)
-```
-
-## Örnek 124
-
-ve gerçekten ne yaptığını anlamamız gerekiyordu.
-
-Şimdi ise yeni bir problem ortaya çıktı.
-
-`createMovie` Controller'ının başında:
-
-```text
-Joi validation
-↓
-hata kontrolü
-↓
-400 Response
-```
-
-## Örnek 125
-
- neredeyse aynı kod var.
-
-Yani Joi problemini çözdük ama yeni bir tekrar oluşturduk.
-
-Bu, 60. bölümün başlangıç noktası olacak.
-
----
-
-## Bölüm Sonu Uygulaması
-
-Bu bölümü bitirmeden aşağıdaki deneyleri gerçekten yapın:
-
-1. `joi` paketini kurun ve `src/validation/movieSchemas.js` dosyasını oluşturun.
-2. `createMovieSchema` ile geçerli bir POST Request gönderin.
-3. `releaseYear` değerini `2014` yerine `"2014"` gönderin ve `convert: false` farkını görün.
-4. `title` değerini yalnızca boşluklardan oluşturun ve Joi'nin Request'i reddettiğini görün.
-5. Aynı anda üç hatalı alan gönderip `abortEarly: false` davranışını gözlemleyin.
-6. Schema'da olmayan `isAdmin` alanını gönderin ve Request'in reddedildiğini görün.
-7. `updateMovieSchema` ile yalnızca `voteAverage` gönderen PATCH Request'ini deneyin.
-8. Boş `{}` PATCH Body'sinin `.min(1)` nedeniyle reddedildiğini görün.
-9. `title` için `.messages()` içindeki bir hata mesajını geçici olarak değiştirin ve Postman Response'unda yeni metnin geldiğini görün.
-10. Joi ekledikten sonra Mongoose validation ve `runValidators: true` kodlarını kaldırmadığınızdan emin olun.
-
----
-
-## 🧠 Akılda Kalsın
-
-Bu bölümün ana fikri Joi sözdizimi değildir.
-
-Asıl fikir:
+## Örnek 118 — 🧠 Akılda Kalsın
 
 ```text
 HTTP Request
@@ -1987,11 +1325,7 @@ veritabanı işlemine geçmeden önce
 API'nin kabul ettiği veri biçimine uyuyor mu?
 ```
 
-## Örnek 126
-
-sorusudur.
-
-Joi ile:
+## Örnek 119 — 🧠 Akılda Kalsın
 
 ```text
 Request sözleşmesi
@@ -1999,11 +1333,7 @@ Request sözleşmesi
 kodla görünür hâle gelir
 ```
 
-## Örnek 127
-
-Joi validation başarısız olduğunda kendi default mesajını üretir.
-
-İstersek:
+## Örnek 120 — 🧠 Akılda Kalsın
 
 ```js
 .messages({
@@ -2011,11 +1341,7 @@ Joi validation başarısız olduğunda kendi default mesajını üretir.
 })
 ```
 
-## Örnek 128
-
-ile belirli hata kodlarının mesajlarını API dilimize göre değiştirebiliriz.
-
-Mongoose ile ise:
+## Örnek 121 — 🧠 Akılda Kalsın
 
 ```text
 Document kuralları
@@ -2023,17 +1349,13 @@ Document kuralları
 korunmaya devam eder
 ```
 
-## Örnek 129
-
-Bu yüzden:
+## Örnek 122 — 🧠 Akılda Kalsın
 
 ```text
 Joi ≠ Mongoose validation'ın yerine geçen şey
 ```
 
-## Örnek 130
-
-Daha doğru ifade:
+## Örnek 123 — 🧠 Akılda Kalsın
 
 ```text
 Joi
@@ -2043,11 +1365,7 @@ Mongoose validation
 farklı katmanlarda iki koruma
 ```
 
-## Örnek 131
-
-olmalıdır.
-
-Ve artık şu Request'i neden erken reddetmek istediğimizi biliyoruz:
+## Örnek 124 — 🧠 Akılda Kalsın
 
 ```json
 {
@@ -2057,17 +1375,7 @@ Ve artık şu Request'i neden erken reddetmek istediğimizi biliyoruz:
 }
 ```
 
-## Örnek 132
-
----
-
-## Sonraki Adım
-
-Joi çalışıyor.
-
-Ama şimdi `createMovie` ve `updateMovieById` Controller'larının başına bakalım.
-
-İkisinde de şu yapı tekrar ediyor:
+## Örnek 125 — Sonraki Adım
 
 ```text
 schema.validate(req.body)
@@ -2077,11 +1385,7 @@ error kontrolü
 400 Response
 ```
 
-## Örnek 133
-
-Yani validation kuralını merkezi hâle getirdik ama validation **mekanizmasını** hâlâ Controller'lara dağıtıyoruz.
-
-60. bölümde önce bu tekrarı gerçekten göreceğiz, sonra validation kodunu Controller ile Route arasına taşıyacağız:
+## Örnek 126 — Sonraki Adım
 
 ```text
 Request

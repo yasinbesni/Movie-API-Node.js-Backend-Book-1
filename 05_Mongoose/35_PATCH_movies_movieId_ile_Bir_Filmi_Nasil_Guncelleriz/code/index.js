@@ -63,6 +63,12 @@ app.get("/movies/:movieId", async (req, res) => {
 
 app.post("/movies", async (req, res) => {
   try {
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
+      });
+    }
+
     const { title, releaseYear, voteAverage } = req.body;
 
     const movie = new Movie({
@@ -78,6 +84,12 @@ app.post("/movies", async (req, res) => {
       data: movie,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+      });
+    }
+
     console.error(error);
 
     res.status(500).json({
@@ -93,6 +105,12 @@ app.patch("/movies/:movieId", async (req, res) => {
     if (!mongoose.isObjectIdOrHexString(movieId)) {
       return res.status(400).json({
         message: "Geçersiz film kimliği.",
+      });
+    }
+
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
       });
     }
 
@@ -140,6 +158,12 @@ app.patch("/movies/:movieId", async (req, res) => {
       data: movie,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+      });
+    }
+
     console.error(error);
 
     res.status(500).json({
@@ -156,7 +180,8 @@ const startServer = async () => {
       console.log("Server 3000 portunda çalışıyor.");
     });
   } catch (error) {
-    console.error("Uygulama başlatılamadı.");
+    console.error("Uygulama başlatılamadı:", error.message);
+    process.exitCode = 1;
   }
 };
 

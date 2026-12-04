@@ -1,38 +1,22 @@
-# Bölüm 18 — Kitaptaki örnekler
+# Bölüm 18 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Request Body ile JSON Verisi Göndermek
-
-## Bir Request Yalnızca Yöntem ve Yoldan mı Oluşur?
-
-Önceki bölümde Postman kullanarak
-
-Express uygulamamıza farklı HTTP yöntemleriyle
-
-Request gönderdik.
-
-Yeni bir film oluşturmak için şu Request'i kullandık:
+## Örnek 1 — Bir Request Yalnızca Yöntem ve Yoldan mı Oluşur?
 
 ```text
 POST /movies
 ```
 
-## Örnek 2
-
-Express de bu Request'i şu Route ile karşıladı:
+## Örnek 2 — Bir Request Yalnızca Yöntem ve Yoldan mı Oluşur?
 
 ```js
 app.post("/movies", (req, res) => {
-  res.send("Yeni film oluşturuluyor.");
+  res.send("Yeni film ekleme isteği alındı.");
 });
 ```
 
-## Örnek 3
-
-Bu Request bize iki önemli bilgi verdi:
+## Örnek 3 — Bir Request Yalnızca Yöntem ve Yoldan mı Oluşur?
 
 ```text
 POST
@@ -44,17 +28,7 @@ Yeni bir veri oluşturulmak isteniyor.
 İşlem filmler üzerinde yapılacak.
 ```
 
-## Örnek 4
-
-Ancak önemli bir bilgi hâlâ eksik.
-
-Sunucu hangi filmi oluşturacak?
-
-Yeni filmin başlığı nedir?
-
-Hangi yıl yayımlanmıştır?
-
-Türü ve puanı nedir?
+## Örnek 4 — Bir Request Yalnızca Yöntem ve Yoldan mı Oluşur?
 
 ```text
 Başlık
@@ -66,25 +40,13 @@ Tür
 Puan
 ```
 
-## Örnek 5
-
-Yalnızca şu Request'e bakarak
-
-bu soruların cevabını bilemeyiz:
+## Örnek 5 — Bir Request Yalnızca Yöntem ve Yoldan mı Oluşur?
 
 ```text
 POST /movies
 ```
 
-## Örnek 6
-
-Çünkü HTTP yöntemi,
-
-yapılmak istenen işlemi belirtir.
-
-Route yolu ise
-
-işlemin hangi kaynak üzerinde yapılacağını gösterir.
+## Örnek 6 — Bir Request Yalnızca Yöntem ve Yoldan mı Oluşur?
 
 ```text
 HTTP yöntemi
@@ -96,13 +58,7 @@ Route yolu
 Hangi kaynak üzerinde yapılacak?
 ```
 
-## Örnek 7
-
-Fakat oluşturulacak filmin bilgileri
-
-bu iki bölümde bulunmaz.
-
-Örneğin sunucuya şu bilgileri göndermek isteyebiliriz:
+## Örnek 7 — Bir Request Yalnızca Yöntem ve Yoldan mı Oluşur?
 
 ```json
 {
@@ -113,11 +69,7 @@ bu iki bölümde bulunmaz.
 }
 ```
 
-## Örnek 8
-
-Bu bilgiler Request ile birlikte
-
-sunucuya gönderilmelidir.
+## Örnek 8 — Bir Request Yalnızca Yöntem ve Yoldan mı Oluşur?
 
 ```text
 POST /movies
@@ -129,60 +81,29 @@ Film bilgileri
 Hangi filmin oluşturulacağını belirtir.
 ```
 
-## Örnek 9
-
-Peki bu veriler Request'in neresinde taşınır?
-
-HTTP Request'leri,
-
-yöntem ve yol dışında
-
-başka bilgiler de içerebilir.
-
-Sunucuya gönderilmek istenen veriler
-
-Request'in **Body** adı verilen bölümünde taşınabilir.
+## Örnek 9 — Bir Request Yalnızca Yöntem ve Yoldan mı Oluşur?
 
 ```text
 Request
 ├── HTTP yöntemi
 ├── Yol
+├── Headers
 └── Body
 ```
 
-## Örnek 10
-
-Artık yeni bir kavramla karşı karşıyayız:
+## Örnek 10 — Bir Request Yalnızca Yöntem ve Yoldan mı Oluşur?
 
 ```text
 Request Body
 ```
 
-## Örnek 11
-
-Şimdi Request Body'nin ne olduğunu
-
-ve neden ihtiyaç duyduğumuzu inceleyelim.
-
-## Request Body Nedir?
-
-Request Body,
-
-istemcinin sunucuya göndermek istediği verilerin
-
-taşındığı bölümdür.
-
-Örneğin yeni bir film oluşturmak istediğimizi düşünelim.
-
-Request'in yöntemi ve yolu şöyle olabilir:
+## Örnek 11 — Request Body Nedir?
 
 ```text
 POST /movies
 ```
 
-## Örnek 12
-
-Bu bilgiler bize yapılmak istenen işlemi gösterir:
+## Örnek 12 — Request Body Nedir?
 
 ```text
 POST
@@ -194,11 +115,7 @@ Yeni bir veri oluşturulmak isteniyor.
 İşlem filmler üzerinde yapılacak.
 ```
 
-## Örnek 13
-
-Oluşturulacak filmin bilgileri ise
-
-Request Body içinde gönderilebilir:
+## Örnek 13 — Request Body Nedir?
 
 ```json
 {
@@ -209,9 +126,7 @@ Request Body içinde gönderilebilir:
 }
 ```
 
-## Örnek 14
-
-Request'in tamamını zihnimizde şöyle canlandırabiliriz:
+## Örnek 14 — Request Body Nedir?
 
 ```text
 Request
@@ -222,6 +137,9 @@ Request
 ├── Yol
 │   └── /movies
 │
+├── Headers
+│   └── Content-Type: application/json
+│
 └── Body
     ├── title
     ├── releaseYear
@@ -229,29 +147,13 @@ Request
     └── rating
 ```
 
-## Örnek 15
-
-Body,
-
-Request'in her zaman bulunması gereken bir bölümü değildir.
-
-Örneğin yalnızca film listesini isteyen bir GET Request'i
-
-çoğunlukla Body taşımaz:
+## Örnek 15 — Request Body Nedir?
 
 ```text
 GET /movies
 ```
 
-## Örnek 16
-
-Ancak yeni veri oluşturmak
-
-veya mevcut bir veriyi güncellemek istediğimizde
-
-sunucuya ek bilgiler göndermemiz gerekebilir.
-
-Bu nedenle Request Body genellikle:
+## Örnek 16 — Request Body Nedir?
 
 ```text
 POST
@@ -261,11 +163,7 @@ PUT
 PATCH
 ```
 
-## Örnek 17
-
-gibi yöntemlerle birlikte kullanılır.
-
-🧠 Akılda Kalsın
+## Örnek 17 — Request Body Nedir?
 
 ```text
 HTTP yöntemi
@@ -281,33 +179,13 @@ Body
 İşlem için gerekli verileri taşır.
 ```
 
-## Örnek 18
-
-## Veriyi Neden JSON Biçiminde Gönderiyoruz?
-
-Request Body içinde farklı biçimlerde veri taşınabilir.
-
-Biz bu bölümde verilerimizi
-
-**JSON** biçiminde göndereceğiz.
-
-JSON'un açılımı şöyledir:
+## Örnek 18 — Veriyi Neden JSON Biçiminde Gönderiyoruz?
 
 ```text
 JavaScript Object Notation
 ```
 
-## Örnek 19
-
-JSON,
-
-verileri anahtar ve değer çiftleriyle
-
-temsil etmemizi sağlayan metin tabanlı bir veri biçimidir.
-
-Örneğin bir filmin bilgilerini
-
-JSON biçiminde şöyle yazabiliriz:
+## Örnek 19 — Veriyi Neden JSON Biçiminde Gönderiyoruz?
 
 ```json
 {
@@ -318,11 +196,7 @@ JSON biçiminde şöyle yazabiliriz:
 }
 ```
 
-## Örnek 20
-
-Buradaki her bilgi
-
-bir anahtar ve değerden oluşur:
+## Örnek 20 — Veriyi Neden JSON Biçiminde Gönderiyoruz?
 
 ```text
 "title"
@@ -334,9 +208,7 @@ Anahtar
 Değer
 ```
 
-## Örnek 21
-
-Bir başka örnek:
+## Örnek 21 — Veriyi Neden JSON Biçiminde Gönderiyoruz?
 
 ```text
 "releaseYear"
@@ -348,13 +220,7 @@ Anahtar
 Değer
 ```
 
-## Örnek 22
-
-JSON'un web uygulamalarında sık kullanılmasının önemli nedenlerinden biri,
-
-insanlar tarafından okunabilmesi
-
-ve farklı programlama dilleri tarafından işlenebilmesidir.
+## Örnek 22 — Veriyi Neden JSON Biçiminde Gönderiyoruz?
 
 ```text
 İstemci
@@ -366,13 +232,7 @@ Sunucu
 JSON verisini işler.
 ```
 
-## Örnek 23
-
-Ancak JSON ile JavaScript nesnesi
-
-tam olarak aynı şey değildir.
-
-JavaScript'te şöyle bir nesne yazabiliriz:
+## Örnek 23 — Veriyi Neden JSON Biçiminde Gönderiyoruz?
 
 ```js
 const movie = {
@@ -381,11 +241,7 @@ const movie = {
 };
 ```
 
-## Örnek 24
-
-JSON biçiminde ise anahtarlar
-
-çift tırnak içinde yazılır:
+## Örnek 24 — Veriyi Neden JSON Biçiminde Gönderiyoruz?
 
 ```json
 {
@@ -394,9 +250,7 @@ JSON biçiminde ise anahtarlar
 }
 ```
 
-## Örnek 25
-
-JSON yazarken bazı temel kurallara dikkat etmeliyiz:
+## Örnek 25 — Veriyi Neden JSON Biçiminde Gönderiyoruz?
 
 ```text
 Anahtarlar çift tırnak içinde yazılır.
@@ -410,9 +264,7 @@ Sayılar tırnak içine alınmaz.
 Son özellikten sonra virgül konmaz.
 ```
 
-## Örnek 26
-
-Doğru bir JSON örneği:
+## Örnek 26 — Veriyi Neden JSON Biçiminde Gönderiyoruz?
 
 ```json
 {
@@ -422,9 +274,7 @@ Doğru bir JSON örneği:
 }
 ```
 
-## Örnek 27
-
-Hatalı bir JSON örneği:
+## Örnek 27 — Veriyi Neden JSON Biçiminde Gönderiyoruz?
 
 ```json
 {
@@ -433,9 +283,7 @@ Hatalı bir JSON örneği:
 }
 ```
 
-## Örnek 28
-
-Bu örnekte iki sorun vardır:
+## Örnek 28 — Veriyi Neden JSON Biçiminde Gönderiyoruz?
 
 ```text
 title anahtarı çift tırnak içinde değildir.
@@ -443,79 +291,43 @@ title anahtarı çift tırnak içinde değildir.
 Son özellikten sonra gereksiz virgül vardır.
 ```
 
-## Örnek 29
-
-Şimdi film bilgilerimizi
-
-Postman üzerinden JSON biçiminde gönderelim.
-
-## Postman'de Body Bölümü Nasıl Kullanılır?
-
-Öncelikle Express uygulamamızın çalıştığından emin olalım:
+## Örnek 29 — Postman'de Body Bölümü Nasıl Kullanılır?
 
 ```bash
-npm start
+npm run dev
 ```
 
-## Örnek 30
-
-Ardından Postman'de yeni bir Request oluşturalım.
-
-HTTP yöntemi olarak:
+## Örnek 30 — Postman'de Body Bölümü Nasıl Kullanılır?
 
 ```text
 POST
 ```
 
-## Örnek 31
-
-seçelim.
-
-Request adresini yazalım:
+## Örnek 31 — Postman'de Body Bölümü Nasıl Kullanılır?
 
 ```text
 http://localhost:3000/movies
 ```
 
-## Örnek 32
-
-Hazırladığımız Request şu şekilde görünmelidir:
+## Örnek 32 — Postman'de Body Bölümü Nasıl Kullanılır?
 
 ```text
 POST http://localhost:3000/movies
 ```
 
-## Örnek 33
-
-Şimdi Request ayarlarının bulunduğu bölümden
-
-`Body` sekmesine geçelim.
-
-Postman bize farklı Body türleri sunar.
-
-Bu bölümde şu seçeneği kullanacağız:
+## Örnek 33 — Postman'de Body Bölümü Nasıl Kullanılır?
 
 ```text
 raw
 ```
 
-## Örnek 34
-
-`raw` seçeneği,
-
-Body içine metin biçiminde veri yazmamızı sağlar.
-
-Ardından veri türü olarak:
+## Örnek 34 — Postman'de Body Bölümü Nasıl Kullanılır?
 
 ```text
 JSON
 ```
 
-## Örnek 35
-
-seçelim.
-
-Adımlarımız şöyle olmalıdır:
+## Örnek 35 — Postman'de Body Bölümü Nasıl Kullanılır?
 
 ```text
 Body
@@ -525,9 +337,7 @@ raw
 JSON
 ```
 
-## Örnek 36
-
-Body alanına şu veriyi yazalım:
+## Örnek 36 — Postman'de Body Bölümü Nasıl Kullanılır?
 
 ```json
 {
@@ -538,20 +348,14 @@ Body alanına şu veriyi yazalım:
 }
 ```
 
-## Örnek 37
-
-<img src="./images/18-postman/01-body-raw-json.png" alt="Postman'de JSON Body hazırlama adımları" width="720">
-
-*Görsel 18.1 — Postman'de `POST` yöntemiyle JSON veri göndermek için `Body`, `raw` ve `JSON` seçimlerinin yapılması.*
-
-Postman ekranındaki hazırlığımızı şöyle özetleyebiliriz:
+## Örnek 37 — Postman'de Body Bölümü Nasıl Kullanılır?
 
 ```text
 HTTP yöntemi
 ↓
 POST
 
-Adres
+URL
 ↓
 http://localhost:3000/movies
 
@@ -564,19 +368,7 @@ Gönderilen veri
 Film bilgileri
 ```
 
-## Örnek 38
-
-Henüz `Send` düğmesine basmayalım.
-
-Önce Express uygulamamızın
-
-bu veriyi karşılayacak Route'unu hazırlayalım.
-
-## İlk JSON Verimizi Gönderelim
-
-`index.js` dosyamızda
-
-şu POST Route'unun bulunduğundan emin olalım:
+## Örnek 38 — İlk JSON Verimizi Gönderelim
 
 ```js
 app.post("/movies", (req, res) => {
@@ -584,9 +376,7 @@ app.post("/movies", (req, res) => {
 });
 ```
 
-## Örnek 39
-
-Dosyamızın ilgili bölümü şöyle görünebilir:
+## Örnek 39 — İlk JSON Verimizi Gönderelim
 
 ```js
 import express from "express";
@@ -602,19 +392,7 @@ app.listen(3000, () => {
 });
 ```
 
-## Örnek 40
-
-Uygulamayı yeniden başlatalım:
-
-```bash
-npm start
-```
-
-## Örnek 41
-
-Şimdi Postman'e dönelim.
-
-Body alanında şu JSON verisi bulunmalıdır:
+## Örnek 40 — İlk JSON Verimizi Gönderelim
 
 ```json
 {
@@ -625,33 +403,19 @@ Body alanında şu JSON verisi bulunmalıdır:
 }
 ```
 
-## Örnek 42
-
-`Send` düğmesine basalım.
-
-Postman şu Request'i gönderir:
+## Örnek 41 — İlk JSON Verimizi Gönderelim
 
 ```text
 POST /movies
 ```
 
-## Örnek 43
-
-Express eşleşen Route'u bulur
-
-ve şu Response'u gönderir:
+## Örnek 42 — İlk JSON Verimizi Gönderelim
 
 ```text
 Film bilgileri alındı.
 ```
 
-## Örnek 44
-
-Ancak burada önemli bir sorun vardır.
-
-Biz sunucuya film bilgilerini gönderdik.
-
-Fakat Route içinde bu bilgilere henüz ulaşmadık.
+## Örnek 43 — İlk JSON Verimizi Gönderelim
 
 ```js
 app.post("/movies", (req, res) => {
@@ -659,29 +423,7 @@ app.post("/movies", (req, res) => {
 });
 ```
 
-## Örnek 45
-
-Bu kod yalnızca Request'i karşılıyor
-
-ve sabit bir Response gönderiyor.
-
-Peki gönderdiğimiz JSON verisi nerede?
-
-Express bu veriye nasıl ulaşacak?
-
-Bu soruyu cevaplamadan önce
-
-sunucunun gönderilen verinin JSON olduğunu
-
-nasıl anlayabildiğini inceleyelim.
-
-## Sunucu Verinin JSON Olduğunu Nasıl Anlar?
-
-Bir Request sunucuya veri gönderirken
-
-verinin hangi biçimde olduğunu da belirtmelidir.
-
-Biz Body içinde JSON verisi gönderiyoruz:
+## Örnek 44 — Sunucu Verinin JSON Olduğunu Nasıl Anlar?
 
 ```json
 {
@@ -690,21 +432,13 @@ Biz Body içinde JSON verisi gönderiyoruz:
 }
 ```
 
-## Örnek 46
-
-Request'in taşıdığı verinin türü,
-
-`Content-Type` adlı Header ile belirtilebilir.
-
-JSON verisi gönderdiğimizde kullanılan değer şöyledir:
+## Örnek 45 — Sunucu Verinin JSON Olduğunu Nasıl Anlar?
 
 ```text
 Content-Type: application/json
 ```
 
-## Örnek 47
-
-Bu Header sunucuya şu bilgiyi verir:
+## Örnek 46 — Sunucu Verinin JSON Olduğunu Nasıl Anlar?
 
 ```text
 Request Body içindeki veri
@@ -712,9 +446,7 @@ Request Body içindeki veri
 JSON biçimindedir.
 ```
 
-## Örnek 48
-
-Postman'de:
+## Örnek 47 — Sunucu Verinin JSON Olduğunu Nasıl Anlar?
 
 ```text
 Body
@@ -724,17 +456,7 @@ raw
 JSON
 ```
 
-## Örnek 49
-
-seçtiğimizde,
-
-Postman gerekli `Content-Type` Header'ını
-
-genellikle otomatik olarak ekler.
-
-Postman'deki `Headers` sekmesine baktığımızda
-
-şuna benzer bir bilgi görebiliriz:
+## Örnek 48 — Sunucu Verinin JSON Olduğunu Nasıl Anlar?
 
 ```text
 Content-Type
@@ -742,19 +464,7 @@ Content-Type
 application/json
 ```
 
-## Örnek 50
-
-<img src="./images/18-postman/02-content-type-application-json.png" alt="Postman'de Content-Type Request Header'ı" width="720">
-
-*Görsel 18.2 — Postman'in Request Header'ları arasında `Content-Type: application/json` bilgisinin görüntülenmesi.*
-
-Ancak burada önemli bir ayrım vardır.
-
-`Content-Type` yalnızca verinin biçimini belirtir.
-
-JSON verisini kendiliğinden okuyup
-
-JavaScript nesnesine dönüştürmez.
+## Örnek 49 — Sunucu Verinin JSON Olduğunu Nasıl Anlar?
 
 ```text
 Content-Type
@@ -766,37 +476,19 @@ Express
 JSON verisini ayrıca işlemelidir.
 ```
 
-## Örnek 51
-
-Peki Express gönderdiğimiz JSON verisini
-
-kendiliğinden işleyebilir mi?
-
-Bunu deneyerek görelim.
-
-## Express Gönderilen Veriyi Neden Göremiyor?
-
-Express'te gelen Request'i temsil eden nesne:
+## Örnek 50 — Express Gönderilen Veriyi Neden Göremiyor?
 
 ```text
 req
 ```
 
-## Örnek 52
-
-nesnesidir.
-
-Request Body içindeki verilere ulaşmak için
-
-şu özelliği kullanırız:
+## Örnek 51 — Express Gönderilen Veriyi Neden Göremiyor?
 
 ```js
 req.body
 ```
 
-## Örnek 53
-
-POST Route'umuzu şöyle değiştirelim:
+## Örnek 52 — Express Gönderilen Veriyi Neden Göremiyor?
 
 ```js
 app.post("/movies", (req, res) => {
@@ -806,17 +498,7 @@ app.post("/movies", (req, res) => {
 });
 ```
 
-## Örnek 54
-
-Sunucuyu yeniden başlatalım:
-
-```bash
-npm start
-```
-
-## Örnek 55
-
-Postman'den aynı JSON verisini tekrar gönderelim:
+## Örnek 53 — Express Gönderilen Veriyi Neden Göremiyor?
 
 ```json
 {
@@ -827,25 +509,13 @@ Postman'den aynı JSON verisini tekrar gönderelim:
 }
 ```
 
-## Örnek 56
-
-Terminalde görmeyi beklediğimiz şey
-
-film bilgileridir.
-
-Ancak şu sonuçla karşılaşabiliriz:
+## Örnek 54 — Express Gönderilen Veriyi Neden Göremiyor?
 
 ```text
 undefined
 ```
 
-## Örnek 57
-
-Request Body sunucuya gönderilmiştir.
-
-Fakat Express bu JSON verisini
-
-henüz JavaScript'in anlayabileceği bir yapıya dönüştürmemiştir.
+## Örnek 55 — Express Gönderilen Veriyi Neden Göremiyor?
 
 ```text
 Postman
@@ -858,70 +528,34 @@ Request'i karşılar.
 
 req.body
 ↓
-Henüz hazırlanmadığı için undefined olabilir.
+Henüz hazırlanmadığı için undefined değerindedir.
 ```
 
-## Örnek 58
-
-Demek ki yalnızca JSON verisi göndermek yeterli değildir.
-
-Express'e:
-
-> Gelen JSON verisini oku ve kullanılabilir hâle getir.
-
-dememiz gerekir.
-
-Bunun için `express.json()` kullanacağız.
-
-## express.json() Ne Yapar?
-
-Bir önceki denememizde:
+## Örnek 56 — express.json() Ne Yapar?
 
 ```js
 console.log(req.body);
 ```
 
-## Örnek 59
-
-yazdığımızda şu sonuçla karşılaştık:
+## Örnek 57 — express.json() Ne Yapar?
 
 ```text
 undefined
 ```
 
-## Örnek 60
-
-JSON verisi Request ile birlikte sunucuya ulaşmıştı.
-
-Ancak Express,
-
-Body içindeki JSON verisini henüz işlememişti.
-
-İşte bu sorunu:
+## Örnek 58 — express.json() Ne Yapar?
 
 ```js
 express.json()
 ```
 
-## Örnek 61
-
-çözer.
-
-`express.json()`,
-
-Request Body içindeki JSON verisini okur
-
-ve JavaScript içinde kullanabileceğimiz bir nesneye dönüştürür.
-
-Ardından işlenen veriyi:
+## Örnek 59 — express.json() Ne Yapar?
 
 ```js
 req.body
 ```
 
-## Örnek 62
-
-üzerinden erişilebilir hâle getirir.
+## Örnek 60 — express.json() Ne Yapar?
 
 ```text
 Request Body içindeki JSON
@@ -933,11 +567,7 @@ JavaScript nesnesine dönüştürülür.
 req.body üzerinden erişilebilir hâle gelir.
 ```
 
-## Örnek 63
-
-### express.json() Uygulamaya Nasıl Eklenir?
-
-Önce Express uygulamamızı oluşturuyorduk:
+## Örnek 61 — express.json() Uygulamaya Nasıl Eklenir?
 
 ```js
 import express from "express";
@@ -945,17 +575,13 @@ import express from "express";
 const app = express();
 ```
 
-## Örnek 64
-
-Şimdi bu kodun hemen altına şu satırı ekleyelim:
+## Örnek 62 — express.json() Uygulamaya Nasıl Eklenir?
 
 ```js
 app.use(express.json());
 ```
 
-## Örnek 65
-
-Kodumuz şöyle görünür:
+## Örnek 63 — express.json() Uygulamaya Nasıl Eklenir?
 
 ```js
 import express from "express";
@@ -965,46 +591,25 @@ const app = express();
 app.use(express.json());
 ```
 
-## Örnek 66
-
-Buradaki:
+## Örnek 64 — express.json() Uygulamaya Nasıl Eklenir?
 
 ```js
 express.json()
 ```
 
-## Örnek 67
-
-gelen JSON Body'lerini işleyen
-
-middleware'i oluşturur.
+## Örnek 65 — express.json() Uygulamaya Nasıl Eklenir?
 
 ```js
 app.use()
 ```
 
-## Örnek 68
-
-ise bu middleware'i
-
-Express uygulamamıza ekler.
-
-Bu nedenle:
+## Örnek 66 — express.json() Uygulamaya Nasıl Eklenir?
 
 ```js
 app.use(express.json());
 ```
 
-## Örnek 69
-
-satırını şöyle okuyabiliriz:
-
-> Uygulamaya gelen JSON Body'lerini oku  
-> ve içindeki verileri `req.body` üzerinden kullanılabilir hâle getir.
-
-### Request Geldiğinde Ne Olur?
-
-Artık uygulamamızda şu kod bulunuyor:
+## Örnek 67 — Request Geldiğinde Ne Olur?
 
 ```js
 import express from "express";
@@ -1024,9 +629,7 @@ app.listen(3000, () => {
 });
 ```
 
-## Örnek 70
-
-Postman'den şu JSON verisini gönderdiğimizi düşünelim:
+## Örnek 68 — Request Geldiğinde Ne Olur?
 
 ```json
 {
@@ -1037,9 +640,7 @@ Postman'den şu JSON verisini gönderdiğimizi düşünelim:
 }
 ```
 
-## Örnek 71
-
-Request uygulamaya ulaştığında süreç şöyle ilerler:
+## Örnek 69 — Request Geldiğinde Ne Olur?
 
 ```text
 Postman JSON Body gönderir.
@@ -1055,17 +656,13 @@ Sonucu req.body içine yerleştirir.
 POST /movies Route'u çalışır.
 ```
 
-## Örnek 72
-
-Route çalıştığında artık:
+## Örnek 70 — Request Geldiğinde Ne Olur?
 
 ```js
 console.log(req.body);
 ```
 
-## Örnek 73
-
-şuna benzer bir sonuç verir:
+## Örnek 71 — Request Geldiğinde Ne Olur?
 
 ```js
 {
@@ -1076,21 +673,7 @@ console.log(req.body);
 }
 ```
 
-## Örnek 74
-
-Artık veriye ulaşabiliyoruz.
-
-### Kodların Sırası Neden Önemlidir?
-
-Express,
-
-uygulamaya eklenen görevleri
-
-yazıldıkları sıraya göre çalıştırır.
-
-Bu nedenle `express.json()` satırını
-
-Route'lardan önce yazmalıyız:
+## Örnek 72 — Kodların Sırası Neden Önemlidir?
 
 ```js
 const app = express();
@@ -1099,12 +682,11 @@ app.use(express.json());
 
 app.post("/movies", (req, res) => {
   console.log(req.body);
+  res.send("Film bilgileri alındı.");
 });
 ```
 
-## Örnek 75
-
-Doğru akış şöyledir:
+## Örnek 73 — Kodların Sırası Neden Önemlidir?
 
 ```text
 Önce JSON Body okunur.
@@ -1114,31 +696,20 @@ req.body hazırlanır.
 Ardından Route çalışır.
 ```
 
-## Örnek 76
-
-Eğer `express.json()` satırını
-
-Route'un altına yazarsak:
+## Örnek 74 — Kodların Sırası Neden Önemlidir?
 
 ```js
 const app = express();
 
 app.post("/movies", (req, res) => {
   console.log(req.body);
+  res.send("Film bilgileri alındı.");
 });
 
 app.use(express.json());
 ```
 
-## Örnek 77
-
-Request önce Route'a ulaşır.
-
-Route çalıştığı sırada
-
-JSON Body henüz okunmamış olabilir.
-
-Bu nedenle `req.body` kullanıma hazır olmaz.
+## Örnek 75 — Kodların Sırası Neden Önemlidir?
 
 ```text
 Yanlış sıra
@@ -1150,9 +721,7 @@ req.body kullanılmak istenir.
 express.json() henüz çalışmamıştır.
 ```
 
-## Örnek 78
-
-🧠 Akılda Kalsın
+## Örnek 76 — Kodların Sırası Neden Önemlidir?
 
 ```text
 express.json()
@@ -1169,17 +738,7 @@ req.body
 İşlenen verilere ulaşmamızı sağlar.
 ```
 
-## Örnek 79
-
-`express.json()`,
-
-Express'in yerleşik **middleware** yapılarından biridir.
-
-Middleware kavramını bir sonraki bölümde
-
-daha ayrıntılı inceleyeceğiz.
-
-Şimdilik şunu bilmemiz yeterlidir:
+## Örnek 77 — Kodların Sırası Neden Önemlidir?
 
 ```text
 Request
@@ -1189,25 +748,13 @@ express.json()
 Route
 ```
 
-## Örnek 80
-
-Yani `express.json()`,
-
-Request Route'a ulaşmadan önce çalışır
-
-ve JSON verisini Route'un kullanabileceği hâle getirir.
-
-## req.body ile Veriye Nasıl Ulaşırız?
-
-Artık uygulamamızda şu satır bulunuyor:
+## Örnek 78 — req.body ile Veriye Nasıl Ulaşırız?
 
 ```js
 app.use(express.json());
 ```
 
-## Örnek 81
-
-Postman'den JSON verisini yeniden gönderelim:
+## Örnek 79 — req.body ile Veriye Nasıl Ulaşırız?
 
 ```json
 {
@@ -1218,17 +765,13 @@ Postman'den JSON verisini yeniden gönderelim:
 }
 ```
 
-## Örnek 82
-
-Route içinde:
+## Örnek 80 — req.body ile Veriye Nasıl Ulaşırız?
 
 ```js
 console.log(req.body);
 ```
 
-## Örnek 83
-
-kullandığımızda terminalde şuna benzer bir sonuç görürüz:
+## Örnek 81 — req.body ile Veriye Nasıl Ulaşırız?
 
 ```js
 {
@@ -1239,46 +782,26 @@ kullandığımızda terminalde şuna benzer bir sonuç görürüz:
 }
 ```
 
-## Örnek 84
-
-Postman'den JSON biçiminde gönderilen veri,
-
-Express tarafından işlenmiş
-
-ve JavaScript nesnesine dönüştürülmüştür.
-
-Artık bu nesnenin içindeki alanlara ulaşabiliriz.
-
-Filmin başlığına ulaşmak için:
+## Örnek 82 — req.body ile Veriye Nasıl Ulaşırız?
 
 ```js
 req.body.title
 ```
 
-## Örnek 85
-
-yazabiliriz.
-
-Yayın yılına ulaşmak için:
+## Örnek 83 — req.body ile Veriye Nasıl Ulaşırız?
 
 ```js
 req.body.releaseYear
 ```
 
-## Örnek 86
-
-yazabiliriz.
-
-Diğer alanlara da aynı şekilde ulaşırız:
+## Örnek 84 — req.body ile Veriye Nasıl Ulaşırız?
 
 ```js
 req.body.genre;
 req.body.rating;
 ```
 
-## Örnek 87
-
-Route'umuzu şöyle güncelleyelim:
+## Örnek 85 — req.body ile Veriye Nasıl Ulaşırız?
 
 ```js
 app.post("/movies", (req, res) => {
@@ -1291,9 +814,7 @@ app.post("/movies", (req, res) => {
 });
 ```
 
-## Örnek 88
-
-Request'i gönderdiğimizde terminalde şunları görürüz:
+## Örnek 86 — req.body ile Veriye Nasıl Ulaşırız?
 
 ```text
 Interstellar
@@ -1305,9 +826,7 @@ Science Fiction
 8.7
 ```
 
-## Örnek 89
-
-İstersek alanları değişkenlere de ayırabiliriz:
+## Örnek 87 — req.body ile Veriye Nasıl Ulaşırız?
 
 ```js
 app.post("/movies", (req, res) => {
@@ -1325,11 +844,7 @@ app.post("/movies", (req, res) => {
 });
 ```
 
-## Örnek 90
-
-Aynı işlemi object destructuring kullanarak
-
-daha kısa biçimde de yazabiliriz:
+## Örnek 88 — req.body ile Veriye Nasıl Ulaşırız?
 
 ```js
 app.post("/movies", (req, res) => {
@@ -1344,29 +859,13 @@ app.post("/movies", (req, res) => {
 });
 ```
 
-## Örnek 91
-
-Buradaki:
+## Örnek 89 — req.body ile Veriye Nasıl Ulaşırız?
 
 ```js
 const { title, releaseYear, genre, rating } = req.body;
 ```
 
-## Örnek 92
-
-satırı,
-
-`req.body` içindeki alanları
-
-aynı isimlere sahip değişkenlere ayırır.
-
-Ancak önemli bir noktayı unutmamalıyız.
-
-`req.body` içindeki bilgiler
-
-istemci tarafından gönderilir.
-
-Yani kullanıcı bu bilgileri:
+## Örnek 90 — req.body ile Veriye Nasıl Ulaşırız?
 
 ```text
 Eksik
@@ -1378,25 +877,7 @@ Beklenmeyen
 veya zararlı
 ```
 
-## Örnek 93
-
-biçimde gönderebilir.
-
-Bu nedenle `req.body` içindeki verilere
-
-kontrol etmeden güvenmemeliyiz.
-
-Gönderilen verileri nasıl doğrulayacağımızı
-
-ilerleyen bölümlerde öğreneceğiz.
-
-## Gönderilen Veriyi Response Olarak Geri Döndürelim
-
-Şimdi Postman'den gönderdiğimiz veriyi
-
-Response içinde geri gönderelim.
-
-Route'umuzu şöyle yazabiliriz:
+## Örnek 91 — Gönderilen Veriyi Response Olarak Geri Döndürelim
 
 ```js
 app.post("/movies", (req, res) => {
@@ -1409,33 +890,19 @@ app.post("/movies", (req, res) => {
 });
 ```
 
-## Örnek 94
-
-Buradaki:
+## Örnek 92 — Gönderilen Veriyi Response Olarak Geri Döndürelim
 
 ```js
 const movie = req.body;
 ```
 
-## Örnek 95
-
-satırı,
-
-gönderilen film bilgilerini
-
-`movie` değişkenine kaydeder.
-
-Ardından:
+## Örnek 93 — Gönderilen Veriyi Response Olarak Geri Döndürelim
 
 ```js
 res.json()
 ```
 
-## Örnek 96
-
-ile JSON biçiminde Response göndeririz.
-
-Postman'den şu veriyi gönderelim:
+## Örnek 94 — Gönderilen Veriyi Response Olarak Geri Döndürelim
 
 ```json
 {
@@ -1446,9 +913,7 @@ Postman'den şu veriyi gönderelim:
 }
 ```
 
-## Örnek 97
-
-Response alanında şuna benzer bir sonuç görürüz:
+## Örnek 95 — Gönderilen Veriyi Response Olarak Geri Döndürelim
 
 ```json
 {
@@ -1462,9 +927,7 @@ Response alanında şuna benzer bir sonuç görürüz:
 }
 ```
 
-## Örnek 98
-
-Gerçekleşen işlemi şöyle gösterebiliriz:
+## Örnek 96 — Gönderilen Veriyi Response Olarak Geri Döndürelim
 
 ```text
 Postman
@@ -1488,17 +951,7 @@ res.json()
 JSON Response gönderir.
 ```
 
-## Örnek 99
-
-<img src="./images/18-postman/03-request-body-veri-akisi.svg" alt="Request Body'den Response'a veri akışı" width="720">
-
-*Görsel 18.3 — JSON verisinin Postman'den gönderilmesi, `express.json()` ile işlenmesi, `req.body` üzerinden Route'ta kullanılması ve `res.json()` ile geri gönderilmesi.*
-
-Burada henüz gerçek bir film oluşturmadık.
-
-Verileri bir veritabanına kaydetmedik.
-
-Yalnızca:
+## Örnek 97 — Gönderilen Veriyi Response Olarak Geri Döndürelim
 
 ```text
 Request Body'den veriyi aldık
@@ -1508,115 +961,13 @@ ve
 Response olarak geri gönderdik.
 ```
 
-## Örnek 100
-
-Bu küçük işlem,
-
-istemciden sunucuya veri taşıma mantığını
-
-anlamamız için önemli bir adımdır.
-
-## Body Gönderilmezse Ne Olur?
-
-POST Route'umuzun Request Body beklediğini düşünelim:
-
-```js
-app.post("/movies", (req, res) => {
-  console.log(req.body);
-
-  res.json({
-    data: req.body,
-  });
-});
-```
-
-## Örnek 101
-
-Postman'de `Body` bölümünü boş bırakarak
-
-Request'i tekrar gönderirsek,
-
-sunucuya film bilgileri ulaşmaz.
-
-Express 5 kullandığımız uygulamamızda,
-
-işlenecek bir Body bulunmadığında:
-
-```js
-req.body
-```
-
-## Örnek 102
-
-değeri `undefined` olabilir.
-
-```text
-Body gönderilmedi
-↓
-req.body
-↓
-undefined
-```
-
-## Örnek 103
-
-Ancak Body içine özellikle boş bir JSON nesnesi gönderirsek:
+## Örnek 98 — Body Boş, Eksik veya Hatalıysa Ne Olur?
 
 ```json
 {}
 ```
 
-## Örnek 104
-
-bu kez `req.body` boş bir nesne olabilir:
-
-```js
-{}
-```
-
-## Örnek 105
-
-Aradaki fark şudur:
-
-```text
-Hiç Body gönderilmedi
-↓
-undefined
-
-Boş JSON nesnesi gönderildi
-↓
-{}
-```
-
-## Örnek 106
-
-Her iki durumda da
-
-sunucunun kullanabileceği film bilgileri bulunmaz.
-
-Önemli olan şudur:
-
-```text
-Body gönderilmediyse
-↓
-Sunucu kullanabileceği film bilgilerini alamaz.
-```
-
-## Örnek 107
-
-Benzer bir sorun,
-
-JSON seçilmediğinde
-
-veya yanlış `Content-Type` gönderildiğinde de yaşanabilir.
-
-`express.json()` yalnızca uygun biçimde gönderilen
-
-JSON Body'lerini işler.
-
-Body içinde bazı alanlar eksik de olabilir.
-
-Örneğin yalnızca şu veri gönderilebilir:
+## Örnek 99 — Body Boş, Eksik veya Hatalıysa Ne Olur?
 
 ```json
 {
@@ -1624,92 +975,68 @@ Body içinde bazı alanlar eksik de olabilir.
 }
 ```
 
-## Örnek 108
-
-Bu durumda:
+## Örnek 100 — Bölüm Sonunda index.js
 
 ```js
-req.body.title
+import express from "express";
+
+const app = express();
+
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("Merhaba Express!");
+});
+
+app.get("/movies", (req, res) => {
+  res.send("Filmler görüntüleniyor.");
+});
+
+app.get("/about", (req, res) => {
+  res.send("Uygulama hakkında bilgiler");
+});
+
+app.get("/contact", (req, res) => {
+  res.send("İletişim bilgileri");
+});
+
+app.post("/movies", (req, res) => {
+  const movie = req.body;
+
+  res.json({
+    message: "Film bilgileri alındı.",
+    data: movie,
+  });
+});
+
+app.put("/movies/42", (req, res) => {
+  res.send("Filmi değiştirme isteği alındı.");
+});
+
+app.patch("/movies/42", (req, res) => {
+  res.send("Kısmi güncelleme isteği alındı.");
+});
+
+app.delete("/movies/42", (req, res) => {
+  res.send("Film silme isteği alındı.");
+});
+
+app.listen(3000, () => {
+  console.log("Server 3000 portunda çalışıyor.");
+});
 ```
 
-## Örnek 109
-
-değeri bulunur.
-
-Ancak:
-
-```js
-req.body.releaseYear
-```
-
-## Örnek 110
-
-değeri bulunmaz ve `undefined` olabilir.
-
-Express bu eksikliği
-
-kendiliğinden hata olarak kabul etmek zorunda değildir.
-
-Route yine çalışabilir.
-
-Bu nedenle uygulamamızın şu soruları
-
-kendisi kontrol etmesi gerekir:
-
-```text
-Body gönderilmiş mi?
-
-Gerekli alanlar bulunuyor mu?
-
-Alanların veri türleri doğru mu?
-
-Gönderilen değerler kabul edilebilir mi?
-```
-
-## Örnek 111
-
-Bu kontrolleri ilerleyen bölümlerde
-
-validation adı verilen doğrulama işlemleriyle yapacağız.
-
-🧠 Akılda Kalsın
-
-```text
-Request Body
-↓
-İstemciden gelen veriyi taşır.
-
-express.json()
-↓
-JSON Body'yi işler.
-
-req.body
-↓
-İşlenen veriye ulaşmamızı sağlar.
-```
-
-## Örnek 112
-
-## Bölüm Özeti
-
-Bu bölümde bir Request'in yalnızca
-
-HTTP yöntemi ve yoldan oluşmadığını öğrendik.
-
-Sunucuya ek veriler göndermek için
-
-Request Body kullanabileceğimizi gördük.
+## Örnek 101 — Bölüm Özeti
 
 ```text
 Request
 ├── HTTP yöntemi
 ├── Yol
+├── Headers
 └── Body
 ```
 
-## Örnek 113
-
-Verilerimizi JSON biçiminde hazırladık:
+## Örnek 102 — Bölüm Özeti
 
 ```json
 {
@@ -1720,9 +1047,7 @@ Verilerimizi JSON biçiminde hazırladık:
 }
 ```
 
-## Örnek 114
-
-Postman'de JSON Body göndermek için:
+## Örnek 103 — Bölüm Özeti
 
 ```text
 Body
@@ -1732,45 +1057,25 @@ raw
 JSON
 ```
 
-## Örnek 115
-
-seçeneklerini kullandık.
-
-JSON verisinin türünün şu Header ile belirtildiğini öğrendik:
+## Örnek 104 — Bölüm Özeti
 
 ```text
 Content-Type: application/json
 ```
 
-## Örnek 116
-
-Express'in Request Body'yi
-
-kendiliğinden kullanılabilir hâle getirmediğini gördük.
-
-Bunun için:
+## Örnek 105 — Bölüm Özeti
 
 ```js
 app.use(express.json());
 ```
 
-## Örnek 117
-
-satırını ekledik.
-
-`express.json()` gelen JSON Body'yi işledi
-
-ve veriyi:
+## Örnek 106 — Bölüm Özeti
 
 ```js
 req.body
 ```
 
-## Örnek 118
-
-üzerinden erişilebilir hâle getirdi.
-
-Gönderilen alanlara şu şekilde ulaştık:
+## Örnek 107 — Bölüm Özeti
 
 ```js
 req.body.title;
@@ -1779,11 +1084,7 @@ req.body.genre;
 req.body.rating;
 ```
 
-## Örnek 119
-
-Son olarak aldığımız veriyi
-
-JSON Response olarak geri gönderdik:
+## Örnek 108 — Bölüm Özeti
 
 ```js
 res.json({
@@ -1792,9 +1093,7 @@ res.json({
 });
 ```
 
-## Örnek 120
-
-Temel veri akışımız artık şöyledir:
+## Örnek 109 — Bölüm Özeti
 
 ```text
 Postman
@@ -1818,25 +1117,13 @@ res.json()
 Response gönderilir.
 ```
 
-## Örnek 121
-
-## Sonraki Adım
-
-Bu bölümde şu satırı kullandık:
+## Örnek 110 — Sonraki Adım
 
 ```js
 app.use(express.json());
 ```
 
-## Örnek 122
-
-Bu satır bir Route değildir.
-
-Belirli bir adrese doğrudan Response göndermez.
-
-Bunun yerine Request ile Route arasına girer
-
-ve Request üzerinde bir işlem gerçekleştirir.
+## Örnek 111 — Sonraki Adım
 
 ```text
 Request

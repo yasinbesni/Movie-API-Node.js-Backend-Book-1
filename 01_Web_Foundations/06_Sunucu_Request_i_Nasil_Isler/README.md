@@ -1,7 +1,7 @@
-# 6. Bölüm — Sunucu Request'i Nasıl İşler?
+# 06. Bölüm — Sunucu Request'i Nasıl İşler?
 
-Bu klasör, kitabın **6. bölümünü** takip eder.
+Kitaptaki istek işleme akışını takip edin. Sunucunun isteği alması, ilgili işlemi yürütmesi ve yanıt hazırlaması arasındaki sırayı sonraki Express örneklerinde de kullanacağız.
 
-Bu bölümde kalıcı proje koduna yeni bir dosya veya bölüm sonu değişikliği eklenmediği için ayrıca `code/` klasörü bulunmaz.
+---
 
-Bölümü kitaptaki anlatım ve uygulamalar üzerinden takip etmeniz yeterlidir.
+[← 5. bölüm](../05_Request_Yapisi/README.md) · [Kitapla birlikte kullanım](../../README.md) · [7. bölüm →](../07_Response_Yapisi/README.md)

@@ -1,7 +1,11 @@
-# 4. Bölüm — Request ve Response
+# 04. Bölüm — Request ve Response
 
-Bu klasör, kitabın **4. bölümünü** takip eder.
+Kitaptaki istek ve yanıt örneklerini aşağıdaki örnek dosyasıyla birlikte inceleyin. İstemcinin gönderdiği bilgilerle sunucunun döndürdüğü bilgileri karşılaştırın.
 
-Bu bölümde kalıcı proje koduna yeni bir dosya veya bölüm sonu değişikliği eklenmediği için ayrıca `code/` klasörü bulunmaz.
+## Bölüm örnekleri
 
-Bölümü kitaptaki anlatım ve uygulamalar üzerinden takip etmeniz yeterlidir.
+[Kod, komut ve çıktı örnekleri](kod_ornekleri.md): Kitapta okuduğunuz başlığı bularak ilgili adımı kendi çalışmanızla karşılaştırabilirsiniz.
+
+---
+
+[← 3. bölüm](../03_HTTP_ile_Ilk_Yolculuk/README.md) · [Kitapla birlikte kullanım](../../README.md) · [5. bölüm →](../05_Request_Yapisi/README.md)

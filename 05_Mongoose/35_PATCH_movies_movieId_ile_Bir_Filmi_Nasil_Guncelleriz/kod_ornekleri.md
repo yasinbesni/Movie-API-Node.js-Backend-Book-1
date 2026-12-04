@@ -1,16 +1,8 @@
-# Bölüm 35 — Kitaptaki örnekler
+# Bölüm 35 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# PATCH /movies/:movieId ile Bir Filmi Nasıl Güncelleriz?
-
-## Dune Doğru Film. Ama Puanı Artık Doğru Değil.
-
-Bir önceki bölümde tek bir filmi `_id` değeriyle bulmayı başardık.
-
-Dune'ın MongoDB'deki kaydı şöyle olsun:
+## Örnek 1 — Mevcut Bir Filmin Puanını Güncellemek
 
 ```json
 {
@@ -20,123 +12,13 @@ Dune'ın MongoDB'deki kaydı şöyle olsun:
 }
 ```
 
-## Örnek 2
-
-Şimdi puanı:
-
-```text
-8
-↓
-8.3
-```
-
-## Örnek 3
-
-olarak güncellememiz gerekiyor.
-
-Başlık doğru.
-
-Yayın yılı doğru.
-
-Film doğru.
-
-Değişmesini istediğimiz yalnızca:
-
-```text
-voteAverage
-```
-
-## Örnek 4
-
-alanı.
-
-Filmi silip yeniden oluşturmayacağız.
-
-Mevcut document'ı bulup yalnızca gereken alanı değiştireceğiz.
-
-İlk kez bir kaydı:
-
-```text
-okumak
-```
-
-## Örnek 5
-
-yerine:
-
-```text
-güncelleyeceğiz.
-```
-
-## Örnek 6
-
----
-
-## Bu İş İçin Neden PATCH?
-
-HTTP yöntemlerini öğrenirken `PUT` ile `PATCH` arasındaki farkı görmüştük.
-
-Kısaca hatırlayalım:
-
-```text
-PUT
-↓
-mevcut kaynağın tamamını
-güncelleme fikri
-
-PATCH
-↓
-mevcut kaynağın
-belirli alanlarını güncelleme fikri
-```
-
-## Örnek 7
-
-Biz Dune'ın tamamını değiştirmiyoruz.
-
-Yalnızca puanını değiştiriyoruz.
-
-Bu yüzden Request'imiz:
+## Örnek 2 — Kısmi Güncelleme İçin PATCH
 
 ```http
 PATCH /movies/:movieId
 ```
 
-## Örnek 8
-
-olacak.
-
-Gerçek Request'te `:movieId` yerine Dune'ın gerçek `_id` değeri bulunur:
-
-```text
-PATCH http://localhost:3000/movies/SIZIN_DUNE_ID_DEGERINIZ
-```
-
-## Örnek 9
-
----
-
-## URL Bir Şeyi, Body Başka Bir Şeyi Söylüyor
-
-Bir güncelleme Request'inde backend'in iki şeyi bilmesi gerekir:
-
-```text
-1. Hangi film değişecek?
-
-2. Filmde ne değişecek?
-```
-
-## Örnek 10
-
-Birincisinin cevabı URL'de:
-
-```text
-/movies/SIZIN_DUNE_ID_DEGERINIZ
-```
-
-## Örnek 11
-
-İkincisinin cevabı Request Body'de:
+## Örnek 3 — Kısmi Güncelleme İçin PATCH
 
 ```json
 {
@@ -144,9 +26,29 @@ Birincisinin cevabı URL'de:
 }
 ```
 
-## Örnek 12
+## Örnek 4 — URL Bir Şeyi, Body Başka Bir Şeyi Söylüyor
 
-Yani:
+```text
+1. Hangi film değişecek?
+
+2. Filmde ne değişecek?
+```
+
+## Örnek 5 — URL Bir Şeyi, Body Başka Bir Şeyi Söylüyor
+
+```text
+/movies/SIZIN_DUNE_ID_DEGERINIZ
+```
+
+## Örnek 6 — URL Bir Şeyi, Body Başka Bir Şeyi Söylüyor
+
+```json
+{
+  "voteAverage": 8.3
+}
+```
+
+## Örnek 7 — URL Bir Şeyi, Body Başka Bir Şeyi Söylüyor
 
 ```text
 URL
@@ -158,25 +60,13 @@ Request Body
 hangi alan değişecek?
 ```
 
-## Örnek 13
-
-Bu bölümün merkezindeki fikir tam olarak budur.
-
----
-
-## Hangi Dosyada Çalışıyoruz?
-
-Yine:
+## Örnek 8 — Hangi Dosyada Çalışıyoruz?
 
 ```text
 index.js
 ```
 
-## Örnek 14
-
-dosyasındayız.
-
-34. bölümün sonunda burada zaten:
+## Örnek 9 — Hangi Dosyada Çalışıyoruz?
 
 ```text
 GET /movies
@@ -184,54 +74,32 @@ GET /movies/:movieId
 POST /movies
 ```
 
-## Örnek 15
-
-Route'larımız vardı.
-
-Ayrıca:
+## Örnek 10 — Hangi Dosyada Çalışıyoruz?
 
 ```js
 import mongoose from "mongoose";
 ```
 
-## Örnek 16
-
-ve:
+## Örnek 11 — Hangi Dosyada Çalışıyoruz?
 
 ```js
 import { Movie } from "./src/db/models/movie.js";
 ```
 
-## Örnek 17
-
-import'ları da hazır.
-
-Yeni bir dosya oluşturmuyoruz.
-
-API'mize yalnızca yeni bir davranış ekleyeceğiz:
+## Örnek 12 — Hangi Dosyada Çalışıyoruz?
 
 ```http
 PATCH /movies/:movieId
 ```
 
-## Örnek 18
-
----
-
-## Önce Route'un İskeletini Kuralım
-
-`index.js` içine:
+## Örnek 13 — Önce Route'un İskeletini Kuralım
 
 ```js
 app.patch("/movies/:movieId", async (req, res) => {
 });
 ```
 
-## Örnek 19
-
-ekleyelim.
-
-Bu Route'ta iki eski bilgi aynı yerde buluşacak:
+## Örnek 14 — Önce Route'un İskeletini Kuralım
 
 ```text
 req.params
@@ -243,9 +111,7 @@ req.body
 hangi değişiklik?
 ```
 
-## Örnek 20
-
-Örneğin:
+## Örnek 15 — Önce Route'un İskeletini Kuralım
 
 ```text
 req.params
@@ -261,21 +127,13 @@ req.body
 }
 ```
 
-## Örnek 21
-
----
-
-## Önce Hangi Filmi Güncelleyeceğimizi Bulalım
-
-34. bölümde URL'deki `movieId` değerini şöyle almıştık:
+## Örnek 16 — Önce Hangi Filmi Güncelleyeceğimizi Bulalım
 
 ```js
 const { movieId } = req.params;
 ```
 
-## Örnek 22
-
-Aynı ObjectId kontrolünü burada da kullanacağız:
+## Örnek 17 — Önce Hangi Filmi Güncelleyeceğimizi Bulalım
 
 ```js
 if (!mongoose.isObjectIdOrHexString(movieId)) {
@@ -285,11 +143,7 @@ if (!mongoose.isObjectIdOrHexString(movieId)) {
 }
 ```
 
-## Örnek 23
-
-Bu kontrol artık yeni değil.
-
-API'mizin alışkanlığı hâline geliyor:
+## Örnek 18 — Önce Hangi Filmi Güncelleyeceğimizi Bulalım
 
 ```text
 movieId biçimi yanlış
@@ -297,33 +151,19 @@ movieId biçimi yanlış
 400 Bad Request
 ```
 
-## Örnek 24
-
-Kimlik uygunsa filmi bulabiliriz.
-
----
-
-## Dune'ı Bulalım
-
-Filmi bulmayı zaten biliyoruz:
+## Örnek 19 — Dune'ı Bulalım
 
 ```js
 const movie = await Movie.findById(movieId);
 ```
 
-## Örnek 25
-
-Film yoksa:
+## Örnek 20 — Dune'ı Bulalım
 
 ```js
 movie === null
 ```
 
-## Örnek 26
-
-olur.
-
-Bu durumda:
+## Örnek 21 — Dune'ı Bulalım
 
 ```js
 if (movie === null) {
@@ -333,73 +173,41 @@ if (movie === null) {
 }
 ```
 
-## Örnek 27
-
-kullanacağız.
-
-Yani:
+## Örnek 22 — Dune'ı Bulalım
 
 ```text
-geçerli kimlik
+ObjectId biçimine uygun _id değeri
 ↓
 ama film yok
 ↓
 404 Not Found
 ```
 
-## Örnek 28
-
-Şimdi Dune bulundu.
-
-Asıl yeni noktaya geldik.
-
----
-
-## Dune'ı Bulduk. Puanını Değiştirince MongoDB de Değişir mi?
-
-Biraz önce şu kodla Dune'ı bulduk:
+## Örnek 23 — Bellekteki Document ile Kayıtlı Verinin Ayrılması
 
 ```js
 const movie = await Movie.findById(movieId);
 ```
 
-## Örnek 29
-
-Bu işlemden sonra `movie` değişkeninin içinde Dune'ı temsil eden bir Mongoose Document vardır.
-
-Şu anda puanı:
+## Örnek 24 — Bellekteki Document ile Kayıtlı Verinin Ayrılması
 
 ```js
 movie.voteAverage
 ```
 
-## Örnek 30
-
-üzerinden okuyabiliriz.
-
-Örneğin:
+## Örnek 25 — Bellekteki Document ile Kayıtlı Verinin Ayrılması
 
 ```text
 8
 ```
 
-## Örnek 31
-
-olsun.
-
-Şimdi şu satırı yazalım:
+## Örnek 26 — Bellekteki Document ile Kayıtlı Verinin Ayrılması
 
 ```js
 movie.voteAverage = 8.3;
 ```
 
-## Örnek 32
-
-Bu satır ne yaptı?
-
-Dune'ı temsil eden **Mongoose Document'ın içindeki** `voteAverage` değerini değiştirdi.
-
-Yani uygulamamızın içinde artık:
+## Örnek 27 — Bellekteki Document ile Kayıtlı Verinin Ayrılması
 
 ```text
 movie.voteAverage
@@ -407,11 +215,7 @@ movie.voteAverage
 8.3
 ```
 
-## Örnek 33
-
-var.
-
-Fakat MongoDB'deki kayıt hâlâ:
+## Örnek 28 — Bellekteki Document ile Kayıtlı Verinin Ayrılması
 
 ```text
 voteAverage
@@ -419,21 +223,13 @@ voteAverage
 8
 ```
 
-## Örnek 34
-
-olabilir.
-
-Çünkü şu ana kadar MongoDB'ye:
+## Örnek 29 — Bellekteki Document ile Kayıtlı Verinin Ayrılması
 
 ```text
 Bu değişikliği kaydet.
 ```
 
-## Örnek 35
-
-demedik.
-
-İki tarafı yan yana görelim:
+## Örnek 30 — Bellekteki Document ile Kayıtlı Verinin Ayrılması
 
 ```text
 Node.js uygulamasındaki Mongoose Document
@@ -443,31 +239,19 @@ MongoDB'deki kayıt
 voteAverage: 8
 ```
 
-## Örnek 36
-
-Yani şu satır:
+## Örnek 31 — Bellekteki Document ile Kayıtlı Verinin Ayrılması
 
 ```js
 movie.voteAverage = 8.3;
 ```
 
-## Örnek 37
-
-yalnızca elimizdeki Document'ı değiştirir.
-
-**MongoDB'ye otomatik olarak güncelleme göndermez.**
-
-Değişikliğin MongoDB'de de kalıcı olması için birazdan:
+## Örnek 32 — Bellekteki Document ile Kayıtlı Verinin Ayrılması
 
 ```js
 await movie.save();
 ```
 
-## Örnek 38
-
-yazacağız.
-
-Akışımız şu olacak:
+## Örnek 33 — Bellekteki Document ile Kayıtlı Verinin Ayrılması
 
 ```text
 Dune'ı bul
@@ -481,23 +265,13 @@ movie.save()
 MongoDB'deki kayıt da güncellendi
 ```
 
-## Örnek 39
-
----
-
-## Eski Dostumuz save() Geri Döndü
-
-31. bölümde ilk filmimizi kaydederken:
+## Örnek 34 — Mevcut Document Üzerinde save() Kullanmak
 
 ```js
 await movie.save();
 ```
 
-## Örnek 40
-
-kullanmıştık.
-
-Aynı `save()` mevcut bir Mongoose Document üzerinde yaptığımız değişiklikleri de MongoDB'ye kaydedebilir.
+## Örnek 35 — Mevcut Document Üzerinde save() Kullanmak
 
 ```js
 movie.voteAverage = 8.3;
@@ -505,9 +279,7 @@ movie.voteAverage = 8.3;
 await movie.save();
 ```
 
-## Örnek 41
-
-Akış:
+## Örnek 36 — Mevcut Document Üzerinde save() Kullanmak
 
 ```text
 Dune bulundu
@@ -521,25 +293,13 @@ movie.save()
 MongoDB güncellendi
 ```
 
-## Örnek 42
-
-Böylece daha önce öğrendiğimiz `save()` yeni bir anlam kazanıyor.
-
----
-
-## Ama 8.3 Değerini Kodun İçine Yazmayacağız
-
-Şu satır yalnızca fikri gösteriyordu:
+## Örnek 37 — Yeni Değeri İstek Gövdesinden Almak
 
 ```js
 movie.voteAverage = 8.3;
 ```
 
-## Örnek 43
-
-Gerçek API'de yeni değer Request'ten gelecek.
-
-Body:
+## Örnek 38 — Yeni Değeri İstek Gövdesinden Almak
 
 ```json
 {
@@ -547,25 +307,13 @@ Body:
 }
 ```
 
-## Örnek 44
-
-olduğuna göre değer:
+## Örnek 39 — Yeni Değeri İstek Gövdesinden Almak
 
 ```js
 req.body.voteAverage
 ```
 
-## Örnek 45
-
-içinde.
-
-Fakat PATCH'in önemli bir özelliğini korumamız gerekiyor.
-
----
-
-## PATCH Demek Gönderilmeyen Alanlara Dokunmamak Demektir
-
-Dune:
+## Örnek 40 — Gönderilmeyen Alanların Değerlerini Korumak
 
 ```json
 {
@@ -575,11 +323,7 @@ Dune:
 }
 ```
 
-## Örnek 46
-
-olsun.
-
-Biz yalnızca:
+## Örnek 41 — Gönderilmeyen Alanların Değerlerini Korumak
 
 ```json
 {
@@ -587,11 +331,7 @@ Biz yalnızca:
 }
 ```
 
-## Örnek 47
-
-gönderiyoruz.
-
-Beklediğimiz sonuç:
+## Örnek 42 — Gönderilmeyen Alanların Değerlerini Korumak
 
 ```json
 {
@@ -601,9 +341,7 @@ Beklediğimiz sonuç:
 }
 ```
 
-## Örnek 48
-
-Yani:
+## Örnek 43 — Gönderilmeyen Alanların Değerlerini Korumak
 
 ```text
 title
@@ -619,13 +357,17 @@ voteAverage
 güncelle
 ```
 
-## Örnek 49
+## Örnek 44 — İstek Gövdesini Okumadan Önce Kontrol Edelim
 
----
+```js
+if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+  return res.status(400).json({
+    message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
+  });
+}
+```
 
-## Body'deki Alanları Alalım
-
-Destructuring bilgisini yine kullanabiliriz:
+## Örnek 45 — Body'deki Alanları Alalım
 
 ```js
 const {
@@ -635,11 +377,7 @@ const {
 } = req.body;
 ```
 
-## Örnek 50
-
-PATCH'te bu alanların hepsinin gelmesini beklemiyoruz.
-
-Yalnızca puan geldiyse:
+## Örnek 46 — Body'deki Alanları Alalım
 
 ```text
 title
@@ -655,17 +393,7 @@ voteAverage
 8.3
 ```
 
-## Örnek 51
-
-olabilir.
-
-Bu yüzden yalnızca gerçekten gönderilen alanları değiştireceğiz.
-
----
-
-## Neden `if (voteAverage)` Yazmıyoruz?
-
-İlk akla gelen kod şu olabilir:
+## Örnek 47 — Neden `if (voteAverage)` Yazmıyoruz?
 
 ```js
 if (voteAverage) {
@@ -673,21 +401,13 @@ if (voteAverage) {
 }
 ```
 
-## Örnek 52
-
-Ama bu her zaman doğru değildir.
-
-Çünkü JavaScript'te:
+## Örnek 48 — Neden `if (voteAverage)` Yazmıyoruz?
 
 ```text
 0
 ```
 
-## Örnek 53
-
-falsy bir değerdir.
-
-Bir gün gerçekten:
+## Örnek 49 — Neden `if (voteAverage)` Yazmıyoruz?
 
 ```json
 {
@@ -695,17 +415,7 @@ Bir gün gerçekten:
 }
 ```
 
-## Örnek 54
-
-gönderirsek `if (voteAverage)` çalışmaz.
-
-Oysa `0` geçerli bir değerdir.
-
-Bizim sormak istediğimiz soru:
-
-> Bu alan gönderildi mi?
-
-Bu yüzden:
+## Örnek 50 — Neden `if (voteAverage)` Yazmıyoruz?
 
 ```js
 if (voteAverage !== undefined) {
@@ -713,15 +423,7 @@ if (voteAverage !== undefined) {
 }
 ```
 
-## Örnek 55
-
-daha doğru bir kontroldür.
-
----
-
-## Yalnızca Gönderilen Alanları Değiştirelim
-
-Şöyle yazabiliriz:
+## Örnek 51 — Yalnızca Gönderilen Alanları Değiştirelim
 
 ```js
 if (title !== undefined) {
@@ -737,9 +439,7 @@ if (voteAverage !== undefined) {
 }
 ```
 
-## Örnek 56
-
-Body yalnızca:
+## Örnek 52 — Yalnızca Gönderilen Alanları Değiştirelim
 
 ```json
 {
@@ -747,29 +447,13 @@ Body yalnızca:
 }
 ```
 
-## Örnek 57
-
-ise yalnızca `voteAverage` değişir.
-
-Diğer alanlar olduğu gibi kalır.
-
----
-
-## Hiç Güncellenecek Alan Gönderilmezse?
-
-Şöyle bir Body düşünün:
+## Örnek 53 — Hiç Güncellenecek Alan Gönderilmezse?
 
 ```json
 {}
 ```
 
-## Örnek 58
-
-Film bulunabilir.
-
-Ama değiştirecek hiçbir şey yok.
-
-Bunun için:
+## Örnek 54 — Hiç Güncellenecek Alan Gönderilmezse?
 
 ```js
 const hasUpdate =
@@ -784,11 +468,7 @@ if (!hasUpdate) {
 }
 ```
 
-## Örnek 59
-
-yazabiliriz.
-
-Akış:
+## Örnek 55 — Hiç Güncellenecek Alan Gönderilmezse?
 
 ```text
 Body'de desteklediğimiz hiçbir alan yok
@@ -796,29 +476,13 @@ Body'de desteklediğimiz hiçbir alan yok
 400 Bad Request
 ```
 
-## Örnek 60
-
----
-
-## Değişiklikleri MongoDB'ye Kaydedelim
-
-Alanları değiştirdikten sonra:
+## Örnek 56 — Değişiklikleri MongoDB'ye Kaydedelim
 
 ```js
 await movie.save();
 ```
 
-## Örnek 61
-
-çalıştıracağız.
-
-Bu satırdan sonra Document üzerindeki değişiklik MongoDB'ye yazılır.
-
-`save()` sırasında Mongoose'un Schema kuralları da devreye girebilir.
-
-Validation konusunu ileride daha ayrıntılı inceleyeceğiz.
-
-Şimdilik bağlantımız:
+## Örnek 57 — Değişiklikleri MongoDB'ye Kaydedelim
 
 ```text
 Document'ı değiştir
@@ -828,35 +492,19 @@ save()
 MongoDB'ye yaz
 ```
 
-## Örnek 62
-
----
-
-## Başarılı Güncellemede Hangi Status Code?
-
-Yeni film oluşturmuyoruz.
-
-Bu yüzden:
+## Örnek 58 — Başarılı Güncellemede Hangi Status Code?
 
 ```text
 201 Created
 ```
 
-## Örnek 63
-
-kullanmıyoruz.
-
-Mevcut filmi başarıyla güncelliyoruz ve güncel hâlini Response içinde gönderiyoruz.
-
-Bu nedenle:
+## Örnek 59 — Başarılı Güncellemede Hangi Status Code?
 
 ```text
 200 OK
 ```
 
-## Örnek 64
-
-uygun bir seçimdir.
+## Örnek 60 — Başarılı Güncellemede Hangi Status Code?
 
 ```js
 res.status(200).json({
@@ -865,15 +513,7 @@ res.status(200).json({
 });
 ```
 
-## Örnek 65
-
-`movie`, `save()` tamamlandıktan sonraki güncel Document'tır.
-
----
-
-## PATCH Route'unu Tamamlayalım
-
-Şimdi parçaları birleştirelim:
+## Örnek 61 — PATCH Route'unu Tamamlayalım
 
 ```js
 app.patch("/movies/:movieId", async (req, res) => {
@@ -883,6 +523,12 @@ app.patch("/movies/:movieId", async (req, res) => {
     if (!mongoose.isObjectIdOrHexString(movieId)) {
       return res.status(400).json({
         message: "Geçersiz film kimliği.",
+      });
+    }
+
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
       });
     }
 
@@ -930,6 +576,12 @@ app.patch("/movies/:movieId", async (req, res) => {
       data: movie,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+      });
+    }
+
     console.error(error);
 
     res.status(500).json({
@@ -939,11 +591,7 @@ app.patch("/movies/:movieId", async (req, res) => {
 });
 ```
 
-## Örnek 66
-
-Kod uzun görünebilir.
-
-Ama yeni olan fikir kısa:
+## Örnek 62 — PATCH Route'unu Tamamlayalım
 
 ```text
 hangi film?
@@ -961,51 +609,31 @@ yalnızca gönderilen alanları değiştir
 save()
 ```
 
-## Örnek 67
-
----
-
-## Şimdi Postman'de Deneyelim
-
-Sunucuyu:
+## Örnek 63 — Şimdi Postman'de Deneyelim
 
 ```bash
-npm start
+npm run dev
 ```
 
-## Örnek 68
-
-ile çalıştırın.
-
-Dune'ın `_id` değerini bilmiyorsanız:
+## Örnek 64 — Şimdi Postman'de Deneyelim
 
 ```http
 GET http://localhost:3000/movies
 ```
 
-## Örnek 69
-
-Request'iyle tekrar görebilirsiniz.
-
-Postman'de HTTP yöntemini:
+## Örnek 65 — Şimdi Postman'de Deneyelim
 
 ```text
 PATCH
 ```
 
-## Örnek 70
-
-olarak seçin.
-
-Adres:
+## Örnek 66 — Şimdi Postman'de Deneyelim
 
 ```text
 http://localhost:3000/movies/SIZIN_DUNE_ID_DEGERINIZ
 ```
 
-## Örnek 71
-
-Body:
+## Örnek 67 — Şimdi Postman'de Deneyelim
 
 ```json
 {
@@ -1013,27 +641,13 @@ Body:
 }
 ```
 
-## Örnek 72
-
-olsun.
-
-`Send` düğmesine basalım.
-
----
-
-## Response'ta Ne Görmeliyiz?
-
-İşlem başarılıysa:
+## Örnek 68 — Response'ta Ne Görmeliyiz?
 
 ```text
 200 OK
 ```
 
-## Örnek 73
-
-görmeliyiz.
-
-Response Body şuna benzer olabilir:
+## Örnek 69 — Response'ta Ne Görmeliyiz?
 
 ```json
 {
@@ -1047,9 +661,7 @@ Response Body şuna benzer olabilir:
 }
 ```
 
-## Örnek 74
-
-Body'de yalnızca:
+## Örnek 70 — Response'ta Ne Görmeliyiz?
 
 ```json
 {
@@ -1057,57 +669,13 @@ Body'de yalnızca:
 }
 ```
 
-## Örnek 75
-
-gönderdik.
-
-Ama `title` ve `releaseYear` hâlâ duruyor.
-
-Çünkü onlara dokunmadık.
-
-PATCH'in davranışı tam olarak buydu.
-
----
-
-## Gerçekten MongoDB'de Değişti mi?
-
-Response görmekle yetinmeyelim.
-
-Tekrar:
+## Örnek 71 — Gerçekten MongoDB'de Değişti mi?
 
 ```http
 GET http://localhost:3000/movies/SIZIN_DUNE_ID_DEGERINIZ
 ```
 
-## Örnek 76
-
-Request'ini gönderelim.
-
-Bu kez:
-
-```json
-{
-  "voteAverage": 8.3
-}
-```
-
-## Örnek 77
-
-görmeliyiz.
-
-İstersek Atlas Data Explorer'dan da kontrol edebiliriz.
-
-Artık değişiklik yalnızca uygulamanın belleğinde değil.
-
-MongoDB'de kalıcı.
-
----
-
-## Aynı Route ile Başlığı da Değiştirebilir miyiz?
-
-Evet.
-
-Örneğin:
+## Örnek 72 — Aynı Route ile Başlığı da Değiştirebilir miyiz?
 
 ```json
 {
@@ -1115,11 +683,7 @@ Evet.
 }
 ```
 
-## Örnek 78
-
-gönderirsek yalnızca `title` değişir.
-
-Birden fazla alan da gönderebiliriz:
+## Örnek 73 — Aynı Route ile Başlığı da Değiştirebilir miyiz?
 
 ```json
 {
@@ -1128,9 +692,7 @@ Birden fazla alan da gönderebiliriz:
 }
 ```
 
-## Örnek 79
-
-Bu kez:
+## Örnek 74 — Aynı Route ile Başlığı da Değiştirebilir miyiz?
 
 ```text
 title
@@ -1146,47 +708,7 @@ releaseYear
 aynı kalır
 ```
 
-## Örnek 80
-
-Route'u yeniden yazmamıza gerek yok.
-
----
-
-## Mongoose'ta Başka Güncelleme Yöntemleri de Var mı?
-
-Evet.
-
-Bu bölümde güncellemeyi bilinçli olarak şu akışla yaptık:
-
-```text
-findById()
-↓
-Mongoose Document'ı bul
-↓
-yalnızca gönderilen alanları değiştir
-↓
-save()
-```
-
-## Örnek 81
-
-Çünkü ilk kez bir Document'ı güncellerken değişikliğin hangi aşamalardan geçtiğini açıkça görmek istiyoruz.
-
-Mongoose, bir Document'ı önce uygulamaya alıp ardından `save()` çağırmadan da doğrudan update sorguları çalıştırabilir.
-
-Fakat bu yöntemler farklı Query davranışları ve farklı validation ayrıntıları getirir. Bu nedenle onları burada araya sıkıştırmayacağız.
-
-53. bölümde doğrudan update sorgularına geri döneceğiz; hangi durumda Document üzerinde çalışmanın, hangi durumda update Query'si kullanmanın daha uygun olduğunu ayrı bir konu olarak inceleyeceğiz.
-
----
-
-## Neden req.body'yi Olduğu Gibi Document'a Vermedik?
-
-Daha kısa bir kod yazabilirdik.
-
-Ama şu anda API'mizin hangi alanların güncellenmesine izin verdiğini açıkça görmek istiyoruz.
-
-Bizim izin verdiğimiz alanlar:
+## Örnek 75 — Neden req.body'yi Olduğu Gibi Document'a Vermedik?
 
 ```text
 title
@@ -1194,17 +716,7 @@ releaseYear
 voteAverage
 ```
 
-## Örnek 82
-
-Bu yüzden onları açıkça kontrol ettik.
-
-İleride validation ve Request doğrulama konularında bu yapıyı daha düzenli hâle getireceğiz.
-
----
-
-## index.js Dosyamızın İlgili Tam Hâli
-
-Dosya sürekliliğini koruyalım.
+## Örnek 76 — index.js Dosyasının Güncel Hâli
 
 ```js
 import "dotenv/config";
@@ -1272,6 +784,12 @@ app.get("/movies/:movieId", async (req, res) => {
 
 app.post("/movies", async (req, res) => {
   try {
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
+      });
+    }
+
     const { title, releaseYear, voteAverage } = req.body;
 
     const movie = new Movie({
@@ -1287,6 +805,12 @@ app.post("/movies", async (req, res) => {
       data: movie,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+      });
+    }
+
     console.error(error);
 
     res.status(500).json({
@@ -1302,6 +826,12 @@ app.patch("/movies/:movieId", async (req, res) => {
     if (!mongoose.isObjectIdOrHexString(movieId)) {
       return res.status(400).json({
         message: "Geçersiz film kimliği.",
+      });
+    }
+
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
       });
     }
 
@@ -1349,6 +879,12 @@ app.patch("/movies/:movieId", async (req, res) => {
       data: movie,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+      });
+    }
+
     console.error(error);
 
     res.status(500).json({
@@ -1365,16 +901,15 @@ const startServer = async () => {
       console.log("Server 3000 portunda çalışıyor.");
     });
   } catch (error) {
-    console.error("Uygulama başlatılamadı.");
+    console.error("Uygulama başlatılamadı:", error.message);
+    process.exitCode = 1;
   }
 };
 
 startServer();
 ```
 
-## Örnek 83
-
-Artık API'miz dört gerçek davranışa sahip:
+## Örnek 77 — index.js Dosyasının Güncel Hâli
 
 ```text
 GET /movies
@@ -1394,55 +929,7 @@ PATCH /movies/:movieId
 mevcut filmin belirli alanlarını güncelle
 ```
 
-## Örnek 84
-
----
-
-## 🧠 Akılda Kalsın
-
-Bu bölümün merkezinde iki soru var:
-
-```text
-URL
-↓
-HANGİ film?
-
-Body
-↓
-NEYİ değiştir?
-```
-
-## Örnek 85
-
-Akışımız:
-
-```text
-PATCH /movies/:movieId
-↓
-req.params.movieId
-↓
-Movie.findById(movieId)
-↓
-Document'ı bul
-↓
-req.body
-↓
-yalnızca gönderilen alanları değiştir
-↓
-movie.save()
-↓
-MongoDB
-↓
-200 OK
-```
-
-## Örnek 86
-
----
-
-## Bölüm Özeti
-
-Bu bölüme Dune'ın puanını:
+## Örnek 78 — Bölüm Özeti
 
 ```text
 8
@@ -1450,72 +937,26 @@ Bu bölüme Dune'ın puanını:
 8.3
 ```
 
-## Örnek 87
-
-yapmak isteyerek başladık.
-
-Yalnızca belirli alanları değiştirmek istediğimiz için:
+## Örnek 79 — Bölüm Özeti
 
 ```http
 PATCH /movies/:movieId
 ```
 
-## Örnek 88
-
-Route'unu kullandık.
-
-URL hangi filmi değiştireceğimizi, Request Body ise hangi alanların değişeceğini söyledi.
-
-Filmi:
+## Örnek 80 — Bölüm Özeti
 
 ```js
 const movie = await Movie.findById(movieId);
 ```
 
-## Örnek 89
-
-ile bulduk.
-
-Yalnızca Body'de gerçekten gönderilen alanları değiştirdik.
-
-Ardından:
+## Örnek 81 — Bölüm Özeti
 
 ```js
 await movie.save();
 ```
 
-## Örnek 90
-
-ile değişikliği MongoDB'ye kaydettik.
-
-Başarılı güncellemede:
+## Örnek 82 — Bölüm Özeti
 
 ```text
 200 OK
-```
-
-## Örnek 91
-
-ile güncel filmi Response olarak gönderdik.
-
----
-
-## Sonraki Adım
-
-Dune'ı oluşturabiliyoruz.
-
-Bulabiliyoruz.
-
-Güncelleyebiliyoruz.
-
-Peki yanlışlıkla eklenen bir film kaydı artık sistemde bulunmamalıysa?
-
-Bu kez document'ın bir alanını değiştirmek istemiyoruz.
-
-Document'ın kendisini MongoDB'den kaldırmak istiyoruz.
-
-Elimizde yine:
-
-```text
-movieId
 ```

@@ -1,13 +1,16 @@
 # 70. Bölüm — Final Proje: Movie API'yi Baştan Sona Nasıl Tamamlarız?
 
-Bu klasör, kitabın **70. bölümünü** takip eder.
+[code/ klasörünü](code) açın. Kendi projenizdeki dosyaları aynı yolları izleyerek karşılaştırın veya [kurulum adımlarını](code/README.md) uygulayıp API'yi bilgisayarınızda çalıştırın.
 
-`code/` klasörü, bu bölüm tamamlandığında **bölümde eklenen veya değiştirilen kodun son hâlini** gösterir.
+## Kendi projenizle karşılaştırma
 
-Kitaptaki ara adımlar ve küçük örnekler burada tekrar edilmez. Önce bölümdeki adımları kendiniz uygulayın; ardından bu klasördeki kodu bölüm sonu referansı olarak kullanın.
+1. Önce giriş dosyası `src/index.js` ile Express uygulamasının kurulduğu `src/server.js` dosyasını inceleyin.
+2. Bir isteğin izlediği yolu Router, Controller ve Service dosyaları üzerinden takip edin. İlgili Model, doğrulama ve middleware dosyalarını da kendi projenizdeki karşılıklarıyla karşılaştırın.
+3. `package.json` içindeki paketleri ve komutları, ardından `example.env` içindeki ayar adlarını kontrol edin. Veritabanı bağlantısı için kendi `.env` değerlerinizi kullanın.
+4. API'yi başlattıktan sonra listeleme, kayıt oluşturma, güncelleme ve silme isteklerini deneyin. [67. bölümün Postman dosyaları](../67_Postman_Collection_Environment_ve_Tests_ile_API_Nasil_Kontrol_Edilir/postman/README.md), bu işlemleri sırayla kontrol etmenize yardımcı olur.
 
-> Bu klasör tek başına her zaman bağımsız bir proje değildir. Yalnızca bu bölümün sonunda ilgili dosya veya kodun ulaşması gereken hâli gösterir.
+Bölümdeki adımlara dönmek için [kod ve komut örneklerini](kod_ornekleri.md) açabilirsiniz.
 
-## Ortam ayarları
+---
 
-`code/movie-api/example.env` bu bölümün çalışma kopyası için örnektir. Dosyayı uygulamanızdaki `package.json` dosyasının yanına `.env` adıyla kopyalayın. Bu klasörde yalnız değişen dosyalar varsa onları mevcut projenize uygulayın; parçaları tek başına başlatmayın.
+[← 69. bölüm](../69_Nodejs_API_Canli_Ortama_Nasil_Yayimlanir/README.md) · [Kitapla birlikte kullanım](../../README.md)

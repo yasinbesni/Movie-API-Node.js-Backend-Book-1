@@ -1,16 +1,8 @@
-# Bölüm 40 — Kitaptaki örnekler
+# Bölüm 40 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Mongoose Validation ile Geçersiz Veriyi Nasıl Engelleriz?
-
-## Hiçbir Şey Çökmedi Ama Veri Yanlışsa?
-
-39. bölümde beklenmeyen hataları tek bir yerde yönetmeyi öğrendik.
-
-Artık kabaca şöyle bir yolumuz var:
+## Örnek 1 — Türü Doğru, Değeri Geçersiz Veri
 
 ```text
 Request
@@ -26,45 +18,25 @@ errorHandler
 500 Response
 ```
 
-## Örnek 2
-
-Bu bize önemli bir rahatlık sağladı.
-
-Ama her problem:
+## Örnek 2 — Türü Doğru, Değeri Geçersiz Veri
 
 ```text
 sunucu çöktü
 ```
 
-## Örnek 3
-
-demek değildir.
-
-Bazen Express çalışır.
-
-MongoDB bağlantısı çalışır.
-
-Controller çalışır.
-
-Hatta `save()` bile çalışmaya hazırdır.
-
-Sorun başka yerdedir:
+## Örnek 3 — Türü Doğru, Değeri Geçersiz Veri
 
 ```text
 gelen verinin kendisi yanlıştır
 ```
 
-## Örnek 4
-
-Örneğin kullanıcı:
+## Örnek 4 — Türü Doğru, Değeri Geçersiz Veri
 
 ```http
 POST /movies
 ```
 
-## Örnek 5
-
-Request'ini şu Body ile gönderdi:
+## Örnek 5 — Türü Doğru, Değeri Geçersiz Veri
 
 ```json
 {
@@ -74,9 +46,7 @@ Request'ini şu Body ile gönderdi:
 }
 ```
 
-## Örnek 6
-
-Burada bir şey dikkatinizi çekti mi?
+## Örnek 6 — Türü Doğru, Değeri Geçersiz Veri
 
 ```text
 title
@@ -92,9 +62,7 @@ voteAverage
 25
 ```
 
-## Örnek 7
-
-Kod açısından bunlar hâlâ:
+## Örnek 7 — Türü Doğru, Değeri Geçersiz Veri
 
 ```text
 String
@@ -102,65 +70,33 @@ Number
 Number
 ```
 
-## Örnek 8
-
-olabilir.
-
-Ama film verisi açısından mantıklı değiller.
-
-Yeni sorumuz ortaya çıktı:
-
-> Bir değer doğru türde olsa bile yanlış bir değer olabilir mi?
-
-Evet.
-
-İşte artık yalnızca:
+## Örnek 8 — Türü Doğru, Değeri Geçersiz Veri
 
 ```text
 Bu alan String mi?
 Bu alan Number mı?
 ```
 
-## Örnek 9
-
-soruları yetmiyor.
-
-Şunu da sormamız gerekiyor:
+## Örnek 9 — Türü Doğru, Değeri Geçersiz Veri
 
 ```text
 Bu değer KABUL EDİLEBİLİR mi?
 ```
 
-## Örnek 10
-
-Mongoose'un **validation** özelliği tam burada devreye girer.
-
----
-
-## Validation Ne Demek?
-
-`validation` kelimesini şimdilik:
+## Örnek 10 — Validation Ne Demek?
 
 ```text
 veriyi kurallara göre kontrol etmek
 ```
 
-## Örnek 11
-
-olarak düşünebiliriz.
-
-Örneğin film puanı için kuralımız:
+## Örnek 11 — Validation Ne Demek?
 
 ```text
 0'dan küçük olamaz
 10'dan büyük olamaz
 ```
 
-## Örnek 12
-
-olsun.
-
-O zaman:
+## Örnek 12 — Validation Ne Demek?
 
 ```text
 8.3
@@ -168,9 +104,7 @@ O zaman:
 geçerli
 ```
 
-## Örnek 13
-
-ama:
+## Örnek 13 — Validation Ne Demek?
 
 ```text
 25
@@ -178,11 +112,7 @@ ama:
 geçersiz
 ```
 
-## Örnek 14
-
-olur.
-
-Yani validation:
+## Örnek 14 — Validation Ne Demek?
 
 ```text
 veri geldi
@@ -193,23 +123,13 @@ evet → devam et
 hayır → kabul etme
 ```
 
-## Örnek 15
-
-mantığıdır.
-
----
-
-## Bu Kuralları Nerede Yazacağız?
-
-Movie Model'imizi oluşturduğumuz dosyayı hatırlayın:
+## Örnek 15 — Bu Kuralları Nerede Yazacağız?
 
 ```text
 src/db/models/movie.js
 ```
 
-## Örnek 16
-
-Movie Schema'mızda şu alanlar vardı:
+## Örnek 16 — Bu Kuralları Nerede Yazacağız?
 
 ```js
 const movieSchema = new mongoose.Schema({
@@ -226,29 +146,19 @@ const movieSchema = new mongoose.Schema({
 });
 ```
 
-## Örnek 17
-
-Aslında burada validation ile ilk kez karşılaşmıyoruz.
-
-Şu satırı daha önce kullanmıştık:
+## Örnek 17 — Bu Kuralları Nerede Yazacağız?
 
 ```js
 required: true
 ```
 
-## Örnek 18
-
-O zaman bunu:
+## Örnek 18 — Bu Kuralları Nerede Yazacağız?
 
 ```text
 title alanı zorunlu
 ```
 
-## Örnek 19
-
-olarak okumuştuk.
-
-Şimdi adını da koyabiliriz:
+## Örnek 19 — Bu Kuralları Nerede Yazacağız?
 
 ```text
 required
@@ -256,25 +166,13 @@ required
 Mongoose validator
 ```
 
-## Örnek 20
-
-Yani ilk validation kuralımız zaten Schema'nın içindeydi.
-
----
-
-## Validator Nedir?
-
-Schema'da bir alan için yazdığımız kontrol kuralına:
+## Örnek 20 — Validator Nedir?
 
 ```text
 validator
 ```
 
-## Örnek 21
-
-diyebiliriz.
-
-Örneğin:
+## Örnek 21 — Validator Nedir?
 
 ```js
 title: {
@@ -283,9 +181,7 @@ title: {
 }
 ```
 
-## Örnek 22
-
-içinde iki farklı bilgi var:
+## Örnek 22 — Validator Nedir?
 
 ```text
 type: String
@@ -293,9 +189,7 @@ type: String
 bu alanın türü ne?
 ```
 
-## Örnek 23
-
-ve:
+## Örnek 23 — Validator Nedir?
 
 ```text
 required: true
@@ -303,11 +197,7 @@ required: true
 bu alan zorunlu mu?
 ```
 
-## Örnek 24
-
-Bunlar aynı soru değildir.
-
-Bunu yan yana görelim:
+## Örnek 24 — Validator Nedir?
 
 ```text
 type
@@ -315,9 +205,7 @@ type
 VERİNİN TÜRÜ
 ```
 
-## Örnek 25
-
-
+## Örnek 25 — Validator Nedir?
 
 ```text
 validator
@@ -325,17 +213,7 @@ validator
 VERİNİN KURALI
 ```
 
-## Örnek 26
-
-Bu ayrım önemli.
-
-Çünkü birazdan Number alanlarına yeni kurallar ekleyeceğiz.
-
----
-
-## Önce title Alanını Deneyelim
-
-Schema'mızda:
+## Örnek 26 — Önce title Alanını Deneyelim
 
 ```js
 title: {
@@ -344,19 +222,13 @@ title: {
 }
 ```
 
-## Örnek 27
-
-var.
-
-Şimdi şu Request'i düşünün:
+## Örnek 27 — Önce title Alanını Deneyelim
 
 ```http
 POST /movies
 ```
 
-## Örnek 28
-
-Body:
+## Örnek 28 — Önce title Alanını Deneyelim
 
 ```json
 {
@@ -365,9 +237,7 @@ Body:
 }
 ```
 
-## Örnek 29
-
-Burada:
+## Örnek 29 — Önce title Alanını Deneyelim
 
 ```text
 title
@@ -375,21 +245,13 @@ title
 hiç gönderilmedi
 ```
 
-## Örnek 30
-
-Ama Schema:
+## Örnek 30 — Önce title Alanını Deneyelim
 
 ```js
 required: true
 ```
 
-## Örnek 31
-
-diyor.
-
-Mongoose bu Document'ı kaydetmeye çalışırken kuralı kontrol eder.
-
-Akış:
+## Örnek 31 — Önce title Alanını Deneyelim
 
 ```text
 new Movie(...)
@@ -405,17 +267,7 @@ hayır
 validation başarısız
 ```
 
-## Örnek 32
-
-Document MongoDB'ye kaydedilmez.
-
----
-
-## Validation Ne Zaman Çalışıyor?
-
-Bu noktada çok önemli bir bağlantı var.
-
-Controller'ımızda:
+## Örnek 32 — Validation Ne Zaman Çalışıyor?
 
 ```js
 const movie = new Movie({
@@ -427,13 +279,7 @@ const movie = new Movie({
 await movie.save();
 ```
 
-## Örnek 33
-
-yazıyoruz.
-
-Mongoose, `save()` sırasında Document'ı kaydetmeden önce validation kurallarını çalıştırır.
-
-Yani kabaca:
+## Örnek 33 — Validation Ne Zaman Çalışıyor?
 
 ```text
 new Movie(...)
@@ -447,33 +293,25 @@ validation
 kurallar geçerli mi?
 ```
 
-## Örnek 34
-
-Eğer:
+## Örnek 34 — Validation Ne Zaman Çalışıyor?
 
 ```text
 evet
 ```
 
-## Örnek 35
-
-ise:
+## Örnek 35 — Validation Ne Zaman Çalışıyor?
 
 ```text
 MongoDB'ye kaydet
 ```
 
-## Örnek 36
-
-Ama:
+## Örnek 36 — Validation Ne Zaman Çalışıyor?
 
 ```text
 hayır
 ```
 
-## Örnek 37
-
-ise:
+## Örnek 37 — Validation Ne Zaman Çalışıyor?
 
 ```text
 save() başarısız olur
@@ -481,116 +319,13 @@ save() başarısız olur
 Promise reddedilir
 ```
 
-## Örnek 38
-
-39. bölümde öğrendiğimiz Express 5 hata akışı burada tekrar karşımıza çıkıyor.
-
----
-
-## 39. Bölüm Bir Anda Neden İşimize Yaramaya Başladı?
-
-Şu Controller'a bakalım:
-
-```js
-export const createMovie = async (req, res) => {
-  const {
-    title,
-    releaseYear,
-    voteAverage,
-  } = req.body;
-
-  const movie = new Movie({
-    title,
-    releaseYear,
-    voteAverage,
-  });
-
-  await movie.save();
-
-  res.status(201).json({
-    message: "Film oluşturuldu.",
-    data: movie,
-  });
-};
-```
-
-## Örnek 39
-
-Eğer validation başarısız olursa:
+## Örnek 38 — Doğrulama Hatasının Merkezi İşleyiciye Ulaşması
 
 ```js
 await movie.save();
 ```
 
-## Örnek 40
-
-başarısız olur.
-
-Yani:
-
-```text
-save()
-↓
-validation hatası
-↓
-Promise reddedildi
-↓
-Express 5 hata akışı
-↓
-errorHandler
-```
-
-## Örnek 41
-
-Şimdi elimizde çok güzel bir bağlantı oluştu:
-
-```text
-40. bölüm
-Mongoose validation
-↓
-hata oluştu
-
-39. bölüm
-Express merkezi hata yönetimi
-↓
-hata ortak yere ulaştı
-```
-
-## Örnek 42
-
-Ama burada yeni bir problemimiz var.
-
-Bizim `errorHandler` şu anda bütün beklenmeyen hatalara:
-
-```text
-500 Internal Server Error
-```
-
-## Örnek 43
-
-dönüyor.
-
-Peki kullanıcının geçersiz film bilgisi göndermesi gerçekten:
-
-```text
-sunucu hatası
-```
-
-## Örnek 44
-
-mı?
-
-Hayır.
-
-Birazdan bunu düzelteceğiz.
-
-Ama önce Schema kurallarımızı tamamlayalım.
-
----
-
-## releaseYear İçin Bir Alt Sınır Koyalım
-
-Şu an:
+## Örnek 39 — releaseYear İçin Bir Alt Sınır Koyalım
 
 ```js
 releaseYear: {
@@ -598,11 +333,7 @@ releaseYear: {
 }
 ```
 
-## Örnek 45
-
-yazıyor.
-
-Bu durumda:
+## Örnek 40 — releaseYear İçin Bir Alt Sınır Koyalım
 
 ```json
 {
@@ -610,13 +341,7 @@ Bu durumda:
 }
 ```
 
-## Örnek 46
-
-Number olduğu için tür açısından sorun görünmez.
-
-Ama film yılı için böyle bir değeri kabul etmek istemiyoruz.
-
-Bir alt sınır ekleyebiliriz:
+## Örnek 41 — releaseYear İçin Bir Alt Sınır Koyalım
 
 ```js
 releaseYear: {
@@ -625,17 +350,13 @@ releaseYear: {
 }
 ```
 
-## Örnek 47
-
-Buradaki:
+## Örnek 42 — releaseYear İçin Bir Alt Sınır Koyalım
 
 ```js
 min: 1888
 ```
 
-## Örnek 48
-
-şunu söyler:
+## Örnek 43 — releaseYear İçin Bir Alt Sınır Koyalım
 
 ```text
 releaseYear
@@ -643,9 +364,7 @@ releaseYear
 1888'den küçük olamaz
 ```
 
-## Örnek 49
-
-Örneğin:
+## Örnek 44 — releaseYear İçin Bir Alt Sınır Koyalım
 
 ```text
 2021
@@ -653,9 +372,7 @@ releaseYear
 geçerli
 ```
 
-## Örnek 50
-
-ama:
+## Örnek 45 — releaseYear İçin Bir Alt Sınır Koyalım
 
 ```text
 1800
@@ -663,27 +380,13 @@ ama:
 geçersiz
 ```
 
-## Örnek 51
-
-olur.
-
-Mongoose Number alanlarında `min` ve `max` validator'larını hazır olarak sunar.
-
----
-
-## voteAverage İçin Hem min Hem max Kullanalım
-
-Film puanımız:
+## Örnek 46 — voteAverage İçin Hem min Hem max Kullanalım
 
 ```text
 0 ile 10 arasında
 ```
 
-## Örnek 52
-
-olsun.
-
-Şu an Schema:
+## Örnek 47 — voteAverage İçin Hem min Hem max Kullanalım
 
 ```js
 voteAverage: {
@@ -691,11 +394,7 @@ voteAverage: {
 }
 ```
 
-## Örnek 53
-
-şeklinde.
-
-Bunu:
+## Örnek 48 — voteAverage İçin Hem min Hem max Kullanalım
 
 ```js
 voteAverage: {
@@ -705,11 +404,7 @@ voteAverage: {
 }
 ```
 
-## Örnek 54
-
-olarak değiştirebiliriz.
-
-Artık:
+## Örnek 49 — voteAverage İçin Hem min Hem max Kullanalım
 
 ```text
 8.3
@@ -717,9 +412,7 @@ Artık:
 geçerli
 ```
 
-## Örnek 55
-
-
+## Örnek 50 — voteAverage İçin Hem min Hem max Kullanalım
 
 ```text
 0
@@ -727,9 +420,7 @@ geçerli
 geçerli
 ```
 
-## Örnek 56
-
-
+## Örnek 51 — voteAverage İçin Hem min Hem max Kullanalım
 
 ```text
 10
@@ -737,9 +428,7 @@ geçerli
 geçerli
 ```
 
-## Örnek 57
-
-ama:
+## Örnek 52 — voteAverage İçin Hem min Hem max Kullanalım
 
 ```text
 -2
@@ -747,9 +436,7 @@ ama:
 geçersiz
 ```
 
-## Örnek 58
-
-ve:
+## Örnek 53 — voteAverage İçin Hem min Hem max Kullanalım
 
 ```text
 25
@@ -757,11 +444,7 @@ ve:
 geçersiz
 ```
 
-## Örnek 59
-
-olur.
-
-Buradaki iki kural:
+## Örnek 54 — voteAverage İçin Hem min Hem max Kullanalım
 
 ```text
 min: 0
@@ -769,9 +452,7 @@ min: 0
 en küçük değer
 ```
 
-## Örnek 60
-
-
+## Örnek 55 — voteAverage İçin Hem min Hem max Kullanalım
 
 ```text
 max: 10
@@ -779,23 +460,13 @@ max: 10
 en büyük değer
 ```
 
-## Örnek 61
-
-şeklinde okunabilir.
-
----
-
-## Movie Schema'mızın Yeni Hâli
-
-Çalıştığımız dosya:
+## Örnek 56 — Movie Schema'mızın Yeni Hâli
 
 ```text
 src/db/models/movie.js
 ```
 
-## Örnek 62
-
-Schema kısmı artık:
+## Örnek 57 — Movie Schema'mızın Yeni Hâli
 
 ```js
 const movieSchema = new mongoose.Schema({
@@ -815,9 +486,7 @@ const movieSchema = new mongoose.Schema({
 });
 ```
 
-## Örnek 63
-
-Model export'umuz yine:
+## Örnek 58 — Movie Schema'mızın Yeni Hâli
 
 ```js
 export const Movie =
@@ -825,13 +494,7 @@ export const Movie =
   mongoose.model("Movie", movieSchema);
 ```
 
-## Örnek 64
-
-olarak kalır.
-
-Yani dosyanın görevi değişmedi.
-
-Sadece Schema artık daha fazla şey biliyor:
+## Örnek 59 — Movie Schema'mızın Yeni Hâli
 
 ```text
 title
@@ -853,21 +516,13 @@ Number
 0 ile 10 arasında
 ```
 
-## Örnek 65
-
----
-
-## Şimdi Baştaki Kötü Veriyi Tekrar Gönderelim
-
-Request:
+## Örnek 60 — Şimdi Baştaki Kötü Veriyi Tekrar Gönderelim
 
 ```http
 POST /movies
 ```
 
-## Örnek 66
-
-Body:
+## Örnek 61 — Şimdi Baştaki Kötü Veriyi Tekrar Gönderelim
 
 ```json
 {
@@ -877,9 +532,7 @@ Body:
 }
 ```
 
-## Örnek 67
-
-Schema kurallarımız:
+## Örnek 62 — Şimdi Baştaki Kötü Veriyi Tekrar Gönderelim
 
 ```text
 title
@@ -896,11 +549,7 @@ min 0
 max 10
 ```
 
-## Örnek 68
-
-Şimdi Mongoose veriyi kontrol eder.
-
-Kabaca:
+## Örnek 63 — Şimdi Baştaki Kötü Veriyi Tekrar Gönderelim
 
 ```text
 title boş
@@ -920,9 +569,7 @@ voteAverage 25
 uygun değil
 ```
 
-## Örnek 69
-
-Sonuç:
+## Örnek 64 — Şimdi Baştaki Kötü Veriyi Tekrar Gönderelim
 
 ```text
 validation başarısız
@@ -932,27 +579,13 @@ save() başarısız
 MongoDB'ye kayıt yok
 ```
 
-## Örnek 70
-
-İşte validation'ın bize sağladığı koruma bu.
-
----
-
-## Peki title: "" Gerçekten required Kuralına Takılır mı?
-
-Evet.
-
-String alanında:
+## Örnek 65 — Boş Başlık ve Boşluklardan Oluşan Başlık
 
 ```js
 required: true
 ```
 
-## Örnek 71
-
-kullandığımızda boş String değeri de required kontrolünü geçmez.
-
-Yani:
+## Örnek 66 — Boş Başlık ve Boşluklardan Oluşan Başlık
 
 ```json
 {
@@ -960,15 +593,7 @@ Yani:
 }
 ```
 
-## Örnek 72
-
-geçerli bir film adı olarak kabul edilmez.
-
-Bu bizim örneğimiz açısından güzel.
-
-Ama burada küçük bir sınır var.
-
-Şu değer:
+## Örnek 67 — Boş Başlık ve Boşluklardan Oluşan Başlık
 
 ```json
 {
@@ -976,15 +601,7 @@ Ama burada küçük bir sınır var.
 }
 ```
 
-## Örnek 73
-
-teknik olarak boş String değildir.
-
-Yalnızca boşluk karakterlerinden oluşur.
-
-Bu bölümde konumuzu dağıtmamak için boşluk temizleme gibi ek işlemlere girmiyoruz.
-
-Şimdilik öğrendiğimiz kural:
+## Örnek 68 — Boş Başlık ve Boşluklardan Oluşan Başlık
 
 ```text
 title hiç yok
@@ -993,107 +610,29 @@ veya boş String
 required başarısız
 ```
 
-## Örnek 74
-
-olsun.
-
----
-
-## Mongoose Hata Verdi Ama errorHandler Ne Yapacak?
-
-Şimdi 39. bölümde oluşturduğumuz dosyaya dönelim:
-
-```text
-src/middlewares/errorHandler.js
-```
-
-## Örnek 75
-
-Şu anda kabaca:
+## Örnek 69 — Mevcut Doğrulama Yanıtını Geliştirmek
 
 ```js
-export const errorHandler = (
-  error,
-  req,
-  res,
-  next,
-) => {
-  console.error(error);
-
-  res.status(500).json({
-    message: "Sunucuda beklenmeyen bir hata oluştu.",
+if (error.name === "ValidationError") {
+  return res.status(400).json({
+    message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
   });
-};
+}
 ```
 
-## Örnek 76
-
-Validation başarısız olduğunda hata buraya ulaşabilir.
-
-Ama bu durumda:
-
-```text
-500
-```
-
-## Örnek 77
-
-göndermek doğru bir mesaj vermez.
-
-Çünkü:
-
-```text
-MongoDB çökmüş değil
-Express çökmüş değil
-sunucuda beklenmeyen bir arıza yok
-```
-
-## Örnek 78
-
-Sorun:
-
-```text
-Request ile gönderilen veri
-Schema kurallarına uymuyor
-```
-
-## Örnek 79
-
-Bu nedenle daha uygun Response:
-
-```text
-400 Bad Request
-```
-
-## Örnek 80
-
-olur.
-
-Yani errorHandler artık iki farklı hata türünü ayırt etmeli.
-
----
-
-## Validation Hatasını Nasıl Tanıyacağız?
-
-Mongoose validation başarısız olduğunda oluşturduğu hatanın:
+## Örnek 70 — Validation Hatasını Nasıl Tanıyacağız?
 
 ```js
 error.name
 ```
 
-## Örnek 81
-
-değeri:
+## Örnek 71 — Validation Hatasını Nasıl Tanıyacağız?
 
 ```text
 ValidationError
 ```
 
-## Örnek 82
-
-olabilir.
-
-Bunu kullanarak hata adını kontrol edebiliriz:
+## Örnek 72 — Validation Hatasını Nasıl Tanıyacağız?
 
 ```js
 if (error.name === "ValidationError") {
@@ -1103,9 +642,7 @@ if (error.name === "ValidationError") {
 }
 ```
 
-## Örnek 83
-
-Bunu Türkçe okuyalım:
+## Örnek 73 — Validation Hatasını Nasıl Tanıyacağız?
 
 ```text
 hatanın adı
@@ -1116,90 +653,17 @@ evet
 gönderilen veri geçersiz
 ```
 
-## Örnek 84
-
----
-
-## errorHandler'ı Validation İçin Güncelleyelim
-
-Dosya:
-
-```text
-src/middlewares/errorHandler.js
-```
-
-## Örnek 85
-
-Yeni hâli:
+## Örnek 74 — Genel Hata Mesajını Hazırlamak
 
 ```js
-export const errorHandler = (
-  error,
-  req,
-  res,
-  next,
-) => {
-  console.error(error);
-
-  if (error.name === "ValidationError") {
-    return res.status(400).json({
-      message: "Gönderilen film bilgileri geçersiz.",
-    });
-  }
-
-  res.status(500).json({
-    message: "Sunucuda beklenmeyen bir hata oluştu.",
+if (error.name === "ValidationError") {
+  return res.status(400).json({
+    message: "Gönderilen film bilgileri geçersiz.",
   });
-};
+}
 ```
 
-## Örnek 86
-
-Şimdi akışımız:
-
-```text
-hata geldi
-↓
-ValidationError mı?
-```
-
-## Örnek 87
-
-Eğer:
-
-```text
-evet
-```
-
-## Örnek 88
-
-ise:
-
-```text
-400
-↓
-"Gönderilen film bilgileri geçersiz."
-```
-
-## Örnek 89
-
-Eğer başka, beklenmeyen bir hata ise:
-
-```text
-500
-↓
-"Sunucuda beklenmeyen bir hata oluştu."
-```
-
-## Örnek 90
-
-Bu ayrım çok önemli.
-
----
-
-## 400 ile 500 Arasındaki Fark Artık Daha Net
-
-Şöyle düşünün:
+## Örnek 75 — 400 ile 500 Arasındaki Fark Artık Daha Net
 
 ```text
 KULLANICI GEÇERSİZ VERİ GÖNDERDİ
@@ -1207,9 +671,7 @@ KULLANICI GEÇERSİZ VERİ GÖNDERDİ
 400
 ```
 
-## Örnek 91
-
-ama:
+## Örnek 76 — 400 ile 500 Arasındaki Fark Artık Daha Net
 
 ```text
 SUNUCUDA BEKLENMEYEN TEKNİK HATA
@@ -1217,9 +679,7 @@ SUNUCUDA BEKLENMEYEN TEKNİK HATA
 500
 ```
 
-## Örnek 92
-
-Örneğin:
+## Örnek 77 — 400 ile 500 Arasındaki Fark Artık Daha Net
 
 ```json
 {
@@ -1227,31 +687,19 @@ SUNUCUDA BEKLENMEYEN TEKNİK HATA
 }
 ```
 
-## Örnek 93
-
-Schema kuralına uymuyorsa:
+## Örnek 78 — 400 ile 500 Arasındaki Fark Artık Daha Net
 
 ```text
 400
 ```
 
-## Örnek 94
-
-Ama veritabanı bağlantısı beklenmeyen şekilde koparsa:
+## Örnek 79 — 400 ile 500 Arasındaki Fark Artık Daha Net
 
 ```text
 500
 ```
 
-## Örnek 95
-
-Bu ikisini aynı Response ile karşılamak istemeyiz.
-
----
-
-## Kullanıcı Hangi Alanın Hatalı Olduğunu Nasıl Anlayacak?
-
-Şu an Response'umuz:
+## Örnek 80 — Kullanıcı Hangi Alanın Hatalı Olduğunu Nasıl Anlayacak?
 
 ```json
 {
@@ -1259,27 +707,13 @@ Bu ikisini aynı Response ile karşılamak istemeyiz.
 }
 ```
 
-## Örnek 96
-
-Bu doğru.
-
-Ama biraz genel.
-
-Kullanıcı şunu sorabilir:
-
-> Peki hangi bilgi geçersiz?
-
-Mongoose validation hatasının içinde alanlara ait hata bilgileri de bulunur.
-
-Örneğin:
+## Örnek 81 — Kullanıcı Hangi Alanın Hatalı Olduğunu Nasıl Anlayacak?
 
 ```js
 error.errors
 ```
 
-## Örnek 97
-
-içinde:
+## Örnek 82 — Kullanıcı Hangi Alanın Hatalı Olduğunu Nasıl Anlayacak?
 
 ```text
 title
@@ -1287,27 +721,13 @@ releaseYear
 voteAverage
 ```
 
-## Örnek 98
-
-gibi hata alanları bulunabilir.
-
-Fakat önce Schema'daki hata mesajlarını bizim belirlememiz daha anlaşılır olacak.
-
----
-
-## Validator'lara Kendi Hata Mesajımızı Verebilir miyiz?
-
-Evet.
-
-Örneğin:
+## Örnek 83 — Validator'lara Kendi Hata Mesajımızı Verebilir miyiz?
 
 ```js
 required: true
 ```
 
-## Örnek 99
-
-yerine:
+## Örnek 84 — Validator'lara Kendi Hata Mesajımızı Verebilir miyiz?
 
 ```js
 required: [
@@ -1316,11 +736,7 @@ required: [
 ]
 ```
 
-## Örnek 100
-
-yazabiliriz.
-
-Burada:
+## Örnek 85 — Validator'lara Kendi Hata Mesajımızı Verebilir miyiz?
 
 ```text
 true
@@ -1328,9 +744,7 @@ true
 kural aktif
 ```
 
-## Örnek 101
-
-
+## Örnek 86 — Validator'lara Kendi Hata Mesajımızı Verebilir miyiz?
 
 ```text
 "Film adı zorunludur."
@@ -1338,25 +752,13 @@ kural aktif
 kural bozulursa hata mesajı
 ```
 
-## Örnek 102
-
-anlamına gelir.
-
-Aynı şeyi `min` ve `max` için de yapabiliriz. Mongoose hazır validator'larda özel hata mesajlarını destekler.
-
----
-
-## Schema'yı Daha Anlaşılır Hata Mesajlarıyla Güncelleyelim
-
-Dosya:
+## Örnek 87 — Schema'yı Daha Anlaşılır Hata Mesajlarıyla Güncelleyelim
 
 ```text
 src/db/models/movie.js
 ```
 
-## Örnek 103
-
-Schema:
+## Örnek 88 — Schema'yı Daha Anlaşılır Hata Mesajlarıyla Güncelleyelim
 
 ```js
 const movieSchema = new mongoose.Schema({
@@ -1388,11 +790,7 @@ const movieSchema = new mongoose.Schema({
 });
 ```
 
-## Örnek 104
-
-Şimdi kurallar yalnızca makineye değil, bize de daha açık konuşuyor.
-
-Örneğin:
+## Örnek 89 — Schema'yı Daha Anlaşılır Hata Mesajlarıyla Güncelleyelim
 
 ```text
 voteAverage = 25
@@ -1402,45 +800,25 @@ max kuralı bozuldu
 "Film puanı 10'dan büyük olamaz."
 ```
 
-## Örnek 105
-
----
-
-## Hata Mesajlarını Response'a Ekleyelim
-
-Validation hatasında:
+## Örnek 90 — Hata Mesajlarını Response'a Ekleyelim
 
 ```js
 error.errors
 ```
 
-## Örnek 106
-
-alanında her hatalı Schema alanına ait bilgiler bulunabilir.
-
-Biz yalnızca mesajları almak istiyoruz.
-
-Bunun için:
+## Örnek 91 — Hata Mesajlarını Response'a Ekleyelim
 
 ```js
 Object.values(error.errors)
 ```
 
-## Örnek 107
-
-ile hata nesnelerini bir liste hâlinde alabiliriz.
-
-Ardından:
+## Örnek 92 — Hata Mesajlarını Response'a Ekleyelim
 
 ```js
 .map((item) => item.message)
 ```
 
-## Örnek 108
-
-ile her birinin yalnızca mesajını seçebiliriz.
-
-İlk bakışta uzun görünüyorsa iki adımda okuyun:
+## Örnek 93 — Hata Mesajlarını Response'a Ekleyelim
 
 ```text
 error.errors
@@ -1448,9 +826,7 @@ error.errors
 alanlara ait hatalar
 ```
 
-## Örnek 109
-
-
+## Örnek 94 — Hata Mesajlarını Response'a Ekleyelim
 
 ```text
 Object.values(...)
@@ -1458,9 +834,7 @@ Object.values(...)
 hataları listeye çevir
 ```
 
-## Örnek 110
-
-
+## Örnek 95 — Hata Mesajlarını Response'a Ekleyelim
 
 ```text
 map(...)
@@ -1468,35 +842,34 @@ map(...)
 her hatadan message değerini al
 ```
 
-## Örnek 111
-
----
-
-## errorHandler'ın Daha Kullanışlı Hâli
-
-Dosya:
-
-```text
-src/middlewares/errorHandler.js
-```
-
-## Örnek 112
-
-
+## Örnek 96 — errorHandler'ın Daha Kullanışlı Hâli
 
 ```js
-export const errorHandler = (
-  error,
-  req,
-  res,
-  next,
-) => {
-  console.error(error);
+export const errorHandler = (error, req, res, next) => {
+  if (res.headersSent) {
+    return next(error);
+  }
+
+  if (error.type === "entity.parse.failed") {
+    return res.status(400).json({
+      message: "İstek gövdesi geçerli JSON olmalıdır.",
+    });
+  }
+
+  if (error.type === "entity.too.large") {
+    return res.status(413).json({
+      message: "İstek gövdesi izin verilen boyutu aşıyor.",
+    });
+  }
 
   if (error.name === "ValidationError") {
-    const errors = Object.values(
-      error.errors,
-    ).map((item) => item.message);
+    const errors = Object.values(error.errors).map((item) => {
+      if (item.name === "CastError") {
+        return `${item.path} alanı için gönderilen değer uygun türde değil.`;
+      }
+
+      return item.message;
+    });
 
     return res.status(400).json({
       message: "Gönderilen film bilgileri geçersiz.",
@@ -1504,15 +877,15 @@ export const errorHandler = (
     });
   }
 
+  console.error(error);
+
   res.status(500).json({
     message: "Sunucuda beklenmeyen bir hata oluştu.",
   });
 };
 ```
 
-## Örnek 113
-
-Şimdi kötü Request için Response kabaca şöyle olabilir:
+## Örnek 97 — errorHandler'ın Daha Kullanışlı Hâli
 
 ```json
 {
@@ -1525,33 +898,13 @@ export const errorHandler = (
 }
 ```
 
-## Örnek 114
-
-Artık istemci yalnızca:
-
-```text
-veri yanlış
-```
-
-## Örnek 115
-
-demekle kalmıyor.
-
-Neyin yanlış olduğunu da görebiliyor.
-
----
-
-## Baştan Sona POST Akışını İzleyelim
-
-Request:
+## Örnek 98 — Baştan Sona POST Akışını İzleyelim
 
 ```http
 POST /movies
 ```
 
-## Örnek 116
-
-Body:
+## Örnek 99 — Baştan Sona POST Akışını İzleyelim
 
 ```json
 {
@@ -1561,9 +914,7 @@ Body:
 }
 ```
 
-## Örnek 117
-
-Akış:
+## Örnek 100 — Baştan Sona POST Akışını İzleyelim
 
 ```text
 POST /movies
@@ -1581,9 +932,7 @@ movie.save()
 Mongoose validation
 ```
 
-## Örnek 118
-
-Schema kontrolü:
+## Örnek 101 — Baştan Sona POST Akışını İzleyelim
 
 ```text
 title
@@ -1599,9 +948,7 @@ voteAverage
 max başarısız
 ```
 
-## Örnek 119
-
-Sonra:
+## Örnek 102 — Baştan Sona POST Akışını İzleyelim
 
 ```text
 save() Promise'i reddedildi
@@ -1615,17 +962,13 @@ ValidationError
 400 Response
 ```
 
-## Örnek 120
-
-MongoDB tarafında:
+## Örnek 103 — Baştan Sona POST Akışını İzleyelim
 
 ```text
 kayıt oluşmaz
 ```
 
-## Örnek 121
-
-İşte artık iki bölüm birbirine bağlandı:
+## Örnek 104 — Baştan Sona POST Akışını İzleyelim
 
 ```text
 Mongoose
@@ -1637,21 +980,13 @@ Express
 validation hatasını doğru Response'a çeviriyor
 ```
 
-## Örnek 122
-
----
-
-## Geçerli Bir Film Gönderirsek Ne Olur?
-
-Request:
+## Örnek 105 — Geçerli Bir Film Gönderirsek Ne Olur?
 
 ```http
 POST /movies
 ```
 
-## Örnek 123
-
-Body:
+## Örnek 106 — Geçerli Bir Film Gönderirsek Ne Olur?
 
 ```json
 {
@@ -1661,9 +996,7 @@ Body:
 }
 ```
 
-## Örnek 124
-
-Kontroller:
+## Örnek 107 — Geçerli Bir Film Gönderirsek Ne Olur?
 
 ```text
 title var
@@ -1679,9 +1012,7 @@ geçerli
 geçerli
 ```
 
-## Örnek 125
-
-Sonuç:
+## Örnek 108 — Geçerli Bir Film Gönderirsek Ne Olur?
 
 ```text
 validation başarılı
@@ -1693,11 +1024,7 @@ MongoDB
 201 Created
 ```
 
-## Örnek 126
-
-Yani validation yalnızca hata üretmek için yoktur.
-
-Asıl görevi:
+## Örnek 109 — Geçerli Bir Film Gönderirsek Ne Olur?
 
 ```text
 MongoDB'ye gitmeden önce
@@ -1705,17 +1032,7 @@ Document'ın kurallara uygun olduğundan
 emin olmak
 ```
 
-## Örnek 127
-
-şeklinde düşünülebilir.
-
----
-
-## PATCH /movies/:movieId İçin Validation Çalışacak mı?
-
-Burada 35. bölümde verdiğimiz bir kararın faydasını görüyoruz.
-
-Güncelleme akışımız:
+## Örnek 110 — PATCH /movies/:movieId İçin Validation Çalışacak mı?
 
 ```text
 findById()
@@ -1725,11 +1042,7 @@ Document'ı değiştir
 save()
 ```
 
-## Örnek 128
-
-şeklindeydi.
-
-Örneğin:
+## Örnek 111 — PATCH /movies/:movieId İçin Validation Çalışacak mı?
 
 ```js
 movie.voteAverage = voteAverage;
@@ -1737,13 +1050,7 @@ movie.voteAverage = voteAverage;
 await movie.save();
 ```
 
-## Örnek 129
-
-kullanıyoruz.
-
-`save()` çağrıldığı için Mongoose Document validation kurallarını yine çalıştırır.
-
-Yani kullanıcı:
+## Örnek 112 — PATCH /movies/:movieId İçin Validation Çalışacak mı?
 
 ```json
 {
@@ -1751,9 +1058,7 @@ Yani kullanıcı:
 }
 ```
 
-## Örnek 130
-
-gönderirse:
+## Örnek 113 — PATCH /movies/:movieId İçin Validation Çalışacak mı?
 
 ```text
 Document bulundu
@@ -1769,55 +1074,31 @@ validation başarısız
 400 Response
 ```
 
-## Örnek 131
-
-olabilir.
-
-Bu güzel bir sonuç.
-
-Çünkü aynı Schema kuralları hem:
+## Örnek 114 — PATCH /movies/:movieId İçin Validation Çalışacak mı?
 
 ```text
 yeni film oluştururken
 ```
 
-## Örnek 132
-
-hem de:
+## Örnek 115 — PATCH /movies/:movieId İçin Validation Çalışacak mı?
 
 ```text
 Document'ı save() ile güncellerken
 ```
 
-## Örnek 133
-
-bizi korur.
-
----
-
-## Doğrudan Update Sorgularında Küçük Bir Fark
-
-Bizim ana PATCH Route'umuz Document'ı önce buluyor, alanlarını değiştiriyor ve ardından:
+## Örnek 116 — Doğrudan Update Sorgularında Küçük Bir Fark
 
 ```js
 await movie.save();
 ```
 
-## Örnek 134
-
-çağrısını kullanıyor. `save()` sırasında Schema validation kuralları otomatik olarak çalışır.
-
-Mongoose'un doğrudan update sorgularında ise validation davranışı farklıdır. Update validator'ları varsayılan olarak kapalıdır ve gerektiğinde:
+## Örnek 117 — Doğrudan Update Sorgularında Küçük Bir Fark
 
 ```js
 { runValidators: true }
 ```
 
-## Örnek 135
-
-seçeneğiyle etkinleştirilebilir.
-
-Şimdilik bilmemiz gereken ayrım şudur:
+## Örnek 118 — Doğrudan Update Sorgularında Küçük Bir Fark
 
 ```text
 Document.save()
@@ -1829,15 +1110,7 @@ doğrudan update sorgusu
 update validator'ları ayrıca etkinleştirmek gerekebilir
 ```
 
-## Örnek 136
-
-Ana PATCH Route'umuz `save()` kullandığı için mevcut kodumuza `runValidators: true` eklemiyoruz. Doğrudan update sorgularını, update operatörlerini ve bu sorguların validation ayrıntılarını 53. bölümde ayrıca ele alacağız.
-
-## required Her Alan İçin Zorunlu mu?
-
-Hayır.
-
-Şu an:
+## Örnek 119 — required Her Alan İçin Zorunlu mu?
 
 ```js
 title: {
@@ -1846,50 +1119,32 @@ title: {
 }
 ```
 
-## Örnek 137
-
-diyoruz.
-
-Ama:
+## Örnek 120 — required Her Alan İçin Zorunlu mu?
 
 ```js
 releaseYear
 ```
 
-## Örnek 138
-
-ve:
+## Örnek 121 — required Her Alan İçin Zorunlu mu?
 
 ```js
 voteAverage
 ```
 
-## Örnek 139
-
-alanlarına `required` koymadık.
-
-Bu durumda bu alanlar hiç gönderilmezse yalnızca:
+## Örnek 122 — required Her Alan İçin Zorunlu mu?
 
 ```text
 min
 max
 ```
 
-## Örnek 140
-
-validator'ları:
+## Örnek 123 — required Her Alan İçin Zorunlu mu?
 
 ```text
 undefined
 ```
 
-## Örnek 141
-
-değer üzerinde hata oluşturmaz.
-
-Mongoose'da genel olarak validator'lar `undefined` değerlerde çalışmaz; bunun önemli istisnası `required` validator'ıdır.
-
-Yani:
+## Örnek 124 — required Her Alan İçin Zorunlu mu?
 
 ```text
 alan mutlaka bulunmalı
@@ -1897,9 +1152,7 @@ alan mutlaka bulunmalı
 required
 ```
 
-## Örnek 142
-
-başka bir ihtiyaçtır.
+## Örnek 125 — required Her Alan İçin Zorunlu mu?
 
 ```text
 alan varsa belli sınırlar içinde olmalı
@@ -1907,17 +1160,7 @@ alan varsa belli sınırlar içinde olmalı
 min / max
 ```
 
-## Örnek 143
-
-başka bir ihtiyaçtır.
-
-Bu ayrımı unutmayalım.
-
----
-
-## Alan Gönderilmezse undefined Kalmasını İstemiyorsak Ne Olur?
-
-Az önce önemli bir şey gördük:
+## Örnek 126 — Alan Gönderilmezse undefined Kalmasını İstemiyorsak Ne Olur?
 
 ```text
 required yok
@@ -1927,29 +1170,19 @@ alan gönderilmedi
 değer undefined olabilir
 ```
 
-## Örnek 144
-
-Peki biz bazı alanlarda:
+## Örnek 127 — Alan Gönderilmezse undefined Kalmasını İstemiyorsak Ne Olur?
 
 ```text
 undefined
 ```
 
-## Örnek 145
-
-yerine başlangıçtan itibaren belirli bir değer olmasını istersek?
-
-Mongoose bunun için:
+## Örnek 128 — Alan Gönderilmezse undefined Kalmasını İstemiyorsak Ne Olur?
 
 ```js
 default
 ```
 
-## Örnek 146
-
-seçeneğini sunar.
-
-Burada önemli bir ayrım yapalım:
+## Örnek 129 — Alan Gönderilmezse undefined Kalmasını İstemiyorsak Ne Olur?
 
 ```text
 default
@@ -1957,44 +1190,26 @@ default
 validator değildir
 ```
 
-## Örnek 147
-
-`required`, `min`, `max` gibi kurallar:
+## Örnek 130 — Alan Gönderilmezse undefined Kalmasını İstemiyorsak Ne Olur?
 
 ```text
 Bu değer kabul edilebilir mi?
 ```
 
-## Örnek 148
-
-diye sorar.
-
-`default` ise:
+## Örnek 131 — Alan Gönderilmezse undefined Kalmasını İstemiyorsak Ne Olur?
 
 ```text
 Bu alan için değer gelmediyse
 hangi başlangıç değerini kullanayım?
 ```
 
-## Örnek 149
-
-diye sorar.
-
----
-
-### Örneğin Boş String İstiyorsak
-
-Diyelim ki ileride Movie Schema'mıza isteğe bağlı bir:
+## Örnek 132 — Örneğin Boş String İstiyorsak
 
 ```text
 description
 ```
 
-## Örnek 150
-
-alanı ekledik.
-
-Kullanıcı bu alanı göndermediğinde:
+## Örnek 133 — Örneğin Boş String İstiyorsak
 
 ```js
 description: {
@@ -2002,28 +1217,20 @@ description: {
 }
 ```
 
-## Örnek 151
-
-yapısında Document üzerindeki değer:
+## Örnek 134 — Örneğin Boş String İstiyorsak
 
 ```text
 undefined
 ```
 
-## Örnek 152
-
-olabilir ve alan kayıtta hiç bulunmayabilir.
-
-Ama uygulamamızın kuralı:
+## Örnek 135 — Örneğin Boş String İstiyorsak
 
 ```text
 description gönderilmediyse
 boş String kullan
 ```
 
-## Örnek 153
-
-ise şöyle yazabiliriz:
+## Örnek 136 — Örneğin Boş String İstiyorsak
 
 ```js
 description: {
@@ -2032,9 +1239,7 @@ description: {
 }
 ```
 
-## Örnek 154
-
-Artık:
+## Örnek 137 — Örneğin Boş String İstiyorsak
 
 ```js
 const movie = new Movie({
@@ -2042,13 +1247,7 @@ const movie = new Movie({
 });
 ```
 
-## Örnek 155
-
-oluşturduğumuzu düşünün.
-
-`description` göndermedik.
-
-Mongoose:
+## Örnek 138 — Örneğin Boş String İstiyorsak
 
 ```text
 description
@@ -2060,45 +1259,25 @@ default devreye girer
 ""
 ```
 
-## Örnek 156
-
-şeklinde davranır.
-
-Yani:
+## Örnek 139 — Örneğin Boş String İstiyorsak
 
 ```js
 movie.description
 ```
 
-## Örnek 157
-
-değeri:
+## Örnek 140 — Örneğin Boş String İstiyorsak
 
 ```text
 ""
 ```
 
-## Örnek 158
-
-olur.
-
----
-
-### default Tam Olarak Ne Zaman Çalışır?
-
-Burada küçük ama çok önemli bir kural var.
-
-Mongoose `default` değerini yalnızca alanın değeri gerçekten:
+## Örnek 141 — default Tam Olarak Ne Zaman Çalışır?
 
 ```js
 undefined
 ```
 
-## Örnek 159
-
-olduğunda uygular.
-
-Örneğin:
+## Örnek 142 — default Tam Olarak Ne Zaman Çalışır?
 
 ```js
 new Movie({
@@ -2106,160 +1285,96 @@ new Movie({
 });
 ```
 
-## Örnek 160
-
-için:
+## Örnek 143 — default Tam Olarak Ne Zaman Çalışır?
 
 ```js
 default: ""
 ```
 
-## Örnek 161
-
-devreye girebilir.
-
-Ama kullanıcı açıkça:
+## Örnek 144 — default Tam Olarak Ne Zaman Çalışır?
 
 ```js
 description: null
 ```
 
-## Örnek 162
-
-gönderirse `default` bunu değiştirmez.
-
-Aynı şekilde kullanıcı zaten:
+## Örnek 145 — default Tam Olarak Ne Zaman Çalışır?
 
 ```js
 description: ""
 ```
 
-## Örnek 163
-
-gönderdiyse de default çalışmaz.
-
-Kısaca:
+## Örnek 146 — default Tam Olarak Ne Zaman Çalışır?
 
 ```text
 undefined
 ↓
 default çalışır
 
-
 null
 ↓
 default çalışmaz
-
 
 ""
 ↓
 default çalışmaz
 ```
 
-## Örnek 164
-
-Bu yüzden `default`:
+## Örnek 147 — default Tam Olarak Ne Zaman Çalışır?
 
 ```text
 boş olan her şeyi otomatik düzelt
 ```
 
-## Örnek 165
-
-anlamına gelmez.
-
-Sadece:
+## Örnek 148 — default Tam Olarak Ne Zaman Çalışır?
 
 ```text
 değer hiç yoksa
 bir başlangıç değeri koy
 ```
 
-## Örnek 166
-
-mantığıdır.
-
----
-
-### Her undefined Alan İçin default Yazmalı mıyız?
-
-Hayır.
-
-Burada yine uygulamamızın anlamını düşünmeliyiz.
-
-Örneğin:
+## Örnek 149 — Her undefined Alan İçin default Yazmalı mıyız?
 
 ```text
 voteAverage yok
 ```
 
-## Örnek 167
-
-durumuna otomatik:
+## Örnek 150 — Her undefined Alan İçin default Yazmalı mıyız?
 
 ```js
 default: 0
 ```
 
-## Örnek 168
-
-vermek teknik olarak mümkündür.
-
-Ama bu kez:
+## Örnek 151 — Her undefined Alan İçin default Yazmalı mıyız?
 
 ```text
 henüz puan bilgisi yok
 ```
 
-## Örnek 169
-
-ile:
+## Örnek 152 — Her undefined Alan İçin default Yazmalı mıyız?
 
 ```text
 filmin puanı gerçekten 0
 ```
 
-## Örnek 170
-
-aynı anlama gelebilir.
-
-Bu veri açısından yanıltıcı olabilir.
-
-O yüzden:
+## Örnek 153 — Her undefined Alan İçin default Yazmalı mıyız?
 
 ```text
 undefined görmek istemiyorum
 ```
 
-## Örnek 171
-
-diye her alana rastgele default vermek doğru değildir.
-
-Daha doğru soru:
-
-> Bu alan gönderilmediğinde uygulamam için gerçekten anlamlı başlangıç değeri nedir?
-
-Örneğin isteğe bağlı bir açıklama alanında:
+## Örnek 154 — Her undefined Alan İçin default Yazmalı mıyız?
 
 ```js
 default: ""
 ```
 
-## Örnek 172
-
-anlamlı olabilir.
-
-Başka bir alanda:
+## Örnek 155 — Her undefined Alan İçin default Yazmalı mıyız?
 
 ```text
 alanın hiç bulunmaması
 ```
 
-## Örnek 173
-
-daha doğru olabilir.
-
-Yani yine aynı ilke:
+## Örnek 156 — Her undefined Alan İçin default Yazmalı mıyız?
 
 ```text
 önce veri anlamı
@@ -2267,23 +1382,13 @@ Yani yine aynı ilke:
 sonra Schema seçeneği
 ```
 
-## Örnek 174
-
----
-
-## Peki releaseYear ve voteAverage da required Olmalı mı?
-
-Bu artık teknik bir zorunluluktan çok:
+## Örnek 157 — Peki releaseYear ve voteAverage da required Olmalı mı?
 
 ```text
 uygulamamızın veri kuralı
 ```
 
-## Örnek 175
-
-sorusudur.
-
-Şunu sormalıyız:
+## Örnek 158 — Peki releaseYear ve voteAverage da required Olmalı mı?
 
 ```text
 Bir film releaseYear olmadan kaydedilebilir mi?
@@ -2291,45 +1396,31 @@ Bir film releaseYear olmadan kaydedilebilir mi?
 Bir film voteAverage olmadan kaydedilebilir mi?
 ```
 
-## Örnek 176
-
-Eğer uygulama kuralımız:
+## Örnek 159 — Peki releaseYear ve voteAverage da required Olmalı mı?
 
 ```text
 hayır
 ```
 
-## Örnek 177
-
-derse bu alanlara da:
+## Örnek 160 — Peki releaseYear ve voteAverage da required Olmalı mı?
 
 ```js
 required: true
 ```
 
-## Örnek 178
-
-ekleyebiliriz.
-
-Ama Schema'ya kural eklerken:
+## Örnek 161 — Peki releaseYear ve voteAverage da required Olmalı mı?
 
 ```text
 Mongoose böyle yapabiliyor
 ```
 
-## Örnek 179
-
-diye değil,
+## Örnek 162 — Peki releaseYear ve voteAverage da required Olmalı mı?
 
 ```text
 uygulamamız gerçekten bunu gerektiriyor
 ```
 
-## Örnek 180
-
-diye karar vermeliyiz.
-
-Bu yüzden bu bölümde mevcut yapımızı koruyoruz:
+## Örnek 163 — Peki releaseYear ve voteAverage da required Olmalı mı?
 
 ```text
 title
@@ -2345,287 +1436,53 @@ voteAverage
 varsa 0–10 arasında
 ```
 
-## Örnek 181
-
----
-
-## enum Ne Zaman İşimize Yarar?
-
-Şu ana kadar gerçekten ihtiyaç duyduğumuz validator'ları kullandık:
-
-```text
-required
-min
-max
-```
-
-## Örnek 182
-
-Bir başka sık karşılaşacağınız validator:
+## Örnek 164 — Sınırlı Seçenekler İçin enum
 
 ```js
-enum
-```
-
-## Örnek 183
-
-olacaktır.
-
-Şu anda Movie Schema'mızdaki:
-
-```text
-title
-releaseYear
-voteAverage
-```
-
-## Örnek 184
-
-alanlarında `enum` kullanmamızı gerektiren doğal bir ihtiyaç yok.
-
-Bu yüzden sırf göstermek için Movie Schema'mıza eklemeyeceğiz.
-
-Ama `enum`un ne yaptığını bilmek önemli.
-
----
-
-### enum Ne Demek?
-
-Bazen bir String alanına:
-
-```text
-her String değeri
-```
-
-## Örnek 185
-
-gelmesini istemeyiz.
-
-Yalnızca önceden belirlediğimiz birkaç seçenek kabul edilsin isteriz.
-
-Örneğin bir kullanıcı Schema'sında:
-
-```text
-gender
-```
-
-## Örnek 186
-
-alanımız olduğunu düşünelim.
-
-Bu alan için yalnızca:
-
-```text
-erkek
-kadın
-belirtmek istemiyorum
-```
-
-## Örnek 187
-
-değerlerini kabul etmek istiyorsak:
-
-```js
-gender: {
+status: {
   type: String,
-  enum: [
-    "erkek",
-    "kadın",
-    "belirtmek istemiyorum",
-  ],
+  enum: ["taslak", "yayında"],
 }
 ```
 
-## Örnek 188
-
-yazabiliriz.
-
-Buradaki:
+## Örnek 165 — İzin Verilen Değerleri ve Mesajı Birlikte Tanımlamak
 
 ```js
-enum
-```
-
-## Örnek 189
-
-Mongoose'a şunu söyler:
-
-```text
-gender değeri
-↓
-yalnızca bu listedeki
-değerlerden biri olabilir
-```
-
-## Örnek 190
-
-Örneğin:
-
-```json
-{
-  "gender": "kadın"
-}
-```
-
-## Örnek 191
-
-geçerlidir.
-
-Ama izin verilen listede bulunmayan bir değer gönderilirse:
-
-```json
-{
-  "gender": "bilinmeyen-değer"
-}
-```
-
-## Örnek 192
-
-`enum` validation başarısız olur.
-
-Akış:
-
-```text
-gender geldi
-↓
-enum listesinde var mı?
-↓
-evet
-↓
-geçerli
-```
-
-## Örnek 193
-
-veya:
-
-```text
-gender geldi
-↓
-enum listesinde var mı?
-↓
-hayır
-↓
-ValidationError
-```
-
-## Örnek 194
-
----
-
-### enum İçin Kendi Hata Mesajımızı da Verebiliriz
-
-Daha önce `required`, `min` ve `max` için kendi hata mesajlarımızı yazmıştık.
-
-`enum` için de aynı fikri kullanabiliriz:
-
-```js
-gender: {
+status: {
   type: String,
   enum: {
-    values: [
-      "erkek",
-      "kadın",
-      "belirtmek istemiyorum",
-    ],
-    message:
-      "Cinsiyet için izin verilen değerlerden birini gönderin.",
+    values: ["taslak", "yayında"],
+    message: "Durum taslak veya yayında olmalıdır.",
   },
 }
 ```
 
-## Örnek 195
+## Örnek 166 — Küçük Bir Schema ile Deneyelim
 
-Böylece listede olmayan bir değer geldiğinde daha anlaşılır bir validation mesajı üretebiliriz.
+```js
+import mongoose from "mongoose";
 
----
+const publicationSchema = new mongoose.Schema({
+  status: {
+    type: String,
+    enum: {
+      values: ["taslak", "yayında"],
+      message: "Durum taslak veya yayında olmalıdır.",
+    },
+  },
+});
 
-### enum'u Nerelerde Görebiliriz?
-
-`enum` yalnızca cinsiyet gibi alanlarda kullanılmaz.
-
-Mantığı şudur:
-
-```text
-seçenekler önceden belli
-↓
-başka değer istemiyorum
-↓
-enum
+const Publication = mongoose.model("PublicationDemo", publicationSchema);
+const publication = new Publication({ status: "bekliyor" });
+try {
+  await publication.validate();
+  console.log("Değer geçerli.");
+} catch (error) {
+  console.log(error.errors.status.message);
+}
 ```
 
-## Örnek 196
-
-Örneğin:
-
-```text
-sipariş durumu
-↓
-hazırlanıyor
-kargoda
-teslim edildi
-```
-
-## Örnek 197
-
-veya:
-
-```text
-kullanıcı rolü
-↓
-user
-admin
-```
-
-## Örnek 198
-
-gibi alanlarda da kullanılabilir.
-
-Yani `enum`u gördüğünüzde aklınıza şu gelsin:
-
-> Bu alan için izin verilen değerlerin bir listesi var.
-
-Movie Schema'mızda bugün buna ihtiyacımız olmadığı için kullanmıyoruz.
-
-Ama ileride böyle bir ihtiyaç doğarsa hangi validator'a başvuracağımızı artık biliyoruz.
-
----
-
-## Mongoose'un Başka Hazır Validator'ları da Var mı?
-
-Evet.
-
-String alanlarında örneğin:
-
-```text
-match
-minLength
-maxLength
-```
-
-## Örnek 199
-
-gibi başka hazır validator'lar da vardır.
-
-Fakat hepsini sırf listeyi tamamlamak için kullanmayacağız.
-
-Kuralımız değişmiyor:
-
-```text
-önce ihtiyaç
-↓
-sonra validator
-```
-
-## Örnek 200
-
----
-
-## Validation ile Type Aynı Şey Değil
-
-Bir kez daha yan yana görelim.
-
-Şu veri:
+## Örnek 167 — Alan Türü ile Değer Kuralının Görevleri
 
 ```json
 {
@@ -2633,9 +1490,7 @@ Bir kez daha yan yana görelim.
 }
 ```
 
-## Örnek 201
-
-için:
+## Örnek 168 — Alan Türü ile Değer Kuralının Görevleri
 
 ```text
 25
@@ -2643,21 +1498,13 @@ için:
 Number
 ```
 
-## Örnek 202
-
-Yani `type: Number` açısından uygun.
-
-Ama:
+## Örnek 169 — Alan Türü ile Değer Kuralının Görevleri
 
 ```text
 max: 10
 ```
 
-## Örnek 203
-
-kuralına göre uygun değil.
-
-Dolayısıyla:
+## Örnek 170 — Alan Türü ile Değer Kuralının Görevleri
 
 ```text
 TYPE
@@ -2665,9 +1512,7 @@ TYPE
 Bu veri hangi tür?
 ```
 
-## Örnek 204
-
-
+## Örnek 171 — Alan Türü ile Değer Kuralının Görevleri
 
 ```text
 VALIDATION
@@ -2675,17 +1520,7 @@ VALIDATION
 Bu değer kurala uygun mu?
 ```
 
-## Örnek 205
-
-Bu ikisini birbirine karıştırmayalım.
-
----
-
-## Schema Validation ile Controller Kontrolünün Sınırı
-
-Controller ve Schema farklı türde kontroller yapabilir.
-
-Controller'daki şu kontrol:
+## Örnek 172 — Schema Validation ile Controller Kontrolünün Sınırı
 
 ```js
 if (!mongoose.isObjectIdOrHexString(movieId)) {
@@ -2695,9 +1530,7 @@ if (!mongoose.isObjectIdOrHexString(movieId)) {
 }
 ```
 
-## Örnek 206
-
-Request'ten gelen route parametresinin biçimini denetler. Schema validation ise `title`, `releaseYear` veya `voteAverage` gibi Movie Document alanlarının kurallarını uygular.
+## Örnek 173 — Schema Validation ile Controller Kontrolünün Sınırı
 
 ```text
 Request / route parametresi
@@ -2709,19 +1542,13 @@ Document alanları
 Mongoose Schema validation
 ```
 
-## Örnek 207
-
-## Movie Model Dosyasının Güncel Hâli
-
-Dosya:
+## Örnek 174 — Movie Model Dosyasının Güncel Hâli
 
 ```text
 src/db/models/movie.js
 ```
 
-## Örnek 208
-
-
+## Örnek 175 — Movie Model Dosyasının Güncel Hâli
 
 ```js
 import mongoose from "mongoose";
@@ -2759,43 +1586,34 @@ export const Movie =
   mongoose.model("Movie", movieSchema);
 ```
 
-## Örnek 209
-
-Dosyada yeni klasör yok.
-
-Yeni katman yok.
-
-Yeni yardımcı yapı yok.
-
-Yalnızca Movie verisinin kendi kuralları daha açık hâle geldi.
-
----
-
-## errorHandler.js Dosyasının Güncel Hâli
-
-Dosya:
-
-```text
-src/middlewares/errorHandler.js
-```
-
-## Örnek 210
-
-
+## Örnek 176 — errorHandler.js Dosyasının Güncel Hâli
 
 ```js
-export const errorHandler = (
-  error,
-  req,
-  res,
-  next,
-) => {
-  console.error(error);
+export const errorHandler = (error, req, res, next) => {
+  if (res.headersSent) {
+    return next(error);
+  }
+
+  if (error.type === "entity.parse.failed") {
+    return res.status(400).json({
+      message: "İstek gövdesi geçerli JSON olmalıdır.",
+    });
+  }
+
+  if (error.type === "entity.too.large") {
+    return res.status(413).json({
+      message: "İstek gövdesi izin verilen boyutu aşıyor.",
+    });
+  }
 
   if (error.name === "ValidationError") {
-    const errors = Object.values(
-      error.errors,
-    ).map((item) => item.message);
+    const errors = Object.values(error.errors).map((item) => {
+      if (item.name === "CastError") {
+        return `${item.path} alanı için gönderilen değer uygun türde değil.`;
+      }
+
+      return item.message;
+    });
 
     return res.status(400).json({
       message: "Gönderilen film bilgileri geçersiz.",
@@ -2803,39 +1621,15 @@ export const errorHandler = (
     });
   }
 
+  console.error(error);
+
   res.status(500).json({
     message: "Sunucuda beklenmeyen bir hata oluştu.",
   });
 };
 ```
 
-## Örnek 211
-
-Burada da 39. bölümde kurduğumuz yapı bozulmadı.
-
-Sadece errorHandler artık:
-
-```text
-her hata = 500
-```
-
-## Örnek 212
-
-demiyor.
-
-Önce soruyor:
-
-```text
-ValidationError mı?
-```
-
-## Örnek 213
-
----
-
-## Projemizin Hata Haritası Biraz Daha Zenginleşti
-
-Artık:
+## Örnek 177 — Projemizin Hata Haritası Biraz Daha Zenginleşti
 
 ```text
 movieId biçimi yanlış
@@ -2845,9 +1639,7 @@ Controller
 400
 ```
 
-## Örnek 214
-
-
+## Örnek 178 — Projemizin Hata Haritası Biraz Daha Zenginleşti
 
 ```text
 film bulunamadı
@@ -2857,9 +1649,7 @@ Controller
 404
 ```
 
-## Örnek 215
-
-
+## Örnek 179 — Projemizin Hata Haritası Biraz Daha Zenginleşti
 
 ```text
 Movie verisi Schema kurallarına uymuyor
@@ -2871,9 +1661,7 @@ errorHandler
 400
 ```
 
-## Örnek 216
-
-
+## Örnek 180 — Projemizin Hata Haritası Biraz Daha Zenginleşti
 
 ```text
 beklenmeyen teknik hata
@@ -2883,17 +1671,7 @@ errorHandler
 500
 ```
 
-## Örnek 217
-
-şeklinde daha anlamlı bir yapımız var.
-
-Bir önceki bölümde kurduğumuz merkezi hata yönetimi şimdi gerçekten kullanılmaya başladı.
-
----
-
-## 🧠 Akılda Kalsın
-
-Validation:
+## Örnek 181 — 🧠 Akılda Kalsın
 
 ```text
 veriyi
@@ -2901,40 +1679,26 @@ kurallara göre
 kontrol etmek
 ```
 
-## Örnek 218
-
-Schema'daki:
+## Örnek 182 — 🧠 Akılda Kalsın
 
 ```js
 required
 ```
 
-## Örnek 219
-
-alanın zorunlu olup olmadığını kontrol edebilir.
-
-Number alanlarında:
+## Örnek 183 — 🧠 Akılda Kalsın
 
 ```js
 min
 max
 ```
 
-## Örnek 220
-
-değer sınırlarını kontrol edebilir.
-
-Bir alan `undefined` kaldığında anlamlı bir başlangıç değeri vermek istiyorsak:
+## Örnek 184 — 🧠 Akılda Kalsın
 
 ```js
 default
 ```
 
-## Örnek 221
-
-kullanabiliriz.
-
-Ama:
+## Örnek 185 — 🧠 Akılda Kalsın
 
 ```text
 default
@@ -2942,21 +1706,13 @@ default
 validator değildir
 ```
 
-## Örnek 222
-
-ve yalnızca değer gerçekten `undefined` olduğunda devreye girer.
-
-Bir String alanında yalnızca belirli seçeneklere izin vermek istiyorsak:
+## Örnek 186 — 🧠 Akılda Kalsın
 
 ```js
 enum
 ```
 
-## Örnek 223
-
-kullanabiliriz.
-
-`save()`:
+## Örnek 187 — 🧠 Akılda Kalsın
 
 ```text
 validation
@@ -2966,9 +1722,7 @@ başarılı
 MongoDB
 ```
 
-## Örnek 224
-
-veya:
+## Örnek 188 — 🧠 Akılda Kalsın
 
 ```text
 validation
@@ -2980,11 +1734,7 @@ save() reddedilir
 Express hata akışı
 ```
 
-## Örnek 225
-
-şeklinde ilerleyebilir.
-
-Bizim PATCH akışımız:
+## Örnek 189 — 🧠 Akılda Kalsın
 
 ```text
 findById()
@@ -2994,21 +1744,13 @@ Document'ı değiştir
 save()
 ```
 
-## Örnek 226
-
-olduğu için validation otomatik çalışır.
-
-Doğrudan update sorgularında ise:
+## Örnek 190 — 🧠 Akılda Kalsın
 
 ```js
 runValidators: true
 ```
 
-## Örnek 227
-
-gerekebilir.
-
-Ve artık:
+## Örnek 191 — 🧠 Akılda Kalsın
 
 ```text
 ValidationError
@@ -3016,9 +1758,7 @@ ValidationError
 400
 ```
 
-## Örnek 228
-
-ile:
+## Örnek 192 — 🧠 Akılda Kalsın
 
 ```text
 beklenmeyen sunucu hatası
@@ -3026,69 +1766,37 @@ beklenmeyen sunucu hatası
 500
 ```
 
-## Örnek 229
-
-arasındaki farkı ayırabiliyoruz.
-
----
-
-## Bölüm Özeti
-
-Bu bölüme şu soruyla başladık:
-
-> Kod çalışıyor ama gelen veri mantıksızsa ne olacak?
-
-Önce:
+## Örnek 193 — Bölüm Özeti
 
 ```js
 required: true
 ```
 
-## Örnek 230
-
-satırının aslında daha önce kullandığımız ilk validator'lardan biri olduğunu fark ettik.
-
-Sonra Movie Schema'mıza:
+## Örnek 194 — Bölüm Özeti
 
 ```js
 min
 ```
 
-## Örnek 231
-
-ve:
+## Örnek 195 — Bölüm Özeti
 
 ```js
 max
 ```
 
-## Örnek 232
-
-kuralları ekledik.
-
-`required` olmayan bir alan gönderilmediğinde değerin `undefined` kalabileceğini; eğer uygulamamız için anlamlıysa:
+## Örnek 196 — Bölüm Özeti
 
 ```js
 default
 ```
 
-## Örnek 233
-
-ile başlangıç değeri tanımlayabileceğimizi gördük.
-
-Örneğin isteğe bağlı bir String alanında:
+## Örnek 197 — Bölüm Özeti
 
 ```js
 default: ""
 ```
 
-## Örnek 234
-
-kullanılabilir.
-
-Ama `default`ın yalnızca `undefined` için çalıştığını ve bir validator olmadığını ayırdık.
-
-Ayrıca `enum` validator'ını öğrendik:
+## Örnek 198 — Bölüm Özeti
 
 ```text
 yalnızca önceden belirlenmiş
@@ -3097,21 +1805,13 @@ değerlerden biri kabul edilsin
 enum
 ```
 
-## Örnek 235
-
-Schema'mız artık yalnızca alan türlerini değil:
+## Örnek 199 — Bölüm Özeti
 
 ```text
 hangi değerlerin kabul edilebilir olduğunu
 ```
 
-## Örnek 236
-
-da anlatmaya başladı.
-
-`save()` sırasında Mongoose validation'ın otomatik çalıştığını gördük.
-
-Validation başarısız olduğunda:
+## Örnek 200 — Bölüm Özeti
 
 ```text
 save()
@@ -3123,11 +1823,7 @@ Express 5 hata akışı
 errorHandler
 ```
 
-## Örnek 237
-
-bağlantısını kurduk.
-
-Sonra merkezi hata yönetimimizi biraz geliştirdik:
+## Örnek 201 — Bölüm Özeti
 
 ```text
 ValidationError
@@ -3135,9 +1831,7 @@ ValidationError
 400
 ```
 
-## Örnek 238
-
-ve:
+## Örnek 202 — Bölüm Özeti
 
 ```text
 diğer beklenmeyen hatalar
@@ -3145,37 +1839,19 @@ diğer beklenmeyen hatalar
 500
 ```
 
-## Örnek 239
-
-olarak ayırdık.
-
-Validator'lara kendi hata mesajlarımızı ekledik ve Response içinde hangi alan kurallarının bozulduğunu gösterebildik.
-
-Ayrıca:
+## Örnek 203 — Bölüm Özeti
 
 ```text
 Document.save()
 ```
 
-## Örnek 240
-
-ile:
+## Örnek 204 — Bölüm Özeti
 
 ```text
 doğrudan update sorguları
 ```
 
-## Örnek 241
-
-arasındaki validation farkını gördük.
-
-Ana PATCH Route'umuz `save()` kullandığı için mevcut yapımızda ayrıca `runValidators: true` eklememize gerek olmadığını öğrendik.
-
----
-
-## Sonraki Adım
-
-Artık Movie Schema'mız:
+## Örnek 205 — Sonraki Adım
 
 ```text
 veri türünü
@@ -3183,13 +1859,7 @@ veri türünü
 veri kurallarını
 ```
 
-## Örnek 242
-
-biliyor.
-
-Ama yeni bir soru doğuyor.
-
-Şu iki Request'i düşünün:
+## Örnek 206 — Sonraki Adım
 
 ```json
 {
@@ -3197,9 +1867,7 @@ Ama yeni bir soru doğuyor.
 }
 ```
 
-## Örnek 243
-
-ve:
+## Örnek 207 — Sonraki Adım
 
 ```json
 {
@@ -3208,29 +1876,19 @@ ve:
 }
 ```
 
-## Örnek 244
-
-Schema'da hiç tanımlamadığımız:
+## Örnek 208 — Sonraki Adım
 
 ```text
 unknownField
 ```
 
-## Örnek 245
-
-MongoDB'ye gider mi?
-
-Mongoose Schema yalnızca:
+## Örnek 209 — Sonraki Adım
 
 ```text
 hangi alanların türünü ve kurallarını
 ```
 
-## Örnek 246
-
-mı belirler?
-
-Yoksa:
+## Örnek 210 — Sonraki Adım
 
 ```text
 Schema'da olmayan alanlara

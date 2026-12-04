@@ -2,18 +2,9 @@ import mongoose from "mongoose";
 
 import { Movie } from "../db/models/movie.js";
 
-
-import {
-  parsePaginationParams,
-} from "../utils/parsePaginationParams.js";
-
-import {
-  calculatePaginationData,
-} from "../utils/calculatePaginationData.js";
-
-import {
-  buildMovieFilter,
-} from "../utils/buildMovieFilter.js";
+import { parsePaginationParams } from "../utils/parsePaginationParams.js";
+import { calculatePaginationData } from "../utils/calculatePaginationData.js";
+import { buildMovieFilter } from "../utils/buildMovieFilter.js";
 
 export const getMovies = async (req, res) => {
   const {
@@ -113,7 +104,17 @@ export const getMovieById = async (
 };
 
 export const createMovie = async (req, res) => {
-  const movie = new Movie(req.body);
+  const {
+    title,
+    releaseYear,
+    voteAverage,
+  } = req.body;
+
+  const movie = new Movie({
+    title,
+    releaseYear,
+    voteAverage,
+  });
 
   await movie.save();
 
@@ -132,17 +133,31 @@ export const updateMovieById = async (req, res) => {
     });
   }
 
-  const updateMovieQuery = Movie.findByIdAndUpdate(
-    movieId,
-    {
-      $set: req.body,
-    },
-    {
-      returnDocument: "after",
-    },
-  );
+  const {
+    title,
+    releaseYear,
+    voteAverage,
+  } = req.body;
 
-  const updatedMovie = await updateMovieQuery.exec();
+  const fieldsToSet = {};
+
+  if (title !== undefined) {
+    fieldsToSet.title = title;
+  }
+
+  if (releaseYear !== undefined) {
+    fieldsToSet.releaseYear = releaseYear;
+  }
+
+  if (voteAverage !== undefined) {
+    fieldsToSet.voteAverage = voteAverage;
+  }
+
+  const updatedMovie = await Movie.findByIdAndUpdate(
+    movieId,
+    { $set: fieldsToSet },
+    { returnDocument: "after" },
+  ).exec();
 
   if (updatedMovie === null) {
     return res.status(404).json({

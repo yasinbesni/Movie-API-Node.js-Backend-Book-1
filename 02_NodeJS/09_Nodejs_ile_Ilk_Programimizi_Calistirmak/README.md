@@ -1,13 +1,27 @@
-# 9. Bölüm — Node.js ile İlk Programımızı Çalıştırmak
+# 09. Bölüm — Node.js ile İlk Programımızı Çalıştırmak
 
-Bu klasör, kitabın **9. bölümünü** takip eder.
+Kitaptaki ilk Node.js denemesini [index.js](code/index.js) dosyasından açın. Kendi `node-basics` klasörünüzde yazdığınız kodla karşılaştırın.
 
-`code/` klasörü, bu bölüm tamamlandığında **bölümde eklenen veya değiştirilen kodun son hâlini** gösterir.
+## Çalıştırma
 
-Kitaptaki ara adımlar ve küçük örnekler burada tekrar edilmez. Önce bölümdeki adımları kendiniz uygulayın; ardından bu klasördeki kodu bölüm sonu referansı olarak kullanın.
+[code/ klasörünü](code/) editörde açın ve terminali bu klasörde çalıştırın.
 
-> Bu klasör tek başına her zaman bağımsız bir proje değildir. Yalnızca bu bölümün sonunda ilgili dosya veya kodun ulaşması gereken hâli gösterir.
+```bash
+node index.js
+```
 
-## Terminalde klasör kontrolü
+Terminalde film adını ve çıkış yılını görürsünüz.
 
-İlk dosyayı çalıştırmadan önce terminalin dosyanın bulunduğu klasörde olduğundan emin olun. Klasör kontrolü veya geçiş komutlarına ihtiyaç duyarsanız depo kökündeki [TERMINAL_KOMUTLARI.md](../../TERMINAL_KOMUTLARI.md) rehberinin “Bulunduğumuz Klasörü Görme ve Klasör Değiştirme” bölümüne bakabilirsiniz.
+## Proje dosyaları
+
+Kendi projenizle karşılaştırırken dosyaları aynı yollar üzerinden açın:
+
+- [index.js](code/index.js)
+
+## Bölüm örnekleri
+
+[Kod, komut ve çıktı örnekleri](kod_ornekleri.md) dosyasında kitapta okuduğunuz başlığı bulun. Ara adımları ve örnek çıktıları ilgili açıklamayla birlikte inceleyin.
+
+---
+
+[← 8. bölüm](../08_JavaScript_Sunucu_Tarafinda_Nasil_Calisir/README.md) · [Kitapla birlikte kullanım](../../README.md) · [10. bölüm →](../10_npm_ve_package_json_ile_Projeyi_Yonetmek/README.md)

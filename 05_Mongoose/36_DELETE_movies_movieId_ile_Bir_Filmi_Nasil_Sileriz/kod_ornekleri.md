@@ -1,62 +1,38 @@
-# Bölüm 36 — Kitaptaki örnekler
+# Bölüm 36 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# DELETE /movies/:movieId ile Bir Filmi Nasıl Sileriz?
-
-## Bir Hata Yaptık: Dune İki Kez Eklendi
-
-Film API'miz artık oldukça şey yapabiliyor.
-
-Bir filmi oluşturabiliyoruz:
+## Örnek 1 — Bir Hata Yaptık: Dune İki Kez Eklendi
 
 ```http
 POST /movies
 ```
 
-## Örnek 2
-
-Bütün filmleri getirebiliyoruz:
+## Örnek 2 — Bir Hata Yaptık: Dune İki Kez Eklendi
 
 ```http
 GET /movies
 ```
 
-## Örnek 3
-
-Tek bir filmi getirebiliyoruz:
+## Örnek 3 — Bir Hata Yaptık: Dune İki Kez Eklendi
 
 ```http
 GET /movies/:movieId
 ```
 
-## Örnek 4
-
-Bir filmi güncelleyebiliyoruz:
+## Örnek 4 — Bir Hata Yaptık: Dune İki Kez Eklendi
 
 ```http
 PATCH /movies/:movieId
 ```
 
-## Örnek 5
-
-Peki ya veritabanında artık bulunmaması gereken bir kayıt varsa?
-
-Bunu gerçek bir durum üzerinden görelim.
-
-Dune'ı daha önce MongoDB'ye eklemiştik.
-
-Şimdi yanlışlıkla aynı POST Request'ini bir kez daha gönderdiğimizi düşünün:
+## Örnek 5 — Bir Hata Yaptık: Dune İki Kez Eklendi
 
 ```http
 POST /movies
 ```
 
-## Örnek 6
-
-Body:
+## Örnek 6 — Bir Hata Yaptık: Dune İki Kez Eklendi
 
 ```json
 {
@@ -66,13 +42,7 @@ Body:
 }
 ```
 
-## Örnek 7
-
-Şu anki yapımızda `title` alanı için bir benzersizlik kuralı tanımlamadık.
-
-Bu nedenle ikinci bir Dune document'ı oluşabilir.
-
-`GET /movies` gönderdiğimizde kabaca şöyle bir sonuç görebiliriz:
+## Örnek 7 — Bir Hata Yaptık: Dune İki Kez Eklendi
 
 ```text
 Interstellar
@@ -84,63 +54,25 @@ Dune
 _id: 222...
 ```
 
-## Örnek 8
-
-Başlıklar aynı.
-
-Ama `_id` değerleri farklı.
-
-Şimdi hatalı eklenen ikinci Dune'ı kaldırmak istiyoruz.
-
-İşte DELETE işleminin gerçek ihtiyacı burada doğuyor.
-
----
-
-## "Dune'ı Sil" Demek Yeterli mi?
-
-Hayır.
-
-Çünkü elimizde artık iki tane:
+## Örnek 8 — "Dune'ı Sil" Demek Yeterli mi?
 
 ```text
 Dune
 ```
 
-## Örnek 9
-
-var.
-
-Backend'e yalnızca:
-
-> Dune'ı sil.
-
-dersek hangi Dune'dan söz ettiğimiz belirsiz olabilir.
-
-Ama MongoDB her document'ı `_id` ile ayırt ediyordu.
-
-Bu yüzden silmek istediğimiz kaydın kimliğini kullanacağız.
-
-Örneğin hatalı Dune'ın `_id` değeri:
+## Örnek 9 — "Dune'ı Sil" Demek Yeterli mi?
 
 ```text
 68ac1234abcd5678ef901234
 ```
 
-## Örnek 10
-
-olsun.
-
-Request:
+## Örnek 10 — "Dune'ı Sil" Demek Yeterli mi?
 
 ```http
 DELETE /movies/68ac1234abcd5678ef901234
 ```
 
-## Örnek 11
-
-olabilir.
-
-Böylece Request iki şeyi birlikte söyler:
+## Örnek 11 — "Dune'ı Sil" Demek Yeterli mi?
 
 ```text
 DELETE
@@ -156,131 +88,74 @@ hangi kaydı?
 bu _id değerine sahip filmi
 ```
 
-## Örnek 12
-
-Daha önce öğrendiğimiz:
+## Örnek 12 — "Dune'ı Sil" Demek Yeterli mi?
 
 ```text
 HTTP yöntemi + URL
 ```
 
-## Örnek 13
-
-fikri artık gerçek bir MongoDB silme işlemine dönüşüyor.
-
----
-
-## Route Şablonumuz Zaten Tanıdık
-
-34 ve 35. bölümlerde:
+## Örnek 13 — Route Şablonumuz Zaten Tanıdık
 
 ```http
 /movies/:movieId
 ```
 
-## Örnek 14
-
-yapısını kullandık.
-
-DELETE için de aynı Route Parameter yapısını kullanabiliriz:
+## Örnek 14 — Route Şablonumuz Zaten Tanıdık
 
 ```js
 app.delete("/movies/:movieId", async (req, res) => {
 });
 ```
 
-## Örnek 15
-
-Buradaki:
+## Örnek 15 — Route Şablonumuz Zaten Tanıdık
 
 ```text
 :movieId
 ```
 
-## Örnek 16
-
-yine gerçek bir `_id` değildir.
-
-Express'e:
-
-> URL'nin bu kısmı değişebilir.
-> Gelen değeri `movieId` adıyla yakala.
-
-der.
-
-Gerçek Request ise örneğin:
+## Örnek 16 — Route Şablonumuz Zaten Tanıdık
 
 ```http
 DELETE /movies/68ac1234abcd5678ef901234
 ```
 
-## Örnek 17
-
-şeklinde gelir.
-
-Express bu değeri:
+## Örnek 17 — Route Şablonumuz Zaten Tanıdık
 
 ```js
 req.params.movieId
 ```
 
-## Örnek 18
-
-içinde tutar.
-
----
-
-## Hangi Dosyada Çalışıyoruz?
-
-35. bölümde kullandığımız `index.js` dosyasındayız. `mongoose` ve `Movie` import'larımız da hazır.
-
-Yeni bir dosya veya Model oluşturmuyoruz; mevcut CRUD akışına yalnızca şu davranışı ekliyoruz:
+## Örnek 18 — Hangi Dosyada Çalışıyoruz?
 
 ```http
 DELETE /movies/:movieId
 ```
 
-## Örnek 19
-
----
-
-## Önce movieId'yi Alalım
-
-Artık bu satır bize tanıdık geliyor:
+## Örnek 19 — Önce movieId'yi Alalım
 
 ```js
 const { movieId } = req.params;
 ```
 
-## Örnek 20
-
-Request:
+## Örnek 20 — Önce movieId'yi Alalım
 
 ```http
 DELETE /movies/68ac1234abcd5678ef901234
 ```
 
-## Örnek 21
-
-ise:
+## Örnek 21 — Önce movieId'yi Alalım
 
 ```js
 movieId
 ```
 
-## Örnek 22
-
-değişkenimizin değeri:
+## Örnek 22 — Önce movieId'yi Alalım
 
 ```text
 68ac1234abcd5678ef901234
 ```
 
-## Örnek 23
-
-olur.
-
-Akış:
+## Örnek 23 — Önce movieId'yi Alalım
 
 ```text
 URL
@@ -292,27 +167,13 @@ req.params
 movieId
 ```
 
-## Örnek 24
-
-Şimdi hangi document'ı silmek istediğimizi biliyoruz.
-
-Ama MongoDB sorgusuna geçmeden önce bir kontrolümüz daha vardı.
-
----
-
-## Kimlik Biçimini Yine Kontrol Edelim
-
-34. bölümden beri:
+## Örnek 24 — Gönderilen `_id` Değerinin Biçimini Kontrol Edelim
 
 ```js
 mongoose.isObjectIdOrHexString(movieId)
 ```
 
-## Örnek 25
-
-kontrolünü kullanıyoruz.
-
-DELETE Route'unda da bunu koruyacağız:
+## Örnek 25 — Gönderilen `_id` Değerinin Biçimini Kontrol Edelim
 
 ```js
 if (!mongoose.isObjectIdOrHexString(movieId)) {
@@ -322,17 +183,13 @@ if (!mongoose.isObjectIdOrHexString(movieId)) {
 }
 ```
 
-## Örnek 26
-
-Örneğin:
+## Örnek 26 — Gönderilen `_id` Değerinin Biçimini Kontrol Edelim
 
 ```http
 DELETE /movies/abc
 ```
 
-## Örnek 27
-
-gelirse:
+## Örnek 27 — Gönderilen `_id` Değerinin Biçimini Kontrol Edelim
 
 ```text
 abc
@@ -342,53 +199,25 @@ beklenen ObjectId biçiminde değil
 400 Bad Request
 ```
 
-## Örnek 28
-
-Response'u gönderebiliriz.
-
-Bu kontrol artık bölümün yeni konusu değil.
-
-API'mizin tutarlı davranışlarından biri hâline geldi.
-
----
-
-## Mongoose'a "Bu Filmi Sil" Nasıl Deriz?
-
-35. bölümde güncelleme yaparken önce:
+## Örnek 28 — Mongoose'a "Bu Filmi Sil" Nasıl Deriz?
 
 ```js
 Movie.findById(movieId)
 ```
 
-## Örnek 29
-
-ile filmi bulmuş,
-
-sonra Document'ı değiştirmiş,
-
-ardından:
+## Örnek 29 — Mongoose'a "Bu Filmi Sil" Nasıl Deriz?
 
 ```js
 movie.save()
 ```
 
-## Örnek 30
-
-ile kaydetmiştik.
-
-Silme işleminde ise değiştireceğimiz bir alan yok.
-
-Document'ın kendisini kaldırmak istiyoruz.
-
-Mongoose Model'inde bunun için çok anlaşılır bir metot vardır:
+## Örnek 30 — Mongoose'a "Bu Filmi Sil" Nasıl Deriz?
 
 ```js
 findByIdAndDelete()
 ```
 
-## Örnek 31
-
-Adını parçalayalım:
+## Örnek 31 — Mongoose'a "Bu Filmi Sil" Nasıl Deriz?
 
 ```text
 find
@@ -404,69 +233,19 @@ AndDelete
 ve sil
 ```
 
-## Örnek 32
-
-Yani:
+## Örnek 32 — Mongoose'a "Bu Filmi Sil" Nasıl Deriz?
 
 ```js
 Movie.findByIdAndDelete(movieId)
 ```
 
-## Örnek 33
-
-satırını şöyle okuyabiliriz:
-
-> Movie kayıtları içinde
-> bu `_id` değerine sahip document'ı bul
-> ve sil.
-
-35. bölümde gördüğümüz:
-
-```js
-findByIdAndUpdate()
-```
-
-## Örnek 34
-
-fikrine oldukça benziyor.
-
-Bu kez:
-
-```text
-bul
-+
-güncelle
-```
-
-## Örnek 35
-
-değil,
-
-```text
-bul
-+
-sil
-```
-
-## Örnek 36
-
-işlemini tek sorguda yapıyoruz.
-
----
-
-## findByIdAndDelete() Aslında Neyi Arıyor?
-
-Mongoose burada bize `_id` için hazırlanmış okunaklı bir kısa yol sunar.
-
-Şu ifade:
+## Örnek 33 — findByIdAndDelete() Aslında Neyi Arıyor?
 
 ```js
 Movie.findByIdAndDelete(movieId)
 ```
 
-## Örnek 37
-
-temelde şu fikri taşır:
+## Örnek 34 — findByIdAndDelete() Aslında Neyi Arıyor?
 
 ```js
 Movie.findOneAndDelete({
@@ -474,47 +253,25 @@ Movie.findOneAndDelete({
 });
 ```
 
-## Örnek 38
-
-Yani Mongoose:
+## Örnek 35 — findByIdAndDelete() Aslında Neyi Arıyor?
 
 ```text
 _id = movieId
 ```
 
-## Örnek 39
-
-olan tek document'ı arar.
-
-Bulursa siler.
-
-Bu ayrıntıyı bilmek metodun adını ezberlemek yerine ne yaptığını anlamamızı sağlar.
-
----
-
-## Silinen Film Nereye Gidecek?
-
-Şimdi şu kodu yazalım:
+## Örnek 36 — Silinen Belgenin İşlem Sonucu Olarak Dönmesi
 
 ```js
 const deletedMovie = await Movie.findByIdAndDelete(movieId);
 ```
 
-## Örnek 40
-
-Buradaki değişken adına dikkat edin:
+## Örnek 37 — Silinen Belgenin İşlem Sonucu Olarak Dönmesi
 
 ```text
 deletedMovie
 ```
 
-## Örnek 41
-
-Çünkü bu işlemden sonra MongoDB'deki kayıt silinmiş olacaktır.
-
-Ama Mongoose, sildiği document'ı sonuç olarak bize verebilir.
-
-Örneğin silinen kayıt Dune ise `deletedMovie` kabaca:
+## Örnek 38 — Silinen Belgenin İşlem Sonucu Olarak Dönmesi
 
 ```json
 {
@@ -525,29 +282,19 @@ Ama Mongoose, sildiği document'ı sonuç olarak bize verebilir.
 }
 ```
 
-## Örnek 42
-
-bilgilerini taşıyabilir.
-
-Burada çok kolay karışabilecek bir nokta var:
+## Örnek 39 — Silinen Belgenin İşlem Sonucu Olarak Dönmesi
 
 ```text
 deletedMovie değişkeninde Dune'ı görebiliyoruz
 ```
 
-## Örnek 43
-
-diye:
+## Örnek 40 — Silinen Belgenin İşlem Sonucu Olarak Dönmesi
 
 ```text
 Dune MongoDB'de hâlâ duruyor
 ```
 
-## Örnek 44
-
-sonucuna varmayın.
-
-İki tarafı ayıralım:
+## Örnek 41 — Silinen Belgenin İşlem Sonucu Olarak Dönmesi
 
 ```text
 Node.js tarafı
@@ -561,39 +308,19 @@ o _id değerine sahip document
 artık yok
 ```
 
-## Örnek 45
-
-Yani silinen kaydın bilgisini Response'ta gösterebilmemiz, kaydın veritabanında hâlâ var olduğu anlamına gelmez.
-
----
-
-## Ya Böyle Bir Film Zaten Yoksa?
-
-Şimdi önemli ikinci ihtimal geliyor.
-
-Şu kod:
+## Örnek 42 — Ya Böyle Bir Film Zaten Yoksa?
 
 ```js
 const deletedMovie = await Movie.findByIdAndDelete(movieId);
 ```
 
-## Örnek 46
-
-çalıştı.
-
-Ama verilen `_id` değerine sahip hiçbir film yoksa ne olacak?
-
-Sonuç:
+## Örnek 43 — Ya Böyle Bir Film Zaten Yoksa?
 
 ```js
 null
 ```
 
-## Örnek 47
-
-olabilir.
-
-Yani:
+## Örnek 44 — Ya Böyle Bir Film Zaten Yoksa?
 
 ```text
 deletedMovie
@@ -601,21 +328,13 @@ deletedMovie
 null
 ```
 
-## Örnek 48
-
-Bu durumda:
+## Örnek 45 — Ya Böyle Bir Film Zaten Yoksa?
 
 ```text
 Film silindi.
 ```
 
-## Örnek 49
-
-demek yanlış olur.
-
-Çünkü silinecek bir kayıt bulamadık.
-
-Bu yüzden:
+## Örnek 46 — Ya Böyle Bir Film Zaten Yoksa?
 
 ```js
 if (deletedMovie === null) {
@@ -625,11 +344,7 @@ if (deletedMovie === null) {
 }
 ```
 
-## Örnek 50
-
-kontrolünü ekleyebiliriz.
-
-Akış:
+## Örnek 47 — Ya Böyle Bir Film Zaten Yoksa?
 
 ```text
 movieId biçimi doğru
@@ -641,21 +356,7 @@ eşleşen film yok
 404 Not Found
 ```
 
-## Örnek 51
-
-34 ve 35. bölümlerdeki `404` davranışımız burada da korunmuş oldu.
-
----
-
-## Başarılı Silmede Hangi Status Code'u Kullanacağız?
-
-Film bulundu ve silindi.
-
-Peki kullanıcıya hangi HTTP durum kodunu gönderelim?
-
-Burada birden fazla geçerli API tasarımı görebilirsiniz.
-
-Biz silinen filmin bilgisini ve bir mesajı Response Body içinde göndermek istiyoruz:
+## Örnek 48 — Başarılı Silmede Hangi Status Code'u Kullanacağız?
 
 ```json
 {
@@ -666,19 +367,13 @@ Biz silinen filmin bilgisini ve bir mesajı Response Body içinde göndermek ist
 }
 ```
 
-## Örnek 52
-
-Bu durumda:
+## Örnek 49 — Başarılı Silmede Hangi Status Code'u Kullanacağız?
 
 ```text
 200 OK
 ```
 
-## Örnek 53
-
-kullanabiliriz.
-
-Response:
+## Örnek 50 — Başarılı Silmede Hangi Status Code'u Kullanacağız?
 
 ```js
 res.status(200).json({
@@ -687,11 +382,7 @@ res.status(200).json({
 });
 ```
 
-## Örnek 54
-
-olabilir.
-
-Bunu şöyle okuyabiliriz:
+## Örnek 51 — Başarılı Silmede Hangi Status Code'u Kullanacağız?
 
 ```text
 silme işlemi başarılı
@@ -701,38 +392,19 @@ silme işlemi başarılı
 silinen kaydın bilgisini JSON olarak gönder
 ```
 
-## Örnek 55
-
----
-
-## Peki 204 No Content Nedir?
-
-DELETE işlemlerinde bazen:
+## Örnek 52 — Gövdesiz Başarılı Yanıt: 204 No Content
 
 ```text
 204 No Content
 ```
 
-## Örnek 56
-
-durum kodunu da görebilirsiniz.
-
-`204` şu fikri taşır:
-
-> İşlem başarılı oldu,
-> fakat Response Body göndermiyorum.
-
-Örneğin:
+## Örnek 53 — Gövdesiz Başarılı Yanıt: 204 No Content
 
 ```js
 res.status(204).send();
 ```
 
-## Örnek 57
-
-kullanılabilir.
-
-Ama önemli nokta şudur:
+## Örnek 54 — Gövdesiz Başarılı Yanıt: 204 No Content
 
 ```text
 204 No Content
@@ -740,19 +412,13 @@ Ama önemli nokta şudur:
 Response Body yok
 ```
 
-## Örnek 58
-
-Bu örnekte silinen filmi Response Body'de de döndürmek istediğimiz için:
+## Örnek 55 — Gövdesiz Başarılı Yanıt: 204 No Content
 
 ```text
 200 OK
 ```
 
-## Örnek 59
-
-kullanacağız.
-
-Yani:
+## Örnek 56 — Gövdesiz Başarılı Yanıt: 204 No Content
 
 ```text
 200 OK
@@ -764,15 +430,7 @@ başarılı + Response Body var
 başarılı + Response Body yok
 ```
 
-## Örnek 60
-
-İkisini birbirine karıştırmayalım.
-
----
-
-## DELETE Route'unu Tamamlayalım
-
-Artık bütün parçaları birleştirebiliriz:
+## Örnek 57 — DELETE Route'unu Tamamlayalım
 
 ```js
 app.delete("/movies/:movieId", async (req, res) => {
@@ -807,43 +465,25 @@ app.delete("/movies/:movieId", async (req, res) => {
 });
 ```
 
-## Örnek 61
-
-İlk bakışta Route birkaç kontrol içeriyor.
-
-Ama yeni olan fikir aslında tek satır:
+## Örnek 58 — DELETE Route'unu Tamamlayalım
 
 ```js
 const deletedMovie = await Movie.findByIdAndDelete(movieId);
 ```
 
-## Örnek 62
-
-Geri kalanı daha önce oluşturduğumuz API davranışlarını koruyor.
-
----
-
-## Route'u Bir Hikâye Gibi Okuyalım
-
-Request:
+## Örnek 59 — Silme İsteğinin Akışı
 
 ```http
 DELETE /movies/DUNE_ID
 ```
 
-## Örnek 63
-
-geldi.
-
-Express URL'deki değeri yakaladı:
+## Örnek 60 — Silme İsteğinin Akışı
 
 ```js
 const { movieId } = req.params;
 ```
 
-## Örnek 64
-
-Kimlik biçimini kontrol ettik:
+## Örnek 61 — Silme İsteğinin Akışı
 
 ```text
 uygun değil
@@ -851,39 +491,25 @@ uygun değil
 400 Bad Request
 ```
 
-## Örnek 65
-
-Kimlik uygunsa:
+## Örnek 62 — Silme İsteğinin Akışı
 
 ```js
 const deletedMovie = await Movie.findByIdAndDelete(movieId);
 ```
 
-## Örnek 66
-
-çalıştı.
-
-Film bulunamadıysa:
+## Örnek 63 — Silme İsteğinin Akışı
 
 ```text
 404 Not Found
 ```
 
-## Örnek 67
-
-gönderdik.
-
-Film bulundu ve silindiyse:
+## Örnek 64 — Silme İsteğinin Akışı
 
 ```text
 200 OK
 ```
 
-## Örnek 68
-
-ile silinen filmin bilgisini gönderdik.
-
-Bütün yol:
+## Örnek 65 — Silme İsteğinin Akışı
 
 ```text
 DELETE /movies/DUNE_ID
@@ -901,87 +527,23 @@ film silindiyse 200
 silinen film Response'ta
 ```
 
-## Örnek 69
+## Örnek 66 — Deneme Kaydını Oluşturup Silelim
 
----
-
-## Şimdi Gerçekten Deneyelim
-
-Burada ana Dune kaydımızı değil, yanlışlıkla oluşturduğumuz ikinci Dune kaydını sileceğiz.
-
-Önce:
-
-```http
-GET http://localhost:3000/movies
+```json
+{
+  "title": "Dune",
+  "releaseYear": 2021,
+  "voteAverage": 8.3
+}
 ```
 
-## Örnek 70
-
-Request'ini gönderin.
-
-İki Dune görüyorsanız `_id` değerlerine bakın:
-
-```text
-Dune
-_id: 111...
-
-Dune
-_id: 222...
-```
-
-## Örnek 71
-
-Silmek istediğiniz ikinci kaydın `_id` değerini kopyalayın.
-
-Postman'de HTTP yöntemini:
-
-```text
-DELETE
-```
-
-## Örnek 72
-
-olarak seçin.
-
-Adres:
-
-```text
-http://localhost:3000/movies/SILINECEK_DUNE_ID_DEGERI
-```
-
-## Örnek 73
-
-olsun.
-
-Bu Request için Body göndermemize gerek yok.
-
-Çünkü:
-
-```text
-hangi kayıt silinecek?
-```
-
-## Örnek 74
-
-bilgisi zaten URL'nin içinde.
-
-`Send` düğmesine basalım.
-
----
-
-## Response'ta Ne Görmeliyiz?
-
-Silme işlemi başarılıysa:
+## Örnek 67 — Response'ta Ne Görmeliyiz?
 
 ```text
 200 OK
 ```
 
-## Örnek 75
-
-görmeliyiz.
-
-Response Body şuna benzer olabilir:
+## Örnek 68 — Response'ta Ne Görmeliyiz?
 
 ```json
 {
@@ -995,11 +557,7 @@ Response Body şuna benzer olabilir:
 }
 ```
 
-## Örnek 76
-
-Burada silinen filmin bilgisini görebiliyoruz.
-
-Ama tekrar hatırlayalım:
+## Örnek 69 — Response'ta Ne Görmeliyiz?
 
 ```text
 Response'ta silinen film var
@@ -1007,39 +565,19 @@ Response'ta silinen film var
 MongoDB'de film hâlâ var
 ```
 
-## Örnek 77
-
-Response bize hangi kaydın silindiğini gösteriyor.
-
----
-
-## Gerçekten Silindi mi?
-
-Şimdi en önemli kontrolü yapalım.
-
-Az önce sildiğimiz `_id` ile:
+## Örnek 70 — Gerçekten Silindi mi?
 
 ```http
 GET http://localhost:3000/movies/SILINECEK_DUNE_ID_DEGERI
 ```
 
-## Örnek 78
-
-Request'ini gönderelim.
-
-Bu kez:
+## Örnek 71 — Gerçekten Silindi mi?
 
 ```text
 404 Not Found
 ```
 
-## Örnek 79
-
-görmeliyiz.
-
-Çünkü o `_id` değerine sahip document artık MongoDB'de yok.
-
-Response:
+## Örnek 72 — Gerçekten Silindi mi?
 
 ```json
 {
@@ -1047,77 +585,37 @@ Response:
 }
 ```
 
-## Örnek 80
-
-olabilir.
-
-Ardından:
+## Örnek 73 — Gerçekten Silindi mi?
 
 ```http
 GET http://localhost:3000/movies
 ```
 
-## Örnek 81
-
-Request'ini tekrar gönderirsek yalnızca kalmasını istediğimiz Dune kaydı listede bulunmalıdır.
-
-Böylece silme işlemini yalnızca Response'a bakarak değil, gerçekten MongoDB'deki sonuç üzerinden doğrulamış oluruz.
-
----
-
-## Aynı Filmi İkinci Kez Silmeye Çalışırsak?
-
-Az önce sildiğimiz `_id` ile tekrar:
+## Örnek 74 — Aynı Filmi İkinci Kez Silmeye Çalışırsak?
 
 ```http
 DELETE /movies/SILINMIS_DUNE_ID_DEGERI
 ```
 
-## Örnek 82
-
-gönderirsek ne olur?
-
-Mongoose:
+## Örnek 75 — Aynı Filmi İkinci Kez Silmeye Çalışırsak?
 
 ```js
 Movie.findByIdAndDelete(movieId)
 ```
 
-## Örnek 83
-
-ile arama yapar.
-
-Ama document artık yoktur.
-
-Sonuç:
+## Örnek 76 — Aynı Filmi İkinci Kez Silmeye Çalışırsak?
 
 ```js
 null
 ```
 
-## Örnek 84
-
-olur.
-
-Bu yüzden Route:
+## Örnek 77 — Aynı Filmi İkinci Kez Silmeye Çalışırsak?
 
 ```text
 404 Not Found
 ```
 
-## Örnek 85
-
-gönderir.
-
-Bu da mantıklıdır.
-
-Çünkü ikinci Request geldiğinde artık silinecek bir kaynak yoktur.
-
----
-
-## Neden title ile Silmedik?
-
-Bu bölümün başındaki iki Dune'ı hatırlayın:
+## Örnek 78 — Neden title ile Silmedik?
 
 ```text
 Dune
@@ -1127,29 +625,19 @@ Dune
 _id: 222...
 ```
 
-## Örnek 86
-
-Eğer yalnızca:
+## Örnek 79 — Neden title ile Silmedik?
 
 ```text
 title = Dune
 ```
 
-## Örnek 87
-
-bilgisine güvenseydik hangi document'ın hedeflendiği belirsizleşebilirdi.
-
-Ama:
+## Örnek 80 — Neden title ile Silmedik?
 
 ```text
 _id
 ```
 
-## Örnek 88
-
-tek bir MongoDB document'ını hedeflememizi sağladı.
-
-Şu ana kadar `_id` ile:
+## Örnek 81 — Neden title ile Silmedik?
 
 ```text
 tek filmi getirdik
@@ -1165,45 +653,25 @@ filmi sildik
 DELETE /movies/:movieId
 ```
 
-## Örnek 89
-
-Aynı kimlik farklı işlemlerde aynı görevi yapıyor:
+## Örnek 82 — Neden title ile Silmedik?
 
 ```text
 hangi document?
 ```
 
-## Örnek 90
-
-sorusunu cevaplıyor.
-
-HTTP yöntemi ise:
+## Örnek 83 — Neden title ile Silmedik?
 
 ```text
 o document üzerinde ne yapacağız?
 ```
 
-## Örnek 91
-
-sorusunu cevaplıyor.
-
----
-
-## Mongoose'ta Silme İçin Tek Bir Metot Yok
-
-Şu ana kadar gerçek DELETE Route'umuzda:
+## Örnek 84 — Mongoose'ta Silme İçin Tek Bir Metot Yok
 
 ```js
 Movie.findByIdAndDelete(movieId)
 ```
 
-## Örnek 92
-
-kullandık.
-
-Ama Mongoose'ta silme işlemleri için başka Model metotları da vardır.
-
-Özellikle şu dört güncel yöntemi birbirinden ayırabilmemiz önemli:
+## Örnek 85 — Mongoose'ta Silme İçin Tek Bir Metot Yok
 
 ```js
 deleteOne(filter)
@@ -1212,9 +680,7 @@ findByIdAndDelete(id)
 findOneAndDelete(filter)
 ```
 
-## Örnek 93
-
-Ayrıca eski projelerde karşımıza çıkabilecek üç eski yöntem daha vardır:
+## Örnek 86 — Mongoose'ta Silme İçin Tek Bir Metot Yok
 
 ```js
 remove()
@@ -1222,21 +688,7 @@ findByIdAndRemove()
 findOneAndRemove()
 ```
 
-## Örnek 94
-
-Bunları **yeni kodda kullanmayacağız**.
-
-Ama eski eğitimlerde veya eski projelerde görürsek ne olduklarını anlayabilmeliyiz.
-
-Önce güncel yöntemlerden başlayalım.
-
----
-
-### `deleteOne(filter)`
-
-`deleteOne()` bir filtre alır ve bu filtreyle eşleşen **bir document'ı** silmeye çalışır.
-
-Örneğin:
+## Örnek 87 — `deleteOne(filter)`
 
 ```js
 const result = await Movie.deleteOne({
@@ -1244,17 +696,7 @@ const result = await Movie.deleteOne({
 });
 ```
 
-## Örnek 95
-
-Buradaki nesne filtredir. Yani Mongoose'a:
-
-> `_id` değeri `movieId` olan bir document ara ve bir tanesini sil.
-
- demiş oluruz.
-
-`deleteOne()` bize silinen Document'ın kendisini vermez. Bunun yerine silme işleminin sonucunu verir.
-
-Örneğin:
+## Örnek 88 — `deleteOne(filter)`
 
 ```js
 {
@@ -1263,31 +705,19 @@ Buradaki nesne filtredir. Yani Mongoose'a:
 }
 ```
 
-## Örnek 96
-
-Buradaki:
+## Örnek 89 — `deleteOne(filter)`
 
 ```js
 acknowledged: true
 ```
 
-## Örnek 97
-
-şunu anlatır:
-
-> MongoDB yazma işlemini kabul etti ve sonucunu bildirdi.
-
-Ama bu değer:
+## Örnek 90 — `deleteOne(filter)`
 
 ```text
 mutlaka bir document silindi
 ```
 
-## Örnek 98
-
-anlamına gelmez.
-
-Örneğin hiçbir document eşleşmezse:
+## Örnek 91 — `deleteOne(filter)`
 
 ```js
 {
@@ -1296,19 +726,13 @@ anlamına gelmez.
 }
 ```
 
-## Örnek 99
-
-olabilir.
-
-Asıl bakacağımız değer:
+## Örnek 92 — `deleteOne(filter)`
 
 ```js
 deletedCount
 ```
 
-## Örnek 100
-
-olur.
+## Örnek 93 — `deleteOne(filter)`
 
 ```text
 deletedCount: 1
@@ -1320,9 +744,7 @@ deletedCount: 0
 hiçbir document silinmedi
 ```
 
-## Örnek 101
-
-Bu nedenle `deleteOne()` kullansaydık:
+## Örnek 94 — `deleteOne(filter)`
 
 ```js
 const result = await Movie.deleteOne({
@@ -1336,17 +758,7 @@ if (result.deletedCount === 0) {
 }
 ```
 
-## Örnek 102
-
-gibi bir kontrol yapabilirdik.
-
----
-
-### `deleteMany(filter)`
-
-Şimdi tek bir kayıt değil, filtreye uyan **birden fazla document'ı** silmek istediğimizi düşünelim.
-
-Örneğin:
+## Örnek 95 — `deleteMany(filter)`
 
 ```js
 const result = await Movie.deleteMany({
@@ -1354,17 +766,7 @@ const result = await Movie.deleteMany({
 });
 ```
 
-## Örnek 103
-
-Bu kod:
-
-> `releaseYear` değeri `2021` olan bütün eşleşen document'ları sil.
-
- demektir.
-
-Sonuç yine silinen Document'ların listesi değildir. İşlem sonucudur.
-
-Örneğin:
+## Örnek 96 — `deleteMany(filter)`
 
 ```js
 {
@@ -1373,19 +775,13 @@ Sonuç yine silinen Document'ların listesi değildir. İşlem sonucudur.
 }
 ```
 
-## Örnek 104
-
-Buradaki:
+## Örnek 97 — `deleteMany(filter)`
 
 ```text
 deletedCount: 4
 ```
 
-## Örnek 105
-
-dört document'ın silindiğini anlatır.
-
-İki yöntemi karşılaştıralım:
+## Örnek 98 — `deleteMany(filter)`
 
 ```text
 deleteOne(filter)
@@ -1397,34 +793,20 @@ deleteMany(filter)
 eşleşen bütün document'ları sil
 ```
 
-## Örnek 106
-
-`deleteMany()` daha geniş bir işlem yaptığı için filtre konusunda özellikle dikkatli olunmalıdır.
-
-Örneğin:
+## Örnek 99 — `deleteMany(filter)`
 
 ```js
 Movie.deleteMany({});
 ```
 
-## Örnek 107
-
-bütün document'larla eşleşebilecek bir filtredir. Bu kitapta bunu çalıştırmayacağız.
-
----
-
-### `findByIdAndDelete(id)`
-
-Bizim gerçek Route'umuzda kullandığımız yöntem buydu:
+## Örnek 100 — `findByIdAndDelete(id)`
 
 ```js
 const deletedMovie =
   await Movie.findByIdAndDelete(movieId);
 ```
 
-## Örnek 108
-
-Bu metot özellikle `_id` ile tek bir document'ı hedefler.
+## Örnek 101 — `findByIdAndDelete(id)`
 
 ```text
 _id ile document'ı bul
@@ -1434,21 +816,13 @@ sil
 silinen Document'ı döndür
 ```
 
-## Örnek 109
-
-Dune bulundu ve silindiyse `deletedMovie` içinde silinen filmin bilgileri olabilir.
-
-Film bulunamazsa:
+## Örnek 102 — `findByIdAndDelete(id)`
 
 ```js
 deletedMovie === null
 ```
 
-## Örnek 110
-
-olur.
-
-`findByIdAndDelete(id)` şu kullanımın `_id` için hazırlanmış kısa yoludur:
+## Örnek 103 — `findByIdAndDelete(id)`
 
 ```js
 Movie.findOneAndDelete({
@@ -1456,25 +830,13 @@ Movie.findOneAndDelete({
 });
 ```
 
-## Örnek 111
-
----
-
-### `findOneAndDelete(filter)`
-
-Peki `_id` dışında başka bir filtreyle **tek bir document** bulup silmek istersek?
-
-Bu kez:
+## Örnek 104 — `findOneAndDelete(filter)`
 
 ```js
 Movie.findOneAndDelete(filter)
 ```
 
-## Örnek 112
-
-kullanabiliriz.
-
-Örneğin:
+## Örnek 105 — `findOneAndDelete(filter)`
 
 ```js
 const deletedMovie = await Movie.findOneAndDelete({
@@ -1483,13 +845,7 @@ const deletedMovie = await Movie.findOneAndDelete({
 });
 ```
 
-## Örnek 113
-
-Bu kod verilen filtreye uyan tek bir document'ı bulur ve siler.
-
-Hiçbir document bulunamazsa sonuç `null` olabilir.
-
-Fark:
+## Örnek 106 — `findOneAndDelete(filter)`
 
 ```text
 findByIdAndDelete(id)
@@ -1501,96 +857,7 @@ findOneAndDelete(filter)
 istediğimiz filtreyle tek document
 ```
 
-## Örnek 114
-
-şeklindedir.
-
----
-
-## Dört Güncel Silme Metodunu Yan Yana Görelim
-
-```text
-deleteOne(filter)
-↓
-filtreye uyan bir document'ı siler
-↓
-işlem sonucu döndürür
-↓
-deletedCount
-
-deleteMany(filter)
-↓
-filtreye uyan bütün document'ları siler
-↓
-işlem sonucu döndürür
-↓
-deletedCount
-
-findByIdAndDelete(id)
-↓
-_id ile tek document'ı bulur ve siler
-↓
-silinen Document'ı döndürebilir
-↓
-bulamazsa null
-
-findOneAndDelete(filter)
-↓
-istenen filtreyle tek document'ı bulur ve siler
-↓
-silinen Document'ı döndürebilir
-↓
-bulamazsa null
-```
-
-## Örnek 115
-
-Kısaca:
-
-```text
-Bir document silmek
-ve işlem sonucu yeterli
-→ deleteOne()
-
-Birden fazla document silmek
-→ deleteMany()
-
-_id ile tek document silmek
-ve silinen Document'ı da almak
-→ findByIdAndDelete()
-
-Başka bir filtreyle tek document silmek
-ve silinen Document'ı da almak
-→ findOneAndDelete()
-```
-
-## Örnek 116
-
-Bizim Route'umuz:
-
-```http
-DELETE /movies/:movieId
-```
-
-## Örnek 117
-
-olduğu için elimizde zaten `_id` var. Üstelik silinen filmi Response'ta göstermek istiyoruz.
-
-Bu yüzden:
-
-```js
-findByIdAndDelete(movieId)
-```
-
-## Örnek 118
-
-bizim senaryomuz için doğal bir seçimdir.
-
----
-
-## Eski Kodlarda `remove()` Görürsek Ne Anlama Geliyor?
-
-Eski Mongoose projelerinde şöyle kodlar görebiliriz:
+## Örnek 107 — Eski Kodlardaki remove() Kullanımı
 
 ```js
 await Movie.remove({
@@ -1598,22 +865,14 @@ await Movie.remove({
 });
 ```
 
-## Örnek 119
-
-`remove()` artık güncel bir Mongoose yöntemi değildir.
-
-Eski sürümlerde kullanılıyordu; daha sonra daha açık isimlere sahip:
+## Örnek 108 — Eski Kodlardaki remove() Kullanımı
 
 ```js
 deleteOne()
 deleteMany()
 ```
 
-## Örnek 120
-
-metotları tercih edildi.
-
-Eski kullanımın niyetine göre:
+## Örnek 109 — Eski Kodlardaki remove() Kullanımı
 
 ```text
 eski:
@@ -1623,51 +882,31 @@ remove(filter)
 deleteMany(filter)
 ```
 
-## Örnek 121
-
-Eski kod `single: true` kullanıyorsa amaç en fazla bir document silmekti ve güncel karşılığı:
+## Örnek 110 — Eski Kodlardaki remove() Kullanımı
 
 ```js
 deleteOne(filter)
 ```
 
-## Örnek 122
-
-olur.
-
-Mongoose 7 ile `remove()` Model ve Document API'sinden kaldırıldı.
-
-Bu yüzden yeni kodda:
+## Örnek 111 — Eski Kodlardaki remove() Kullanımı
 
 ```js
 remove()
 ```
 
-## Örnek 123
-
-kullanmayacağız.
-
----
-
-## Peki `findByIdAndRemove()` Nedir?
-
-Eski projelerde şu kodla da karşılaşabiliriz:
+## Örnek 112 — Eski findByIdAndRemove() Adının Karşılığı
 
 ```js
 Movie.findByIdAndRemove(movieId)
 ```
 
-## Örnek 124
-
-Bu yöntem eski Mongoose sürümlerinde:
+## Örnek 113 — Eski findByIdAndRemove() Adının Karşılığı
 
 ```js
 Movie.findByIdAndDelete(movieId)
 ```
 
-## Örnek 125
-
-ile aynı amaca hizmet eden eski bir isimdi.
+## Örnek 114 — Eski findByIdAndRemove() Adının Karşılığı
 
 ```text
 findByIdAndRemove()
@@ -1679,43 +918,25 @@ findByIdAndDelete()
 güncel isim
 ```
 
-## Örnek 126
-
-Mongoose 8 ile `findByIdAndRemove()` desteği kaldırıldı.
-
-Bu nedenle yeni kodda:
+## Örnek 115 — Eski findByIdAndRemove() Adının Karşılığı
 
 ```js
 Movie.findByIdAndDelete(movieId)
 ```
 
-## Örnek 127
-
-kullanacağız.
-
-Aynı eski isim ailesinde:
+## Örnek 116 — Eski findByIdAndRemove() Adının Karşılığı
 
 ```js
 findOneAndRemove()
 ```
 
-## Örnek 128
-
-da vardı.
-
-Onun güncel karşılığı:
+## Örnek 117 — Eski findByIdAndRemove() Adının Karşılığı
 
 ```js
 findOneAndDelete()
 ```
 
-## Örnek 129
-
-olur.
-
----
-
-## Eski ve Güncel İsimleri Birlikte Hatırlayalım
+## Örnek 118 — Eski ve Güncel İsimleri Birlikte Hatırlayalım
 
 ```text
 ESKİ
@@ -1737,19 +958,7 @@ GÜNCEL
 findOneAndDelete()
 ```
 
-## Örnek 130
-
-Bu eski metotları öğrenmemizin amacı onları kullanmak değildir.
-
-Ama eski bir GitHub projesinde, eski eğitim videosunda veya yıllar önce yazılmış bir backend'de gördüğümüzde neyin yerine geçtiğini anlayabiliriz.
-
----
-
-## index.js Dosyamızın İlgili Tam Hâli
-
-Dosya sürekliliğini yine koruyalım.
-
-`index.js`:
+## Örnek 119 — index.js Dosyasının Güncel Hâli
 
 ```js
 import "dotenv/config";
@@ -1817,6 +1026,12 @@ app.get("/movies/:movieId", async (req, res) => {
 
 app.post("/movies", async (req, res) => {
   try {
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
+      });
+    }
+
     const { title, releaseYear, voteAverage } = req.body;
 
     const movie = new Movie({
@@ -1832,6 +1047,12 @@ app.post("/movies", async (req, res) => {
       data: movie,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+      });
+    }
+
     console.error(error);
 
     res.status(500).json({
@@ -1847,6 +1068,12 @@ app.patch("/movies/:movieId", async (req, res) => {
     if (!mongoose.isObjectIdOrHexString(movieId)) {
       return res.status(400).json({
         message: "Geçersiz film kimliği.",
+      });
+    }
+
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
       });
     }
 
@@ -1894,6 +1121,12 @@ app.patch("/movies/:movieId", async (req, res) => {
       data: movie,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+      });
+    }
+
     console.error(error);
 
     res.status(500).json({
@@ -1941,16 +1174,15 @@ const startServer = async () => {
       console.log("Server 3000 portunda çalışıyor.");
     });
   } catch (error) {
-    console.error("Uygulama başlatılamadı.");
+    console.error("Uygulama başlatılamadı:", error.message);
+    process.exitCode = 1;
   }
 };
 
 startServer();
 ```
 
-## Örnek 131
-
-Artık API'mizde:
+## Örnek 120 — index.js Dosyasının Güncel Hâli
 
 ```text
 POST
@@ -1970,29 +1202,13 @@ DELETE
 Delete
 ```
 
-## Örnek 132
-
-işlemlerinin hepsi var.
-
-Bu dört kelimenin baş harflerini yan yana getirdiğimizde:
+## Örnek 121 — index.js Dosyasının Güncel Hâli
 
 ```text
 CRUD
 ```
 
-## Örnek 133
-
-ortaya çıkar.
-
-Ve aslında son birkaç bölümde adım adım bir CRUD API kurduk.
-
----
-
-## CRUD Artık Bir Kısaltma Değil
-
-CRUD kelimesini daha önce görmüş olabilirsiniz.
-
-Şimdi ise ne anlama geldiğini kodumuzun içinden biliyoruz.
+## Örnek 122 — CRUD Artık Bir Kısaltma Değil
 
 ```text
 C
@@ -2021,9 +1237,7 @@ Delete
 DELETE /movies/:movieId
 ```
 
-## Örnek 134
-
-Bu noktaya kadar ayrı ayrı öğrendiğimiz Route'lar artık tek bir bütün oluşturuyor:
+## Örnek 123 — CRUD Artık Bir Kısaltma Değil
 
 ```text
 Movie API
@@ -2035,23 +1249,13 @@ Movie API
 └── filmi sil
 ```
 
-## Örnek 135
-
-Backend'imizin ilk gerçek veri yönetimi döngüsünü tamamladık.
-
----
-
-## 🧠 Akılda Kalsın
-
-DELETE Route'umuz:
+## Örnek 124 — 🧠 Akılda Kalsın
 
 ```http
 DELETE /movies/:movieId
 ```
 
-## Örnek 136
-
-şu soruları cevaplıyor:
+## Örnek 125 — 🧠 Akılda Kalsın
 
 ```text
 DELETE
@@ -2065,27 +1269,21 @@ movieId
 HANGİ document?
 ```
 
-## Örnek 137
-
-Mongoose tarafında:
+## Örnek 126 — 🧠 Akılda Kalsın
 
 ```js
 const deletedMovie =
   await Movie.findByIdAndDelete(movieId);
 ```
 
-## Örnek 138
-
-kullanıyoruz.
-
-Sonuç:
+## Örnek 127 — 🧠 Akılda Kalsın
 
 ```text
-kimlik biçimi yanlış
+_id için gönderilen değer ObjectId biçimine uymuyor
 ↓
 400 Bad Request
 
-kimlik geçerli
+_id biçimi geçerli
 ama film yok
 ↓
 404 Not Found
@@ -2095,92 +1293,50 @@ film bulundu ve silindi
 200 OK
 ```
 
-## Örnek 139
-
-Silinen Document'ın bilgisini Response'ta görebilmemiz:
+## Örnek 128 — 🧠 Akılda Kalsın
 
 ```text
 MongoDB'de hâlâ bulunduğu
 ```
 
-## Örnek 140
-
-anlamına gelmez.
-
----
-
-## Bölüm Özeti
-
-Bu bölüme yanlışlıkla oluşturulmuş ikinci bir Dune kaydıyla başladık.
-
-İki kaydın başlığı aynı olsa da:
+## Örnek 129 — Bölüm Özeti
 
 ```text
 _id
 ```
 
-## Örnek 141
-
-değerleri farklıydı.
-
-Bu yüzden silinecek document'ı `_id` ile hedefledik.
-
-Route'umuzu:
+## Örnek 130 — Bölüm Özeti
 
 ```js
 app.delete("/movies/:movieId", ...)
 ```
 
-## Örnek 142
-
-şeklinde oluşturduk.
-
-URL'deki kimliği:
+## Örnek 131 — Bölüm Özeti
 
 ```js
 const { movieId } = req.params;
 ```
 
-## Örnek 143
-
-ile aldık.
-
-ObjectId biçimini kontrol ettik.
-
-Ardından:
+## Örnek 132 — Bölüm Özeti
 
 ```js
 const deletedMovie =
   await Movie.findByIdAndDelete(movieId);
 ```
 
-## Örnek 144
-
-ile document'ı bulup sildik.
-
-Film bulunamadığında:
+## Örnek 133 — Bölüm Özeti
 
 ```text
 404 Not Found
 ```
 
-## Örnek 145
-
-gönderdik.
-
-Silme başarılı olduğunda:
+## Örnek 134 — Bölüm Özeti
 
 ```text
 200 OK
 ```
 
-## Örnek 146
-
-ile silinen kaydın bilgisini Response olarak döndürdük.
-
-`204 No Content` seçeneğinin de bulunduğunu, fakat Body göndermek istediğimiz için bu bölümde `200 OK` kullandığımızı gördük.
-
-Ve sonunda şu yapıyı tamamladık:
+## Örnek 135 — Bölüm Özeti
 
 ```text
 Create
@@ -2189,130 +1345,4 @@ Update
 Delete
 ↓
 CRUD
-```
-
-## Örnek 147
-
----
-
-## Sonraki Adım
-
-CRUD API'miz artık çalışıyor.
-
-Bir filmi:
-
-```text
-oluşturabiliyoruz
-↓
-POST
-
-okuyabiliyoruz
-↓
-GET
-
-güncelleyebiliyoruz
-↓
-PATCH
-
-silebiliyoruz
-↓
-DELETE
-```
-
-## Örnek 148
-
-Ama şimdi başka bir sorun ortaya çıktı.
-
-Bütün bu Route'ları nereye yazdık?
-
-```text
-index.js
-```
-
-## Örnek 149
-
-dosyasına.
-
-Şu anda aynı dosyada:
-
-```text
-GET /
-GET /movies
-GET /movies/:movieId
-POST /movies
-PATCH /movies/:movieId
-DELETE /movies/:movieId
-MongoDB bağlantısı
-sunucunun başlatılması
-```
-
-## Örnek 150
-
-gibi farklı görevler bir arada duruyor.
-
-Film API'miz henüz küçük olduğu için kodu takip edebiliyoruz.
-
-Peki uygulamaya:
-
-```text
-users
-auth
-reviews
-favorites
-```
-
-## Örnek 151
-
-gibi yeni alanlar eklendiğinde ne olacak?
-
-Her yeni Route'u yine:
-
-```text
-index.js
-```
-
-## Örnek 152
-
-içine mi yazacağız?
-
-Bir süre sonra sorun yalnızca dosyanın uzunluğu olmayacak.
-
-Asıl sorun:
-
-```text
-hangi kod
-hangi göreve ait?
-```
-
-## Örnek 153
-
-sorusunun cevabını bulmanın zorlaşması olacak.
-
-İşte bir sonraki bölümde yalnızca bu problemi çözeceğiz.
-
-Önce iki sorumluluğu birbirinden ayıracağız:
-
-```text
-Router
-↓
-Hangi Request hangi işlemi çalıştıracak?
-
-Controller
-↓
-Request geldiğinde ne yapılacak?
-```
-
-## Örnek 154
-
-Ardından Express uygulamasını kuran kod ile uygulamayı başlatan kodu da ayıracağız:
-
-```text
-server.js
-↓
-Express uygulamasını kur
-
-index.js
-↓
-MongoDB'ye bağlan
-ve uygulamayı başlat
 ```

@@ -1,42 +1,21 @@
-# Bölüm 25 — Kitaptaki örnekler
+# Bölüm 25 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# MongoDB Bir Document'ı Diğerinden Nasıl Ayırır?
-
-## Yanlış Filmi Güncellemek Üzeresiniz
-
-Film platformunuz artık
-
-küçük bir deneme projesi değil.
-
-`movies` collection'ında
-
-binlerce film var.
-
-Bir gün yönetim panelini açıyorsunuz.
-
-Size küçük bir düzeltme görevi verilmiş:
-
-> Dune filminin puanını güncelle.
-
-Kolay.
-
-Arama kutusuna:
+## Örnek 1 — Aynı Adı Taşıyan İki Film
 
 ```text
-Dune
+Dune — 1984
+Dune — 2021
 ```
 
-## Örnek 2
+## Örnek 2 — Aynı Adı Taşıyan İki Film
 
-yazıyorsunuz.
+```text
+title = "Dune"
+```
 
-Enter.
-
-Ve ekranda iki sonuç beliriyor:
+## Örnek 3 — Aynı Adı Taşıyan İki Film
 
 ```text
 Dune — 1984
@@ -44,151 +23,44 @@ Dune — 1984
 Dune — 2021
 ```
 
-## Örnek 3
-
-Bir saniye.
-
-İkisinin de adı aynı.
-
-Siz:
+## Örnek 4 — Aynı Adı Taşıyan İki Film
 
 ```text
 Dune — 2021
 ```
 
-## Örnek 4
-
-kaydıyla ilgileniyorsunuz.
-
-Şimdi backend tarafını düşünün.
-
-Eğer MongoDB'de yalnızca:
+## Örnek 5 — Aynı Adı Taşıyan İki Film
 
 ```text
 title = "Dune"
 ```
 
-## Örnek 5
-
-koşuluyla arama yaparsak,
-
-bu koşul:
-
-```text
-Dune — 1984
-
-Dune — 2021
-```
-
-## Örnek 6
-
-document'larının ikisiyle de
-
-eşleşebilir.
-
-İşte sorun burada.
-
-Biz:
-
-```text
-Dune — 2021
-```
-
-## Örnek 7
-
-document'ını hedeflemek istiyoruz.
-
-Ama kullandığımız bilgi:
-
-```text
-title = "Dune"
-```
-
-## Örnek 8
-
-bunu tek başına
-
-kesinleştirmiyor.
-
-Yani artık ihtiyacımız yalnızca:
-
-> Dune adlı filmi bul.
-
-değil.
-
-Asıl ihtiyacımız:
-
-> Collection içindeki
-> tam olarak bu document'ı bul.
-
-olmaya başladı.
-
----
-
-## Yılı da Göndersek?
-
-Aklınıza hemen bir çözüm gelebilir:
-
-> Filmin yılını da kullanalım.
-
-O zaman:
+## Örnek 6 — Başlık ve Yılın Kimlik Olarak Sınırları
 
 ```text
 title       → Dune
 releaseYear → 2021
 ```
 
-## Örnek 9
-
-diyebiliriz.
-
-Ve büyük ihtimalle
-
-aradığımız filmi buluruz.
-
-Sorun çözülmüş gibi görünüyor.
-
-Ama biraz daha düşünelim.
-
-`title` nedir?
+## Örnek 7 — Başlık ve Yılın Kimlik Olarak Sınırları
 
 ```text
 Filmin adı.
 ```
 
-## Örnek 10
-
-`releaseYear` nedir?
+## Örnek 8 — Başlık ve Yılın Kimlik Olarak Sınırları
 
 ```text
 Filmin yayın yılı.
 ```
 
-## Örnek 11
-
-Yani ikisi de
-
-film hakkında tuttuğumuz:
+## Örnek 9 — Başlık ve Yılın Kimlik Olarak Sınırları
 
 ```text
 veriler
 ```
 
-## Örnek 12
-
-dir.
-
-Ve bu veriler
-
-değişebilir.
-
-Başlık yanlış girilmiş olabilir.
-
-Yayın yılı düzeltilebilir.
-
-Başka bilgiler güncellenebilir.
-
-Demek ki:
+## Örnek 10 — Başlık ve Yılın Kimlik Olarak Sınırları
 
 ```text
 title
@@ -198,52 +70,19 @@ releaseYear
 rating
 ```
 
-## Örnek 13
-
-bir document'ın
-
-**içeriğini anlatır.**
-
-Fakat bizim başka bir ihtiyacımız var.
-
-Biz:
-
-> Bu document'ın içeriği nedir?
-
-sorusunu değil,
-
-> Collection'daki document'lardan
-> tam olarak hangisi?
-
-sorusunu cevaplamak istiyoruz.
-
-Bu ikisi aynı soru değildir.
-
----
-
-## İçerik Değişse Bile Document Aynı Document
-
-Şimdi `Dune — 2021`
-
-document'ını seçtiğinizi düşünün.
-
-Başlığı yanlış yazılmış olsun:
+## Örnek 11 — İçerik Değişirken Kaydın Kimliğini Korumak
 
 ```text
 Dunne
 ```
 
-## Örnek 14
-
-Düzeltiyorsunuz:
+## Örnek 12 — İçerik Değişirken Kaydın Kimliğini Korumak
 
 ```text
 Dune
 ```
 
-## Örnek 15
-
-Sonra puanı değişiyor:
+## Örnek 13 — İçerik Değişirken Kaydın Kimliğini Korumak
 
 ```text
 8.0
@@ -251,11 +90,7 @@ Sonra puanı değişiyor:
 8.1
 ```
 
-## Örnek 16
-
-Belki daha sonra
-
-başka alanlar da değişecek.
+## Örnek 14 — İçerik Değişirken Kaydın Kimliğini Korumak
 
 ```text
 title değişti.
@@ -265,29 +100,13 @@ rating değişti.
 başka bilgiler değişti.
 ```
 
-## Örnek 17
-
-Ama siz hâlâ:
+## Örnek 15 — İçerik Değişirken Kaydın Kimliğini Korumak
 
 ```text
 aynı document
 ```
 
-## Örnek 18
-
-üzerinde çalışıyorsunuz.
-
-İşte ihtiyacımız burada
-
-çok daha net ortaya çıkıyor.
-
-Document'ın içeriğinden bağımsız olarak
-
-onu diğer document'lardan
-
-ayırt edebileceğimiz
-
-bir kimlik gerekiyor.
+## Örnek 16 — İçerik Değişirken Kaydın Kimliğini Korumak
 
 ```text
 Document'ın bilgileri
@@ -299,15 +118,7 @@ Document'ın kimliği
 Onu diğer kayıtlardan ayırır.
 ```
 
-## Örnek 19
-
----
-
-## Her Document'ın Kendine Ait Bir Kimliği Olsaydı?
-
-`movies` collection'ımıza
-
-yeniden bakalım.
+## Örnek 17 — Her Kayıt İçin Ayrı Bir Kimlik
 
 ```text
 movies
@@ -318,13 +129,7 @@ movies
 └── Arrival
 ```
 
-## Örnek 20
-
-Şimdi her document'ın
-
-kendine ait bir kimliği
-
-olduğunu düşünün.
+## Örnek 18 — Her Kayıt İçin Ayrı Bir Kimlik
 
 ```text
 Dune — 1984
@@ -336,57 +141,25 @@ Dune — 2021
 Kimlik: B
 ```
 
-## Örnek 21
-
-Artık:
-
-> Dune'u güncelle.
-
-demek zorunda değiliz.
-
-Şöyle düşünebiliriz:
-
-> Kimliği B olan document'ı güncelle.
-
-Film adı değişse bile:
+## Örnek 19 — Her Kayıt İçin Ayrı Bir Kimlik
 
 ```text
 Kimlik: B
 ```
 
-## Örnek 22
-
-aynı document'ı göstermeye devam eder.
-
-Puan değişse bile:
+## Örnek 20 — Her Kayıt İçin Ayrı Bir Kimlik
 
 ```text
 Kimlik: B
 ```
 
-## Örnek 23
-
-bizi yine aynı document'a götürür.
-
-İşte MongoDB'de
-
-document'ları birbirinden ayırmak için
-
-özel bir field bulunur:
+## Örnek 21 — Her Kayıt İçin Ayrı Bir Kimlik
 
 ```text
 _id
 ```
 
-## Örnek 24
-
----
-
-## Demek `_id` Bir Field
-
-Bir önceki bölümde
-
-şu yapıyı öğrenmiştik:
+## Örnek 22 — Kimliği Taşıyan `_id` Alanı
 
 ```text
 Field
@@ -394,11 +167,7 @@ Field
 Value
 ```
 
-## Örnek 25
-
-Şimdi document'ımıza
-
-yeni gözlerle bakalım.
+## Örnek 23 — Kimliği Taşıyan `_id` Alanı
 
 ```text
 _id
@@ -406,11 +175,7 @@ _id
 Document'ın kimliğini taşıyan field
 ```
 
-## Örnek 26
-
-Örneğin MongoDB'de
-
-bir document şöyle görünebilir:
+## Örnek 24 — Kimliği Taşıyan `_id` Alanı
 
 ```text
 _id          → ?
@@ -419,19 +184,7 @@ releaseYear  → 2021
 rating       → 8.1
 ```
 
-## Örnek 27
-
-`title` filmin adını,
-
-`releaseYear` yayın yılını,
-
-`rating` puanını taşır.
-
-`_id` ise başka bir soruya cevap verir:
-
-> Bu document hangisi?
-
-Bu nedenle:
+## Örnek 25 — Kimliği Taşıyan `_id` Alanı
 
 ```text
 title
@@ -443,137 +196,24 @@ _id
 Document'ı tanımlayan kimlik
 ```
 
-## Örnek 28
+## Örnek 26 — Kimlik Alanı ile Kimlik Değeri
 
-ayrımını yapmak önemlidir.
-
----
-
-## Ama Bir Şey Eksik
-
-`_id` alanını öğrendik.
-
-Fakat karşısına
-
-ne yazacağız?
-
-```text
-_id → ?
+```json
+{
+  "_id": 42,
+  "title": "Dune",
+  "releaseYear": 2021,
+  "rating": 8.1
+}
 ```
 
-## Örnek 29
-
-Bir sayı olabilir mi?
-
-```text
-_id → 1
-```
-
-## Örnek 30
-
-Bir metin olabilir mi?
-
-```text
-_id → "dune-2021"
-```
-
-## Örnek 31
-
-Yoksa MongoDB'nin
-
-bunun için kullandığı
-
-özel bir yapı mı var?
-
-Şimdi MongoDB'de
-
-bir document açtığınızı düşünün.
-
-Karşınıza şu çıkıyor:
+## Örnek 27 — Kimlik Alanı ile Kimlik Değeri
 
 ```text
 _id: ObjectId("507f191e810c19729de860ea")
 ```
 
-## Örnek 32
-
-Durun.
-
-```text
-_id
-```
-
-## Örnek 33
-
-kısmını artık biliyoruz.
-
-Bu bir field.
-
-Ama karşısındaki:
-
-```text
-ObjectId("507f191e810c19729de860ea")
-```
-
-## Örnek 34
-
-ne?
-
-Üstelik bunu
-
-biz yazmadık.
-
-Nereden geldi?
-
-Neden:
-
-```text
-1
-```
-
-## Örnek 35
-
-gibi basit bir sayı değil?
-
-Neden bu kadar uzun?
-
-Ve MongoDB,
-
-bu değeri nasıl oluşturuyor?
-
-Artık `_id` alanına
-
-neden ihtiyaç duyduğumuzu biliyoruz.
-
-Şimdi sıra,
-
-o alanın karşısında gördüğümüz
-
-garip değeri çözmekte.
-
-```text
-_id
-↓
-Kimlik field'ı
-
-ObjectId(...)
-↓
-?
-```
-
-## Örnek 36
-
-İşte şimdi
-
-**ObjectId'nin içine girmeye hazırız.**
-
----
-
-## Bölüm Özeti
-
-Bu bölümde
-
-küçük görünen bir sorunla başladık:
+## Örnek 28 — Bölüm Özeti
 
 ```text
 Dune — 1984
@@ -581,19 +221,13 @@ Dune — 1984
 Dune — 2021
 ```
 
-## Örnek 37
-
-İki document'ın da:
+## Örnek 29 — Bölüm Özeti
 
 ```text
 title = "Dune"
 ```
 
-## Örnek 38
-
-değerine sahip olabileceğini gördük.
-
-Bu yüzden yalnızca:
+## Örnek 30 — Bölüm Özeti
 
 ```text
 title
@@ -603,51 +237,25 @@ releaseYear
 rating
 ```
 
-## Örnek 39
-
-gibi bilgilere bakmanın
-
-bir document'ı her zaman
-
-kesin biçimde tanımlamak için
-
-yeterli olmadığını fark ettik.
-
-Çünkü bunlar:
+## Örnek 31 — Bölüm Özeti
 
 ```text
 document'ın içeriğidir.
 ```
 
-## Örnek 40
-
-Ve içerik:
+## Örnek 32 — Bölüm Özeti
 
 ```text
 değişebilir.
 ```
 
-## Örnek 41
-
-Bizim ihtiyaç duyduğumuz şey ise
-
-document'ın içeriğinden bağımsız olarak
-
-onu diğer document'lardan
-
-ayırt edebilecek bir kimlikti.
-
-MongoDB'de bu görev için
-
-özel bir field bulunur:
+## Örnek 33 — Bölüm Özeti
 
 ```text
 _id
 ```
 
-## Örnek 42
-
-Artık şu ayrımı biliyoruz:
+## Örnek 34 — Bölüm Özeti
 
 ```text
 title
@@ -660,64 +268,14 @@ Document'ı diğerlerinden
 ayırt eden kimlik field'ı
 ```
 
-## Örnek 43
-
-Ama bölümün sonunda
-
-yeni bir şey fark ettik.
-
-`_id` field'ının karşısında
-
-şuna benzeyen bir değer vardı:
+## Örnek 35 — Bölüm Özeti
 
 ```text
 ObjectId("507f191e810c19729de860ea")
 ```
 
-## Örnek 44
-
-`_id` kısmını artık biliyoruz.
-
-Fakat:
+## Örnek 36 — Bölüm Özeti
 
 ```text
 ObjectId(...)
-```
-
-## Örnek 45
-
-hâlâ çözülmeyi bekliyor.
-
----
-
-## Sonraki Adım
-
-Bir sonraki bölümde
-
-şu sorunun peşine düşeceğiz:
-
-**ObjectId Nedir ve Neden Böyle Görünür?**
-
-Neden:
-
-```text
-1
-```
-
-## Örnek 46
-
-veya:
-
-```text
-"film-42"
-```
-
-## Örnek 47
-
-gibi basit bir değer yerine
-
-şuna benzeyen bir yapı görüyoruz?
-
-```text
-ObjectId("507f191e810c19729de860ea")
 ```

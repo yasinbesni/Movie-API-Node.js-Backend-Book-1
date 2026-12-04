@@ -1,14 +1,8 @@
-# Bölüm 33 — Kitaptaki örnekler
+# Bölüm 33 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# GET /movies ile MongoDB'deki Filmleri Nasıl Getiririz?
-
-## Bu Route Bir Süredir Rol Yapıyordu
-
-Express'i ilk öğrenirken şöyle bir Route yazmıştık:
+## Örnek 1 — Kayıtlı Filmleri API Üzerinden Listelemek
 
 ```js
 app.get("/movies", (req, res) => {
@@ -16,152 +10,25 @@ app.get("/movies", (req, res) => {
 });
 ```
 
-## Örnek 2
-
-O gün için görevini yapıyordu.
-
-`GET /movies` Request'i geliyordu ve Express bir Response gönderiyordu.
-
-Ama kabul edelim:
-
-```text
-Filmler görüntüleniyor.
-```
-
-## Örnek 3
-
-derken ortada gerçekten görüntülenen hiçbir film yoktu.
-
-Henüz MongoDB yoktu.
-
-`movies` collection'ı yoktu.
-
-Interstellar yoktu.
-
-Dune yoktu.
-
-Route biraz rol yapıyordu.
-
-Şimdi durum değişti.
-
-Bir önceki bölümlerde MongoDB'ye gerçekten iki film kaydettik:
-
-```text
-movies
-│
-├── Interstellar
-└── Dune
-```
-
-## Örnek 4
-
-Artık şu cümlenin hakkını verebiliriz:
-
-```text
-Filmler görüntüleniyor.
-```
-
-## Örnek 5
-
-Bu kez gerçekten filmleri getireceğiz.
-
----
-
-## Kullanıcı Atlas'ı Açmak Zorunda mı?
-
-Biz geliştirici olarak Atlas'a girip:
-
-```text
-Data Explorer
-↓
-movieApp
-↓
-movies
-```
-
-## Örnek 6
-
-yolundan kayıtları görebiliyoruz.
-
-Ama film platformunu kullanan biri neden Atlas'a girsin?
-
-Kullanıcı yalnızca uygulamayı açar.
-
-Frontend de backend'e şöyle der:
+## Örnek 2 — İstemcinin Film Listesine Erişmesi
 
 ```http
 GET /movies
 ```
 
-## Örnek 7
-
-Yani:
-
-> Bana filmleri gönder.
-
-Backend'in yapması gereken şey artık ters yönde bir yolculuk kurmak:
-
-```text
-MongoDB
-↓
-filmleri bul
-↓
-Express
-↓
-Response
-↓
-kullanıcı
-```
-
-## Örnek 8
-
-32. bölümde veri:
-
-```text
-kullanıcıdan MongoDB'ye
-```
-
-## Örnek 9
-
-gidiyordu.
-
-Bu bölümde:
-
-```text
-MongoDB'den kullanıcıya
-```
-
-## Örnek 10
-
-gelecek.
-
----
-
-## Hangi Dosyada Çalışıyoruz?
-
-Yeni bir dosya açmıyoruz.
-
-Yine:
+## Örnek 3 — Hangi Dosyada Çalışıyoruz?
 
 ```text
 index.js
 ```
 
-## Örnek 11
-
-dosyasındayız.
-
-32. bölümde `Movie` Model'ini zaten bu dosyaya import etmiştik:
+## Örnek 4 — Hangi Dosyada Çalışıyoruz?
 
 ```js
 import { Movie } from "./src/db/models/movie.js";
 ```
 
-## Örnek 12
-
-Bu yüzden tekrar yeni bir import eklememize gerek yok.
-
-Elimizde zaten şu bağlantı var:
+## Örnek 5 — Hangi Dosyada Çalışıyoruz?
 
 ```text
 index.js
@@ -171,9 +38,7 @@ Movie Model
 movies collection
 ```
 
-## Örnek 13
-
-Şimdi tek ihtiyacımız:
+## Örnek 6 — Hangi Dosyada Çalışıyoruz?
 
 ```text
 Movie Model'e
@@ -181,76 +46,38 @@ Movie Model'e
 demek.
 ```
 
-## Örnek 14
-
-Peki bunu Mongoose'ta nasıl söyleyeceğiz?
-
----
-
-## Önce GET /movies Route'unu Oluşturalım
-
-`index.js` içine şu Route'u ekleyelim:
+## Örnek 7 — Önce GET /movies Route'unu Oluşturalım
 
 ```js
 app.get("/movies", async (req, res) => {
 });
 ```
 
-## Örnek 15
-
-Burada `async` kullanmamızın nedeni birazdan MongoDB'den veri bekleyecek olmamız.
-
-Ama Route şu anda boş.
-
-Express `GET /movies` Request'ini karşılayabilir.
-
-Fakat MongoDB'ye henüz hiçbir soru sormuyor.
-
-Şimdi eksik olan cümleyi Mongoose'a söylemeliyiz:
-
-> `movies` collection'ındaki filmleri bul.
-
----
-
-## Movie Model'e "Filmleri Bul" Nasıl Deriz?
-
-Mongoose Model'lerinde document aramak için:
+## Örnek 8 — Movie Model'e "Filmleri Bul" Nasıl Deriz?
 
 ```js
 find()
 ```
 
-## Örnek 16
-
-metodu bulunur.
-
-Bizim Model'imiz:
+## Örnek 9 — Movie Model'e "Filmleri Bul" Nasıl Deriz?
 
 ```js
 Movie
 ```
 
-## Örnek 17
-
-olduğuna göre şu kodu yazabiliriz:
+## Örnek 10 — Movie Model'e "Filmleri Bul" Nasıl Deriz?
 
 ```js
 Movie.find({})
 ```
 
-## Örnek 18
-
-Buradaki:
+## Örnek 11 — Movie Model'e "Filmleri Bul" Nasıl Deriz?
 
 ```text
 Movie
 ```
 
-## Örnek 19
-
-hangi collection ile çalışacağımızı biliyor.
-
-Bizim örneğimizde:
+## Örnek 12 — Movie Model'e "Filmleri Bul" Nasıl Deriz?
 
 ```text
 Movie Model
@@ -258,81 +85,43 @@ Movie Model
 movies collection
 ```
 
-## Örnek 20
-
-ilişkisi vardı.
-
-`find` ise:
+## Örnek 13 — Movie Model'e "Filmleri Bul" Nasıl Deriz?
 
 ```text
 bul
 ```
 
-## Örnek 21
-
-anlamına geliyor.
-
-Peki parantezin içindeki:
+## Örnek 14 — Movie Model'e "Filmleri Bul" Nasıl Deriz?
 
 ```js
 {}
 ```
 
-## Örnek 22
-
-ne?
-
-Bu boş nesne:
+## Örnek 15 — Movie Model'e "Filmleri Bul" Nasıl Deriz?
 
 ```text
 özel bir filtre vermiyorum
 ```
 
-## Örnek 23
-
-demektir.
-
-Yani:
+## Örnek 16 — Movie Model'e "Filmleri Bul" Nasıl Deriz?
 
 ```js
 Movie.find({})
 ```
 
-## Örnek 24
-
-satırını şimdilik şöyle okuyabiliriz:
-
-> `movies` collection'ındaki bütün document'ları bul.
-
-Tam da istediğimiz şey.
-
----
-
-## Peki Sonuç Nereye Gelecek?
-
-MongoDB'ye:
+## Örnek 17 — Sorgu Sonucunu Bir Değişkende Tutmak
 
 ```js
 Movie.find({})
 ```
 
-## Örnek 25
-
-dedik.
-
-Ama filmleri bir yerde tutmamız gerekiyor.
-
-Şöyle yazalım:
+## Örnek 18 — Sorgu Sonucunu Bir Değişkende Tutmak
 
 ```js
 const movies = await Movie.find({});
 ```
 
-## Örnek 26
-
-Bu satır bölümün merkezidir.
-
-Birlikte okuyalım:
+## Örnek 19 — Sorgu Sonucunu Bir Değişkende Tutmak
 
 ```text
 Movie
@@ -352,18 +141,14 @@ movies
 bulunan filmleri burada tut
 ```
 
-## Örnek 27
-
-Eğer collection'ımızda:
+## Örnek 20 — Sorgu Sonucunu Bir Değişkende Tutmak
 
 ```text
 Interstellar
 Dune
 ```
 
-## Örnek 28
-
-varsa `movies` değişkeni kabaca şöyle düşünülebilir:
+## Örnek 21 — Sorgu Sonucunu Bir Değişkende Tutmak
 
 ```js
 [
@@ -380,45 +165,25 @@ varsa `movies` değişkeni kabaca şöyle düşünülebilir:
 ]
 ```
 
-## Örnek 29
-
-Dikkatinizi çeken bir şey oldu mu?
-
-Sonuç tek bir nesne değil.
-
-Bir:
+## Örnek 22 — Sorgu Sonucunu Bir Değişkende Tutmak
 
 ```text
 dizi
 ```
 
-## Örnek 30
-
----
-
-## Neden Sonuç Bir Dizi?
-
-Çünkü:
+## Örnek 23 — Neden Sonuç Bir Dizi?
 
 ```js
 find({})
 ```
 
-## Örnek 31
-
-tek bir film aramıyor.
-
-Koşula uyan:
+## Örnek 24 — Neden Sonuç Bir Dizi?
 
 ```text
 bütün document'ları
 ```
 
-## Örnek 32
-
-arıyor.
-
-Bizim collection'ımızda iki film olduğu için sonuç iki elemanlı bir dizi olabilir:
+## Örnek 25 — Neden Sonuç Bir Dizi?
 
 ```text
 [
@@ -427,23 +192,13 @@ Bizim collection'ımızda iki film olduğu için sonuç iki elemanlı bir dizi o
 ]
 ```
 
-## Örnek 33
-
-Yarın 50 film olursa dizi 50 eleman içerebilir.
-
-Hiç film yoksa?
-
-Sonuç:
+## Örnek 26 — Neden Sonuç Bir Dizi?
 
 ```js
 []
 ```
 
-## Örnek 34
-
-olur.
-
-Yani `find()` ile çoklu sonuç beklediğimiz için:
+## Örnek 27 — Neden Sonuç Bir Dizi?
 
 ```text
 movies
@@ -451,39 +206,19 @@ movies
 dizi
 ```
 
-## Örnek 35
-
-olarak düşünmek doğru olur.
-
-Bu ayrım, 34. bölümde tek bir filmi `_id` üzerinden aramaya başladığımızda daha da anlamlı hâle gelecek.
-
----
-
-## Küçük Ama Önemli Bir Ayrıntı: find() Hemen Diziyi mi Döndürüyor?
-
-Burada teknik olarak küçük bir ayrıntı var.
-
-Şu çağrı:
+## Örnek 28 — Sorgu Nesnesi ile Sonuç Dizisi
 
 ```js
 Movie.find({})
 ```
 
-## Örnek 36
-
-Mongoose tarafında bir:
+## Örnek 29 — Sorgu Nesnesi ile Sonuç Dizisi
 
 ```text
 Query
 ```
 
-## Örnek 37
-
-yani sorgu nesnesi oluşturur.
-
-Bu kelime sizi durdurmasın.
-
-Şimdilik şöyle düşünmeniz yeterli:
+## Örnek 30 — Sorgu Nesnesi ile Sonuç Dizisi
 
 ```text
 Movie.find({})
@@ -499,73 +234,37 @@ movies
 bulunan Document'lar
 ```
 
-## Örnek 38
-
-Bu nedenle:
+## Örnek 31 — Sorgu Nesnesi ile Sonuç Dizisi
 
 ```js
 const movies = await Movie.find({});
 ```
 
-## Örnek 39
-
-yazıyoruz.
-
-`await` tamamlandıktan sonra `movies`, bulunan Mongoose Document'larından oluşan bir dizi olur.
-
-Query konusunu ileride daha ayrıntılı inceleyeceğiz.
-
-Bu bölümde asıl ihtiyacımız:
+## Örnek 32 — Sorgu Nesnesi ile Sonuç Dizisi
 
 ```text
 MongoDB'deki filmleri almak.
 ```
 
-## Örnek 40
-
----
-
-## Filmleri Bulduk. Ama Kullanıcı Henüz Görmedi.
-
-Şu satır çalıştı:
+## Örnek 33 — Sonucu HTTP Yanıtına Hazırlamak
 
 ```js
 const movies = await Movie.find({});
 ```
 
-## Örnek 41
-
-Artık filmler backend'imizin içinde.
-
-Ama Postman henüz onları göremez.
-
-Çünkü Request'in bir de Response tarafı var.
-
-32. bölümde yeni bir kayıt oluşturduğumuz için:
+## Örnek 34 — Sonucu HTTP Yanıtına Hazırlamak
 
 ```text
 201 Created
 ```
 
-## Örnek 42
-
-kullanmıştık.
-
-Bu kez yeni bir kaynak oluşturmuyoruz.
-
-Var olan filmleri başarıyla getiriyoruz.
-
-Bu durumda:
+## Örnek 35 — Sonucu HTTP Yanıtına Hazırlamak
 
 ```text
 200 OK
 ```
 
-## Örnek 43
-
-durum kodunu kullanabiliriz.
-
-Buradaki anlam:
+## Örnek 36 — Sonucu HTTP Yanıtına Hazırlamak
 
 ```text
 200
@@ -577,9 +276,7 @@ OK
 Request başarıyla işlendi
 ```
 
-## Örnek 44
-
-Yani:
+## Örnek 37 — Sonucu HTTP Yanıtına Hazırlamak
 
 ```text
 GET /movies
@@ -589,23 +286,13 @@ filmler başarıyla bulundu
 200 OK
 ```
 
-## Örnek 45
-
----
-
-## Filmleri Response Olarak Gönderelim
-
-Artık elimizde:
+## Örnek 38 — Filmleri Response Olarak Gönderelim
 
 ```js
 movies
 ```
 
-## Örnek 46
-
-değişkeni var.
-
-Bunu Response Body içinde kullanıcıya gönderebiliriz:
+## Örnek 39 — Filmleri Response Olarak Gönderelim
 
 ```js
 res.status(200).json({
@@ -614,9 +301,7 @@ res.status(200).json({
 });
 ```
 
-## Örnek 47
-
-Böylece yol tamamlanır:
+## Örnek 40 — Filmleri Response Olarak Gönderelim
 
 ```text
 MongoDB
@@ -632,33 +317,19 @@ JSON Response
 Postman
 ```
 
-## Örnek 48
-
-32. bölümde:
+## Örnek 41 — Filmleri Response Olarak Gönderelim
 
 ```text
 Request Body → MongoDB
 ```
 
-## Örnek 49
-
-köprüsünü kurmuştuk.
-
-Şimdi:
+## Örnek 42 — Filmleri Response Olarak Gönderelim
 
 ```text
 MongoDB → Response Body
 ```
 
-## Örnek 50
-
-köprüsünü kuruyoruz.
-
----
-
-## GET /movies Route'unun Tam Hâli
-
-Şimdi parçaları birleştirelim:
+## Örnek 43 — GET /movies Route'unun Tam Hâli
 
 ```js
 app.get("/movies", async (req, res) => {
@@ -679,9 +350,7 @@ app.get("/movies", async (req, res) => {
 });
 ```
 
-## Örnek 51
-
-Bu Route'u bir hikâye gibi okuyabiliriz:
+## Örnek 44 — GET /movies Route'unun Tam Hâli
 
 ```text
 GET /movies geldi
@@ -693,29 +362,13 @@ sonucu movies içine al
 200 OK ile JSON olarak gönder
 ```
 
-## Örnek 52
-
-Asıl işin kalbi yalnızca şu satır:
+## Örnek 45 — GET /movies Route'unun Tam Hâli
 
 ```js
 const movies = await Movie.find({});
 ```
 
-## Örnek 53
-
-Geri kalan kod Request'i karşılıyor, başarılı sonucu gönderiyor ve beklenmeyen bir hata olursa Response'un cevapsız kalmasını engelliyor.
-
----
-
-## index.js Şimdi Nasıl Görünüyor?
-
-Dosya sürekliliğini koruyalım.
-
-32. bölümdeki `POST /movies` Route'umuzu silmiyoruz.
-
-Yanına `GET /movies` Route'unu ekliyoruz.
-
-`index.js` dosyamızın ilgili hâli:
+## Örnek 46 — index.js Dosyasının Güncel Hâli
 
 ```js
 import "dotenv/config";
@@ -751,6 +404,12 @@ app.get("/movies", async (req, res) => {
 
 app.post("/movies", async (req, res) => {
   try {
+    if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+      return res.status(400).json({
+        message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
+      });
+    }
+
     const { title, releaseYear, voteAverage } = req.body;
 
     const movie = new Movie({
@@ -766,6 +425,12 @@ app.post("/movies", async (req, res) => {
       data: movie,
     });
   } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Film bilgileri geçerli değil. Başlığı ve sayısal alanları kontrol edin.",
+      });
+    }
+
     console.error(error);
 
     res.status(500).json({
@@ -782,16 +447,15 @@ const startServer = async () => {
       console.log("Server 3000 portunda çalışıyor.");
     });
   } catch (error) {
-    console.error("Uygulama başlatılamadı.");
+    console.error("Uygulama başlatılamadı:", error.message);
+    process.exitCode = 1;
   }
 };
 
 startServer();
 ```
 
-## Örnek 54
-
-Şimdi aynı yol üzerinde iki farklı davranışımız var:
+## Örnek 47 — index.js Dosyasının Güncel Hâli
 
 ```text
 GET /movies
@@ -803,88 +467,44 @@ POST /movies
 yeni film oluştur
 ```
 
-## Örnek 55
-
-Yol aynı:
+## Örnek 48 — index.js Dosyasının Güncel Hâli
 
 ```text
 /movies
 ```
 
-## Örnek 56
-
-Ama HTTP yöntemi farklı olduğu için Express farklı Route'u çalıştırıyor.
-
-Daha önce öğrendiğimiz GET ve POST farkı artık gerçek MongoDB işlemleri yapıyor.
-
----
-
-## Şimdi Gerçekten Deneyelim
-
-Sunucuyu çalıştıralım:
+## Örnek 49 — Şimdi Gerçekten Deneyelim
 
 ```bash
-npm start
+npm run dev
 ```
 
-## Örnek 57
-
-Bağlantı başarılıysa terminalde:
+## Örnek 50 — Şimdi Gerçekten Deneyelim
 
 ```text
 MongoDB bağlantısı başarılı.
 Server 3000 portunda çalışıyor.
 ```
 
-## Örnek 58
-
-mesajlarını görmeliyiz.
-
-Şimdi Postman'e geçelim.
-
-HTTP yöntemini:
+## Örnek 51 — Şimdi Gerçekten Deneyelim
 
 ```text
 GET
 ```
 
-## Örnek 59
-
-seçelim.
-
-Adres:
+## Örnek 52 — Şimdi Gerçekten Deneyelim
 
 ```text
 http://localhost:3000/movies
 ```
 
-## Örnek 60
-
-olsun.
-
-Bu Request için Body göndermemize gerek yok.
-
-Çünkü backend'e yeni bir film vermiyoruz.
-
-Backend'den var olan filmleri istiyoruz.
-
-`Send` düğmesine basalım.
-
----
-
-## Bu Kez Response'ta Gerçek Filmler Var
-
-İşlem başarılıysa:
+## Örnek 53 — Bu Kez Response'ta Gerçek Filmler Var
 
 ```text
 200 OK
 ```
 
-## Örnek 61
-
-görmeliyiz.
-
-Response Body ise şuna benzer olabilir:
+## Örnek 54 — Bu Kez Response'ta Gerçek Filmler Var
 
 ```json
 {
@@ -906,24 +526,14 @@ Response Body ise şuna benzer olabilir:
 }
 ```
 
-## Örnek 62
-
-Mongoose'un eklediği bazı alanları da Response içinde görebilirsiniz.
-
-Ayrıca filmlerin sırası sizde farklı olabilir.
-
-Çünkü henüz MongoDB'ye:
+## Örnek 55 — Bu Kez Response'ta Gerçek Filmler Var
 
 ```text
 önce şu filmi,
 sonra bunu getir
 ```
 
-## Örnek 63
-
-gibi bir sıralama kuralı vermedik.
-
-Şimdilik önemli olan:
+## Örnek 56 — Bu Kez Response'ta Gerçek Filmler Var
 
 ```text
 Interstellar
@@ -931,84 +541,23 @@ ve
 Dune
 ```
 
-## Örnek 64
+## Örnek 57 — Ekleme ve Listelemeyi Birlikte Sınayalım
 
-verilerinin gerçekten MongoDB'den gelip Response'a ulaşması.
-
----
-
-## Bir Zamanlar Sadece "Filmler Görüntüleniyor" Diyorduk
-
-Bölümün başındaki eski Route'u hatırlayın:
-
-```js
-app.get("/movies", (req, res) => {
-  res.send("Filmler görüntüleniyor.");
-});
+```json
+{
+  "title": "The Martian",
+  "releaseYear": 2015,
+  "voteAverage": 8
+}
 ```
 
-## Örnek 65
-
-O Route yalnızca bir cümle gönderiyordu.
-
-Şimdiki Route ise:
-
-```js
-app.get("/movies", async (req, res) => {
-  const movies = await Movie.find({});
-
-  res.status(200).json({
-    message: "Filmler getirildi.",
-    data: movies,
-  });
-});
-```
-
-## Örnek 66
-
-gerçekten veritabanına gidiyor.
-
-Aradaki fark küçük görünse de backend açısından büyük:
-
-```text
-ESKİ
-GET /movies
-↓
-hazır bir metin
-↓
-Response
-
-ŞİMDİ
-GET /movies
-↓
-MongoDB sorgusu
-↓
-gerçek film verileri
-↓
-Response
-```
-
-## Örnek 67
-
-Artık API'miz yalnızca ne yapacağını söylemiyor.
-
-Gerçekten yapıyor.
-
----
-
-## POST ve GET Artık Birbirini Tamamlıyor
-
-Şimdi film platformumuzun iki temel davranışı var.
-
-Bir film eklemek istersek:
+## Örnek 58 — POST ve GET Artık Birbirini Tamamlıyor
 
 ```http
 POST /movies
 ```
 
-## Örnek 68
-
-Akış:
+## Örnek 59 — POST ve GET Artık Birbirini Tamamlıyor
 
 ```text
 Request Body
@@ -1020,17 +569,13 @@ save()
 MongoDB
 ```
 
-## Örnek 69
-
-Filmleri görmek istersek:
+## Örnek 60 — POST ve GET Artık Birbirini Tamamlıyor
 
 ```http
 GET /movies
 ```
 
-## Örnek 70
-
-Akış:
+## Örnek 61 — POST ve GET Artık Birbirini Tamamlıyor
 
 ```text
 MongoDB
@@ -1042,11 +587,7 @@ movies
 Response
 ```
 
-## Örnek 71
-
-Biri veriyi içeri taşıyor.
-
-Diğeri dışarı çıkarıyor.
+## Örnek 62 — POST ve GET Artık Birbirini Tamamlıyor
 
 ```text
 POST
@@ -1056,37 +597,19 @@ GET
 ← MongoDB'den dışarı
 ```
 
-## Örnek 72
-
-Backend'in veri akışı artık iki yönlü çalışıyor.
-
----
-
-## Peki Collection Boş Olsaydı?
-
-Şu anda iki filmimiz olduğu için Response'ta iki kayıt görüyoruz.
-
-Ama `movies` collection'ı boş olsaydı:
+## Örnek 63 — Boş Koleksiyonun Listeleme Sonucu
 
 ```js
 const movies = await Movie.find({});
 ```
 
-## Örnek 73
-
-yine çalışırdı.
-
-Bu kez `movies`:
+## Örnek 64 — Boş Koleksiyonun Listeleme Sonucu
 
 ```js
 []
 ```
 
-## Örnek 74
-
-olurdu.
-
-Response da örneğin:
+## Örnek 65 — Boş Koleksiyonun Listeleme Sonucu
 
 ```json
 {
@@ -1095,217 +618,14 @@ Response da örneğin:
 }
 ```
 
-## Örnek 75
-
-şeklinde dönebilirdi.
-
-Bu önemli bir ayrım.
+## Örnek 66 — Boş Koleksiyonun Listeleme Sonucu
 
 ```text
 Hiç film bulunmaması
 ```
 
-## Örnek 76
-
-ile:
+## Örnek 67 — Boş Koleksiyonun Listeleme Sonucu
 
 ```text
 sunucuda hata oluşması
-```
-
-## Örnek 77
-
-aynı şey değildir.
-
-Collection boşsa sorgu başarılı olabilir; yalnızca sonuç dizisi boştur.
-
-Hata oluşursa ise `catch` bloğuna geçeriz.
-
-Bu ayrım ileride API Response'larımızı tasarlarken sık sık karşımıza çıkacak.
-
----
-
-## 🧠 Akılda Kalsın
-
-Bu bölümün merkezindeki satır:
-
-```js
-const movies = await Movie.find({});
-```
-
-## Örnek 78
-
-Şöyle okunabilir:
-
-```text
-Movie Model
-↓
-movies collection
-
-find({})
-↓
-bütün filmleri ara
-
-await
-↓
-sonucu bekle
-
-movies
-↓
-bulunan film Document'larından oluşan dizi
-```
-
-## Örnek 79
-
-Sonra:
-
-```js
-res.status(200).json({
-  message: "Filmler getirildi.",
-  data: movies,
-});
-```
-
-## Örnek 80
-
-ile bu diziyi kullanıcıya gönderiyoruz.
-
-Kısacası:
-
-```text
-GET /movies
-↓
-Movie.find({})
-↓
-MongoDB
-↓
-movies[]
-↓
-200 OK
-↓
-JSON Response
-```
-
-## Örnek 81
-
----
-
-## Bölüm Özeti
-
-Bu bölümde yıllar önce değil, yalnızca birkaç bölüm önce yazdığımız şu Route'un hakkını sonunda verdik:
-
-```text
-GET /movies
-```
-
-## Örnek 82
-
-Artık bu Route yalnızca:
-
-```text
-Filmler görüntüleniyor.
-```
-
-## Örnek 83
-
-mesajı göndermiyor.
-
-Gerçekten MongoDB'deki filmleri getiriyor.
-
-Bunun için:
-
-```js
-const movies = await Movie.find({});
-```
-
-## Örnek 84
-
-kullandık.
-
-`Movie` Model'inin `movies` collection ile çalıştığını, `find({})` ile bütün document'ları aradığımızı gördük.
-
-Sonucun bir dizi olduğunu öğrendik:
-
-```text
-Movie.find({})
-↓
-[
-  Interstellar,
-  Dune
-]
-```
-
-## Örnek 85
-
-Başarılı GET Request'i için:
-
-```text
-200 OK
-```
-
-## Örnek 86
-
-durum kodunu kullandık.
-
-Ve filmleri:
-
-```js
-res.status(200).json({
-  message: "Filmler getirildi.",
-  data: movies,
-});
-```
-
-## Örnek 87
-
-ile JSON Response olarak gönderdik.
-
-Artık backend'imiz:
-
-```text
-POST /movies
-↓
-film ekleyebiliyor
-
-GET /movies
-↓
-filmleri getirebiliyor
-```
-
-## Örnek 88
-
----
-
-## Sonraki Adım
-
-Şimdi kullanıcı bütün filmleri görebiliyor.
-
-Ama film platformunda bir kullanıcı Dune'ın detay sayfasına tıklarsa ne olacak?
-
-Bize:
-
-```text
-bütün filmler
-```
-
-## Örnek 89
-
-gerekmiyor.
-
-Yalnızca:
-
-```text
-tek bir film
-```
-
-## Örnek 90
-
-gerekiyor.
-
-Üstelik hangi filmi istediğimizi de bir şekilde Route'a söylemeliyiz.
-
-Örneğin:
-
-```http
-GET /movies/:movieId
 ```

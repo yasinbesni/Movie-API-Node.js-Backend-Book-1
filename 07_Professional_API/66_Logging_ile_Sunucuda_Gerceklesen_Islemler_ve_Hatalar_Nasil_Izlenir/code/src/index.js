@@ -7,18 +7,20 @@ const startServer = async () => {
   try {
     await initMongoConnection();
 
-    app.listen(env.port, () => {
+    const server = app.listen(env.port, () => {
       logger.info(
         { port: env.port },
         "Server çalışmaya başladı.",
       );
     });
+
+    server.on("error", (error) => {
+      logger.fatal({ err: error }, "Server dinlemeye başlayamadı.");
+      process.exit(1);
+    });
   } catch (error) {
-    logger.error(
-      { err: error },
-      "Uygulama başlatılamadı.",
-    );
-    process.exitCode = 1;
+    logger.fatal({ err: error }, "MongoDB bağlantısı kurulamadı.");
+    process.exit(1);
   }
 };
 

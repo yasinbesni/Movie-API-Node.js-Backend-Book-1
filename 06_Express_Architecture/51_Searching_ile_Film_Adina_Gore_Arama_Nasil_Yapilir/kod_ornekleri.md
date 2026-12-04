@@ -1,82 +1,38 @@
-# Bölüm 51 — Kitaptaki örnekler
+# Bölüm 51 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Searching ile Film Adına Göre Arama Nasıl Yapılır?
-
-## Dune Yazınca Hangi Filmler Bulunmalı?
-
-Film listemizi yıla ve puana göre daraltabiliyoruz. Ancak bir kullanıcı belirli bir filmi aradığında bu bilgiler her zaman yeterli olmaz.
-
-Örneğin kullanıcı arama kutusuna **Dune** yazıyor. Yalnızca adı tam olarak “Dune” olan filmi değil, **Dune: Part Two** gibi bu kelimenin geçtiği diğer filmleri de görmek istiyor. Basit bir tam eşitlik kontrolü bu beklentiyi karşılamaz.
-
-50. bölümde oluşturduğumuz `buildMovieFilter()` zaten hangi filmlerin listeleneceğini belirliyor. Şimdi aynı yapıya film adını da dahil edeceğiz.
-
-Önce kullanıcının yazdığı arama metnini Request ile nasıl göndereceğimizi görelim.
-
----
-
-## Arama Parametremiz `q` Olsun
-
-Film adına göre arama için:
+## Örnek 1 — Arama Parametremiz `q` Olsun
 
 ```text
 q
 ```
 
-## Örnek 2
-
-adında bir query parameter kullanalım.
-
-Örneğin:
+## Örnek 2 — Arama Parametremiz `q` Olsun
 
 ```http
 GET /movies?q=Dune
 ```
 
-## Örnek 3
-
-Buradaki:
+## Örnek 3 — Arama Parametremiz `q` Olsun
 
 ```text
 q
 ```
 
-## Örnek 4
-
-genellikle İngilizce *query* kelimesinin kısa kullanımıdır.
-
-Express tarafında:
+## Örnek 4 — Arama Parametremiz `q` Olsun
 
 ```js
 req.query.q
 ```
 
-## Örnek 5
-
-ile değere ulaşabiliriz.
-
-Ama 50. bölümde Controller'ın filtre ayrıntılarını doğrudan yönetmemesi için:
+## Örnek 5 — Arama Parametremiz `q` Olsun
 
 ```text
 buildMovieFilter()
 ```
 
-## Örnek 6
-
-yardımcısını oluşturmuştuk.
-
-Aynı yapıyı devam ettireceğiz.
-
-Yani Controller'a yeni bir arama bloğu eklemek yerine `buildMovieFilter()` fonksiyonunu genişleteceğiz.
-
----
-
-## Tam Eşitlik Neden Yeterli Değil?
-
-Şu filtre:
+## Örnek 6 — Tam Eşitlik Neden Yeterli Değil?
 
 ```js
 {
@@ -84,56 +40,32 @@ Yani Controller'a yeni bir arama bloğu eklemek yerine `buildMovieFilter()` fonk
 }
 ```
 
-## Örnek 7
-
-yalnızca:
+## Örnek 7 — Tam Eşitlik Neden Yeterli Değil?
 
 ```text
 Dune
 ```
 
-## Örnek 8
-
-başlığıyla eşleşir.
-
-Ama:
+## Örnek 8 — Tam Eşitlik Neden Yeterli Değil?
 
 ```text
 Dune: Part Two
 ```
 
-## Örnek 9
-
-içinde de `"Dune"` kelimesi bulunur.
-
-Bizim istediğimiz:
+## Örnek 9 — Tam Eşitlik Neden Yeterli Değil?
 
 ```text
 title içinde
 "Dune" metni geçiyor mu?
 ```
 
-## Örnek 10
-
-sorusunu sorabilmek.
-
-MongoDB bu tür metin eşleşmeleri için:
+## Örnek 10 — Tam Eşitlik Neden Yeterli Değil?
 
 ```js
 $regex
 ```
 
-## Örnek 11
-
-sorgu operatörünü kullanabilir.
-
----
-
-## `$regex` Nedir?
-
-`$regex`, MongoDB sorgularında String alanlarını bir **regular expression**, yani düzenli ifade deseniyle eşleştirmemizi sağlayan sorgu operatörüdür.
-
-Basit bir örnek:
+## Örnek 11 — `$regex` Nedir?
 
 ```js
 {
@@ -143,15 +75,7 @@ Basit bir örnek:
 }
 ```
 
-## Örnek 12
-
-şunu söyler:
-
-> `title` alanı `"Dune"` desenine uyan Document'ları seç.
-
-Desenin başına veya sonuna özel bir sınır koymadığımız için `"Dune"` ifadesi başlığın herhangi bir yerinde bulunabilir.
-
-Bu nedenle:
+## Örnek 12 — `$regex` Nedir?
 
 ```text
 Dune
@@ -159,15 +83,7 @@ Dune: Part Two
 The Making of Dune
 ```
 
-## Örnek 13
-
-gibi başlıklar eşleşebilir.
-
-Burada `$regex` veriyi değiştirmez.
-
-> **Not:** Bu bölümde *searching* sözcüğünü Movie API'mizde film başlığı içinde metin arama davranışı için kullanıyoruz. Burada MongoDB'nin ayrı arama servislerini değil, `$regex` sorgu operatörünü kullanıyoruz.
-
-50. bölümdeki `$gte` gibi bu da bir **sorgu operatörüdür**:
+## Örnek 13 — `$regex` Nedir?
 
 ```text
 $gte
@@ -179,43 +95,25 @@ $regex
 metin deseniyle eşleştirme
 ```
 
-## Örnek 14
-
----
-
-## Büyük ve Küçük Harf Sorunu
-
-Kullanıcı:
+## Örnek 14 — Büyük ve Küçük Harf Sorunu
 
 ```http
 GET /movies?q=dune
 ```
 
-## Örnek 15
-
-gönderebilir.
-
-Veritabanındaki başlık ise:
+## Örnek 15 — Büyük ve Küçük Harf Sorunu
 
 ```text
 Dune
 ```
 
-## Örnek 16
-
-olabilir.
-
-Aramamızın büyük-küçük harf duyarsız çalışmasını istiyorsak `$regex` yanında:
+## Örnek 16 — Büyük ve Küçük Harf Sorunu
 
 ```js
 $options: "i"
 ```
 
-## Örnek 17
-
-kullanabiliriz.
-
-Örneğin:
+## Örnek 17 — Büyük ve Küçük Harf Sorunu
 
 ```js
 {
@@ -226,9 +124,7 @@ kullanabiliriz.
 }
 ```
 
-## Örnek 18
-
-Buradaki:
+## Örnek 18 — Büyük ve Küçük Harf Sorunu
 
 ```text
 i
@@ -238,17 +134,7 @@ case-insensitive
 büyük-küçük harf duyarsız
 ```
 
-## Örnek 19
-
-anlamına gelir.
-
-Böylece `"dune"`, `"Dune"` veya `"DUNE"` gibi yazımlar eşleşebilir.
-
----
-
-## Kullanıcı Metnini Doğrudan `$regex` İçine Vermeli miyiz?
-
-Şöyle yazmak çok kolay görünür:
+## Örnek 19 — Kullanıcı Metnini Doğrudan `$regex` İçine Vermeli miyiz?
 
 ```js
 filter.title = {
@@ -257,11 +143,7 @@ filter.title = {
 };
 ```
 
-## Örnek 20
-
-Ama kullanıcı tarafından gönderilen bazı karakterlerin regular expression içinde özel anlamları vardır.
-
-Örneğin:
+## Örnek 20 — Kullanıcı Metnini Doğrudan `$regex` İçine Vermeli miyiz?
 
 ```text
 .
@@ -274,33 +156,7 @@ Ama kullanıcı tarafından gönderilen bazı karakterlerin regular expression i
 ]
 ```
 
-## Örnek 21
-
-gibi karakterler yalnızca normal metin karakteri olarak değerlendirilmez.
-
-Kullanıcı film adında gerçekten:
-
-```text
-Dune (2021)
-```
-
-## Örnek 22
-
-aramak istiyorsa parantezlerin regular expression komutu gibi yorumlanmasını istemeyiz.
-
-Bizim ihtiyacımız:
-
-> Kullanıcının yazdığı metni normal metin olarak ara.
-
-Bu nedenle arama değerindeki özel regex karakterlerini **escape**, yani özel anlamını etkisiz hâle getireceğiz.
-
----
-
-## `escapeRegex()` Yardımcı Fonksiyonunu Oluşturalım
-
-Bunu anlaşılır bir JavaScript akışıyla yapalım.
-
-Önce özel karakterleri bir Array içinde tutalım:
+## Örnek 21 — `escapeRegex()` Yardımcı Fonksiyonunu Oluşturalım
 
 ```js
 const regexSpecialChars = [
@@ -321,9 +177,7 @@ const regexSpecialChars = [
 ];
 ```
 
-## Örnek 23
-
-Sonra:
+## Örnek 22 — `escapeRegex()` Yardımcı Fonksiyonunu Oluşturalım
 
 ```js
 const escapeRegex = (value) => {
@@ -341,13 +195,7 @@ const escapeRegex = (value) => {
 };
 ```
 
-## Örnek 24
-
-Akışı okuyalım.
-
-`for...of` ile String içindeki karakterleri tek tek geziyoruz.
-
-Örneğin:
+## Örnek 23 — `escapeRegex()` Yardımcı Fonksiyonunu Oluşturalım
 
 ```text
 D
@@ -362,35 +210,19 @@ e
 )
 ```
 
-## Örnek 25
-
-Her karakter için:
+## Örnek 24 — `escapeRegex()` Yardımcı Fonksiyonunu Oluşturalım
 
 ```js
 regexSpecialChars.includes(char)
 ```
 
-## Örnek 26
-
-ile:
-
-> Bu karakter regex açısından özel mi?
-
-diye soruyoruz.
-
-Normal karakterse olduğu gibi ekliyoruz.
-
-Özel karakterse önce:
+## Örnek 25 — `escapeRegex()` Yardımcı Fonksiyonunu Oluşturalım
 
 ```text
 \
 ```
 
-## Örnek 27
-
-ekleyip sonra karakterin kendisini ekliyoruz.
-
-Örneğin:
+## Örnek 26 — `escapeRegex()` Yardımcı Fonksiyonunu Oluşturalım
 
 ```text
 (
@@ -398,41 +230,19 @@ ekleyip sonra karakterin kendisini ekliyoruz.
 \(
 ```
 
-## Örnek 28
-
-hâline gelir.
-
-Böylece parantez regex komutu olarak değil, normal `(` karakteri olarak aranabilir.
-
-Bu fonksiyon MongoDB sorgusu çalıştırmaz.
-
-Yalnızca kullanıcı metnini `$regex` içinde daha güvenli kullanabileceğimiz hâle getirir.
-
----
-
-## Arama Metnini Önce Kontrol Edelim
-
-Kullanıcı:
+## Örnek 27 — Arama Metnini Önce Kontrol Edelim
 
 ```http
 GET /movies?q=
 ```
 
-## Örnek 29
-
-gibi boş bir arama gönderebilir.
-
-Boş aramayı bütün başlıklarla eşleşen anlamsız bir sorguya çevirmek istemiyoruz.
-
-Bu nedenle:
+## Örnek 28 — Arama Metnini Önce Kontrol Edelim
 
 ```js
 const search = query.q.trim();
 ```
 
-## Örnek 30
-
-sonrasında:
+## Örnek 29 — Arama Metnini Önce Kontrol Edelim
 
 ```js
 if (
@@ -441,36 +251,14 @@ if (
 ) {
 ```
 
-## Örnek 31
-
-kontrolünü kullanacağız.
-
-Burada `50` MongoDB'nin zorunlu sınırı değildir.
-
-Bizim API'mizin:
-
-> Film arama metni en fazla 50 karakter olsun.
-
-kararıdır.
-
-Amaç hem API sözleşmesini açık tutmak hem de gereksiz derecede büyük arama desenlerini kabul etmemektir.
-
----
-
-## `buildMovieFilter()` Fonksiyonunu Arama İçin Genişletelim
-
-50. bölümde bu yardımcı fonksiyon zaten:
+## Örnek 30 — `buildMovieFilter()` Fonksiyonunu Arama İçin Genişletelim
 
 ```text
 year
 minVoteAverage
 ```
 
-## Örnek 32
-
-filtrelerini oluşturuyordu.
-
-Şimdi sonuna `q` desteğini ekleyeceğiz:
+## Örnek 31 — `buildMovieFilter()` Fonksiyonunu Arama İçin Genişletelim
 
 ```js
 if (query.q !== undefined) {
@@ -502,17 +290,13 @@ if (query.q !== undefined) {
 }
 ```
 
-## Örnek 33
-
-Örneğin:
+## Örnek 32 — `buildMovieFilter()` Fonksiyonunu Arama İçin Genişletelim
 
 ```http
 GET /movies?q=Dune
 ```
 
-## Örnek 34
-
-geldiğinde filtreye:
+## Örnek 33 — `buildMovieFilter()` Fonksiyonunu Arama İçin Genişletelim
 
 ```js
 {
@@ -523,23 +307,13 @@ geldiğinde filtreye:
 }
 ```
 
-## Örnek 35
-
-eklenir.
-
----
-
-## Güncel `buildMovieFilter.js`
-
-Dosyamız:
+## Örnek 34 — Güncel `buildMovieFilter.js`
 
 ```text
 src/utils/buildMovieFilter.js
 ```
 
-## Örnek 36
-
-artık şöyle olur:
+## Örnek 35 — Güncel `buildMovieFilter.js`
 
 ```js
 const regexSpecialChars = [
@@ -665,19 +439,7 @@ export const buildMovieFilter = (query) => {
 };
 ```
 
-## Örnek 37
-
-Burada önemli nokta şudur:
-
-> 50. bölümdeki filtering yapısını silmedik; yalnızca yeni bir arama koşuluyla genişlettik.
-
----
-
-## Controller Değişiyor mu?
-
-Hayır.
-
-50. bölümde Controller zaten:
+## Örnek 36 — Controller Değişiyor mu?
 
 ```js
 const {
@@ -686,13 +448,7 @@ const {
 } = buildMovieFilter(req.query);
 ```
 
-## Örnek 38
-
-kullanıyordu.
-
-`buildMovieFilter()` artık `q` değerini de bildiği için Controller'ın yeni arama ayrıntısını öğrenmesine gerek yok.
-
-49 ve 50. bölümlerde kurduğumuz Query akışı aynı şekilde devam eder:
+## Örnek 37 — Controller Değişiyor mu?
 
 ```js
 const countQuery = Movie.countDocuments(filter);
@@ -711,11 +467,7 @@ const totalItems = await countQuery.exec();
 const movies = await moviesQuery.exec();
 ```
 
-## Örnek 39
-
-Burada değişen şey Controller'ın yapısı değildir.
-
-Değişen yalnızca `filter` nesnesinin artık gerektiğinde şu koşulu da taşıyabilmesidir:
+## Örnek 38 — Controller Değişiyor mu?
 
 ```js
 {
@@ -726,9 +478,7 @@ Değişen yalnızca `filter` nesnesinin artık gerektiğinde şu koşulu da taş
 }
 ```
 
-## Örnek 40
-
-Bu önemli bir mimari kazanımdır:
+## Örnek 39 — Controller Değişiyor mu?
 
 ```text
 Yeni arama davranışı eklendi.
@@ -738,25 +488,13 @@ Controller büyümedi.
 buildMovieFilter() genişledi.
 ```
 
-## Örnek 41
-
----
-
-## Search ile Pagination Birlikte Çalışır mı?
-
-Evet.
-
-Örneğin:
+## Örnek 40 — Search ile Pagination Birlikte Çalışır mı?
 
 ```http
 GET /movies?q=Dune&page=2&limit=10
 ```
 
-## Örnek 42
-
-gönderilebilir.
-
-`buildMovieFilter()`:
+## Örnek 41 — Search ile Pagination Birlikte Çalışır mı?
 
 ```js
 {
@@ -767,45 +505,25 @@ gönderilebilir.
 }
 ```
 
-## Örnek 43
-
-oluşturur.
-
-Sonra:
+## Örnek 42 — Search ile Pagination Birlikte Çalışır mı?
 
 ```js
 Movie.countDocuments(filter);
 ```
 
-## Örnek 44
-
-yalnızca aramaya uyan filmleri sayar.
+## Örnek 43 — Search ile Pagination Birlikte Çalışır mı?
 
 ```js
 Movie.find(filter);
 ```
 
-## Örnek 45
-
-de yalnızca aynı aramaya uyan filmleri getirir.
-
-Pagination da bu arama sonucunun üzerinde çalışır.
-
----
-
-## Search ile Filtering Birlikte Çalışır mı?
-
-Evet.
-
-Örneğin:
+## Örnek 44 — Search ile Filtering Birlikte Çalışır mı?
 
 ```http
 GET /movies?q=Dune&year=2021&minVoteAverage=8
 ```
 
-## Örnek 46
-
-Request'inde filtre yaklaşık olarak:
+## Örnek 45 — Search ile Filtering Birlikte Çalışır mı?
 
 ```js
 {
@@ -820,11 +538,7 @@ Request'inde filtre yaklaşık olarak:
 }
 ```
 
-## Örnek 47
-
-olur.
-
-MongoDB aynı filtre nesnesindeki bütün bu farklı alan koşullarını birlikte değerlendirir:
+## Örnek 46 — Search ile Filtering Birlikte Çalışır mı?
 
 ```text
 releaseYear = 2021
@@ -834,65 +548,37 @@ VE
 title içinde "Dune" geçiyor
 ```
 
-## Örnek 48
-
-Böylece searching, filtering sistemimizin ayrı bir rakibi değil; aynı filtre nesnesinin yeni bir koşuludur.
-
----
-
-## Postman ile Deneyelim
-
-Önce yalnızca arama:
+## Örnek 47 — Postman ile Deneyelim
 
 ```http
 GET http://localhost:3000/movies?q=Dune
 ```
 
-## Örnek 49
-
-Sonra küçük harfle:
+## Örnek 48 — Postman ile Deneyelim
 
 ```http
 GET http://localhost:3000/movies?q=dune
 ```
 
-## Örnek 50
-
-`$options: "i"` kullandığımız için büyük-küçük harf farkının aramayı engellememesini bekleriz.
-
-Sonra filtreyle birlikte:
+## Örnek 49 — Postman ile Deneyelim
 
 ```http
 GET http://localhost:3000/movies?q=Dune&year=2021
 ```
 
-## Örnek 51
-
-ve pagination ile:
+## Örnek 50 — Postman ile Deneyelim
 
 ```http
 GET http://localhost:3000/movies?q=Dune&page=2&limit=5
 ```
 
-## Örnek 52
-
-deneyebiliriz.
-
-Gerçek sonuçlar kendi MongoDB verilerinize bağlıdır.
-
----
-
-## Aramaya Uyan Film Yoksa
-
-Şu Request geçerli olabilir:
+## Örnek 51 — Aramaya Uyan Film Yoksa
 
 ```http
 GET /movies?q=BulunmayanBirFilm
 ```
 
-## Örnek 53
-
-Eşleşen Document yoksa:
+## Örnek 52 — Aramaya Uyan Film Yoksa
 
 ```text
 totalItems = 0
@@ -900,21 +586,7 @@ totalPages = 0
 data = []
 ```
 
-## Örnek 54
-
-döner.
-
-Bu yine `404 Not Found` olmak zorunda değildir.
-
-Route vardır, arama parametresi geçerlidir; yalnızca sonuç bulunmamıştır.
-
----
-
-## `$regex` ile Index Konusunda Küçük Bir Not
-
-45. bölümde index'lerin sorgu performansına yardımcı olabileceğini öğrenmiştik.
-
-Ancak:
+## Örnek 53 — `$regex` ile Index Konusunda Küçük Bir Not
 
 ```text
 başlığın herhangi bir yerinde
@@ -922,15 +594,7 @@ büyük-küçük harf duyarsız
 metin araması
 ```
 
-## Örnek 55
-
-gibi regex sorguları büyük veri kümelerinde daha fazla işlem gerektirebilir ve yavaşlayabilir.
-
-Bu bölümde amacımız Movie API'mize temel bir başlık araması kazandırmaktır.
-
-Çok büyük uygulamalarda gelişmiş metin araması için özel search çözümleri gerekebilir.
-
-Şimdilik:
+## Örnek 54 — `$regex` ile Index Konusunda Küçük Bir Not
 
 ```text
 doğru arama davranışını kur
@@ -940,15 +604,7 @@ doğru arama davranışını kur
 gerektiğinde daha gelişmiş çözüm seç
 ```
 
-## Örnek 56
-
-yaklaşımını koruyoruz.
-
----
-
-## 🧠 Akılda Kalsın
-
-Tam eşitlik:
+## Örnek 55 — 🧠 Akılda Kalsın
 
 ```js
 {
@@ -956,11 +612,7 @@ Tam eşitlik:
 }
 ```
 
-## Örnek 57
-
-yalnızca tam değeri arar.
-
-Metin içinde eşleşme için:
+## Örnek 56 — 🧠 Akılda Kalsın
 
 ```js
 {
@@ -971,11 +623,7 @@ Metin içinde eşleşme için:
 }
 ```
 
-## Örnek 58
-
-kullanabiliriz.
-
-Burada:
+## Örnek 57 — 🧠 Akılda Kalsın
 
 ```text
 $regex
@@ -987,25 +635,13 @@ $options: "i"
 büyük-küçük harf duyarsız arama
 ```
 
-## Örnek 59
-
-anlamına gelir.
-
-Kullanıcı metnini doğrudan regex deseni olarak bırakmadık.
-
-`escapeRegex()` ile özel karakterlerin regex komutu gibi yorumlanmasını engelledik.
-
-En önemlisi, 50. bölümde oluşturduğumuz:
+## Örnek 58 — 🧠 Akılda Kalsın
 
 ```js
 buildMovieFilter()
 ```
 
-## Örnek 60
-
-yapısını yeniden kullandık.
-
-Bu yüzden:
+## Örnek 59 — 🧠 Akılda Kalsın
 
 ```text
 pagination
@@ -1013,15 +649,7 @@ filtering
 searching
 ```
 
-## Örnek 61
-
-aynı `getMovies` akışında birlikte çalışabiliyor.
-
----
-
-## Sonraki Adım
-
-Artık kullanıcı:
+## Örnek 60 — Sonraki Adım
 
 ```text
 yıl
@@ -1029,13 +657,7 @@ minimum puan
 film adı
 ```
 
-## Örnek 62
-
-üzerinden listeyi daraltabiliyor.
-
-Fakat Response'ta hâlâ Movie Document'ın bütün alanlarını gönderiyoruz.
-
-Kullanıcıya her zaman:
+## Örnek 61 — Sonraki Adım
 
 ```text
 _id
@@ -1047,11 +669,7 @@ updatedAt
 __v
 ```
 
-## Örnek 63
-
-alanlarının tamamı gerekli mi?
-
-Bir sonraki bölümde:
+## Örnek 62 — Sonraki Adım
 
 ```text
 projection

@@ -1,14 +1,8 @@
-# Bölüm 45 — Kitaptaki örnekler
+# Bölüm 45 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# MongoDB Index'ler Sorguları Nasıl Hızlandırır? COLLSCAN ve IXSCAN Nedir?
-
-## Aynı Sorgu, Farklı Miktarda İş
-
-Movie API'mizde şu sorguyu çalıştırdığımızı düşünün:
+## Örnek 1 — Aynı Sorgu, Farklı Miktarda İş
 
 ```js
 Movie.find({
@@ -17,11 +11,7 @@ Movie.find({
 });
 ```
 
-## Örnek 2
-
-Collection'da yalnızca birkaç film varken pek düşünmeyiz.
-
-Ama film sayısı büyüsün:
+## Örnek 2 — Aynı Sorgu, Farklı Miktarda İş
 
 ```text
 10
@@ -33,37 +23,19 @@ Ama film sayısı büyüsün:
 1.000.000
 ```
 
-## Örnek 3
-
-Kodumuz hâlâ aynı.
-
-Aradığımız film de aynı:
+## Örnek 3 — Aynı Sorgu, Farklı Miktarda İş
 
 ```text
 Dune — 2021
 ```
 
-## Örnek 4
-
-Ama MongoDB'nin yapması gereken iş aynı mı?
-
-İşte index'in performans tarafını bu soruyla anlayacağız.
-
----
-
-## Uygun Index Yoksa MongoDB Ne Yapar?
-
-Şimdilik:
+## Örnek 4 — Uygun Index Yoksa MongoDB Ne Yapar?
 
 ```text
 title + releaseYear
 ```
 
-## Örnek 5
-
-sorgumuzu destekleyen uygun bir index olmadığını düşünelim.
-
-Collection'da şu Document'lar olsun:
+## Örnek 5 — Uygun Index Yoksa MongoDB Ne Yapar?
 
 ```text
 Document 1
@@ -87,17 +59,13 @@ Document 5
 Inception — 2010
 ```
 
-## Örnek 6
-
-MongoDB'nin aradığı:
+## Örnek 6 — Uygun Index Yoksa MongoDB Ne Yapar?
 
 ```text
 Dune — 2021
 ```
 
-## Örnek 7
-
-İlk Document:
+## Örnek 7 — Uygun Index Yoksa MongoDB Ne Yapar?
 
 ```text
 Arrival — 2016
@@ -105,9 +73,7 @@ Arrival — 2016
 eşleşmedi
 ```
 
-## Örnek 8
-
-İkinci:
+## Örnek 8 — Uygun Index Yoksa MongoDB Ne Yapar?
 
 ```text
 Interstellar — 2014
@@ -115,9 +81,7 @@ Interstellar — 2014
 eşleşmedi
 ```
 
-## Örnek 9
-
-Üçüncü:
+## Örnek 9 — Uygun Index Yoksa MongoDB Ne Yapar?
 
 ```text
 Dune — 1984
@@ -125,9 +89,7 @@ Dune — 1984
 yıl eşleşmedi
 ```
 
-## Örnek 10
-
-Dördüncü:
+## Örnek 10 — Uygun Index Yoksa MongoDB Ne Yapar?
 
 ```text
 Dune — 2021
@@ -135,33 +97,19 @@ Dune — 2021
 eşleşti
 ```
 
-## Örnek 11
-
-Burada küçük ama önemli bir ayrıntı var.
-
-Sorgumuz:
+## Örnek 11 — Uygun Index Yoksa MongoDB Ne Yapar?
 
 ```js
 find()
 ```
 
-## Örnek 12
-
-kullanıyor.
-
-Yani MongoDB yalnızca:
+## Örnek 12 — Uygun Index Yoksa MongoDB Ne Yapar?
 
 ```text
 ilk eşleşeni bul
 ```
 
-## Örnek 13
-
-demiyor.
-
-Collection'da başka eşleşmeler de bulunabilir.
-
-Bu yüzden tarama devam eder:
+## Örnek 13 — Uygun Index Yoksa MongoDB Ne Yapar?
 
 ```text
 Document 5
@@ -175,37 +123,19 @@ collection sonu
 tarama tamamlandı
 ```
 
-## Örnek 14
-
-Beş Document için bu göz korkutucu değil.
-
-Ama aynı taramayı:
+## Örnek 14 — Uygun Index Yoksa MongoDB Ne Yapar?
 
 ```text
 1.000.000 Document
 ```
 
-## Örnek 15
-
-üzerinde düşünün.
-
-İşte uygun index olmadığında maliyet burada görünür hâle gelir.
-
----
-
-## Bunun Adı COLLSCAN
-
-MongoDB'nin collection'daki Document'ları taradığı çalışma biçimi sorgu planında:
+## Örnek 15 — Bunun Adı COLLSCAN
 
 ```text
 COLLSCAN
 ```
 
-## Örnek 16
-
-olarak karşımıza çıkabilir.
-
-Kelimeyi parçalayalım:
+## Örnek 16 — Bunun Adı COLLSCAN
 
 ```text
 COLL
@@ -217,9 +147,7 @@ SCAN
 Tarama
 ```
 
-## Örnek 17
-
-Yani:
+## Örnek 17 — Bunun Adı COLLSCAN
 
 ```text
 COLLSCAN
@@ -227,29 +155,13 @@ COLLSCAN
 Collection'ı tara
 ```
 
-## Örnek 18
-
-Bu bölümde aklımızda tutacağımız ilk kelime bu.
-
----
-
-## COLLSCAN Görmek Her Zaman Felaket mi?
-
-Hayır.
-
-Collection'da:
+## Örnek 18 — COLLSCAN Görmek Her Zaman Felaket mi?
 
 ```text
 8 Document
 ```
 
-## Örnek 19
-
-varsa collection taraması önemli bir problem olmayabilir.
-
-Bazı sorgular zaten collection'ın büyük bölümünü okumak zorunda da olabilir.
-
-Dolayısıyla:
+## Örnek 19 — COLLSCAN Görmek Her Zaman Felaket mi?
 
 ```text
 COLLSCAN gördüm
@@ -257,33 +169,13 @@ COLLSCAN gördüm
 uygulamam kötü
 ```
 
-## Örnek 20
-
-diye otomatik bir sonuç çıkarmıyoruz.
-
-Asıl soru:
-
-> Bu sorgu, bu veri miktarında gereğinden fazla iş mi yapıyor?
-
-Collection büyüdükçe index'ler bu soruda önem kazanır.
-
----
-
-## Index İşin Neresine Giriyor?
-
-44. bölümde:
+## Örnek 20 — Index İşin Neresine Giriyor?
 
 ```text
 title + releaseYear
 ```
 
-## Örnek 21
-
-alanlarını kullanan bir compound index örneği görmüştük.
-
-Bu bölümde `unique` tarafına değil, index'in **arama** tarafına bakacağız.
-
-Performans mantığını görmek için aynı alan sırasına sahip şu index'i düşünelim:
+## Örnek 21 — Index İşin Neresine Giriyor?
 
 ```js
 movieSchema.index({
@@ -292,22 +184,14 @@ movieSchema.index({
 });
 ```
 
-## Örnek 22
-
-Burada projeye yeni bir index eklediğimizi söylemiyoruz.
-
-Amacımız yalnızca:
+## Örnek 22 — Index İşin Neresine Giriyor?
 
 ```text
 uygun index varsa
 arama nasıl değişebilir?
 ```
 
-## Örnek 23
-
-sorusunu görmek.
-
-44. bölümde index'i zihnimizde şöyle canlandırmıştık:
+## Örnek 23 — Index İşin Neresine Giriyor?
 
 ```text
 ("Arrival", 2016)
@@ -327,17 +211,13 @@ ilgili Document
 ilgili Document
 ```
 
-## Örnek 24
-
-Şimdi aradığımız değer:
+## Örnek 24 — Index İşin Neresine Giriyor?
 
 ```text
 ("Dune", 2021)
 ```
 
-## Örnek 25
-
-MongoDB uygun index'i kullanırsa önce aramayı index üzerinde daraltabilir:
+## Örnek 25 — Index İşin Neresine Giriyor?
 
 ```text
 ("Dune", 2021)
@@ -347,9 +227,7 @@ index'te eşleşen kayıt
 ilgili Document
 ```
 
-## Örnek 26
-
-Artık temel farkı görebiliyoruz:
+## Örnek 26 — Index İşin Neresine Giriyor?
 
 ```text
 uygun index yok
@@ -357,9 +235,7 @@ uygun index yok
 collection'daki Document'ları tara
 ```
 
-## Örnek 27
-
-
+## Örnek 27 — Index İşin Neresine Giriyor?
 
 ```text
 uygun index var ve kullanılıyor
@@ -367,23 +243,13 @@ uygun index var ve kullanılıyor
 index üzerinden aramayı daralt
 ```
 
-## Örnek 28
-
----
-
-## Bunun Adı IXSCAN
-
-MongoDB sorgu planında bir index taraması görürsek:
+## Örnek 28 — Bunun Adı IXSCAN
 
 ```text
 IXSCAN
 ```
 
-## Örnek 29
-
-ifadesi karşımıza çıkabilir.
-
-Şöyle hatırlayabiliriz:
+## Örnek 29 — Bunun Adı IXSCAN
 
 ```text
 IX
@@ -395,9 +261,7 @@ SCAN
 Tarama
 ```
 
-## Örnek 30
-
-Yani:
+## Örnek 30 — Bunun Adı IXSCAN
 
 ```text
 IXSCAN
@@ -405,9 +269,7 @@ IXSCAN
 Index'i tara
 ```
 
-## Örnek 31
-
-Artık iki temel terimimiz var:
+## Örnek 31 — Bunun Adı IXSCAN
 
 ```text
 COLLSCAN
@@ -415,9 +277,7 @@ COLLSCAN
 Collection taraması
 ```
 
-## Örnek 32
-
-
+## Örnek 32 — Bunun Adı IXSCAN
 
 ```text
 IXSCAN
@@ -425,127 +285,38 @@ IXSCAN
 Index taraması
 ```
 
-## Örnek 33
+## Örnek 33 — IXSCAN Varsa MongoDB Document'ı Hiç Okumuyor mu?
 
-![COLLSCAN ve IXSCAN karşılaştırması](images/45-collscan-ixscan-baski.svg)
-
----
-
-## IXSCAN Varsa MongoDB Document'ı Hiç Okumuyor mu?
-
-Her zaman değil.
-
-Index'imiz:
-
-```text
-title
-+
-releaseYear
+```js
+Movie.find({
+  title: "Dune",
+  releaseYear: 2021,
+});
 ```
 
-## Örnek 34
+## Örnek 34 — 2. FETCH: Eşleşen Belgeyi Okumak
 
-alanları üzerinden kurulmuş olsun.
-
-Ama Movie Document'ımızda başka alanlar da var:
-
-```text
-voteAverage
-createdAt
-updatedAt
-...
+```json
+{
+  "title": "Dune",
+  "releaseYear": 2021,
+  "voteAverage": 8.3
+}
 ```
 
-## Örnek 35
-
-MongoDB index üzerinden doğru kaydı bulduktan sonra gerçek Document'ın diğer alanlarına ihtiyaç duyabilir.
-
-Sorgu planında bu durumda:
-
-```text
-IXSCAN
-↓
-FETCH
-```
-
-## Örnek 36
-
-gibi bir akış görebiliriz.
-
-Başlangıç seviyesinde şöyle okuyabiliriz:
-
-```text
-IXSCAN
-↓
-Index'ten ilgili kaydı bul
-
-FETCH
-↓
-Gerçek Document'ı getir
-```
-
-## Örnek 37
-
-Yani:
-
-```text
-IXSCAN gördüm
-↓
-collection'a hiç gidilmedi
-```
-
-## Örnek 38
-
-demiyoruz.
-
-Index'in önemli faydalarından biri:
-
-```text
-hangi Document'ların inceleneceğini
-daraltmak
-```
-
-## Örnek 39
-
-tır.
-
----
-
-## Peki MongoDB'nin Hangi Yolu Seçtiğini Nasıl Anlayacağız?
-
-Şimdi bölümün en kullanışlı sorusuna geldik:
-
-> MongoDB bu sorguda gerçekten ne yaptı?
-
-Tahmin etmek zorunda değiliz.
-
-MongoDB bize sorgunun çalışma planını gösterebilir.
-
-Mongoose'ta bunun için:
+## Örnek 35 — Peki MongoDB'nin Hangi Yolu Seçtiğini Nasıl Anlayacağız?
 
 ```text
 explain()
 ```
 
-## Örnek 40
-
-kullanabiliriz.
-
-Ve:
+## Örnek 36 — Peki MongoDB'nin Hangi Yolu Seçtiğini Nasıl Anlayacağız?
 
 ```js
 .explain("executionStats")
 ```
 
-## Örnek 41
-
-dediğimizde yalnızca planı değil, sorgu çalışırken oluşan bazı istatistikleri de görebiliriz.
-
----
-
-## Bunu Mevcut Projemizde Nerede Deneyebiliriz?
-
-Şu anda Route akışımız:
+## Örnek 37 — Bunu Mevcut Projemizde Nerede Deneyebiliriz?
 
 ```text
 GET /movies
@@ -555,29 +326,19 @@ movies Router
 getMovies Controller
 ```
 
-## Örnek 42
-
-şeklinde.
-
-Dosyamız:
+## Örnek 38 — Bunu Mevcut Projemizde Nerede Deneyebiliriz?
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 43
-
-Normalde `getMovies` içinde:
+## Örnek 39 — Bunu Mevcut Projemizde Nerede Deneyebiliriz?
 
 ```js
 const movies = await Movie.find({});
 ```
 
-## Örnek 44
-
-kullanıyoruz.
-
-`explain()` davranışını görmek için **yalnızca test sırasında** `getMovies` fonksiyonunu geçici olarak şöyle değiştirebiliriz:
+## Örnek 40 — Bunu Mevcut Projemizde Nerede Deneyebiliriz?
 
 ```js
 export const getMovies = async (req, res) => {
@@ -590,29 +351,19 @@ export const getMovies = async (req, res) => {
 };
 ```
 
-## Örnek 45
-
-Şimdi:
+## Örnek 41 — Bunu Mevcut Projemizde Nerede Deneyebiliriz?
 
 ```text
 GET /movies
 ```
 
-## Örnek 46
-
-Request'i gönderdiğimizde Response olarak film listesini değil:
+## Örnek 42 — Bunu Mevcut Projemizde Nerede Deneyebiliriz?
 
 ```text
 MongoDB bu sorguyu nasıl çalıştırdı?
 ```
 
-## Örnek 47
-
-sorusunun ayrıntılı cevabını görürüz.
-
-Bu değişiklik yalnızca sorgu planını geçici olarak incelemek içindir; kalıcı Controller davranışımız değildir.
-
-Test tamamlandıktan sonra `getMovies` fonksiyonumuzu tekrar normal hâline getiririz:
+## Örnek 43 — Bunu Mevcut Projemizde Nerede Deneyebiliriz?
 
 ```js
 export const getMovies = async (req, res) => {
@@ -625,111 +376,73 @@ export const getMovies = async (req, res) => {
 };
 ```
 
-## Örnek 48
-
-Böylece proje endpoint'imizin davranışını kalıcı olarak değiştirmemiş oluruz.
-
----
-
-## explain() Çıktısı Büyük Görünebilir
-
-İlk kez baktığınızda Response içinde çok fazla alan görebilirsiniz.
-
-Hepsini anlamaya çalışmayın.
-
-MongoDB sürümüne ve seçilen sorgu planına göre çıktı yapısı da farklı görünebilir.
-
-Bu bölümde yalnızca şu beş kavramın peşindeyiz:
+## Örnek 44 — explain() Çıktısı Büyük Görünebilir
 
 ```text
 COLLSCAN
 IXSCAN
+FETCH
 nReturned
 totalDocsExamined
 totalKeysExamined
 ```
 
-## Örnek 49
+## Örnek 45 — explain() Çıktısı Büyük Görünebilir
 
-Şimdi bunların ne anlattığına bakalım.
+```json
+{
+  "stage": "FETCH",
+  "inputStage": {
+    "stage": "IXSCAN"
+  }
+}
+```
 
----
-
-## nReturned Ne Söylüyor?
+## Örnek 46 — nReturned Ne Söylüyor?
 
 ```text
 nReturned
 ```
 
-## Örnek 50
-
-sorgunun kaç sonuç döndürdüğünü gösterir.
-
-Örneğin:
+## Örnek 47 — nReturned Ne Söylüyor?
 
 ```text
 nReturned: 1
 ```
 
-## Örnek 51
-
-görüyorsak:
+## Örnek 48 — nReturned Ne Söylüyor?
 
 ```text
 1 sonuç döndü
 ```
 
-## Örnek 52
-
-diye okuyabiliriz.
-
-Ama yalnızca kaç sonuç döndüğünü bilmek yeterli değildir.
-
-Çünkü MongoDB o tek sonucu bulmak için çok fazla iş yapmış olabilir.
-
----
-
-## totalDocsExamined Ne Söylüyor?
+## Örnek 49 — totalDocsExamined Ne Söylüyor?
 
 ```text
 totalDocsExamined
 ```
 
-## Örnek 53
-
-sorgu yürütülürken kaç Document'ın incelendiğini anlamamıza yardımcı olur.
-
-Şu iki hayali sonucu karşılaştıralım:
+## Örnek 50 — totalDocsExamined Ne Söylüyor?
 
 ```text
 nReturned: 1
 totalDocsExamined: 1
 ```
 
-## Örnek 54
-
-ve:
+## Örnek 51 — totalDocsExamined Ne Söylüyor?
 
 ```text
 nReturned: 1
 totalDocsExamined: 100000
 ```
 
-## Örnek 55
-
-İki durumda da kullanıcı:
+## Örnek 52 — totalDocsExamined Ne Söylüyor?
 
 ```text
 1 film
 ```
 
-## Örnek 56
-
-alıyor.
-
-Ama MongoDB'nin yaptığı iş aynı değil.
-
-İkinci örnekte:
+## Örnek 53 — totalDocsExamined Ne Söylüyor?
 
 ```text
 1 sonuç
@@ -737,65 +450,31 @@ Ama MongoDB'nin yaptığı iş aynı değil.
 100.000 Document incelemesi
 ```
 
-## Örnek 57
-
-var.
-
-İşte performans açısından asıl ilginç olan fark budur.
-
----
-
-## totalKeysExamined Ne Söylüyor?
-
-Index kullanıldığında:
+## Örnek 54 — totalKeysExamined Ne Söylüyor?
 
 ```text
 totalKeysExamined
 ```
 
-## Örnek 58
-
-değerini de görebiliriz.
-
-Buradaki:
+## Örnek 55 — totalKeysExamined Ne Söylüyor?
 
 ```text
 key
 ```
 
-## Örnek 59
-
-index anahtarını ifade eder.
-
-Bizim zihinsel örneğimizde bir index anahtarı:
+## Örnek 56 — totalKeysExamined Ne Söylüyor?
 
 ```text
 ("Dune", 2021)
 ```
 
-## Örnek 60
-
-gibi düşünülebilir.
-
-Dolayısıyla:
+## Örnek 57 — totalKeysExamined Ne Söylüyor?
 
 ```text
 totalKeysExamined
 ```
 
-## Örnek 61
-
-MongoDB'nin sorgu sırasında kaç index anahtarını incelediğini anlamamıza yardımcı olur.
-
----
-
-## Aynı Sonuç, Farklı Emek
-
-Şimdi iki sadeleştirilmiş senaryoyu yan yana koyalım.
-
-Bunlar gerçek bir sorgudan alınmış sabit sayılar değil; farkı anlamamız için örnek değerlerdir.
-
-### Senaryo A
+## Örnek 58 — Senaryo A
 
 ```text
 plan
@@ -811,9 +490,7 @@ totalDocsExamined
 100000
 ```
 
-## Örnek 62
-
-Bunu şöyle okuyabiliriz:
+## Örnek 59 — Senaryo A
 
 ```text
 1 sonuç döndü
@@ -821,14 +498,12 @@ Bunu şöyle okuyabiliriz:
 ama çok sayıda Document incelendi
 ```
 
-## Örnek 63
-
-### Senaryo B
+## Örnek 60 — Senaryo B
 
 ```text
 plan
 ↓
-IXSCAN
+IXSCAN + FETCH
 
 nReturned
 ↓
@@ -843,9 +518,7 @@ totalDocsExamined
 1
 ```
 
-## Örnek 64
-
-Bunu da şöyle okuyabiliriz:
+## Örnek 61 — Senaryo B
 
 ```text
 1 sonuç döndü
@@ -853,60 +526,32 @@ Bunu da şöyle okuyabiliriz:
 index aramayı ciddi biçimde daralttı
 ```
 
-## Örnek 65
-
-Burada ezberleyeceğimiz bir:
+## Örnek 62 — Senaryo B
 
 ```text
 ideal sayı
 ```
 
-## Örnek 66
-
-yok.
-
-Soracağımız soru şu:
-
-> MongoDB istediğim sonucu bulmak için ne kadar iş yaptı?
-
----
-
-## Index Varsa MongoDB Onu Kesin Kullanır mı?
-
-Hayır.
-
-Biz index oluşturduğumuzda:
+## Örnek 63 — Index Varsa MongoDB Onu Kesin Kullanır mı?
 
 ```text
 Bu sorguda mutlaka
 bu index'i kullan.
 ```
 
-## Örnek 67
-
-demiş olmayız.
-
-MongoDB sorgu geldiğinde kullanabileceği yolları değerlendirir.
-
-Buna karar veren yapıya:
+## Örnek 64 — Index Varsa MongoDB Onu Kesin Kullanır mı?
 
 ```text
 query planner
 ```
 
-## Örnek 68
-
-yani:
+## Örnek 65 — Index Varsa MongoDB Onu Kesin Kullanır mı?
 
 ```text
 sorgu planlayıcısı
 ```
 
-## Örnek 69
-
-denir.
-
-Başlangıç seviyesinde akış:
+## Örnek 66 — Index Varsa MongoDB Onu Kesin Kullanır mı?
 
 ```text
 Sorgu geldi
@@ -918,11 +563,7 @@ uygun planı seç
 sorguyu çalıştır
 ```
 
-## Örnek 70
-
-şeklinde düşünülebilir.
-
-Dolayısıyla:
+## Örnek 67 — Index Varsa MongoDB Onu Kesin Kullanır mı?
 
 ```text
 Index var
@@ -930,31 +571,19 @@ Index var
 kesin IXSCAN
 ```
 
-## Örnek 71
-
-kuralı yoktur.
-
-Zaten `explain()` kullanmamızın nedeni de budur:
+## Örnek 68 — Index Varsa MongoDB Onu Kesin Kullanır mı?
 
 ```text
 tahmin etmek
 ```
 
-## Örnek 72
-
-yerine:
+## Örnek 69 — Index Varsa MongoDB Onu Kesin Kullanır mı?
 
 ```text
 gerçekte ne olduğunu görmek
 ```
 
-## Örnek 73
-
----
-
-## Compound Index'te Alan Sırası Neden Önemliydi?
-
-Elimizde şu index olduğunu düşünelim:
+## Örnek 70 — Compound Index'te Alan Sırası Neden Önemliydi?
 
 ```js
 {
@@ -963,22 +592,14 @@ Elimizde şu index olduğunu düşünelim:
 }
 ```
 
-## Örnek 74
-
-Alan sırası:
+## Örnek 71 — Compound Index'te Alan Sırası Neden Önemliydi?
 
 ```text
 1. title
 2. releaseYear
 ```
 
-## Örnek 75
-
-Şimdi üç sorguya bakalım.
-
----
-
-### Yalnızca title
+## Örnek 72 — Yalnızca title
 
 ```js
 Movie.find({
@@ -986,21 +607,13 @@ Movie.find({
 });
 ```
 
-## Örnek 76
-
-Sorgu index'in ilk alanıyla başlıyor:
+## Örnek 73 — Yalnızca title
 
 ```text
 title
 ```
 
-## Örnek 77
-
-Bu compound index sorguyu destekleyebilir.
-
----
-
-### title + releaseYear
+## Örnek 74 — title + releaseYear
 
 ```js
 Movie.find({
@@ -1009,9 +622,7 @@ Movie.find({
 });
 ```
 
-## Örnek 78
-
-Bu kez:
+## Örnek 75 — title + releaseYear
 
 ```text
 title
@@ -1019,15 +630,7 @@ title
 releaseYear
 ```
 
-## Örnek 79
-
-iki alan da index sırasıyla uyumludur.
-
-Bu sorgu da index tarafından desteklenebilir.
-
----
-
-### Yalnızca releaseYear
+## Örnek 76 — Yalnızca releaseYear
 
 ```js
 Movie.find({
@@ -1035,19 +638,13 @@ Movie.find({
 });
 ```
 
-## Örnek 80
-
-Burada:
+## Örnek 77 — Yalnızca releaseYear
 
 ```text
 releaseYear
 ```
 
-## Örnek 81
-
-index'in ilk alanı değildir.
-
-Index:
+## Örnek 78 — Yalnızca releaseYear
 
 ```text
 title
@@ -1055,13 +652,7 @@ title
 releaseYear
 ```
 
-## Örnek 82
-
-şeklinde başlar.
-
-Bu nedenle yalnızca `releaseYear` kullanan sorgu bu compound index'in **prefix**'ini kullanmaz.
-
-Başlangıç seviyesinde:
+## Örnek 79 — Yalnızca releaseYear
 
 ```text
 compound index
@@ -1069,43 +660,25 @@ compound index
 soldan başlar
 ```
 
-## Örnek 83
-
-diye hatırlayabiliriz.
-
-Yani bizim örneğimizde:
+## Örnek 80 — Yalnızca releaseYear
 
 ```text
 title
 ```
 
-## Örnek 84
-
-ve:
+## Örnek 81 — Yalnızca releaseYear
 
 ```text
 title + releaseYear
 ```
 
-## Örnek 85
-
-index'in başlangıç parçalarıdır.
-
-Ama:
+## Örnek 82 — Yalnızca releaseYear
 
 ```text
 releaseYear
 ```
 
-## Örnek 86
-
-tek başına değildir.
-
----
-
-## "O Zaman Her Alana Index Ekleyelim"
-
-Index sorguları hızlandırabiliyorsa ilk tepki şu olabilir:
+## Örnek 83 — "O Zaman Her Alana Index Ekleyelim"
 
 ```text
 title
@@ -1129,13 +702,7 @@ her alan
 index
 ```
 
-## Örnek 87
-
-Ama index yalnızca avantaj sağlamaz; ek işler ve ek depolama kullanımı da oluşturur.
-
-Yeni bir Document kaydedildiğinde MongoDB yalnızca Document'ı yazmakla kalmaz.
-
-İlgili index kayıtlarını da güncellemesi gerekir:
+## Örnek 84 — "O Zaman Her Alana Index Ekleyelim"
 
 ```text
 INSERT
@@ -1145,13 +712,7 @@ Document'ı kaydet
 ilgili index'leri güncelle
 ```
 
-## Örnek 88
-
-Update ve delete işlemleri de ilgili index'lerde ek çalışma oluşturabilir.
-
-Ayrıca index'ler depolama alanı kullanır.
-
-Dolayısıyla:
+## Örnek 85 — "O Zaman Her Alana Index Ekleyelim"
 
 ```text
 index
@@ -1159,9 +720,7 @@ index
 okumaları hızlandırabilir
 ```
 
-## Örnek 89
-
-ama:
+## Örnek 86 — "O Zaman Her Alana Index Ekleyelim"
 
 ```text
 index
@@ -1171,35 +730,13 @@ yazma sırasında ek iş
 ek depolama kullanımı
 ```
 
-## Örnek 90
-
-getirir.
-
-Bu nedenle:
-
-> En fazla index'e sahip uygulama en hızlı uygulamadır.
-
-diyemeyiz.
-
----
-
-## Hangi Index'i Eklemeliyiz?
-
-Kendimize:
+## Örnek 87 — Hangi Index'i Eklemeliyiz?
 
 ```text
 Schema'da hangi alanlar var?
 ```
 
-## Örnek 91
-
-diye sormak tek başına yeterli değildir.
-
-Daha önemli soru:
-
-> Uygulamamız hangi sorguları gerçekten sık çalıştırıyor?
-
-Örneğin sık sık:
+## Örnek 88 — Hangi Index'i Eklemeliyiz?
 
 ```js
 Movie.find({
@@ -1208,23 +745,13 @@ Movie.find({
 });
 ```
 
-## Örnek 92
-
-çalıştırıyorsak:
+## Örnek 89 — Hangi Index'i Eklemeliyiz?
 
 ```text
 title + releaseYear
 ```
 
-## Örnek 93
-
-üzerindeki bir index anlamlı olabilir.
-
-Ama uygulamamızın yoğun sorgusu, puanı 8 veya daha yüksek olan filmleri bulmak olabilir.
-
-Bu ihtiyacı göstermek için yeni bir MongoDB sorgu operatörüyle tanışalım: `$gte`.
-
-`$gte`, İngilizce *greater than or equal* ifadesinin kısaltmasıdır. Türkçede **büyük veya eşit** anlamına gelir.
+## Örnek 90 — Hangi Index'i Eklemeliyiz?
 
 ```js
 Movie.find({
@@ -1234,9 +761,7 @@ Movie.find({
 });
 ```
 
-## Örnek 94
-
-Buradaki koşulu adım adım okuyalım:
+## Örnek 91 — Hangi Index'i Eklemeliyiz?
 
 ```text
 voteAverage
@@ -1252,60 +777,25 @@ Büyük veya eşit
 Karşılaştırılacak değer
 ```
 
-## Örnek 95
-
-Yani sorgu, `voteAverage` değeri 8'e eşit veya 8'den büyük olan filmleri seçer.
-
-| Film puanı | Koşula uyar mı? |
-|---|---|
-| 7.9 | Hayır |
-| 8.0 | Evet |
-| 8.3 | Evet |
-| 9.0 | Evet |
-
-`$gte`, JavaScript'teki `>=` operatörünün MongoDB sorgu dilindeki karşılığı gibi düşünülebilir. Ancak burada `>=` yazmıyoruz; MongoDB'nin `$gte` operatörünü kullanıyoruz.
-
-Bu bir **filtreleme koşuludur**. Filmlerin puanını değiştirmez, yeni kayıt oluşturmaz ve veri silmez. Yalnızca hangi Document'ların sorgu sonucuna gireceğini belirler.
-
-Şimdi index konumuza dönelim. Uygulamamız sık sık bu puan sorgusunu çalıştırıyorsa:
+## Örnek 92 — Hangi Index'i Eklemeliyiz?
 
 ```text
 title + releaseYear
 ```
 
-## Örnek 96
-
-index'i bu sorgunun temel ihtiyacını çözmez. Çünkü sorgunun koşulu `voteAverage` alanı üzerindedir. Böyle bir durumda puan alanıyla ilgili uygun bir index'in yararlı olup olmayacağını, sorgunun gerçek kullanımına ve `explain("executionStats")` sonuçlarına bakarak değerlendirebiliriz.
-
-Yani index tasarımının başlangıç noktası:
+## Örnek 93 — Hangi Index'i Eklemeliyiz?
 
 ```text
 field listesi
 ```
 
-## Örnek 97
-
-değil:
+## Örnek 94 — Hangi Index'i Eklemeliyiz?
 
 ```text
 gerçek sorgular
 ```
 
-## Örnek 98
-
-olmalıdır.
-
----
-
-## Baştaki Soruya Dönelim
-
-Başlangıçta şunu sormuştuk:
-
-> MongoDB, çok büyük bir collection içinde `Dune — 2021` kaydını bulmak için ne kadar iş yapıyor?
-
-Artık iki temel yolu biliyoruz.
-
-Uygun index kullanılmıyorsa:
+## Örnek 95 — Baştaki Soruya Dönelim
 
 ```text
 Sorgu
@@ -1315,9 +805,7 @@ COLLSCAN
 Collection'ı tara
 ```
 
-## Örnek 99
-
-Uygun index kullanılıyorsa:
+## Örnek 96 — Baştaki Soruya Dönelim
 
 ```text
 Sorgu
@@ -1331,29 +819,19 @@ gerekirse FETCH
 Document'ı getir
 ```
 
-## Örnek 100
-
-Ve en önemlisi:
+## Örnek 97 — Baştaki Soruya Dönelim
 
 ```text
 MongoDB hangisini yaptı?
 ```
 
-## Örnek 101
-
-sorusunu yalnızca tahmin etmiyoruz.
+## Örnek 98 — Baştaki Soruya Dönelim
 
 ```js
 .explain("executionStats")
 ```
 
-## Örnek 102
-
-ile inceleyebiliyoruz.
-
----
-
-## 🧠 Akılda Kalsın
+## Örnek 99 — 🧠 Akılda Kalsın
 
 ```text
 COLLSCAN
@@ -1363,9 +841,7 @@ Collection Scan
 Collection'ı tara
 ```
 
-## Örnek 103
-
-
+## Örnek 100 — 🧠 Akılda Kalsın
 
 ```text
 IXSCAN
@@ -1375,9 +851,7 @@ Index Scan
 Index'i tara
 ```
 
-## Örnek 104
-
-
+## Örnek 101 — 🧠 Akılda Kalsın
 
 ```text
 FETCH
@@ -1385,20 +859,14 @@ FETCH
 Gerçek Document'ı getir
 ```
 
-## Örnek 105
-
-`explain("executionStats")` ile:
+## Örnek 102 — 🧠 Akılda Kalsın
 
 ```text
 MongoDB bu sorguyu
 nasıl çalıştırdı?
 ```
 
-## Örnek 106
-
-sorusunu inceleyebiliriz.
-
-Bakacağımız temel değerler:
+## Örnek 103 — 🧠 Akılda Kalsın
 
 ```text
 nReturned
@@ -1406,9 +874,7 @@ nReturned
 kaç sonuç döndü?
 ```
 
-## Örnek 107
-
-
+## Örnek 104 — 🧠 Akılda Kalsın
 
 ```text
 totalDocsExamined
@@ -1416,9 +882,7 @@ totalDocsExamined
 kaç Document incelendi?
 ```
 
-## Örnek 108
-
-
+## Örnek 105 — 🧠 Akılda Kalsın
 
 ```text
 totalKeysExamined
@@ -1426,41 +890,19 @@ totalKeysExamined
 kaç index anahtarı incelendi?
 ```
 
-## Örnek 109
-
-Ve index tasarımında en değerli soru:
-
-> **Bu index hangi gerçek sorgumuzu destekliyor?**
-
----
-
-## Bölüm Özeti
-
-Bu bölümde index'i yeniden tanımlamak yerine 44. bölümde öğrendiğimiz yapının sorgu performansına etkisini inceledik.
-
-Uygun index kullanılmadığında MongoDB'nin:
+## Örnek 106 — Bölüm Özeti
 
 ```text
 COLLSCAN
 ```
 
-## Örnek 110
-
-ile collection'ı tarayabileceğini gördük.
-
-Özellikle `find()` sorgusunda ilk eşleşmeyi bulmanın taramanın mutlaka bittiği anlamına gelmediğini fark ettik.
-
-Uygun index kullanıldığında:
+## Örnek 107 — Bölüm Özeti
 
 ```text
 IXSCAN
 ```
 
-## Örnek 111
-
-ile index üzerinden aramanın daraltılabileceğini gördük.
-
-Gerçek Document'a ihtiyaç duyulduğunda:
+## Örnek 108 — Bölüm Özeti
 
 ```text
 IXSCAN
@@ -1468,47 +910,31 @@ IXSCAN
 FETCH
 ```
 
-## Örnek 112
-
-akışıyla karşılaşabileceğimizi öğrendik.
-
-Sonra mevcut:
+## Örnek 109 — Bölüm Özeti
 
 ```text
 GET /movies
 ```
 
-## Örnek 113
-
-akışımızda `getMovies` Controller'ını geçici olarak kullanarak:
+## Örnek 110 — Bölüm Özeti
 
 ```js
 .explain("executionStats")
 ```
 
-## Örnek 114
-
-ile sorgu planını nasıl inceleyebileceğimizi gördük.
-
-`nReturned`, `totalDocsExamined` ve `totalKeysExamined` değerlerini okuyarak:
+## Örnek 111 — Bölüm Özeti
 
 ```text
 kaç sonuç döndü?
 ```
 
-## Örnek 115
-
-ile:
+## Örnek 112 — Bölüm Özeti
 
 ```text
 MongoDB ne kadar iş yaptı?
 ```
 
-## Örnek 116
-
-sorularının aynı şey olmadığını öğrendik.
-
-Compound index'te alan sırasının önemli olduğunu da tekrar gerçek sorgular üzerinden gördük:
+## Örnek 113 — Bölüm Özeti
 
 ```text
 { title, releaseYear }
@@ -1526,46 +952,26 @@ yalnız releaseYear
 prefix değil
 ```
 
-## Örnek 117
-
-Son olarak index'in ek yükleri olduğunu öğrendik.
-
-Index'ler okumaları hızlandırabilir ama yazma işlemlerinde bakım ve ek depolama kullanımı oluşturur.
-
-Bu yüzden:
+## Örnek 114 — Bölüm Özeti
 
 ```text
 her field'a index
 ```
 
-## Örnek 118
-
-yerine:
+## Örnek 115 — Bölüm Özeti
 
 ```text
 gerçek ve sık kullanılan sorgulara
 uygun index
 ```
 
-## Örnek 119
-
-tasarlarız.
-
----
-
-## Sonraki Adım
-
-Index'te:
+## Örnek 116 — Sonraki Adım
 
 ```text
 alan sırası
 ```
 
-## Örnek 120
-
-önemli.
-
-Peki uygulamamız filmleri:
+## Örnek 117 — Sonraki Adım
 
 ```text
 en yüksek puan
@@ -1573,9 +979,7 @@ en yüksek puan
 en düşük puan
 ```
 
-## Örnek 121
-
-veya:
+## Örnek 118 — Sonraki Adım
 
 ```text
 en yeni film

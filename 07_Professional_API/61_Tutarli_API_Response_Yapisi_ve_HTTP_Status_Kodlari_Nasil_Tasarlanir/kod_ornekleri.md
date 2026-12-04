@@ -1,45 +1,30 @@
-# Bölüm 61 — Kitaptaki örnekler
+# Bölüm 61 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Tutarlı API Response Yapısı ve HTTP Status Kodları Nasıl Tasarlanır?
-
-## Response Çalışıyor, Peki Kullanması Kolay mı?
-
-Bu aşamadaki HTTP yanıtı ve sorgu örneklerini mevcut `src/controllers/movies.js` dosyasındaki Movie Controller üzerinden takip edeceğiz. Yeni dosya oluşturmadıkça aynı dosyanın ilgili fonksiyonunu güncelliyoruz.
-
-60. bölümün sonunda üç farklı Response yapısını yan yana görmüştük.
-
-Hepsi çalışıyordu.
-
-Fakat şimdi yalnızca film listesine bakalım.
-
-Mevcut Response'umuz kabaca şöyle:
+## Örnek 1 — Response Çalışıyor, Peki Kullanması Kolay mı?
 
 ```json
 {
   "message": "Filmler getirildi.",
   "page": 1,
-  "limit": 10,
-  "totalItems": 42,
-  "totalPages": 5,
+  "limit": 2,
+  "totalItems": 3,
+  "totalPages": 2,
   "hasNext": true,
   "hasPrevious": false,
   "data": [
     {
-      "title": "Interstellar"
+      "title": "Dune"
+    },
+    {
+      "title": "Luca"
     }
   ]
 }
 ```
 
-## Örnek 2
-
-Bu Response yanlış değildir.
-
-Ama API'yi kullanan bir frontend açısından iki farklı tür bilgi aynı seviyede duruyor:
+## Örnek 2 — Response Çalışıyor, Peki Kullanması Kolay mı?
 
 ```text
 data
@@ -55,31 +40,19 @@ ne hakkında bilgi?
 listenin pagination bilgileri
 ```
 
-## Örnek 3
-
-Örneğin frontend kodu filmi:
+## Örnek 3 — Response Çalışıyor, Peki Kullanması Kolay mı?
 
 ```js
 body.data;
 ```
 
-## Örnek 4
-
-ile, sayfa bilgisini ise:
+## Örnek 4 — Response Çalışıyor, Peki Kullanması Kolay mı?
 
 ```js
 body.page;
 ```
 
-## Örnek 5
-
-ile okumak zorunda.
-
-Buradaki problem JavaScript'in bunu yapamaması değildir.
-
-Problem, **asıl veri ile o veriyi açıklayan ek bilgilerin aynı seviyede karışmasıdır.**
-
-Bunu daha düzenli düşünürsek:
+## Örnek 5 — Response Çalışıyor, Peki Kullanması Kolay mı?
 
 ```text
 Movie listesi
@@ -91,11 +64,7 @@ Movie listesinin pagination bilgileri
 meta
 ```
 
-## Örnek 6
-
-şeklinde ayırabiliriz.
-
-O zaman Response'u kullanan kişi şunu tahmin etmeye başlar:
+## Örnek 6 — Response Çalışıyor, Peki Kullanması Kolay mı?
 
 ```text
 Asıl veri nerede?
@@ -107,17 +76,7 @@ Listeyle ilgili ek bilgi nerede?
 meta
 ```
 
-## Örnek 7
-
-Bu bölümde kuracağımız **Response sözleşmesinin** amacı tam olarak budur:
-
-> API'yi kullanan kişi, bir Response'u ilk kez gördüğünde hangi tür bilginin nerede olacağını tahmin edebilsin.
-
----
-
-## Önce Basit Bir Response Sözleşmesi Seçelim
-
-Movie API'de başarılı HTTP yanıtları için şu temel yapıyı kullanacağız:
+## Örnek 7 — Önce Basit Bir Response Sözleşmesi Seçelim
 
 ```json
 {
@@ -126,9 +85,7 @@ Movie API'de başarılı HTTP yanıtları için şu temel yapıyı kullanacağı
 }
 ```
 
-## Örnek 8
-
-Liste Response'unda ek bilgiler gerekiyorsa:
+## Örnek 8 — Önce Basit Bir Response Sözleşmesi Seçelim
 
 ```json
 {
@@ -138,9 +95,7 @@ Liste Response'unda ek bilgiler gerekiyorsa:
 }
 ```
 
-## Örnek 9
-
-Hata Response'unda ise:
+## Örnek 9 — Önce Basit Bir Response Sözleşmesi Seçelim
 
 ```json
 {
@@ -148,9 +103,7 @@ Hata Response'unda ise:
 }
 ```
 
-## Örnek 10
-
-ve hata ayrıntıları varsa:
+## Örnek 10 — Önce Basit Bir Response Sözleşmesi Seçelim
 
 ```json
 {
@@ -159,11 +112,7 @@ ve hata ayrıntıları varsa:
 }
 ```
 
-## Örnek 11
-
-kullanacağız.
-
-Buradaki fikir:
+## Örnek 11 — Önce Basit Bir Response Sözleşmesi Seçelim
 
 ```text
 message
@@ -176,24 +125,14 @@ başarılı işlemin asıl verisi
 
 meta
 ↓
-asıl verinin ek bilgileri
+asıl veriyi açıklayan ek bilgiler
 
 errors
 ↓
 hata ayrıntıları gerekiyorsa
 ```
 
-## Örnek 12
-
-şeklindedir.
-
-> Bu yapı HTTP'nin zorunlu kıldığı tek doğru API Response formatı değildir. Biz Movie API için anlaşılır ve tutarlı bir sözleşme seçiyoruz.
-
----
-
-## Response Sözleşmesini İşleme Göre Esnek Tutalım
-
-Örneğin 404 Response'unda:
+## Örnek 12 — Response Sözleşmesini İşleme Göre Esnek Tutalım
 
 ```json
 {
@@ -201,11 +140,7 @@ hata ayrıntıları gerekiyorsa
 }
 ```
 
-## Örnek 13
-
-yeterlidir.
-
-Şöyle yapmak zorunda değiliz:
+## Örnek 13 — Response Sözleşmesini İşleme Göre Esnek Tutalım
 
 ```json
 {
@@ -216,13 +151,7 @@ yeterlidir.
 }
 ```
 
-## Örnek 14
-
-Bu ikinci yapı daha fazla alan içeriyor olabilir.
-
-Ama sırf bütün key'ler görünsün diye gereksiz `null` değerleri üretmek zorunda değiliz.
-
-Bizim sözleşmemiz şu:
+## Örnek 14 — Response Sözleşmesini İşleme Göre Esnek Tutalım
 
 ```text
 başarılı işlem
@@ -242,15 +171,7 @@ hata ayrıntıları varsa
 message + errors
 ```
 
-## Örnek 15
-
-Bu kadar.
-
----
-
-## Film Listesini Daha Okunabilir Hâle Getirelim
-
-Şu an Response'umuz:
+## Örnek 15 — Film Listesini Daha Okunabilir Hâle Getirelim
 
 ```js
 res.status(200).json({
@@ -265,11 +186,7 @@ res.status(200).json({
 });
 ```
 
-## Örnek 16
-
-şeklinde olabilir.
-
-Pagination bilgilerini `meta` altında toplayalım:
+## Örnek 16 — Film Listesini Daha Okunabilir Hâle Getirelim
 
 ```js
 res.status(200).json({
@@ -286,32 +203,31 @@ res.status(200).json({
 });
 ```
 
-## Örnek 17
-
-Postman'de artık yapı daha kolay okunur:
+## Örnek 17 — Film Listesini Daha Okunabilir Hâle Getirelim
 
 ```json
 {
   "message": "Filmler getirildi.",
   "data": [
     {
-      "title": "Interstellar"
+      "title": "Dune"
+    },
+    {
+      "title": "Luca"
     }
   ],
   "meta": {
     "page": 1,
-    "limit": 10,
-    "totalItems": 42,
-    "totalPages": 5,
+    "limit": 2,
+    "totalItems": 3,
+    "totalPages": 2,
     "hasNext": true,
     "hasPrevious": false
   }
 }
 ```
 
-## Örnek 18
-
-Şimdi iki farklı sorumluluk görünür biçimde ayrıldı:
+## Örnek 18 — Film Listesini Daha Okunabilir Hâle Getirelim
 
 ```text
 data
@@ -323,15 +239,7 @@ meta
 filmlerin nasıl sayfalandırıldığı
 ```
 
-## Örnek 19
-
----
-
-## Bir Response İki Bilgi Taşır: HTTP Status Kodu ve JSON Body
-
-Aynı Response içinde bu iki bilgi birlikte gönderilir.
-
-Şu kod:
+## Örnek 19 — Bir Response İki Bilgi Taşır: HTTP Status Kodu ve JSON Body
 
 ```js
 res.status(200).json({
@@ -340,11 +248,7 @@ res.status(200).json({
 });
 ```
 
-## Örnek 20
-
-iki ayrı bilgi gönderir.
-
-Birincisi:
+## Örnek 20 — Bir Response İki Bilgi Taşır: HTTP Status Kodu ve JSON Body
 
 ```text
 HTTP status
@@ -352,9 +256,7 @@ HTTP status
 200
 ```
 
-## Örnek 21
-
-İkincisi:
+## Örnek 21 — Bir Response İki Bilgi Taşır: HTTP Status Kodu ve JSON Body
 
 ```text
 Response body
@@ -362,9 +264,7 @@ Response body
 JSON
 ```
 
-## Örnek 22
-
-Bu yüzden JSON içine ayrıca:
+## Örnek 22 — Bir Response İki Bilgi Taşır: HTTP Status Kodu ve JSON Body
 
 ```json
 {
@@ -372,79 +272,43 @@ Bu yüzden JSON içine ayrıca:
 }
 ```
 
-## Örnek 23
-
-eklemek zorunda değiliz.
-
-Frontend zaten HTTP Response üzerinden status kodunu okuyabilir:
+## Örnek 23 — Bir Response İki Bilgi Taşır: HTTP Status Kodu ve JSON Body
 
 ```js
 response.status;
 ```
 
-## Örnek 24
-
-Bizim JSON Body'miz ise uygulamaya ait veriyi taşır.
-
----
-
-## Movie API'de En Sık Kullandığımız Status Kodlarını Yerine Oturtalım
-
-Bu bölümde bütün HTTP status kodlarını ezberlemeye çalışmayacağız.
-
-Movie API'de gerçekten kullandığımız kodlara bakalım.
-
-### `200 OK`
-
-Request başarıyla işlendi ve Response Body döndürüyoruz.
-
-Örneğin:
+## Örnek 24 — `200 OK`
 
 ```http
 GET /movies
 ```
 
-## Örnek 25
-
-ve:
+## Örnek 25 — `200 OK`
 
 ```http
 GET /movies/:movieId
 ```
 
-## Örnek 26
-
-başarılı olduğunda:
+## Örnek 26 — `200 OK`
 
 ```js
 res.status(200).json(...);
 ```
 
-## Örnek 27
-
-kullanabiliriz.
-
-PATCH sonrasında güncellenmiş Movie'yi döndürüyorsak yine:
+## Örnek 27 — `200 OK`
 
 ```text
 200 OK
 ```
 
-## Örnek 28
-
-uygundur.
-
-### `201 Created`
-
-Yeni bir kaynak oluşturulduğunda:
+## Örnek 28 — `201 Created`
 
 ```http
 POST /movies
 ```
 
-## Örnek 29
-
-başarılı Response'u:
+## Örnek 29 — `201 Created`
 
 ```js
 res.status(201).json({
@@ -453,99 +317,52 @@ res.status(201).json({
 });
 ```
 
-## Örnek 30
-
-olabilir.
-
-Buradaki `201`, yalnızca “işlem başarılı” demez.
-
-Daha özel olarak:
+## Örnek 30 — `201 Created`
 
 ```text
 yeni bir kaynak oluşturuldu
 ```
 
-## Örnek 31
-
-anlamını taşır.
-
-### `400 Bad Request`
-
-Client'ın gönderdiği Request'i bizim API sözleşmemize göre işleyemediğimiz durumlarda kullanıyoruz.
-
-Örneğin Joi validation:
+## Örnek 31 — `400 Bad Request`
 
 ```json
 {
-  "releaseYear": "2014"
+  "title": "Dune",
+  "releaseYear": "2021"
 }
 ```
 
-## Örnek 32
-
-veya geçersiz ObjectId biçimi.
-
-### `404 Not Found`
-
-Request biçimi geçerli olabilir ama aradığımız kaynak yoktur.
-
-Örneğin ObjectId biçimi geçerli:
+## Örnek 32 — `404 Not Found`
 
 ```text
-66f123456789abcdef123456
+000000000000000000000001
 ```
 
-## Örnek 33
-
-ama bu `_id` ile Movie bulunamıyor.
-
-Bu durumda:
+## Örnek 33 — `404 Not Found`
 
 ```text
 404 Not Found
 ```
 
-## Örnek 34
-
-anlamlıdır.
-
-### `500 Internal Server Error`
-
-Beklemediğimiz sunucu hatalarında merkezi `errorHandler` kullanıyorduk.
-
-Bu hata:
+## Örnek 34 — `500 Internal Server Error`
 
 ```text
 client yanlış bir şey gönderdi
 ```
 
-## Örnek 35
-
-demek değildir.
-
-Daha çok:
+## Örnek 35 — `500 Internal Server Error`
 
 ```text
 sunucu Request'i işlerken beklenmeyen bir problem yaşadı
 ```
 
-## Örnek 36
-
-anlamına gelir.
-
----
-
-## `400` ile `404` Arasındaki Farkı Somutlaştıralım
-
-Şu Request'i düşünelim:
+## Örnek 36 — `400` ile `404` Arasındaki Farkı Somutlaştıralım
 
 ```http
 GET /movies/abc
 ```
 
-## Örnek 37
-
-`abc` geçerli MongoDB ObjectId biçiminde değilse:
+## Örnek 37 — `400` ile `404` Arasındaki Farkı Somutlaştıralım
 
 ```text
 Request parametresi geçersiz
@@ -553,29 +370,19 @@ Request parametresi geçersiz
 400
 ```
 
-## Örnek 38
-
-kararı verebiliriz.
-
-Ama:
+## Örnek 38 — `400` ile `404` Arasındaki Farkı Somutlaştıralım
 
 ```http
-GET /movies/66f123456789abcdef123456
+GET /movies/000000000000000000000001
 ```
 
-## Örnek 39
-
-biçim olarak geçerli bir ObjectId içeriyor olabilir.
-
-Query çalışır ve:
+## Örnek 39 — `400` ile `404` Arasındaki Farkı Somutlaştıralım
 
 ```js
 movie === null
 ```
 
-## Örnek 40
-
-sonucu dönerse:
+## Örnek 40 — `400` ile `404` Arasındaki Farkı Somutlaştıralım
 
 ```text
 Request anlaşılır
@@ -585,13 +392,7 @@ ama kaynak yok
 404
 ```
 
-## Örnek 41
-
-olur.
-
-Bu ayrım frontend için de değerlidir.
-
-Çünkü:
+## Örnek 41 — `400` ile `404` Arasındaki Farkı Somutlaştıralım
 
 ```text
 400
@@ -603,17 +404,7 @@ Request'i düzelt
 aranan kaynak yok
 ```
 
-## Örnek 42
-
-şeklinde farklı kararlar alınabilir.
-
----
-
-## DELETE İşleminde `200` mü, `204` mü?
-
-Burada iki geçerli tasarım görebiliriz.
-
-Silinen Movie bilgisini veya bir mesajı döndürmek istiyorsak:
+## Örnek 42 — DELETE İşleminde `200` mü, `204` mü?
 
 ```js
 res.status(200).json({
@@ -622,49 +413,25 @@ res.status(200).json({
 });
 ```
 
-## Örnek 43
-
-uygundur.
-
-Ama başarılı silme işleminden sonra hiçbir Response Body göndermeyeceksek:
+## Örnek 43 — DELETE İşleminde `200` mü, `204` mü?
 
 ```text
 204 No Content
 ```
 
-## Örnek 44
-
-kullanılabilir.
-
-Movie API'mizde şu anda:
+## Örnek 44 — DELETE İşleminde `200` mü, `204` mü?
 
 ```text
 silinen Movie'yi ve mesajı göstermek
 ```
 
-## Örnek 45
-
-istediğimiz için `200` kullanmaya devam edeceğiz.
-
-Yani status kodu seçimi:
+## Örnek 45 — DELETE İşleminde `200` mü, `204` mü?
 
 ```text
 hangi HTTP methodunu kullandım?
 ```
 
-## Örnek 46
-
-sorusundan tek başına çıkmaz.
-
-Response'un ne anlattığı da önemlidir.
-
----
-
-## Joi Hataları Bu Sözleşmede Nereye Oturuyor?
-
-59. bölümde Joi'nin validation hatalarını ürettiğini, 60. bölümde ise Validation Middleware'in bu mesajları Response'a taşıdığını görmüştük.
-
-Örneğin kullanıcı şöyle bir Body göndersin:
+## Örnek 46 — Joi Hataları Bu Sözleşmede Nereye Oturuyor?
 
 ```json
 {
@@ -673,11 +440,7 @@ Response'un ne anlattığı da önemlidir.
 }
 ```
 
-## Örnek 47
-
-Joi iki ayrı problem bulabilir.
-
-Validation Middleware'imiz bunları şu Response ile döndürebilir:
+## Örnek 47 — Joi Hataları Bu Sözleşmede Nereye Oturuyor?
 
 ```json
 {
@@ -689,9 +452,7 @@ Validation Middleware'imiz bunları şu Response ile döndürebilir:
 }
 ```
 
-## Örnek 48
-
-Bu yapı seçtiğimiz hata sözleşmesine zaten uyuyor:
+## Örnek 48 — Joi Hataları Bu Sözleşmede Nereye Oturuyor?
 
 ```text
 message
@@ -703,11 +464,7 @@ errors
 hangi validation kurallarının başarısız olduğunu ayrıntılı gösterir
 ```
 
-## Örnek 49
-
-Bu nedenle 59 ve 60. bölümlerde yazdığımız Joi validation kodunu burada yeniden kurmuyoruz.
-
-Yalnızca üç katmanın görevini ayırıyoruz:
+## Örnek 49 — Joi Hataları Bu Sözleşmede Nereye Oturuyor?
 
 ```text
 Joi Schema
@@ -723,15 +480,7 @@ Response sözleşmesi
 ayrıntılı hata listesinin errors alanında duracağını belirler
 ```
 
-## Örnek 50
-
-Yani yeni olan Joi'nin nasıl hata ürettiği değil, **üretilen hata bilgisinin API Response'unda nerede duracağıdır.**
-
----
-
-## `getMovieById` Response'unu Kontrol Edelim
-
-Başarılı durumda:
+## Örnek 50 — `getMovieById` Response'unu Kontrol Edelim
 
 ```js
 res.status(200).json({
@@ -740,9 +489,7 @@ res.status(200).json({
 });
 ```
 
-## Örnek 51
-
-404 durumunda:
+## Örnek 51 — `getMovieById` Response'unu Kontrol Edelim
 
 ```js
 return res.status(404).json({
@@ -750,86 +497,50 @@ return res.status(404).json({
 });
 ```
 
-## Örnek 52
-
-Bu iki Response da yeni sözleşmemize uygundur.
-
-Burada önemli nokta:
+## Örnek 52 — `getMovieById` Response'unu Kontrol Edelim
 
 ```text
 success: true
 success: false
 ```
 
-## Örnek 53
+## Örnek 53 — Tanımlanmamış URL’lerde de JSON Yanıtı Gönderelim
 
-gibi ek bir alan koymamamızdır.
+```js
+app.use((req, res) => {
+  res.status(404).json({
+    message: "İstenen kaynak bulunamadı.",
+  });
+});
 
-Bunu yapamaz mıyız?
+app.use(errorHandler);
+```
 
-Elbette yapabiliriz.
-
-Ama şu anda HTTP status zaten işlemin başarılı mı başarısız mı olduğunu taşıyor.
-
-Aynı bilgiyi iki farklı yerde tutmak zorunda değiliz.
-
----
-
-## Response Sözleşmemizi Bir Tabloyla Görelim
-
-| Durum | HTTP Status | Body |
-|---|---:|---|
-| Film listesi | 200 | `message + data + meta` |
-| Tek film | 200 | `message + data` |
-| Film oluşturma | 201 | `message + data` |
-| Film güncelleme | 200 | `message + data` |
-| Film silme ve body döndürme | 200 | `message + data` |
-| Geçersiz Body | 400 | `message + errors` |
-| Geçersiz Movie ID | 400 | `message` |
-| Movie bulunamadı | 404 | `message` |
-| Beklenmeyen sunucu hatası | 500 | `message` |
-
-Bu tablo, API'nin farklı durumlarda hangi HTTP status ve Body yapısını kullandığını tek yerde gösterir.
-
----
-
-## Postman ile Response'ları Yan Yana Açalım
-
-Şu Request'leri sırayla deneyin:
+## Örnek 54 — Postman ile Response'ları Yan Yana Açalım
 
 ```http
 GET /movies
 ```
 
-## Örnek 54
-
-
+## Örnek 55 — Postman ile Response'ları Yan Yana Açalım
 
 ```http
 GET /movies/:movieId
 ```
 
-## Örnek 55
-
-
+## Örnek 56 — Postman ile Response'ları Yan Yana Açalım
 
 ```http
 POST /movies
 ```
 
-## Örnek 56
-
-
+## Örnek 57 — Postman ile Response'ları Yan Yana Açalım
 
 ```http
 PATCH /movies/:movieId
 ```
 
-## Örnek 57
-
-ve bilerek geçersiz bir POST Body gönderin.
-
-Her Response'ta şu üç noktayı kontrol edin:
+## Örnek 58 — Postman ile Response'ları Yan Yana Açalım
 
 ```text
 1. HTTP status ne söylüyor?
@@ -837,15 +548,7 @@ Her Response'ta şu üç noktayı kontrol edin:
 3. Ek bilgi veya hata ayrıntısı nerede?
 ```
 
-## Örnek 58
-
-Cevaplar artık daha tahmin edilebilir olmalıdır.
-
----
-
-## Response Helper Ne Zaman Anlamlı Olur?
-
-Response sözleşmesini şu aşamada Controller içinde açık biçimde kullanıyoruz:
+## Örnek 59 — Response Helper Ne Zaman Anlamlı Olur?
 
 ```js
 res.status(200).json({
@@ -854,47 +557,20 @@ res.status(200).json({
 });
 ```
 
-## Örnek 59
-
-Bunu hemen:
+## Örnek 60 — Response Helper Ne Zaman Anlamlı Olur?
 
 ```js
 sendSuccess(...);
 sendError(...);
 ```
 
-## Örnek 60
-
-gibi yardımcı fonksiyonların arkasına taşımak zorunlu değildir. Açık `res.status().json()` çağrıları, Response'un hangi status ve Body ile gönderildiğini bu aşamada doğrudan görmemizi sağlar.
-
-İleride aynı Response oluşturma kalıbı birçok Controller'da tekrar etmeye başlarsa helper kullanmak anlamlı olabilir. O durumda helper'ın görevi yeni bir davranış eklemek değil, tekrar eden Response oluşturma kodunu tek yerde toplamak olur.
-
----
-
-## Bölüm Sonu Uygulaması
-
-1. `GET /movies` Response'undaki pagination alanlarını `meta` içine taşıyın.
-2. `GET /movies/:movieId`, `POST`, `PATCH` ve `DELETE` Response'larını seçtiğimiz sözleşmeyle karşılaştırın.
-3. Geçersiz Joi Request'inde `400`, geçerli ama bulunamayan Movie'de `404` gördüğünüzü doğrulayın.
-4. Yeni Movie oluşturduğunuzda `201` döndüğünü kontrol edin.
-5. DELETE işleminde body döndürdüğümüz için neden `200` kullandığımızı kendi cümlenizle açıklayın.
-6. JSON Body'ye ayrıca `status: 200` eklemememizin nedenini açıklayın.
-
----
-
-## 🧠 Akılda Kalsın
-
-Tutarlı Response demek:
+## Örnek 61 — 🧠 Akılda Kalsın
 
 ```text
 her Response tamamen aynı olsun
 ```
 
-## Örnek 61
-
-demek değildir.
-
-Bizim sözleşmemiz:
+## Örnek 62 — 🧠 Akılda Kalsın
 
 ```text
 başarılı işlem
@@ -914,11 +590,7 @@ ayrıntılı hata varsa
 message + errors
 ```
 
-## Örnek 62
-
-şeklindedir.
-
-HTTP status ise JSON Body'den ayrı bir katmandır.
+## Örnek 63 — 🧠 Akılda Kalsın
 
 ```text
 200
@@ -942,21 +614,7 @@ kaynak bulunamadı
 beklenmeyen sunucu problemi
 ```
 
-## Örnek 63
-
-En önemli hedef:
-
-> API'yi kullanan kişi, Response'u tahmin edebilsin.
-
----
-
-## Sonraki Adım
-
-Response'larımız artık daha düzenli.
-
-Ama Controller dosyamıza baktığımızda başka bir şey fark ediyoruz.
-
-Controller yalnızca:
+## Örnek 64 — Sonraki Adım
 
 ```text
 req'den bilgi al
@@ -966,11 +624,7 @@ status seç
 Response gönder
 ```
 
-## Örnek 64
-
-yapmıyor.
-
-Aynı zamanda:
+## Örnek 65 — Sonraki Adım
 
 ```text
 Mongoose Query oluşturuyor

@@ -1,14 +1,8 @@
-# Bölüm 62 — Kitaptaki örnekler
+# Bölüm 62 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Service Katmanı Neden Kullanılır ve İş Mantığı Controller'dan Nasıl Ayrılır?
-
-## Controller Artık Yalnızca HTTP ile İlgilenmiyor
-
-61. bölümde Response yapısını düzenledik. Böylece Controller'ın HTTP tarafındaki görevi daha görünür hâle geldi:
+## Örnek 1 — Controller Artık Yalnızca HTTP ile İlgilenmiyor
 
 ```text
 Request'ten gerekli bilgiyi al
@@ -18,11 +12,7 @@ uygun HTTP status'u seç
 Response gönder
 ```
 
-## Örnek 2
-
-Fakat `getMovies` Controller'ına baktığımızda bununla yetinmediğini görüyoruz.
-
-Controller aynı zamanda:
+## Örnek 2 — Controller Artık Yalnızca HTTP ile İlgilenmiyor
 
 ```text
 page ve limit değerlerini hazırlıyor
@@ -31,20 +21,16 @@ filter oluşturuyor
 ↓
 toplam kayıt sayısını buluyor
 ↓
-Movie listesini getiriyor
+Movie sorgusuna populate(), skip() ve limit() ekliyor
 ↓
-populate() uyguluyor
-↓
-skip() ve limit() uyguluyor
+hazırlanan sorguyu çalıştırıp filmleri getiriyor
 ↓
 pagination bilgisini hesaplıyor
 ↓
 Response gönderiyor
 ```
 
-## Örnek 3
-
-Yani tek fonksiyon içinde iki farklı türde iş yan yana duruyor:
+## Örnek 3 — Controller Artık Yalnızca HTTP ile İlgilenmiyor
 
 ```text
 HTTP ile ilgili kararlar
@@ -52,17 +38,7 @@ HTTP ile ilgili kararlar
 Movie verisini hazırlayan uygulama akışı
 ```
 
-## Örnek 4
-
-Bu kod yanlış değildir. Sorun, Controller büyüdükçe hangi satırın HTTP ile, hangi satırın veriyi hazırlamakla ilgili olduğunu takip etmenin zorlaşmasıdır.
-
-Önce bu farkı gerçek kod üzerinde görelim.
-
----
-
-## `getMovies` İçinde İki Farklı Sorumluluk Var
-
-Controller'ın başında şuna benzer kodlar bulunuyor:
+## Örnek 4 — `getMovies` İçinde İki Farklı Sorumluluk Var
 
 ```js
 const {
@@ -76,11 +52,7 @@ const {
 } = buildMovieFilter(req.query);
 ```
 
-## Örnek 5
-
-Burada Controller, HTTP Request içindeki `req.query` bilgisini uygulamanın kullanabileceği değerlere dönüştürüyor.
-
-Sonra şu tür işlemler geliyor:
+## Örnek 5 — `getMovies` İçinde İki Farklı Sorumluluk Var
 
 ```js
 const skip = (page - 1) * limit;
@@ -101,11 +73,7 @@ const moviesQuery = Movie.find(filter)
   .lean();
 ```
 
-## Örnek 6
-
-Bu kısım artık HTTP ile değil, **Movie listesinin nasıl hazırlanacağıyla** ilgileniyor.
-
-Sonunda tekrar HTTP tarafına dönüyoruz:
+## Örnek 6 — `getMovies` İçinde İki Farklı Sorumluluk Var
 
 ```js
 res.status(200).json({
@@ -122,9 +90,7 @@ res.status(200).json({
 });
 ```
 
-## Örnek 7
-
-Akış aslında şöyle:
+## Örnek 7 — `getMovies` İçinde İki Farklı Sorumluluk Var
 
 ```text
 HTTP Request'i yorumla
@@ -134,43 +100,21 @@ Movie listesini hazırla
 HTTP Response gönder
 ```
 
-## Örnek 8
-
-Ortadaki bölüm büyüdükçe Controller'ın ana görevi görünmez hâle geliyor.
-
-Tam bu noktada Service katmanı anlamlı hâle gelir.
-
----
-
-## Service Katmanı Neyi Üstlenecek?
-
-Service'i yeni ve soyut bir kavram gibi düşünmeyelim.
-
-Bu bölümde Service'in görevi çok somut:
-
-> Controller'dan çıkan ve HTTP'ye ait olmayan uygulama akışını ayrı bir fonksiyonda toplamak.
-
-Bizim örneğimizde bu akış:
+## Örnek 8 — Service Katmanı Neyi Üstlenecek?
 
 ```text
 aynı filtreyle toplam kayıt sayısını bul
 ↓
-Movie listesini getir
+Movie sorgusunu populate ve sayfalama seçenekleriyle hazırla
 ↓
-populate uygula
-↓
-pagination uygula
+sorguyu çalıştır
 ↓
 pagination bilgisini hesapla
 ↓
 sonucu Controller'a döndür
 ```
 
-## Örnek 9
-
-olacak.
-
-Controller ise şunlarla ilgilenmeye devam edecek:
+## Örnek 9 — Service Katmanı Neyi Üstlenecek?
 
 ```text
 req.query
@@ -180,9 +124,7 @@ HTTP status kodları
 Response body
 ```
 
-## Örnek 10
-
-Bu ayrımı akılda tutmak için:
+## Örnek 10 — Service Katmanı Neyi Üstlenecek?
 
 ```text
 Controller
@@ -194,35 +136,19 @@ Service
 uygulamanın işlemini yürütür
 ```
 
-## Örnek 11
-
-şeklinde düşünebiliriz.
-
----
-
-## İlk Service'i Gerçek İhtiyacın Olduğu Yerden Çıkaralım
-
-Yeni klasörümüz:
+## Örnek 11 — İlk Service'i Gerçek İhtiyacın Olduğu Yerden Çıkaralım
 
 ```text
 src/services
 ```
 
-## Örnek 12
-
-olsun.
-
-Movie işlemleri için:
+## Örnek 12 — İlk Service'i Gerçek İhtiyacın Olduğu Yerden Çıkaralım
 
 ```text
 src/services/movies.js
 ```
 
-## Örnek 13
-
-oluşturalım.
-
-İlk olarak `getMovies` içindeki veri hazırlama kısmını buraya taşıyacağız.
+## Örnek 13 — İlk Service'i Gerçek İhtiyacın Olduğu Yerden Çıkaralım
 
 ```js
 import { Movie } from "../db/models/movie.js";
@@ -280,15 +206,7 @@ export const getMoviesService = async ({
 };
 ```
 
-## Örnek 14
-
-Bu fonksiyonun yaptığı şey tek cümlede şöyle özetlenebilir:
-
-> Verilen filtre ve sayfalama bilgilerine göre Movie listesini ve pagination sonucunu hazırla.
-
-Burada dikkat edin: fonksiyon `req` veya `res` bilmiyor.
-
-Sadece ihtiyacı olan verileri alıyor:
+## Örnek 14 — İlk Service'i Gerçek İhtiyacın Olduğu Yerden Çıkaralım
 
 ```js
 {
@@ -298,15 +216,7 @@ Sadece ihtiyacı olan verileri alıyor:
 }
 ```
 
-## Örnek 15
-
-ve bir sonuç döndürüyor.
-
----
-
-## Controller Şimdi Daha Kolay Okunuyor
-
-Controller tarafında Service'i import edelim:
+## Örnek 15 — Controller Şimdi Daha Kolay Okunuyor
 
 ```js
 import {
@@ -314,9 +224,7 @@ import {
 } from "../services/movies.js";
 ```
 
-## Örnek 16
-
-Sonra `getMovies` şu hâle gelir:
+## Örnek 16 — Controller Şimdi Daha Kolay Okunuyor
 
 ```js
 export const getMovies = async (
@@ -360,9 +268,7 @@ export const getMovies = async (
 };
 ```
 
-## Örnek 17
-
-Artık Controller'ı yukarıdan aşağı okuduğumuzda akış daha nettir:
+## Örnek 17 — Controller Şimdi Daha Kolay Okunuyor
 
 ```text
 Request'ten page, limit ve filter hazırla
@@ -374,86 +280,23 @@ Service'i çağır
 Service sonucunu HTTP Response'a dönüştür
 ```
 
-## Örnek 18
-
-Mongoose Query ayrıntıları artık Controller'ın içinde görünmüyor.
-
-Bu, Service katmanının ilk somut kazancıdır.
-
----
-
-## Neden Service'e Doğrudan `req.query` Vermiyoruz?
-
-Şöyle yazmak teknik olarak mümkündür:
+## Örnek 18 — Neden Service'e Doğrudan `req.query` Vermiyoruz?
 
 ```js
 getMoviesService(req.query);
 ```
 
-## Örnek 19
-
-Ama o zaman Service, Express Request yapısını tanımaya başlar.
-
-Örneğin Service şu ayrıntıları bilmek zorunda kalabilir:
-
-```text
-req.query.page nerede?
-req.query.limit nasıl geliyor?
-query string değerleri string mi?
-hangi alan HTTP'den geliyor?
-```
-
-## Örnek 20
-
-Biz bunun yerine Controller'da HTTP verisini önce sadeleştiriyoruz:
-
-```text
-req.query
-↓
-Controller
-↓
-page + limit + filter
-↓
-Service
-```
-
-## Örnek 21
-
-Service böylece yalnızca uygulamanın kullanacağı normal JavaScript değerleriyle çalışıyor.
-
-Örneğin:
+## Örnek 19 — Neden Service'e Doğrudan `req.query` Vermiyoruz?
 
 ```js
 getMoviesService({
-  filter,
-  page,
-  limit,
+  filter: { releaseYear: 2021 },
+  page: 2,
+  limit: 10,
 });
 ```
 
-## Örnek 22
-
-Bu ayrımın avantajı şudur:
-
-```text
-Controller
-↓
-Express'e bağlı
-
-Service
-↓
-Express'ten mümkün olduğunca bağımsız
-```
-
-## Örnek 23
-
----
-
-## Service Sonucu HTTP Status Değildir
-
-Tek bir Movie getiren örnekte ayrım daha da net görünür.
-
-Service:
+## Örnek 20 — Service Sonucu HTTP Status Değildir
 
 ```js
 export const getMovieByIdService = async (
@@ -473,42 +316,49 @@ export const getMovieByIdService = async (
 };
 ```
 
-## Örnek 24
-
-Bu fonksiyon Movie varsa Document'ı, yoksa:
+## Örnek 21 — Service Sonucu HTTP Status Değildir
 
 ```js
 null
 ```
 
-## Örnek 25
-
-döndürür.
-
-Service'in görevi burada biter.
-
-Controller ise bu sonucu HTTP açısından yorumlar:
+## Örnek 22 — Service Sonucu HTTP Status Değildir
 
 ```js
-const movie = await getMovieByIdService(
-  movieId,
-);
-
-if (movie === null) {
-  return res.status(404).json({
-    message: "Film bulunamadı.",
-  });
-}
-
-res.status(200).json({
-  message: "Film getirildi.",
-  data: movie,
-});
+import {
+  getMoviesService,
+  getMovieByIdService,
+} from "../services/movies.js";
 ```
 
-## Örnek 26
+## Örnek 23 — Service Sonucu HTTP Status Değildir
 
-Yani:
+```js
+export const getMovieById = async (req, res) => {
+  const { movieId } = req.params;
+
+  if (!mongoose.isObjectIdOrHexString(movieId)) {
+    return res.status(400).json({
+      message: "Geçersiz film _id değeri.",
+    });
+  }
+
+  const movie = await getMovieByIdService(movieId);
+
+  if (movie === null) {
+    return res.status(404).json({
+      message: "Film bulunamadı.",
+    });
+  }
+
+  res.status(200).json({
+    message: "Film getirildi.",
+    data: movie,
+  });
+};
+```
+
+## Örnek 24 — Service Sonucu HTTP Status Değildir
 
 ```text
 Service
@@ -520,25 +370,13 @@ Controller
 bu sonucun HTTP karşılığı nedir?
 ```
 
-## Örnek 27
-
-Service içine:
+## Örnek 25 — Service Sonucu HTTP Status Değildir
 
 ```js
 res.status(404).json(...);
 ```
 
-## Örnek 28
-
-koysaydık Service'i tekrar Express'e bağlamış olurduk.
-
----
-
-## Her Mongoose Çağrısını Service'e Taşımak Zorunda mıyız?
-
-Hayır.
-
-Örneğin şu Controller:
+## Örnek 26 — Her Mongoose Çağrısını Service'e Taşımak Zorunda mıyız?
 
 ```js
 export const createMovie = async (
@@ -554,31 +392,19 @@ export const createMovie = async (
 };
 ```
 
-## Örnek 29
-
-şu anda oldukça kısa ve anlaşılırdır.
-
-Sadece:
+## Örnek 27 — Her Mongoose Çağrısını Service'e Taşımak Zorunda mıyız?
 
 ```js
 Movie.create(req.body);
 ```
 
-## Örnek 30
-
-satırını başka bir dosyaya taşıyıp:
+## Örnek 28 — Her Mongoose Çağrısını Service'e Taşımak Zorunda mıyız?
 
 ```js
 createMovieService(req.body);
 ```
 
-## Örnek 31
-
-yazmak tek başına büyük bir kazanç sağlamaz.
-
-Service ihtiyacı genellikle işlem büyüdüğünde daha belirgin hâle gelir.
-
-Örneğin Movie oluşturma işlemi ileride:
+## Örnek 29 — Her Mongoose Çağrısını Service'e Taşımak Zorunda mıyız?
 
 ```text
 ilgili veriyi kontrol et
@@ -590,33 +416,13 @@ başka bir kaydı güncelle
 sonucu hazırla
 ```
 
-## Örnek 32
-
-şeklinde bir akışa dönüşürse bu adımları Service'te toplamak anlamlı olur.
-
-İstersek proje genelinde tutarlı bir katman yapısı için `createMovieService()` ekleyebiliriz. Ancak bu durumda Service'in görevi açık olmalıdır:
-
-> Service katmanını yalnızca projede ayrı bir katman bulunsun diye kullanmıyoruz. İşlem birden fazla adıma dönüştüğünde, bu akışı Controller'ın HTTP sorumluluklarından ayırmak için kullanıyoruz.
-
----
-
-## Model ile Service Arasındaki Fark Nedir?
-
-Bu ayrım ilk bakışta karışabilir çünkü Service de Model'i kullanır.
-
-Örneğin:
+## Örnek 30 — Model ile Service Arasındaki Fark Nedir?
 
 ```js
 Movie.findById(movieId);
 ```
 
-## Örnek 33
-
-bir Mongoose Model Query'sidir.
-
-Model'in görevi verinin yapısı ve MongoDB ile etkileşimdir.
-
-Örneğin:
+## Örnek 31 — Model ile Service Arasındaki Fark Nedir?
 
 ```text
 Movie Schema
@@ -625,29 +431,21 @@ instance / static method'lar
 MongoDB Query'leri
 ```
 
-## Örnek 34
-
-Model tarafına aittir.
-
-Service ise bir kullanım senaryosunu yürütür.
-
-Örneğin `getMoviesService()`:
+## Örnek 32 — Model ile Service Arasındaki Fark Nedir?
 
 ```text
 filtreyle toplam kayıt sayısını bul
 ↓
-aynı filtreyle Movie listesini getir
+aynı filtreyle Movie sorgusunu populate ve sayfalama seçenekleriyle hazırla
 ↓
-populate uygula
+sorguyu çalıştır
 ↓
 pagination bilgisini hesapla
 ↓
 hepsini tek sonuçta birleştir
 ```
 
-## Örnek 35
-
-Bu nedenle:
+## Örnek 33 — Model ile Service Arasındaki Fark Nedir?
 
 ```text
 Model
@@ -659,23 +457,13 @@ Service
 bu işlem için hangi adımlar birlikte çalıştırılır?
 ```
 
-## Örnek 36
-
-şeklinde ayırabiliriz.
-
----
-
-## Utility ile Service de Aynı Rolü Taşımaz
-
-Daha önce kullandığımız:
+## Örnek 34 — Utility ile Service de Aynı Rolü Taşımaz
 
 ```js
 calculatePaginationData()
 ```
 
-## Örnek 37
-
-küçük ve belirli bir işi yapar:
+## Örnek 35 — Utility ile Service de Aynı Rolü Taşımaz
 
 ```text
 totalItems + limit + page
@@ -683,11 +471,7 @@ totalItems + limit + page
 pagination metadata
 ```
 
-## Örnek 38
-
-Bu bir Utility örneğidir.
-
-`getMoviesService()` ise birden fazla adımı koordine eder:
+## Örnek 36 — Utility ile Service de Aynı Rolü Taşımaz
 
 ```text
 Query oluştur
@@ -699,9 +483,7 @@ Utility kullan
 sonucu bir araya getir
 ```
 
-## Örnek 39
-
-Bu nedenle:
+## Örnek 37 — Utility ile Service de Aynı Rolü Taşımaz
 
 ```text
 Utility
@@ -713,27 +495,13 @@ Service
 bir kullanım senaryosunun akışını koordine eden fonksiyon
 ```
 
-## Örnek 40
-
-olarak düşünebiliriz.
-
----
-
-## Service Eklenince Hata Akışı Değişiyor mu?
-
-Hayır.
-
-39. bölümde kurduğumuz merkezi hata yönetimi çalışmaya devam eder.
-
-Örneğin Service içindeki şu Query hata verirse:
+## Örnek 38 — Service Eklenince Hata Akışı Değişiyor mu?
 
 ```js
 await Movie.find(filter).exec();
 ```
 
-## Örnek 41
-
-akış şöyle olur:
+## Örnek 39 — Service Eklenince Hata Akışı Değişiyor mu?
 
 ```text
 Mongoose Query reject olur
@@ -747,13 +515,7 @@ async Controller Promise'i reject olur
 Express 5 hatayı errorHandler'a aktarır
 ```
 
-## Örnek 42
-
-Yani Service katmanı hata yönetim zincirini kesmez.
-
-Beklenen durumlar ise yine normal sonuç olarak dönebilir.
-
-Örneğin:
+## Örnek 40 — Service Eklenince Hata Akışı Değişiyor mu?
 
 ```text
 Service → null
@@ -761,9 +523,7 @@ Service → null
 Controller → 404
 ```
 
-## Örnek 43
-
-Beklenmeyen hata ise:
+## Örnek 41 — Service Eklenince Hata Akışı Değişiyor mu?
 
 ```text
 Service → throw / rejected Promise
@@ -771,15 +531,7 @@ Service → throw / rejected Promise
 errorHandler → 500
 ```
 
-## Örnek 44
-
-akışını izler.
-
----
-
-## Proje Yapısı Nasıl Değişti?
-
-Artık ilgili klasör yapısı şöyle olabilir:
+## Örnek 42 — Proje Yapısı Nasıl Değişti?
 
 ```text
 src
@@ -798,30 +550,20 @@ src
 └── server.js
 ```
 
-## Örnek 45
-
-Yeni `services` klasörü:
+## Örnek 43 — Proje Yapısı Nasıl Değişti?
 
 ```text
 HTTP'den bağımsız uygulama iş akışlarını
 ```
 
-## Örnek 46
-
-toplamak için kullanılıyor.
-
----
-
-## Bir Request Artık Hangi Katmanlardan Geçiyor?
-
-`GET /movies` için akışı tek parça hâlinde görelim:
+## Örnek 44 — Bir Request Artık Hangi Katmanlardan Geçiyor?
 
 ```text
 Request
 ↓
 Router
 ↓
-Middleware / Validation
+isteğe uygulanan Middleware’ler
 ↓
 Controller
 ↓
@@ -838,9 +580,7 @@ Controller
 HTTP Response
 ```
 
-## Örnek 47
-
-Her katmanın sorusu farklıdır:
+## Örnek 45 — Bir Request Artık Hangi Katmanlardan Geçiyor?
 
 ```text
 Router
@@ -864,32 +604,7 @@ Model
 veri MongoDB'de nasıl temsil edilecek ve sorgulanacak?
 ```
 
-## Örnek 48
-
-Bu ayrım sayesinde kodu okurken her dosyada ne aramamız gerektiği daha tahmin edilebilir hâle gelir.
-
-![Service katmanı üzerinden istek akışı](images/62-service-katmani-baski.svg)
-
----
-
-## Bölüm Sonu Uygulaması
-
-1. `src/services/movies.js` dosyasını oluşturun.
-2. `getMoviesService({ filter, page, limit })` fonksiyonunu yazın.
-3. `countDocuments()`, `find()`, `populate()`, `skip()`, `limit()` ve pagination hesaplamasını Controller'dan Service'e taşıyın.
-4. `getMovies` Controller'ında yalnızca Request'i hazırlama, hata durumunda HTTP kararı verme, Service'i çağırma ve Response gönderme adımlarının kaldığını kontrol edin.
-5. `getMovieByIdService(movieId)` ekleyin.
-6. Service'in `null` döndürmesi ile Controller'ın `404` göndermesi arasındaki farkı kendi cümlenizle açıklayın.
-7. Service dosyasında `req`, `res` veya `res.status()` kullanılmadığını doğrulayın.
-8. `createMovie` gibi tek satırlık bir veri işleminde Service eklemenin zorunlu olmadığını, hangi durumda anlamlı hâle geleceğini açıklayın.
-
----
-
-## 🧠 Akılda Kalsın
-
-Service katmanı Controller'ı ortadan kaldırmaz.
-
-Controller'ın sorumluluğunu daraltır.
+## Örnek 46 — 🧠 Akılda Kalsın
 
 ```text
 Controller
@@ -905,9 +620,7 @@ Model
 MongoDB ve Mongoose
 ```
 
-## Örnek 49
-
-Service'e:
+## Örnek 47 — 🧠 Akılda Kalsın
 
 ```text
 req
@@ -915,35 +628,13 @@ res
 HTTP status code
 ```
 
-## Örnek 50
-
-taşımamaya çalışırız.
-
-Controller'da ise büyüyen Mongoose Query ve uygulama akışı ayrıntılarını tutmamaya çalışırız.
-
-En önemli fikir şudur:
-
-> Service katmanı, her Model çağrısını başka dosyaya taşımak için değil; bir kullanım senaryosunda büyüyen uygulama akışını HTTP kodundan ayırmak için kullanılır.
-
----
-
-## Sonraki Adım
-
-Controller ile uygulama iş akışını ayırdık.
-
-Şimdi uygulamanın çalışma ayarlarına baktığımızda başka bir dağınıklık görüyoruz.
-
-MongoDB bağlantı adresini:
+## Örnek 48 — Sonraki Adım
 
 ```js
 process.env.MONGODB_URL
 ```
 
-## Örnek 51
-
-üzerinden alıyoruz.
-
-Server portu ise hâlâ:
+## Örnek 49 — Sonraki Adım
 
 ```js
 app.listen(3000);

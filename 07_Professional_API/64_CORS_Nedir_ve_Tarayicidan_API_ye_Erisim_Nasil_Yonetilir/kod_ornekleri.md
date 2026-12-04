@@ -1,38 +1,20 @@
-# Bölüm 64 — Kitaptaki örnekler
+# Bölüm 64 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# CORS Nedir ve Tarayıcıdan API'ye Erişim Nasıl Yönetilir?
-
-## Postman'de Çalışıyor, Tarayıcıda Neden Çalışmıyor?
-
-63. bölümde config yapımızı kurduk.
-
-Şimdi gerçek bir frontend senaryosu düşünelim.
-
-Frontend uygulamamız:
+## Örnek 1 — Postman'de Çalışıyor, Tarayıcıda Neden Çalışmıyor?
 
 ```text
 http://localhost:5173
 ```
 
-## Örnek 2
-
-adresinde çalışıyor.
-
-Movie API'miz ise:
+## Örnek 2 — Postman'de Çalışıyor, Tarayıcıda Neden Çalışmıyor?
 
 ```text
 http://localhost:3000
 ```
 
-## Örnek 3
-
-adresinde.
-
-Frontend tarafında:
+## Örnek 3 — Postman'de Çalışıyor, Tarayıcıda Neden Çalışmıyor?
 
 ```js
 const response = await fetch(
@@ -40,29 +22,7 @@ const response = await fetch(
 );
 ```
 
-## Örnek 4
-
-yazdığımızı düşünelim.
-
-Buradaki `fetch()` browser JavaScript'inden HTTP Request göndermeye yarayan bir Web API'dir. Bu bölümde frontend geliştirmeyi öğrenmeyeceğiz. `fetch()` kullanımını yalnızca CORS problemini gerçek browser ortamında görebilmek için kullanıyoruz.
-
-Aynı endpoint'i Postman'de açtığımızda Response geliyor.
-
-Ama tarayıcıdaki JavaScript CORS ile ilgili bir hata gösterebilir.
-
-İlk tepki şu olabilir:
-
-> API çalışıyor. Postman de çalışıyor. Tarayıcı neden aynı Response'u alamıyor?
-
-Bu bölümün problemi tam olarak budur.
-
----
-
-## CORS Problemini Önce Anlayalım
-
-### Önce `Origin` Ne Demek?
-
-Bir web adresinin origin'i üç temel parçadan oluşur:
+## Örnek 4 — Önce `Origin` Ne Demek?
 
 ```text
 protocol
@@ -72,17 +32,13 @@ host
 port
 ```
 
-## Örnek 5
-
-Örneğin:
+## Örnek 5 — Önce `Origin` Ne Demek?
 
 ```text
 http://localhost:5173
 ```
 
-## Örnek 6
-
-için:
+## Örnek 6 — Önce `Origin` Ne Demek?
 
 ```text
 protocol → http
@@ -90,19 +46,13 @@ host     → localhost
 port     → 5173
 ```
 
-## Örnek 7
-
-API'miz:
+## Örnek 7 — Önce `Origin` Ne Demek?
 
 ```text
 http://localhost:3000
 ```
 
-## Örnek 8
-
-olduğunda host aynı görünse bile port farklıdır.
-
-Bu nedenle iki adresin origin'i aynı değildir.
+## Örnek 8 — Önce `Origin` Ne Demek?
 
 ```text
 http://localhost:5173
@@ -110,37 +60,19 @@ http://localhost:5173
 http://localhost:3000
 ```
 
-## Örnek 9
-
-Bu durum:
+## Örnek 9 — Önce `Origin` Ne Demek?
 
 ```text
 cross-origin
 ```
 
-## Örnek 10
-
-yani farklı origin'ler arası iletişimdir.
-
----
-
-### Tarayıcı Neden Böyle Bir Kontrol Yapıyor?
-
-Tarayıcılar web sayfalarının başka origin'lerdeki kaynaklarla nasıl iletişim kuracağını güvenlik kurallarıyla sınırlar.
-
-Bu sınırın merkezinde:
+## Örnek 10 — Tarayıcı Neden Böyle Bir Kontrol Yapıyor?
 
 ```text
 same-origin policy
 ```
 
-## Örnek 11
-
-vardır.
-
-Biz burada browser security modelini bütün ayrıntılarıyla incelemeyeceğiz.
-
-Bilmemiz gereken temel fikir şu:
+## Örnek 11 — Tarayıcı Neden Böyle Bir Kontrol Yapıyor?
 
 ```text
 frontend başka origin'de
@@ -150,66 +82,32 @@ API başka origin'de
 tarayıcı Response'un JavaScript tarafından okunmasına izin verilip verilmediğini kontrol eder
 ```
 
-## Örnek 12
-
-İşte CORS bu noktada devreye girer.
-
----
-
-### CORS Nedir?
-
-CORS:
+## Örnek 12 — CORS Nedir?
 
 ```text
 Cross-Origin Resource Sharing
 ```
 
-## Örnek 13
-
-ifadesinin kısaltmasıdır.
-
-Bunu Türkçe zihinsel model olarak şöyle düşünebiliriz:
-
-> Sunucu Response header'larıyla tarayıcıya, hangi origin'lerin Response'u JavaScript üzerinden okuyabileceğini söyler.
-
-Örneğin API şu header'ı gönderirse:
+## Örnek 13 — CORS Nedir?
 
 ```http
 Access-Control-Allow-Origin: http://localhost:5173
 ```
 
-## Örnek 14
-
-browser şunu anlayabilir:
+## Örnek 14 — CORS Nedir?
 
 ```text
 bu Response'u
 http://localhost:5173 origin'indeki JavaScript okuyabilir
 ```
 
-## Örnek 15
-
----
-
-### CORS Browser’ın Response Erişimini Yönetir
-
-CORS’un rolünü doğru konumlandırmak için şu akışı düşünelim.
-
-CORS:
+## Örnek 15 — CORS Browser’ın Response Erişimini Yönetir
 
 ```text
 "yalnızca bu domain API'me Request gönderebilir"
 ```
 
-## Örnek 16
-
-demek değildir.
-
-Sunucu Request'i alabilir ve Response üretebilir.
-
-CORS header'larını kontrol eden taraf çoğunlukla browser'dır.
-
-Bu nedenle:
+## Örnek 16 — CORS Browser’ın Response Erişimini Yönetir
 
 ```text
 Postman
@@ -217,108 +115,99 @@ curl
 başka bir backend server
 ```
 
-## Örnek 17
-
-CORS kurallarını browser gibi uygulamak zorunda değildir.
-
-Bu yüzden:
+## Örnek 17 — CORS Browser’ın Response Erişimini Yönetir
 
 ```text
 Postman çalışıyor
 ama browser fetch hata veriyor
 ```
 
-## Örnek 18
+## Örnek 18 — Deneme İçin Küçük Bir Sayfa Hazırlayalım
 
-senaryosu normaldir.
+```js
+import express from "express";
 
-En önemli cümle:
+const demo = express();
 
-> **CORS authentication veya authorization değildir.**
+demo.get("/", (req, res) => {
+  res.type("html").send(`
+    <!doctype html>
+    <html lang="tr">
+      <head>
+        <meta charset="utf-8">
+        <title>CORS denemesi</title>
+      </head>
+      <body>
+        <button id="load">Filmleri getir</button>
+        <pre id="result">Henüz istek gönderilmedi.</pre>
+        <script>
+          const result = document.querySelector("#result");
 
-CORS API'mizi yetkisiz kişilerden koruyan kullanıcı kimliği sistemi değildir.
+          document.querySelector("#load").onclick = async () => {
+            try {
+              const response = await fetch(
+                "http://localhost:3000/movies"
+              );
+              const body = await response.json();
+              result.textContent = JSON.stringify(body, null, 2);
+            } catch (error) {
+              result.textContent = "Yanıt okunamadı: " + error.message;
+            }
+          };
+        </script>
+      </body>
+    </html>
+  `);
+});
 
-Kimlik doğrulama ve yetkilendirmeyi, serinin devamı olan *Node.js ile Backend Geliştirme: Kullanıcı Yönetimi ve Güvenli API'ler* (**2. Kitap**) içinde aynı Movie API üzerinde ele alacağız.
+demo.listen(5173, () => {
+  console.log("Deneme sayfası: http://localhost:5173");
+});
+```
 
----
+## Örnek 19 — Deneme İçin Küçük Bir Sayfa Hazırlayalım
 
-## Express'te CORS'u Kuralım
+```bash
+node src/scripts/corsDemo.js
+```
 
-### CORS Header'larını Elle Yazmak Zorunda mıyız?
-
-Hayır.
-
-Express ekosisteminde yaygın kullanılan:
+## Örnek 20 — CORS Header'larını Elle Yazmak Zorunda mıyız?
 
 ```text
 cors
 ```
 
-## Örnek 19
-
-Middleware paketini kullanabiliriz.
-
-Terminalde:
+## Örnek 21 — CORS Header'larını Elle Yazmak Zorunda mıyız?
 
 ```bash
 npm install cors
 ```
 
-## Örnek 20
-
-çalıştıralım.
-
-Ardından `server.js` içinde:
+## Örnek 22 — CORS Header'larını Elle Yazmak Zorunda mıyız?
 
 ```js
 import cors from "cors";
 ```
 
-## Örnek 21
-
-ile paketi alabiliriz.
-
----
-
-### İlk Denemede Her Origin'e İzin Versek?
-
-Şöyle yazabiliriz:
+## Örnek 23 — İlk Denemede Her Origin'e İzin Versek?
 
 ```js
 app.use(cors());
 ```
 
-## Örnek 22
-
-Bu kullanım birçok basit senaryoda:
+## Örnek 24 — İlk Denemede Her Origin'e İzin Versek?
 
 ```http
 Access-Control-Allow-Origin: *
 ```
 
-## Örnek 23
-
-gibi geniş bir izin üretebilir.
-
-Yani browser açısından:
+## Örnek 25 — İlk Denemede Her Origin'e İzin Versek?
 
 ```text
-birçok origin Response'u okuyabilir
+her origin Response’u okuyabilir
 ```
 
-## Örnek 24
-
-demektir.
-
-Bu davranışı doğrudan browser'da görmek, CORS kuralının neden browser tarafında ortaya çıktığını netleştirir.
-
-Ama Movie API'mizin gerçek frontend origin'i belliyse daha kontrollü bir yapı kullanmak isteyebiliriz.
-
----
-
-### Hangi Origin'e İzin Vereceğimiz Kodun İçine Gömülmeli mi?
-
-Şöyle yazabiliriz:
+## Örnek 26 — Hangi Origin'e İzin Vereceğimiz Kodun İçine Gömülmeli mi?
 
 ```js
 app.use(
@@ -328,31 +217,13 @@ app.use(
 );
 ```
 
-## Örnek 25
-
-Bu development ortamında çalışır.
-
-Ama production frontend adresimiz şöyle olabilir:
+## Örnek 27 — Hangi Origin'e İzin Vereceğimiz Kodun İçine Gömülmeli mi?
 
 ```text
 https://movies.example.com
 ```
 
-## Örnek 26
-
-Bu durumda JavaScript dosyasını değiştirmek zorunda kalırız.
-
-63. bölümde tam da bu tür değerler için merkezi config yapısı kurmuştuk.
-
-CORS origin'i de ortama göre değişebilir.
-
-Bu nedenle config'e taşıyalım.
-
----
-
-### `.env` Dosyasına `CORS_ORIGIN` Ekleyelim
-
-Development ortamında:
+## Örnek 28 — `.env` Dosyasına `CORS_ORIGIN` Ekleyelim
 
 ```env
 MONGODB_URL=...
@@ -360,11 +231,7 @@ PORT=3000
 CORS_ORIGIN=http://localhost:5173
 ```
 
-## Örnek 27
-
-kullanabiliriz.
-
-`example.env` dosyasına da gerçek secret içermeden:
+## Örnek 29 — `.env` Dosyasına `CORS_ORIGIN` Ekleyelim
 
 ```env
 MONGODB_URL=your_mongodb_connection_string
@@ -372,23 +239,13 @@ PORT=3000
 CORS_ORIGIN=http://localhost:5173
 ```
 
-## Örnek 28
-
-ekleyelim.
-
----
-
-### Merkezi Config'i Genişletelim
-
-63. bölümde oluşturduğumuz:
+## Örnek 30 — Merkezi Config'i Genişletelim
 
 ```text
 src/config/env.js
 ```
 
-## Örnek 29
-
-içindeki `env` nesnesine:
+## Örnek 31 — Merkezi Config'i Genişletelim
 
 ```js
 corsOrigin: getRequiredEnv(
@@ -396,11 +253,7 @@ corsOrigin: getRequiredEnv(
 ),
 ```
 
-## Örnek 30
-
-ekleyebiliriz.
-
-İlgili bölüm:
+## Örnek 32 — Merkezi Config'i Genişletelim
 
 ```js
 export const env = {
@@ -414,36 +267,25 @@ export const env = {
 };
 ```
 
-## Örnek 31
-
-Şimdi `server.js` gerçek domain adını bilmek zorunda değildir.
-
-Sadece:
+## Örnek 33 — Merkezi Config'i Genişletelim
 
 ```js
 env.corsOrigin
 ```
 
-## Örnek 32
-
-kullanır.
-
----
-
-### `server.js` İçinde CORS'u Aktifleştirelim
+## Örnek 34 — `server.js` İçinde CORS'u Aktifleştirelim
 
 ```js
 import cors from "cors";
 import express from "express";
 
 import { env } from "./config/env.js";
+import { errorHandler } from "./middlewares/errorHandler.js";
 import { requestLogger } from "./middlewares/requestLogger.js";
 import moviesRouter from "./routers/movies.js";
 ```
 
-## Örnek 33
-
-Ardından Express app oluşturulduktan sonra:
+## Örnek 35 — `server.js` İçinde CORS'u Aktifleştirelim
 
 ```js
 app.use(
@@ -453,14 +295,12 @@ app.use(
 );
 ```
 
-## Örnek 34
-
-ekleyelim.
-
-Temel yapı:
+## Örnek 36 — `server.js` İçinde CORS'u Aktifleştirelim
 
 ```js
 export const app = express();
+
+app.use(requestLogger);
 
 app.use(
   cors({
@@ -469,20 +309,19 @@ app.use(
 );
 
 app.use(express.json());
-app.use(requestLogger);
 
 app.use("/movies", moviesRouter);
+
+app.use((req, res) => {
+  res.status(404).json({
+    message: "İstenen kaynak bulunamadı.",
+  });
+});
+
+app.use(errorHandler);
 ```
 
-## Örnek 35
-
-olabilir.
-
----
-
-### `origin` Seçeneği Ne Yapıyor?
-
-Şu bölüm:
+## Örnek 37 — `origin` Seçeneği Ne Yapıyor?
 
 ```js
 cors({
@@ -490,102 +329,56 @@ cors({
 })
 ```
 
-## Örnek 36
-
-Middleware'e şunu söyler:
+## Örnek 38 — `origin` Seçeneği Ne Yapıyor?
 
 ```text
 CORS Response header'larını
 bu origin'e göre oluştur
 ```
 
-## Örnek 37
-
-Örneğin:
+## Örnek 39 — `origin` Seçeneği Ne Yapıyor?
 
 ```env
 CORS_ORIGIN=http://localhost:5173
 ```
 
-## Örnek 38
-
-ise uygun Response'ta:
+## Örnek 40 — `origin` Seçeneği Ne Yapıyor?
 
 ```http
 Access-Control-Allow-Origin: http://localhost:5173
 ```
 
-## Örnek 39
-
-header'ını görebiliriz.
-
----
-
-## CORS Davranışını Gözlemleyelim
-
-### Postman'de CORS'u Nasıl Gözlemleyebiliriz?
-
-Postman CORS'u browser gibi zorlamaz.
-
-Ama Response header'larını görmemizi sağlar.
-
-Şu Request'i gönderelim:
+## Örnek 41 — Postman'de CORS'u Nasıl Gözlemleyebiliriz?
 
 ```http
 GET http://localhost:3000/movies
 ```
 
-## Örnek 40
-
-Headers bölümünde:
+## Örnek 42 — Postman'de CORS'u Nasıl Gözlemleyebiliriz?
 
 ```text
 Access-Control-Allow-Origin
 ```
 
-## Örnek 41
-
-header'ını arayabiliriz.
-
-Değer:
+## Örnek 43 — Postman'de CORS'u Nasıl Gözlemleyebiliriz?
 
 ```text
 http://localhost:5173
 ```
 
-## Örnek 42
-
-olmalıdır.
-
-Bu test bize CORS Middleware'in Response'a header eklediğini gösterir.
-
-Ama tarayıcının gerçek davranışını görmek için Request'in browser'daki farklı bir origin'den gelmesi gerekir.
-
----
-
-### Browser Tarafında Akışı Nasıl Düşünmeliyiz?
-
-Frontend origin'i:
+## Örnek 44 — Browser Tarafında Akışı Nasıl Düşünmeliyiz?
 
 ```text
 http://localhost:5173
 ```
 
-## Örnek 43
-
-olsun.
-
-JavaScript:
+## Örnek 45 — Browser Tarafında Akışı Nasıl Düşünmeliyiz?
 
 ```js
 fetch("http://localhost:3000/movies");
 ```
 
-## Örnek 44
-
-çalıştırır.
-
-Basitleştirilmiş akış:
+## Örnek 46 — Browser Tarafında Akışı Nasıl Düşünmeliyiz?
 
 ```text
 Browser
@@ -601,252 +394,60 @@ Browser kontrolü
 uygunsa JavaScript Response'u okuyabilir
 ```
 
-## Örnek 45
-
-Burada CORS kararını uygulayan önemli aktör browser'dır.
-
----
-
-### İzin Verilmeyen Origin Ne Olur?
-
-Config:
-
-```env
-CORS_ORIGIN=http://localhost:5173
-```
-
-## Örnek 46
-
-iken başka bir browser origin'inden JavaScript Request geldiğini düşünelim:
-
-```text
-http://localhost:5500
-```
-
-## Örnek 47
-
-Sunucu Request'i alabilir.
-
-Fakat Response'taki CORS header'ı bu origin'e izin vermiyorsa browser JavaScript'e Response'u açmayabilir.
-
-Yine altını çizelim:
-
-```text
-CORS
-≠
-sunucuya hiç Request gitmez
-```
-
-## Örnek 48
-
-Bu ayrım güvenlik açısından çok önemlidir.
-
----
-
-### `*` Ne Zaman Kullanılır?
-
-CORS'ta:
+## Örnek 47 — `*` Ne Zaman Kullanılır?
 
 ```text
 *
 ```
 
-## Örnek 49
-
-genellikle:
+## Örnek 48 — `*` Ne Zaman Kullanılır?
 
 ```text
 her origin'e izin ver
 ```
 
-## Örnek 50
-
-anlamında kullanılır.
-
-Tamamen public ve browser tarafından okunması amaçlanan bir API'de bu karar uygun olabilir.
-
-Ama:
+## Örnek 49 — `*` Ne Zaman Kullanılır?
 
 ```text
 "kolay olsun, her projede * yazalım"
 ```
 
-## Örnek 51
-
-gibi otomatik bir kural yoktur.
-
-Movie API'mizde belirli bir frontend origin'i olduğunu varsayıp:
+## Örnek 50 — `*` Ne Zaman Kullanılır?
 
 ```js
 origin: env.corsOrigin
 ```
 
-## Örnek 52
-
-kullanacağız.
-
----
-
-### CORS'ta Port Neden Önemliydi?
-
-Şu iki adres:
+## Örnek 51 — CORS'ta Port Neden Önemliydi?
 
 ```text
 http://localhost:5173
 http://localhost:3000
 ```
 
-## Örnek 53
-
-aynı host'a sahip.
-
-Ama port farklı olduğu için origin farklıdır.
-
-Aynı şekilde:
+## Örnek 52 — CORS'ta Port Neden Önemliydi?
 
 ```text
 http://example.com
 https://example.com
 ```
 
-## Örnek 54
-
-protocol farklı olduğu için de origin farklıdır.
-
-Origin karşılaştırırken yalnızca domain adına bakmıyoruz.
-
----
-
-### Preflight Request Nedir?
-
-Bazı cross-origin Request'lerde browser asıl Request'ten önce:
+## Örnek 53 — Asıl İstekten Önceki Kontrol: Preflight
 
 ```http
-OPTIONS
+OPTIONS /movies
+Origin: http://localhost:5173
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: content-type
 ```
 
-## Örnek 55
-
-Request'i gönderebilir.
-
-Bu ilk kontrol Request'ine:
-
-```text
-preflight
-```
-
-## Örnek 56
-
-denir.
-
-Örneğin bazı:
-
-```text
-PATCH
-DELETE
-custom header
-```
-
-## Örnek 57
-
-senaryolarında bunu görebiliriz.
-
-Browser kabaca şunu sorar:
-
-```text
-"Bu asıl Request'i göndermeme izin var mı?"
-```
-
-## Örnek 58
-
-`cors` Middleware'ini:
-
-```js
-app.use(cors(...));
-```
-
-## Örnek 59
-
-şeklinde application-level kullandığımızda paket preflight akışını da bizim için yönetebilir.
-
-Bu bölümde OPTIONS header ayrıntılarını tek tek ezberlemeyeceğiz.
-
-Bilmemiz gereken:
-
-```text
-browser bazen asıl cross-origin Request'ten önce izin kontrolü yapabilir
-```
-
-## Örnek 60
-
-olmasıdır.
-
----
-
-## CORS’un Sınırı: Kimlik Doğrulama Yapmaz
-
-Örneğin şu ayar API erişimini yalnızca tek bir siteyle sınırlamaz:
-
-```text
-CORS_ORIGIN=https://benim-site.com
-↓
-artık API'ye sadece benim site erişebilir
-```
-
-## Örnek 61
-
-Hayır.
-
-Bir kişi:
-
-```text
-Postman
-curl
-kendi backend'i
-```
-
-## Örnek 62
-
-ile yine API'ye Request gönderebilir.
-
-CORS'un görevi:
-
-```text
-browser cross-origin Response erişimi
-```
-
-## Örnek 63
-
-ile ilgilidir.
-
-Kullanıcı kimliği ve izin kontrolü:
-
-```text
-authentication
-authorization
-```
-
-## Örnek 64
-
-konularıdır.
-
-CORS bu iki kontrolün yerini tutmaz: API bir isteğe yanıt verip vermemeyi ayrıca değerlendirebilir. Burada yalnızca tarayıcının farklı origin'den gelen yanıtı okuma iznini düzenliyoruz.
-
----
-
-## Config ile CORS'un Bağlantısı Neden Güzel Oldu?
-
-63. bölümde config yapısını kurmasaydık:
+## Örnek 54 — Aynı Kodla Farklı Origin’lere İzin Vermek
 
 ```js
 origin: "http://localhost:5173"
 ```
 
-## Örnek 65
-
-kodun içinde kalacaktı.
-
-Şimdi:
+## Örnek 55 — Aynı Kodla Farklı Origin’lere İzin Vermek
 
 ```text
 development
@@ -858,15 +459,7 @@ production
 CORS_ORIGIN=https://movies.example.com
 ```
 
-## Örnek 66
-
-gibi farklı ortamlar aynı JavaScript kodunu kullanabilir.
-
-Bu, 63 ve 64. bölümlerin bilinçli bağlantısıdır.
-
----
-
-## Proje Akışımız Şimdi Nasıl?
+## Örnek 56 — Proje Akışımız Şimdi Nasıl?
 
 ```text
 Browser frontend
@@ -890,9 +483,7 @@ Response
 Browser CORS header'larını kontrol eder
 ```
 
-## Örnek 67
-
-CORS:
+## Örnek 57 — Proje Akışımız Şimdi Nasıl?
 
 ```text
 Controller'ın işi değil
@@ -900,38 +491,13 @@ Service'in işi değil
 Model'ın işi değil
 ```
 
-## Örnek 68
-
-Application-level Middleware için uygun bir sorumluluktur.
-
----
-
-## Bölüm Sonu Uygulaması
-
-1. `npm install cors` komutuyla paketi ekleyin.
-2. `.env` ve `example.env` dosyalarına `CORS_ORIGIN` ekleyin.
-3. `env.js` içinde `corsOrigin` config değerini tanımlayın.
-4. `server.js` içinde `cors({ origin: env.corsOrigin })` Middleware'ini ekleyin.
-5. Postman'de Response Headers altında `Access-Control-Allow-Origin` değerini gözlemleyin.
-6. `http://localhost:5173` ve `http://localhost:3000` origin'lerinin neden farklı olduğunu açıklayın.
-7. CORS'un neden authentication olmadığını kendi cümlenizle açıklayın.
-8. `origin: "*"` kullanmanın neden her API için otomatik doğru karar olmadığını düşünün.
-
----
-
-## 🧠 Akılda Kalsın
-
-Origin:
+## Örnek 58 — 🧠 Akılda Kalsın
 
 ```text
 protocol + host + port
 ```
 
-## Örnek 69
-
-ile belirlenir.
-
-CORS:
+## Örnek 59 — 🧠 Akılda Kalsın
 
 ```text
 sunucu Response header'ları
@@ -941,11 +507,7 @@ browser kontrolü
 JavaScript Response'u okuyabilir mi?
 ```
 
-## Örnek 70
-
-akışında çalışır.
-
-En önemli sınır:
+## Örnek 60 — 🧠 Akılda Kalsın
 
 ```text
 CORS
@@ -961,9 +523,7 @@ CORS
 API'ye hiç Request ulaşmaması
 ```
 
-## Örnek 71
-
-Biz:
+## Örnek 61 — 🧠 Akılda Kalsın
 
 ```js
 cors({
@@ -971,27 +531,13 @@ cors({
 })
 ```
 
-## Örnek 72
-
-ile izin verilen browser origin'ini config üzerinden yönetiyoruz.
-
----
-
-## Sonraki Adım
-
-CORS'u ekledik.
-
-Fakat artık şunu biliyoruz:
+## Örnek 62 — Sonraki Adım
 
 ```text
 CORS tek başına API güvenliği değildir
 ```
 
-## Örnek 73
-
-API Response'larımızda güvenlikle ilgili HTTP header'larını daha bilinçli yönetmek isteyebiliriz.
-
-Ayrıca aynı client'ın çok kısa sürede:
+## Örnek 63 — Sonraki Adım
 
 ```text
 1000
@@ -999,11 +545,7 @@ Ayrıca aynı client'ın çok kısa sürede:
 çok daha fazla
 ```
 
-## Örnek 74
-
-Request göndermesi durumunda uygulamaya temel bir sınır koymak isteyebiliriz.
-
-Bunlar iki farklı problemdir:
+## Örnek 64 — Sonraki Adım
 
 ```text
 security headers

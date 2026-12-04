@@ -1,16 +1,8 @@
-# Bölüm 42 — Kitaptaki örnekler
+# Bölüm 42 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Mongoose timestamps Nedir? createdAt ve updatedAt Alanları Nasıl Otomatik Eklenir?
-
-## Bir Film Ne Zaman Oluşturuldu?
-
-Movie API'miz artık yalnızca film verisini kaydetmiyor.
-
-Schema'mız:
+## Örnek 1 — Bir Film Ne Zaman Oluşturuldu?
 
 ```text
 hangi alanlar var?
@@ -18,9 +10,7 @@ hangi alanlar var?
 strict
 ```
 
-## Örnek 2
-
-ve:
+## Örnek 2 — Bir Film Ne Zaman Oluşturuldu?
 
 ```text
 hangi değerler geçerli?
@@ -28,13 +18,7 @@ hangi değerler geçerli?
 validation
 ```
 
-## Örnek 3
-
-sorularına da cevap verebiliyor.
-
-Şimdi gerçek bir uygulamada çok sık ihtiyaç duyacağımız başka bir bilgi düşünelim.
-
-Bir film kaydı var:
+## Örnek 3 — Bir Film Ne Zaman Oluşturuldu?
 
 ```json
 {
@@ -44,93 +28,51 @@ Bir film kaydı var:
 }
 ```
 
-## Örnek 4
-
-Peki bu kayıt:
+## Örnek 4 — Bir Film Ne Zaman Oluşturuldu?
 
 ```text
 ne zaman oluşturuldu?
 ```
 
-## Örnek 5
-
-Birkaç gün sonra puanı değiştirildiğinde:
+## Örnek 5 — Bir Film Ne Zaman Oluşturuldu?
 
 ```text
 en son ne zaman güncellendi?
 ```
 
-## Örnek 6
-
-Bu iki bilgi elimizde yok.
-
-İstersek Schema'ya kendimiz iki alan ekleyebiliriz:
+## Örnek 6 — Bir Film Ne Zaman Oluşturuldu?
 
 ```text
 createdAt
 updatedAt
 ```
 
-## Örnek 7
-
-Ama sonra başka bir problem doğar.
-
-Her film oluşturduğumuzda:
+## Örnek 7 — Bir Film Ne Zaman Oluşturuldu?
 
 ```text
 createdAt değerini biz yazacağız
 ```
 
-## Örnek 8
-
-Her film güncellediğimizde de:
+## Örnek 8 — Bir Film Ne Zaman Oluşturuldu?
 
 ```text
 updatedAt değerini biz değiştireceğiz
 ```
 
-## Örnek 9
-
-Bu iş tekrar tekrar yapılacak.
-
-O hâlde yeni sorumuz şu:
-
-> Mongoose bu tarihleri bizim için otomatik olarak yönetebilir mi?
-
-Evet.
-
-Bunun için Schema'nın:
+## Örnek 9 — Bir Film Ne Zaman Oluşturuldu?
 
 ```text
 timestamps
 ```
 
-## Örnek 10
-
-seçeneğini kullanabiliriz.
-
----
-
-## Önce İki Tarihin Görevini Ayıralım
-
-`timestamps` kullanıldığında Mongoose varsayılan olarak iki alan ekler:
+## Örnek 10 — Önce İki Tarihin Görevini Ayıralım
 
 ```text
 createdAt
 updatedAt
 ```
 
-## Örnek 11
-
-İsimleri birbirine benzediği için önce görevlerini ayıralım.
-
-### createdAt
-
-Şu soruya cevap verir:
-
-> Bu Document ne zaman oluşturuldu?
-
-Örneğin:
+## Örnek 11 — createdAt
 
 ```text
 createdAt
@@ -138,17 +80,7 @@ createdAt
 2026-09-02T05:30:00.000Z
 ```
 
-## Örnek 12
-
----
-
-### updatedAt
-
-Şu soruya cevap verir:
-
-> Bu Document en son ne zaman güncellendi?
-
-Örneğin:
+## Örnek 12 — updatedAt
 
 ```text
 updatedAt
@@ -156,9 +88,7 @@ updatedAt
 2026-09-02T08:15:00.000Z
 ```
 
-## Örnek 13
-
-En kısa ayrım:
+## Örnek 13 — updatedAt
 
 ```text
 createdAt
@@ -166,9 +96,7 @@ createdAt
 oluşturulma zamanı
 ```
 
-## Örnek 14
-
-
+## Örnek 14 — updatedAt
 
 ```text
 updatedAt
@@ -176,15 +104,7 @@ updatedAt
 son güncellenme zamanı
 ```
 
-## Örnek 15
-
----
-
-## Bunları Schema'ya Tek Tek Yazmak Zorunda mıyız?
-
-Hayır.
-
-Şöyle yazabilirdik:
+## Örnek 15 — Tarih Alanlarını Schema Seçeneğiyle Yönetmek
 
 ```js
 createdAt: {
@@ -195,43 +115,13 @@ updatedAt: {
 },
 ```
 
-## Örnek 16
-
-Ama bu yalnızca alanları tanımlar.
-
-Tarihleri:
-
-```text
-ne zaman oluşturacağımızı
-```
-
-## Örnek 17
-
-ve:
-
-```text
-ne zaman değiştireceğimizi
-```
-
-## Örnek 18
-
-yine bizim yönetmemiz gerekirdi.
-
-Mongoose bunun yerine tek bir Schema seçeneği sunar:
+## Örnek 16 — Tarih Alanlarını Schema Seçeneğiyle Yönetmek
 
 ```js
 timestamps: true
 ```
 
-## Örnek 19
-
----
-
-## timestamps: true Nereye Yazılır?
-
-Movie Schema'mızda Document alanlarını Schema constructor'ının ilk nesnesinde tanımlıyoruz.
-
-Örneğin:
+## Örnek 17 — timestamps: true Nereye Yazılır?
 
 ```js
 const movieSchema = new mongoose.Schema({
@@ -241,11 +131,7 @@ const movieSchema = new mongoose.Schema({
 });
 ```
 
-## Örnek 20
-
-`timestamps` bir film alanı değildir.
-
-Yani:
+## Örnek 18 — timestamps: true Nereye Yazılır?
 
 ```text
 title
@@ -253,13 +139,7 @@ releaseYear
 voteAverage
 ```
 
-## Örnek 21
-
-ile aynı yere yazılan yeni bir Movie bilgisi değildir.
-
-Bu, Schema'nın **davranış ayarıdır**.
-
-Bu yüzden Schema constructor'ının ikinci nesnesine yazarız:
+## Örnek 19 — timestamps: true Nereye Yazılır?
 
 ```js
 const movieSchema = new mongoose.Schema(
@@ -274,9 +154,7 @@ const movieSchema = new mongoose.Schema(
 );
 ```
 
-## Örnek 22
-
-Bunu şöyle okuyabiliriz:
+## Örnek 20 — timestamps: true Nereye Yazılır?
 
 ```text
 ilk nesne
@@ -288,23 +166,13 @@ ikinci nesne
 Schema seçenekleri
 ```
 
-## Örnek 23
-
-41. bölümde `strict` seçeneklerini incelerken de aynı ikinci nesne yapısını görmüştük.
-
----
-
-## Movie Schema'mıza timestamps Ekleyelim
-
-Çalıştığımız dosya:
+## Örnek 21 — Movie Schema'mıza timestamps Ekleyelim
 
 ```text
 src/db/models/movie.js
 ```
 
-## Örnek 24
-
-Güncel Schema'mız:
+## Örnek 22 — Movie Schema'mıza timestamps Ekleyelim
 
 ```js
 import mongoose from "mongoose";
@@ -347,9 +215,7 @@ export const Movie =
   mongoose.model("Movie", movieSchema);
 ```
 
-## Örnek 25
-
-Eklediğimiz tek bölüm:
+## Örnek 23 — Movie Schema'mıza timestamps Ekleyelim
 
 ```js
 {
@@ -357,26 +223,14 @@ Eklediğimiz tek bölüm:
 }
 ```
 
-## Örnek 26
-
-oldu.
-
-Ama bunun sonucunda Mongoose artık iki alanı bizim için yönetebilir:
+## Örnek 24 — Movie Schema'mıza timestamps Ekleyelim
 
 ```text
 createdAt
 updatedAt
 ```
 
-## Örnek 27
-
----
-
-## Yeni Bir Film Oluşturduğumuzda Ne Olur?
-
-Controller'ımızı değiştirmiyoruz.
-
-Hâlâ:
+## Örnek 25 — Yeni Bir Film Oluşturduğumuzda Ne Olur?
 
 ```js
 const movie = new Movie({
@@ -388,24 +242,14 @@ const movie = new Movie({
 await movie.save();
 ```
 
-## Örnek 28
-
-yazıyoruz.
-
-Dikkat edin.
-
-Controller'da:
+## Örnek 26 — Yeni Bir Film Oluşturduğumuzda Ne Olur?
 
 ```text
 createdAt yok
 updatedAt yok
 ```
 
-## Örnek 29
-
-Buna rağmen `timestamps: true` sayesinde kayıt oluşturulduğunda Mongoose bu alanları ekler.
-
-MongoDB'deki Document kabaca şöyle görünebilir:
+## Örnek 27 — Yeni Bir Film Oluşturduğumuzda Ne Olur?
 
 ```json
 {
@@ -418,11 +262,7 @@ MongoDB'deki Document kabaca şöyle görünebilir:
 }
 ```
 
-## Örnek 30
-
-Bir şey dikkatinizi çekti mi?
-
-İlk oluşturma anında:
+## Örnek 28 — Yeni Bir Film Oluşturduğumuzda Ne Olur?
 
 ```text
 createdAt
@@ -434,41 +274,19 @@ updatedAt
 aynı zaman
 ```
 
-## Örnek 31
-
-gibi görünebilir.
-
-Bu normaldir.
-
-Çünkü Document:
+## Örnek 29 — Yeni Bir Film Oluşturduğumuzda Ne Olur?
 
 ```text
 az önce oluşturuldu
 ```
 
-## Örnek 32
-
-ve:
+## Örnek 30 — Yeni Bir Film Oluşturduğumuzda Ne Olur?
 
 ```text
 en son da az önce değişti
 ```
 
-## Örnek 33
-
----
-
-## İlk Kayıtta Neden updatedAt da Var?
-
-İlk bakışta:
-
-> Daha yeni oluşturduk, ne zaman güncellendi ki?
-
-diye düşünülebilir.
-
-Ama yeni Document oluşturulurken o Document'ın mevcut hâli de ilk kez yazılmış olur.
-
-Bu yüzden başlangıçta:
+## Örnek 31 — İlk Kayıttaki İki Tarih
 
 ```text
 createdAt
@@ -480,17 +298,7 @@ updatedAt
 son değişiklik anı
 ```
 
-## Örnek 34
-
-aynı zamana işaret edebilir.
-
-Daha sonra Document değiştiğinde fark ortaya çıkacaktır.
-
----
-
-## Bir Filmi Güncellersek Ne Olur?
-
-PATCH Route'umuzda şu yaklaşımı kullanıyoruz:
+## Örnek 32 — Bir Filmi Güncellersek Ne Olur?
 
 ```text
 findById()
@@ -500,9 +308,7 @@ Document'ı değiştir
 save()
 ```
 
-## Örnek 35
-
-Örneğin:
+## Örnek 33 — Bir Filmi Güncellersek Ne Olur?
 
 ```js
 movie.voteAverage = 8.5;
@@ -510,9 +316,7 @@ movie.voteAverage = 8.5;
 await movie.save();
 ```
 
-## Örnek 36
-
-Şimdi Mongoose:
+## Örnek 34 — Bir Filmi Güncellersek Ne Olur?
 
 ```text
 createdAt
@@ -520,9 +324,7 @@ createdAt
 ilk oluşturulduğu zamanı korur
 ```
 
-## Örnek 37
-
-ama:
+## Örnek 35 — Bir Filmi Güncellersek Ne Olur?
 
 ```text
 updatedAt
@@ -530,33 +332,21 @@ updatedAt
 yeni güncelleme zamanına geçer
 ```
 
-## Örnek 38
-
-Örneğin önce:
+## Örnek 36 — Bir Filmi Güncellersek Ne Olur?
 
 ```text
 createdAt → 10:00
 updatedAt → 10:00
 ```
 
-## Örnek 39
-
-olsun.
-
-Filmi 12:30'da güncelledik.
-
-Sonra:
+## Örnek 37 — Bir Filmi Güncellersek Ne Olur?
 
 ```text
 createdAt → 10:00
 updatedAt → 12:30
 ```
 
-## Örnek 40
-
-olabilir.
-
-Yani:
+## Örnek 38 — Bir Filmi Güncellersek Ne Olur?
 
 ```text
 createdAt
@@ -566,9 +356,7 @@ geçmişi anlatır
 Document ilk ne zaman oluştu?
 ```
 
-## Örnek 41
-
-
+## Örnek 39 — Bir Filmi Güncellersek Ne Olur?
 
 ```text
 updatedAt
@@ -578,33 +366,19 @@ değişebilir
 Document en son ne zaman güncellendi?
 ```
 
-## Örnek 42
-
----
-
-## createdAt Neden Değişmiyor?
-
-Çünkü amacı:
+## Örnek 40 — Oluşturulma Zamanının Korunması
 
 ```text
 Document'ın doğum anını
 ```
 
-## Örnek 43
-
-saklamaktır.
-
-Bir filmin puanını değiştirdiğimizde:
+## Örnek 41 — Oluşturulma Zamanının Korunması
 
 ```text
 film kaydı yeniden doğmuş olmaz
 ```
 
-## Örnek 44
-
-Aynı Document üzerinde güncelleme yapılmıştır.
-
-Bu yüzden:
+## Örnek 42 — Oluşturulma Zamanının Korunması
 
 ```text
 createdAt
@@ -612,9 +386,7 @@ createdAt
 korunur
 ```
 
-## Örnek 45
-
-`updatedAt` ise:
+## Örnek 43 — Oluşturulma Zamanının Korunması
 
 ```text
 yeni güncelleme oldu
@@ -622,13 +394,7 @@ yeni güncelleme oldu
 yenilenir
 ```
 
-## Örnek 46
-
----
-
-## Akışı Baştan Sona Görelim
-
-Yeni film:
+## Örnek 44 — Akışı Baştan Sona Görelim
 
 ```text
 POST /movies
@@ -646,9 +412,7 @@ updatedAt oluştur
 MongoDB
 ```
 
-## Örnek 47
-
-Daha sonra güncelleme:
+## Örnek 45 — Akışı Baştan Sona Görelim
 
 ```text
 PATCH /movies/:movieId
@@ -666,53 +430,13 @@ createdAt aynı kalır
 updatedAt güncellenir
 ```
 
-## Örnek 48
-
-Bu sayede Controller'larda ayrıca:
+## Örnek 46 — Akışı Baştan Sona Görelim
 
 ```js
 movie.updatedAt = new Date();
 ```
 
-## Örnek 49
-
-gibi kodlar yazmamıza gerek kalmaz.
-
----
-
-## Tarihlerin Türü Nedir?
-
-Mongoose:
-
-```text
-createdAt
-updatedAt
-```
-
-## Örnek 50
-
-alanlarını varsayılan olarak:
-
-```text
-Date
-```
-
-## Örnek 51
-
-türünde oluşturur.
-
-Yani Schema açısından kabaca:
-
-```text
-createdAt → Date
-updatedAt → Date
-```
-
-## Örnek 52
-
-gibi düşünebiliriz.
-
-API Response içinde ise bunları çoğu zaman:
+## Örnek 47 — Tarihlerin Türü Nedir?
 
 ```json
 {
@@ -720,123 +444,57 @@ API Response içinde ise bunları çoğu zaman:
 }
 ```
 
-## Örnek 53
-
-gibi String'e benzeyen bir biçimde görebiliriz.
-
-Burada 42 öncesindeki ObjectId hatasına benzer bir tuzağa düşmeyelim:
-
-```text
-JSON'da String gibi görünüyor
-↓
-veritabanındaki tür mutlaka String
-```
-
-## Örnek 54
-
-demek değildir.
-
-JSON'a dönüştürüldüğünde Date değeri metinsel bir tarih gösterimiyle karşımıza çıkabilir.
-
----
-
-## Sondaki Z Harfi Ne?
-
-Şuna benzer bir tarih görebiliriz:
+## Örnek 48 — Tarih Gösterimindeki UTC Bilgisi
 
 ```text
 2026-09-02T05:30:00.000Z
 ```
 
-## Örnek 55
-
-Buradaki:
+## Örnek 49 — Tarih Gösterimindeki UTC Bilgisi
 
 ```text
 Z
 ```
 
-## Örnek 56
-
-zamanın UTC olarak gösterildiğini ifade eder.
-
-Bu yüzden bilgisayarınızdaki yerel saat ile MongoDB veya API Response'ta gördüğünüz saat arasında fark görebilirsiniz.
-
-Örneğin Türkiye saati UTC'den ileride olduğu için:
+## Örnek 50 — Tarih Gösterimindeki UTC Bilgisi
 
 ```text
 API'deki UTC zamanı
 ```
 
-## Örnek 57
-
-ile:
+## Örnek 51 — Tarih Gösterimindeki UTC Bilgisi
 
 ```text
 yerel saat
 ```
 
-## Örnek 58
-
-aynı saat rakamlarını göstermeyebilir.
-
-Bu:
+## Örnek 52 — Tarih Gösterimindeki UTC Bilgisi
 
 ```text
 timestamps yanlış çalıştı
 ```
 
-## Örnek 59
-
-anlamına gelmez.
-
-Tarihler uygulama ekranında gösterilirken gerektiğinde kullanıcının yerel saatine dönüştürülebilir.
-
-Bu bölümde tarih biçimlendirmesine girmiyoruz.
-
-Şimdilik:
+## Örnek 53 — Tarih Gösterimindeki UTC Bilgisi
 
 ```text
 Date saklanır
 ↓
-JSON'da ISO tarih metni gibi görünebilir
+JSON yanıtında ISO tarih metnine dönüşür
 ```
 
-## Örnek 60
-
-fikri yeterli.
-
----
-
-## createdAt Değerini Kendimiz Değiştirmeli miyiz?
-
-Normal uygulama akışında hayır.
-
-`createdAt`:
+## Örnek 54 — createdAt Değerini Kendimiz Değiştirmeli miyiz?
 
 ```text
 Document ilk ne zaman oluşturuldu?
 ```
 
-## Örnek 61
-
-bilgisini taşır.
-
-Mongoose timestamps kullanırken bu alanı kendi yönetir.
-
-Örneğin bir film güncellenirken:
+## Örnek 55 — createdAt Değerini Kendimiz Değiştirmeli miyiz?
 
 ```text
 createdAt
 ```
 
-## Örnek 62
-
-değerinin değişmesini istemeyiz.
-
-Mongoose da normal `save()` ve yaygın update işlemlerinde `createdAt` değerini korumaya çalışır.
-
-Bizim için en sağlıklı yaklaşım:
+## Örnek 56 — createdAt Değerini Kendimiz Değiştirmeli miyiz?
 
 ```text
 createdAt
@@ -845,72 +503,38 @@ updatedAt
 Mongoose yönetsin
 ```
 
-## Örnek 63
-
-olacaktır.
-
----
-
-## updatedAt Değerini Elle Yazmalı mıyız?
-
-Normal durumda buna da gerek yok.
-
-Şöyle bir kod yazmak yerine:
+## Örnek 57 — updatedAt Değerini Elle Yazmalı mıyız?
 
 ```js
 movie.updatedAt = new Date();
 ```
 
-## Örnek 64
-
-sadece:
+## Örnek 58 — updatedAt Değerini Elle Yazmalı mıyız?
 
 ```js
 await movie.save();
 ```
 
-## Örnek 65
-
-yazabiliriz.
-
-`timestamps: true` açıksa Mongoose güncelleme zamanını yönetir.
-
-Bu bize iki fayda sağlar:
+## Örnek 59 — updatedAt Değerini Elle Yazmalı mıyız?
 
 ```text
 tekrar eden kod azalır
 ```
 
-## Örnek 66
-
-ve:
+## Örnek 60 — updatedAt Değerini Elle Yazmalı mıyız?
 
 ```text
 bir Route'ta tarihi güncellemeyi
 unutma riski azalır
 ```
 
-## Örnek 67
-
----
-
-## save() Dışında da updatedAt Güncellenir mi?
-
-Evet.
-
-Mongoose timestamps yalnızca:
+## Örnek 61 — save() Dışında da updatedAt Güncellenir mi?
 
 ```js
 save()
 ```
 
-## Örnek 68
-
-ile sınırlı değildir.
-
-Örneğin Mongoose'un çeşitli update işlemlerinde de `updatedAt` otomatik olarak yönetilebilir.
-
-Bunlara örnek:
+## Örnek 62 — save() Dışında da updatedAt Güncellenir mi?
 
 ```text
 updateOne()
@@ -918,25 +542,13 @@ updateMany()
 findOneAndUpdate()
 ```
 
-## Örnek 69
-
-verilebilir.
-
-Bu bizim için güzel bir bağlantı.
-
-35. bölümde farklı güncelleme yöntemlerini görmüştük.
-
-Yani ileride:
+## Örnek 63 — save() Dışında da updatedAt Güncellenir mi?
 
 ```js
 findOneAndUpdate(...)
 ```
 
-## Örnek 70
-
-gibi bir yöntem kullansak da `timestamps: true` aktif olduğunda Mongoose `updatedAt` alanını yönetebilir.
-
-Bizim mevcut PATCH Route'umuz ise zaten:
+## Örnek 64 — save() Dışında da updatedAt Güncellenir mi?
 
 ```text
 Document
@@ -944,58 +556,7 @@ Document
 save()
 ```
 
-## Örnek 71
-
-kullandığı için davranışı çok kolay gözlemleyebiliriz.
-
----
-
-## Peki Her save() Çağrısı updatedAt'i Değiştirir mi?
-
-Başlangıç seviyesinde şu genel davranışı aklımızda tutalım:
-
-```text
-Document üzerinde güncelleme
-↓
-save()
-↓
-updatedAt güncellenir
-```
-
-## Örnek 72
-
-Mongoose timestamps'ın amacı son güncelleme zamanını bizim yerimize takip etmektir.
-
-İleri seviye bazı özel işlemlerde timestamps davranışı ayrıca kontrol edilebilir.
-
-Ama şu anda buna ihtiyacımız yok.
-
-Bizim film API'miz için:
-
-```text
-timestamps: true
-↓
-oluşturulma ve güncellenme zamanını
-Mongoose yönetsin
-```
-
-## Örnek 73
-
-fikri yeterli.
-
----
-
-## ObjectId'de Zaman Bilgisi Varsa createdAt Neden Var?
-
-26. bölümde ObjectId'nin içinde zaman bilgisi bulunduğunu görmüştük.
-
-Bu yüzden akla çok doğal bir soru gelebilir:
-
-> Madem `_id` bize bir zaman bilgisi verebiliyor, neden ayrıca `createdAt` alanı tutuyoruz?
-
-Bunu bir örnekle ayıralım.
-
-Şu Document'ı oluşturduğumuzu düşünün:
+## Örnek 65 — ObjectId'de Zaman Bilgisi Varsa createdAt Neden Var?
 
 ```js
 const movie = new Movie({
@@ -1003,156 +564,7 @@ const movie = new Movie({
 });
 ```
 
-## Örnek 74
-
-Mongoose bu Document için daha `save()` çağrılmadan önce bir `_id` oluşturabilir.
-
-Yani ObjectId'nin içindeki zaman bize kabaca şunu söyler:
-
-```text
-_id ne zaman oluşturuldu?
-```
-
-## Örnek 75
-
-Ama uygulamada sormak istediğimiz soru farklıdır:
-
-```text
-Bu Movie kaydı MongoDB'ye ilk kez ne zaman yazıldı?
-```
-
-## Örnek 76
-
-İşte `createdAt` bu bilgiyi açıkça tutar.
-
-Yan yana görelim:
-
-```text
-ObjectId içindeki zaman
-↓
-_id'nin oluşturulma zamanı
-```
-
-## Örnek 77
-
-
-
-```text
-createdAt
-↓
-kaydın MongoDB'ye ilk kez yazıldığı zaman
-```
-
-## Örnek 78
-
-Çoğu zaman bu iki zaman birbirine çok yakın olabilir.
-
-Ama aynı şeyi ifade etmek zorunda değildir.
-
-Çünkü `_id`, Document MongoDB'ye kaydedilmeden önce de oluşturulabilir.
-
----
-
-### Peki updatedAt Neden Ayrı?
-
-Burada fark daha da belirginleşir.
-
-Diyelim ki film bugün oluşturuldu:
-
-```text
-createdAt
-↓
-2 Eylül
-```
-
-## Örnek 79
-
-Bir hafta sonra puanını değiştirdik:
-
-```text
-voteAverage
-↓
-8.3 → 8.5
-```
-
-## Örnek 80
-
-Document'ın `_id` değeri değişmez.
-
-Dolayısıyla ObjectId içindeki zaman bilgisi bize:
-
-```text
-Bu kayıt en son ne zaman güncellendi?
-```
-
-## Örnek 81
-
-sorusunun cevabını vermez.
-
-Ama `updatedAt` değişir:
-
-```text
-createdAt
-↓
-2 Eylül
-
-updatedAt
-↓
-9 Eylül
-```
-
-## Örnek 82
-
-Bu yüzden üç bilgiyi şöyle ayırmak daha kolaydır:
-
-```text
-_id
-↓
-Bu Document hangisi?
-```
-
-## Örnek 83
-
-
-
-```text
-createdAt
-↓
-Bu Document ne zaman oluşturuldu?
-```
-
-## Örnek 84
-
-
-
-```text
-updatedAt
-↓
-Bu Document en son ne zaman değiştirildi?
-```
-
-## Örnek 85
-
-Yani ObjectId'nin içinde zaman bilgisi bulunması, `createdAt` ve `updatedAt` alanlarının yaptığı işi gereksiz hâle getirmez.
-
----
-
-## Alan İsimlerini Değiştirmek Mümkün mü?
-
-Evet.
-
-Varsayılan isimler:
-
-```text
-createdAt
-updatedAt
-```
-
-## Örnek 86
-
-olsa da Mongoose bu isimlerin özelleştirilmesine izin verir.
-
-Örneğin teorik olarak:
+## Örnek 66 — Tarih Alanlarının İsimleri
 
 ```js
 {
@@ -1163,54 +575,13 @@ olsa da Mongoose bu isimlerin özelleştirilmesine izin verir.
 }
 ```
 
-## Örnek 87
-
-şeklinde başka isimler kullanılabilir.
-
-Ama bizim Movie API'mizde buna ihtiyaç yok.
-
-Bu nedenle yaygın ve anlaşılır varsayılan isimleri kullanacağız:
-
-```text
-createdAt
-updatedAt
-```
-
-## Örnek 88
-
-Yine aynı ilke:
-
-```text
-özellik var
-↓
-hemen kullan
-```
-
-## Örnek 89
-
-değil.
-
-```text
-ihtiyaç var mı?
-↓
-varsa kullan
-```
-
-## Örnek 90
-
----
-
-## Movie Model Dosyasının Güncel Hâli
-
-Dosya:
+## Örnek 67 — Movie Model Dosyasının Güncel Hâli
 
 ```text
 src/db/models/movie.js
 ```
 
-## Örnek 91
-
-
+## Örnek 68 — Movie Model Dosyasının Güncel Hâli
 
 ```js
 import mongoose from "mongoose";
@@ -1253,31 +624,23 @@ export const Movie =
   mongoose.model("Movie", movieSchema);
 ```
 
-## Örnek 92
-
-Bu kez proje kodumuz gerçekten değişti.
-
-Çünkü artık gerçek bir ihtiyacımız var:
+## Örnek 69 — Movie Model Dosyasının Güncel Hâli
 
 ```text
 Document ne zaman oluşturuldu?
 Document en son ne zaman güncellendi?
 ```
 
-## Örnek 93
-
-ve `timestamps` bu ihtiyacı doğrudan çözüyor.
-
----
-
-## Controller Dosyalarını Değiştirmemiz Gerekiyor mu?
-
-Hayır.
-
-Örneğin `createMovie` hâlâ:
+## Örnek 70 — Controller Dosyalarını Değiştirmemiz Gerekiyor mu?
 
 ```js
 export const createMovie = async (req, res) => {
+  if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+    return res.status(400).json({
+      message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
+    });
+  }
+
   const {
     title,
     releaseYear,
@@ -1299,37 +662,19 @@ export const createMovie = async (req, res) => {
 };
 ```
 
-## Örnek 94
-
-şeklinde kalabilir.
-
-Biz:
+## Örnek 71 — Controller Dosyalarını Değiştirmemiz Gerekiyor mu?
 
 ```js
 createdAt: new Date()
 ```
 
-## Örnek 95
-
-veya:
+## Örnek 72 — Controller Dosyalarını Değiştirmemiz Gerekiyor mu?
 
 ```js
 updatedAt: new Date()
 ```
 
-## Örnek 96
-
-eklemiyoruz.
-
-Mongoose yönetiyor.
-
-Bu da `timestamps` özelliğinin asıl rahatlığıdır.
-
----
-
-## POST Response'unda Yeni Alanları Görebiliriz
-
-Yeni film oluşturduğumuzda Response içindeki `data` artık kabaca:
+## Örnek 73 — POST Response'unda Yeni Alanları Görebiliriz
 
 ```json
 {
@@ -1342,21 +687,7 @@ Yeni film oluşturduğumuzda Response içindeki `data` artık kabaca:
 }
 ```
 
-## Örnek 97
-
-gibi görünebilir.
-
-Biz Controller'a bu alanları eklemedik.
-
-Schema seçeneği sayesinde Mongoose ekledi.
-
----
-
-## PATCH Sonrasında Neyi Kontrol Edelim?
-
-Önce bir film oluşturun.
-
-Örneğin:
+## Örnek 74 — PATCH Sonrasında Neyi Kontrol Edelim?
 
 ```json
 {
@@ -1366,20 +697,14 @@ Schema seçeneği sayesinde Mongoose ekledi.
 }
 ```
 
-## Örnek 98
-
-Response'taki:
+## Örnek 75 — PATCH Sonrasında Neyi Kontrol Edelim?
 
 ```text
 createdAt
 updatedAt
 ```
 
-## Örnek 99
-
-değerlerini not edin.
-
-Sonra aynı filmi PATCH ile güncelleyin:
+## Örnek 76 — PATCH Sonrasında Neyi Kontrol Edelim?
 
 ```json
 {
@@ -1387,9 +712,7 @@ Sonra aynı filmi PATCH ile güncelleyin:
 }
 ```
 
-## Örnek 100
-
-Yeni Response'ta şunu bekleriz:
+## Örnek 77 — PATCH Sonrasında Neyi Kontrol Edelim?
 
 ```text
 createdAt
@@ -1397,9 +720,7 @@ createdAt
 aynı
 ```
 
-## Örnek 101
-
-
+## Örnek 78 — PATCH Sonrasında Neyi Kontrol Edelim?
 
 ```text
 updatedAt
@@ -1407,15 +728,7 @@ updatedAt
 daha yeni
 ```
 
-## Örnek 102
-
-İşte `timestamps` davranışını gözümüzle görebileceğimiz en temiz deney budur.
-
----
-
-## 🧠 Akılda Kalsın
-
-Schema'ya:
+## Örnek 79 — 🧠 Akılda Kalsın
 
 ```js
 {
@@ -1423,18 +736,14 @@ Schema'ya:
 }
 ```
 
-## Örnek 103
-
-eklediğimizde Mongoose varsayılan olarak:
+## Örnek 80 — 🧠 Akılda Kalsın
 
 ```text
 createdAt
 updatedAt
 ```
 
-## Örnek 104
-
-alanlarını ekler.
+## Örnek 81 — 🧠 Akılda Kalsın
 
 ```text
 createdAt
@@ -1442,9 +751,7 @@ createdAt
 Document ne zaman oluşturuldu?
 ```
 
-## Örnek 105
-
-
+## Örnek 82 — 🧠 Akılda Kalsın
 
 ```text
 updatedAt
@@ -1452,11 +759,7 @@ updatedAt
 Document en son ne zaman güncellendi?
 ```
 
-## Örnek 106
-
-Yeni Document oluşturulduğunda ikisi de başlangıçta aynı zamana yakın olabilir.
-
-Daha sonra Document güncellendiğinde:
+## Örnek 83 — 🧠 Akılda Kalsın
 
 ```text
 createdAt
@@ -1468,75 +771,45 @@ updatedAt
 yenilenir
 ```
 
-## Örnek 107
-
-Bu alanların türü:
+## Örnek 84 — 🧠 Akılda Kalsın
 
 ```text
 Date
 ```
 
-## Örnek 108
-
-olur.
-
-Ve Controller'larda tarihleri elle yönetmemize gerek kalmaz.
-
----
-
-## Bölüm Özeti
-
-Bu bölüme iki soruyla başladık:
+## Örnek 85 — Bölüm Özeti
 
 ```text
 Bu film ne zaman oluşturuldu?
 ```
 
-## Örnek 109
-
-ve:
+## Örnek 86 — Bölüm Özeti
 
 ```text
 En son ne zaman güncellendi?
 ```
 
-## Örnek 110
-
-Bu bilgileri Controller'larda elle yönetmenin tekrar oluşturacağını fark ettik.
-
-Mongoose'un:
+## Örnek 87 — Bölüm Özeti
 
 ```js
 timestamps: true
 ```
 
-## Örnek 111
-
-Schema seçeneğini öğrendik.
-
-Bu seçenek sayesinde Mongoose'un:
+## Örnek 88 — Bölüm Özeti
 
 ```text
 createdAt
 updatedAt
 ```
 
-## Örnek 112
-
-alanlarını otomatik olarak ekleyebildiğini gördük.
-
-Yeni bir Document oluşturulduğunda:
+## Örnek 89 — Bölüm Özeti
 
 ```text
 createdAt
 updatedAt
 ```
 
-## Örnek 113
-
-değerlerinin oluşturulduğunu;
-
-Document güncellendiğinde ise:
+## Örnek 90 — Bölüm Özeti
 
 ```text
 createdAt
@@ -1548,29 +821,19 @@ updatedAt
 güncellenir
 ```
 
-## Örnek 114
-
-davranışını öğrendik.
-
-Ayrıca timestamps'ın:
+## Örnek 91 — Bölüm Özeti
 
 ```text
 validation
 ```
 
-## Örnek 115
-
-veya:
+## Örnek 92 — Bölüm Özeti
 
 ```text
 default
 ```
 
-## Örnek 116
-
-olmadığını ayırdık.
-
-Son üç kavramımız artık şöyle:
+## Örnek 93 — Bölüm Özeti
 
 ```text
 validation
@@ -1584,49 +847,4 @@ alan Schema'da var mı?
 timestamps
 ↓
 Document ne zaman oluşturuldu / güncellendi?
-```
-
-## Örnek 117
-
----
-
-## Sonraki Adım
-
-Şimdi yeni oluşturduğumuz Movie Document'a bir kez daha bakalım.
-
-Biz Schema'da:
-
-```text
-title
-releaseYear
-voteAverage
-```
-
-## Örnek 118
-
-alanlarını tanımladık.
-
-Sonra:
-
-```js
-timestamps: true
-```
-
-## Örnek 119
-
-ile:
-
-```text
-createdAt
-updatedAt
-```
-
-## Örnek 120
-
-alanlarını ekledik.
-
-Ama MongoDB'deki Mongoose Document'larında bazen başka bir alan daha görebiliriz:
-
-```text
-__v
 ```

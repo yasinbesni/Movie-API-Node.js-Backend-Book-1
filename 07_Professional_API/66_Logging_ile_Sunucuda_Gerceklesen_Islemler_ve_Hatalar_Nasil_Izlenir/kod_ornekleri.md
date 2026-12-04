@@ -1,50 +1,28 @@
-# Bölüm 66 — Kitaptaki örnekler
+# Bölüm 66 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Logging ile Sunucuda Gerçekleşen İşlemler ve Hatalar Nasıl İzlenir?
-
-## Bir Request'in Yalnızca Geldiğini Bilmek Artık Yetmiyor
-
-38. bölümde basit bir `requestLogger` Middleware'i oluşturmuştuk:
+## Örnek 1 — Bir Request'in Yalnızca Geldiğini Bilmek Artık Yetmiyor
 
 ```js
 console.log(
-  `${req.method} ${req.path}`,
+  `${req.method} ${req.originalUrl}`,
 );
 ```
 
-## Örnek 2
-
-Bu kod sayesinde terminalde örneğin:
+## Örnek 2 — Bir Request'in Yalnızca Geldiğini Bilmek Artık Yetmiyor
 
 ```text
 GET /movies
 ```
 
-## Örnek 3
-
-görebiliyorduk.
-
-Bu bilgi başlangıçta yeterliydi. Çünkü amacımız bir Request'in Middleware'den geçtiğini görmekti.
-
-Fakat Movie API büyüdükçe tek başına:
+## Örnek 3 — Bir Request'in Yalnızca Geldiğini Bilmek Artık Yetmiyor
 
 ```text
 GET /movies
 ```
 
-## Örnek 4
-
-kaydı bize yeterince şey söylemez.
-
-Bir kullanıcı:
-
-> `GET /movies` bazen çok yavaş çalışıyor.
-
- dediğinde şu bilgileri de görmek isteriz:
+## Örnek 4 — Bir Request'in Yalnızca Geldiğini Bilmek Artık Yetmiyor
 
 ```text
 hangi Request geldi?
@@ -56,9 +34,7 @@ ne kadar sürdü?
 hata oluştu mu?
 ```
 
-## Örnek 5
-
-Örneğin şu iki Request'e bakalım:
+## Örnek 5 — Bir Request'in Yalnızca Geldiğini Bilmek Artık Yetmiyor
 
 ```text
 GET /movies
@@ -66,9 +42,7 @@ status: 200
 süre: 18 ms
 ```
 
-## Örnek 6
-
-ve:
+## Örnek 6 — Bir Request'in Yalnızca Geldiğini Bilmek Artık Yetmiyor
 
 ```text
 GET /movies
@@ -76,13 +50,7 @@ status: 200
 süre: 1850 ms
 ```
 
-## Örnek 7
-
-İkisi de `200` ile tamamlanmıştır. Ancak ikinci Request'in çok daha yavaş olduğunu artık açıkça görebiliyoruz.
-
-Uygulamada gerçekleşen olayları sonradan inceleyebilmek için tuttuğumuz bu kayıtlara **log** denir.
-
-Bu bölümde amacımız terminale daha fazla yazı basmak değildir. Amacımız, bir sorun çıktığında:
+## Örnek 7 — Bir Request'in Yalnızca Geldiğini Bilmek Artık Yetmiyor
 
 ```text
 ne oldu?
@@ -92,37 +60,19 @@ hangi Request sırasında oldu?
 Request nasıl tamamlandı?
 ```
 
-## Örnek 8
-
-sorularına cevap verecek kayıtlar bırakmaktır.
-
----
-
-## Önce En Basit Logu Yazalım
-
-Node.js'te `console.log()` ile de log yazabiliriz. Ancak büyüyen bir uygulamada logların seviyesini, yapısını ve HTTP bilgilerini daha düzenli yönetmek isteriz.
-
-Bu bölümde bunun için **Pino** kullanacağız.
-
-Önce paketleri kuralım:
+## Örnek 8 — Önce En Basit Logu Yazalım
 
 ```bash
 npm install pino pino-http
 ```
 
-## Örnek 9
-
-Şimdilik yalnızca `pino` ile başlayacağız. `pino-http` biraz sonra, HTTP Request'lerini otomatik izleme ihtiyacı doğduğunda kullanılacak.
-
-Yeni dosyamız:
+## Örnek 9 — Önce En Basit Logu Yazalım
 
 ```text
 src/logging/logger.js
 ```
 
-## Örnek 10
-
-olsun:
+## Örnek 10 — Önce En Basit Logu Yazalım
 
 ```js
 import pino from "pino";
@@ -130,29 +80,19 @@ import pino from "pino";
 export const logger = pino();
 ```
 
-## Örnek 11
-
-Burada yeni olan iki parça var.
+## Örnek 11 — Önce En Basit Logu Yazalım
 
 ```js
 pino();
 ```
 
-## Örnek 12
-
-Pino tarafından bir **logger nesnesi** oluşturur.
-
-Biz bu nesneyi:
+## Örnek 12 — Önce En Basit Logu Yazalım
 
 ```js
 logger
 ```
 
-## Örnek 13
-
-adındaki değişkende tutuyoruz.
-
-Yani:
+## Örnek 13 — Önce En Basit Logu Yazalım
 
 ```text
 pino()
@@ -162,11 +102,7 @@ log yazabilen bir nesne oluşturur
 logger değişkenine atanır
 ```
 
-## Örnek 14
-
-Artık `logger`ın nereden geldiğini biliyoruz.
-
-Örneğin:
+## Örnek 14 — Önce En Basit Logu Yazalım
 
 ```js
 logger.info(
@@ -174,21 +110,13 @@ logger.info(
 );
 ```
 
-## Örnek 15
-
-yazabiliriz.
-
-Buradaki:
+## Örnek 15 — Önce En Basit Logu Yazalım
 
 ```js
 .info(...)
 ```
 
-## Örnek 16
-
-`logger` nesnesinin bir metodudur ve **normal bir bilgi kaydı** oluşturur.
-
-Kavramsal olarak:
+## Örnek 16 — Önce En Basit Logu Yazalım
 
 ```text
 logger
@@ -200,9 +128,7 @@ logger.info(...)
 normal bir bilgi logu yaz
 ```
 
-## Örnek 17
-
-Pino bu kaydı JSON biçiminde gösterebilir. Örneğin çıktı buna benzeyebilir:
+## Örnek 17 — Önce En Basit Logu Yazalım
 
 ```json
 {
@@ -212,9 +138,7 @@ Pino bu kaydı JSON biçiminde gösterebilir. Örneğin çıktı buna benzeyebil
 }
 ```
 
-## Örnek 18
-
-Şimdilik burada yalnızca şu ilişkiyi bilmemiz yeterlidir:
+## Örnek 18 — Önce En Basit Logu Yazalım
 
 ```text
 msg
@@ -230,15 +154,7 @@ time
 logun oluşturulduğu zaman
 ```
 
-## Örnek 19
-
-`level: 30` değerinin neden sayı olduğunu biraz sonra log seviyelerini ele alırken açıklayacağız.
-
----
-
-## Pino ile Şu Anda Neyi Yapabiliyoruz?
-
-Şu anda uygulamanın genel bir olayını kaydedebiliriz:
+## Örnek 19 — Pino ile Şu Anda Neyi Yapabiliyoruz?
 
 ```js
 logger.info(
@@ -246,9 +162,7 @@ logger.info(
 );
 ```
 
-## Örnek 20
-
-Ama bir HTTP Request için şu bilgileri henüz otomatik toplamıyoruz:
+## Örnek 20 — Pino ile Şu Anda Neyi Yapabiliyoruz?
 
 ```text
 GET /movies geldi
@@ -258,9 +172,7 @@ Response 200 ile tamamlandı
 18 ms sürdü
 ```
 
-## Örnek 21
-
-Bunları yalnızca `pino` kullanarak kendimiz yazmaya kalkarsak her Request için:
+## Örnek 21 — Pino ile Şu Anda Neyi Yapabiliyoruz?
 
 ```text
 methodu al
@@ -278,23 +190,7 @@ geçen süreyi hesapla
 log yaz
 ```
 
-## Örnek 22
-
-gibi işleri tekrar tekrar yapmamız gerekir.
-
-Bu iş `getMovies`, `createMovie` veya `updateMovieById` gibi belirli bir Controller'a ait değildir.
-
-Bütün HTTP Request'lerini ilgilendirir.
-
-Bu nedenle burada ortak bir **Middleware** kullanmak daha uygundur.
-
-İkinci paketimiz olan **`pino-http`** tam bu işi kolaylaştırır.
-
----
-
-## `pino` ile `pino-http` Arasındaki Fark
-
-İsimleri benzer olduğu için önce görevlerini ayıralım:
+## Örnek 22 — `pino` ile `pino-http` Arasındaki Fark
 
 ```text
 pino
@@ -302,9 +198,7 @@ pino
 log kayıtlarını yazan ana logger'ı oluşturur
 ```
 
-## Örnek 23
-
-
+## Örnek 23 — `pino` ile `pino-http` Arasındaki Fark
 
 ```text
 pino-http
@@ -313,25 +207,13 @@ HTTP Request ve Response akışını izleyen
 Express Middleware'ini oluşturur
 ```
 
-## Örnek 24
-
-Yani `pino-http`, Pino'nun yerine geçmez.
-
-Bizim oluşturduğumuz ana `logger`ı kullanarak HTTP Request'leri hakkında log üretir.
-
----
-
-## Eski `requestLogger` Middleware'imizi Güncelleyelim
-
-38. bölümden beri şu dosyamız vardı:
+## Örnek 24 — Eski `requestLogger` Middleware'imizi Güncelleyelim
 
 ```text
 src/middlewares/requestLogger.js
 ```
 
-## Örnek 25
-
-Artık içindeki basit `console.log()` yerine `pino-http` kullanacağız:
+## Örnek 25 — Eski `requestLogger` Middleware'imizi Güncelleyelim
 
 ```js
 import pinoHttp from "pino-http";
@@ -343,21 +225,13 @@ export const requestLogger = pinoHttp({
 });
 ```
 
-## Örnek 26
-
-Bu kodu adım adım okuyalım.
-
-Önce:
+## Örnek 26 — Eski `requestLogger` Middleware'imizi Güncelleyelim
 
 ```js
 import { logger } from "../logging/logger.js";
 ```
 
-## Örnek 27
-
-ile az önce oluşturduğumuz ana Pino logger'ını alıyoruz.
-
-Sonra:
+## Örnek 27 — Eski `requestLogger` Middleware'imizi Güncelleyelim
 
 ```js
 pinoHttp({
@@ -365,25 +239,13 @@ pinoHttp({
 });
 ```
 
-## Örnek 28
-
-ile `pino-http`a şunu söylüyoruz:
-
-> HTTP loglarını üretirken bu Pino logger'ını kullan.
-
-`pinoHttp(...)` çağrısının bize verdiği sonuç ise bir Express Middleware'dir.
-
-Bu Middleware'i:
+## Örnek 28 — Eski `requestLogger` Middleware'imizi Güncelleyelim
 
 ```js
 requestLogger
 ```
 
-## Örnek 29
-
-adında tutuyoruz.
-
-Artık üç adı karıştırmayalım:
+## Örnek 29 — Eski `requestLogger` Middleware'imizi Güncelleyelim
 
 ```text
 pino
@@ -393,9 +255,7 @@ kütüphane
 logger nesnesini oluşturur
 ```
 
-## Örnek 30
-
-
+## Örnek 30 — Eski `requestLogger` Middleware'imizi Güncelleyelim
 
 ```text
 pino-http
@@ -405,9 +265,7 @@ kütüphane
 HTTP logging Middleware'i oluşturur
 ```
 
-## Örnek 31
-
-
+## Örnek 31 — Eski `requestLogger` Middleware'imizi Güncelleyelim
 
 ```text
 requestLogger
@@ -415,23 +273,13 @@ requestLogger
 bizim Express'e ekleyeceğimiz Middleware
 ```
 
-## Örnek 32
-
----
-
-## `requestLogger` Express Akışına Nasıl Giriyor?
-
-`server.js` içinde:
+## Örnek 32 — `requestLogger` Express Akışına Nasıl Giriyor?
 
 ```js
 app.use(requestLogger);
 ```
 
-## Örnek 33
-
-yazıyoruz.
-
-Artık bir Request geldiğinde akış şöyle başlar:
+## Örnek 33 — `requestLogger` Express Akışına Nasıl Giriyor?
 
 ```text
 GET /movies gelir
@@ -447,12 +295,10 @@ Response tamamlanır
 pino-http HTTP sonucunu loglar
 ```
 
-## Örnek 34
-
-Örneğin `server.js` içindeki sıra şöyle olabilir:
+## Örnek 34 — `requestLogger` Express Akışına Nasıl Giriyor?
 
 ```js
-const app = express();
+export const app = express();
 
 app.use(requestLogger);
 app.use(helmet());
@@ -468,32 +314,22 @@ app.use(express.json());
 
 app.use("/movies", moviesRouter);
 
+app.use((req, res) => {
+  res.status(404).json({
+    message: "İstenen kaynak bulunamadı.",
+  });
+});
+
 app.use(errorHandler);
 ```
 
-## Örnek 35
-
-`requestLogger` başa yakın olduğu için Request daha Router'a ulaşmadan izlenmeye başlanır.
-
-Bu sayede yalnızca Controller'ın çalıştığı kısmı değil, Request'in sunucu içindeki daha geniş akışını gözlemleyebiliriz.
-
----
-
-## İlk HTTP Logunu Okuyalım
-
-Server'ı başlatalım ve Postman'den:
+## Örnek 35 — İlk HTTP Logunu Okuyalım
 
 ```http
 GET http://localhost:3000/movies
 ```
 
-## Örnek 36
-
-gönderelim.
-
-İsteği gönderdikten sonra **Node.js sunucusunu başlattığımız terminale** bakalım. `pino-http`, Response tamamlandığında HTTP isteğine ait bilgileri otomatik olarak loglar. Varsayılan kurulumda bu kayıt terminalin standart çıktısına yazılır; ayrıca `console.log()` çağırmamız gerekmez.
-
-Örneğin terminalde aşağıdakine benzer bir JSON log kaydı görebiliriz:
+## Örnek 36 — İlk HTTP Logunu Okuyalım
 
 ```json
 {
@@ -510,9 +346,7 @@ gönderelim.
 }
 ```
 
-## Örnek 37
-
-Bu JSON, okunmasını kolaylaştırmak için sadeleştirilmiş bir örnektir; gerçek terminal çıktısında ek alanlar bulunabilir. `level: 30`, `info` log seviyesini; `msg` ise kaydın kısa açıklamasını belirtir. Şimdi isteğin sonucunu anlamak için dört alana odaklanalım:
+## Örnek 37 — İlk HTTP Logunu Okuyalım
 
 ```text
 req.method
@@ -520,9 +354,7 @@ req.method
 GET
 ```
 
-## Örnek 38
-
-
+## Örnek 38 — İlk HTTP Logunu Okuyalım
 
 ```text
 req.url
@@ -530,9 +362,7 @@ req.url
 /movies
 ```
 
-## Örnek 39
-
-
+## Örnek 39 — İlk HTTP Logunu Okuyalım
 
 ```text
 res.statusCode
@@ -540,9 +370,7 @@ res.statusCode
 200
 ```
 
-## Örnek 40
-
-
+## Örnek 40 — İlk HTTP Logunu Okuyalım
 
 ```text
 responseTime
@@ -550,17 +378,13 @@ responseTime
 18 ms
 ```
 
-## Örnek 41
-
-Böylece eski logger'ımızdaki:
+## Örnek 41 — İlk HTTP Logunu Okuyalım
 
 ```text
 GET /movies
 ```
 
-## Örnek 42
-
-bilgisi artık şu anlamlı kayda dönüşür:
+## Örnek 42 — İlk HTTP Logunu Okuyalım
 
 ```text
 GET /movies
@@ -570,27 +394,13 @@ GET /movies
 18 ms sürdü
 ```
 
-## Örnek 43
-
-Buradaki `responseTime`, kullanıcının telefonundan veya bilgisayarından yaptığı toplam internet yolculuğunu ölçmez.
-
-Yaklaşık olarak Request'in `pino-http` Middleware'ine girdikten sonra Response tamamlanana kadar geçen **sunucu tarafındaki süreyi** gösterir.
-
----
-
-## `req.log` Nereden Geliyor?
-
-`pino-http` bize yalnızca otomatik HTTP logu üretmez.
-
-Request işlenirken kullanabileceğimiz Request'e özel bir logger da ekler:
+## Örnek 43 — `req.log` Nereden Geliyor?
 
 ```js
 req.log
 ```
 
-## Örnek 44
-
-Önemli nokta şudur:
+## Örnek 44 — `req.log` Nereden Geliyor?
 
 ```text
 Express'in normal req nesnesi
@@ -600,21 +410,13 @@ req.query
 req.body
 ```
 
-## Örnek 45
-
-`requestLogger` Middleware'inden geçtikten sonra:
+## Örnek 45 — `req.log` Nereden Geliyor?
 
 ```text
 req.log
 ```
 
-## Örnek 46
-
-de kullanılabilir hâle gelir.
-
-Biz `req.log` değerini elle oluşturmuyoruz.
-
-Onu:
+## Örnek 46 — `req.log` Nereden Geliyor?
 
 ```text
 requestLogger
@@ -624,11 +426,7 @@ pino-http
 req.log
 ```
 
-## Örnek 47
-
-zinciri oluşturur.
-
-Örneğin belirli bir film Request'i sırasında:
+## Örnek 47 — `req.log` Nereden Geliyor?
 
 ```js
 req.log.info(
@@ -639,21 +437,7 @@ req.log.info(
 );
 ```
 
-## Örnek 48
-
-yazabiliriz.
-
-Burada artık log belirli bir HTTP Request'in bağlamına aittir.
-
----
-
-## `logger` ile `req.log` Ne Zaman Kullanılır?
-
-Şimdi ikisini kolayca ayırabiliriz.
-
-### Belirli bir Request yoksa: `logger`
-
-Örneğin server başlarken:
+## Örnek 48 — Belirli bir Request yoksa: `logger`
 
 ```js
 logger.info(
@@ -661,32 +445,20 @@ logger.info(
 );
 ```
 
-## Örnek 49
-
-Burada henüz belirli bir:
+## Örnek 49 — Belirli bir Request yoksa: `logger`
 
 ```text
 GET /movies
 POST /movies
 ```
 
-## Örnek 50
-
-Request'i yoktur.
-
-Bu nedenle ana:
+## Örnek 50 — Belirli bir Request yoksa: `logger`
 
 ```js
 logger
 ```
 
-## Örnek 51
-
-uygundur.
-
-### Belirli bir Request içindeysek: `req.log`
-
-Örneğin bir Request işlenirken hata oluştuğunda:
+## Örnek 51 — Belirli bir Request içindeysek: `req.log`
 
 ```js
 req.log.error(
@@ -697,11 +469,7 @@ req.log.error(
 );
 ```
 
-## Örnek 52
-
-kullanabiliriz.
-
-Kısa ayrım:
+## Örnek 52 — Belirli bir Request içindeysek: `req.log`
 
 ```text
 uygulamanın genel olayı
@@ -709,9 +477,7 @@ uygulamanın genel olayı
 logger
 ```
 
-## Örnek 53
-
-
+## Örnek 53 — Belirli bir Request içindeysek: `req.log`
 
 ```text
 belirli bir HTTP Request'e ait olay
@@ -719,52 +485,61 @@ belirli bir HTTP Request'e ait olay
 req.log
 ```
 
-## Örnek 54
-
----
-
-## Merkezi `errorHandler` İçinde Log Yazalım
-
-39. bölümde merkezi `errorHandler` oluşturmuştuk.
-
-Artık beklenmeyen hatayı yalnızca kullanıcıya Response olarak göndermek yerine, server tarafında teknik ayrıntısıyla da kaydedebiliriz:
+## Örnek 54 — Merkezi `errorHandler` İçinde Log Yazalım
 
 ```js
-export const errorHandler = (
-  error,
-  req,
-  res,
-  next,
-) => {
+export const errorHandler = (error, req, res, next) => {
+  if (res.headersSent) {
+    return next(error);
+  }
+
+  if (error.type === "entity.parse.failed") {
+    return res.status(400).json({
+      message: "İstek gövdesi geçerli JSON olmalıdır.",
+    });
+  }
+
+  if (error.type === "entity.too.large") {
+    return res.status(413).json({
+      message: "İstek gövdesi izin verilen boyutu aşıyor.",
+    });
+  }
+
+  if (error.name === "ValidationError") {
+    const errors = Object.values(error.errors).map((item) => {
+      if (item.name === "CastError") {
+        return `${item.path} alanı için gönderilen değer uygun türde değil.`;
+      }
+
+      return item.message;
+    });
+
+    return res.status(400).json({
+      message: "Gönderilen film bilgileri geçersiz.",
+      errors,
+    });
+  }
+
   req.log.error(
-    {
-      err: error,
-    },
+    { err: error },
     "Request işlenirken beklenmeyen hata oluştu.",
   );
 
   return res.status(500).json({
-    message:
-      "Beklenmeyen bir hata oluştu.",
+    message: "Sunucuda beklenmeyen bir hata oluştu.",
   });
 };
 ```
 
-## Örnek 55
-
-Burada iki farklı bilgi iki farklı yere gider.
-
-Client'a:
+## Örnek 55 — Merkezi `errorHandler` İçinde Log Yazalım
 
 ```json
 {
-  "message": "Beklenmeyen bir hata oluştu."
+  "message": "Sunucuda beklenmeyen bir hata oluştu."
 }
 ```
 
-## Örnek 56
-
-Server loguna ise geliştiricinin inceleyebileceği hata bilgisi gider:
+## Örnek 56 — Merkezi `errorHandler` İçinde Log Yazalım
 
 ```text
 hangi Request sırasında oldu?
@@ -774,13 +549,7 @@ hata nesnesi ne?
 stack bilgisi ne?
 ```
 
-## Örnek 57
-
-Bu ayrım önemlidir.
-
-API kullanıcısına her teknik ayrıntıyı göndermek istemeyiz. Ama problemi incelemek için server tarafında yeterli iz bırakmak isteriz.
-
-Aynı hatalı Request için iki log görmek de normaldir:
+## Örnek 57 — Merkezi `errorHandler` İçinde Log Yazalım
 
 ```text
 req.log.error(...)
@@ -788,9 +557,7 @@ req.log.error(...)
 hatanın kendisini anlatır
 ```
 
-## Örnek 58
-
-
+## Örnek 58 — Merkezi `errorHandler` İçinde Log Yazalım
 
 ```text
 pino-http otomatik HTTP logu
@@ -799,25 +566,13 @@ Request'in hangi status ile
 ve ne kadar sürede tamamlandığını anlatır
 ```
 
-## Örnek 59
-
-Bunlar aynı kaydın gereksiz tekrarı değildir; farklı sorulara cevap verirler.
-
----
-
-## Structured Logging Ne Demek?
-
-Şöyle bir metin yazabiliriz:
+## Örnek 59 — Structured Logging Ne Demek?
 
 ```text
 GET /movies 200 18ms
 ```
 
-## Örnek 60
-
-İnsan gözü bunu okuyabilir.
-
-Ama Pino bilgileri ayrı alanlar hâlinde tutabilir:
+## Örnek 60 — Structured Logging Ne Demek?
 
 ```json
 {
@@ -828,76 +583,37 @@ Ama Pino bilgileri ayrı alanlar hâlinde tutabilir:
 }
 ```
 
-## Örnek 61
-
-Bu yapıya **structured logging** diyebiliriz.
-
-Avantajı şudur:
+## Örnek 61 — Structured Logging Ne Demek?
 
 ```text
 statusCode = 500 olan kayıtları bul
 ```
 
-## Örnek 62
-
-veya:
+## Örnek 62 — Structured Logging Ne Demek?
 
 ```text
 /movies Request'lerini ayır
 ```
 
-## Örnek 63
-
-veya:
+## Örnek 63 — Structured Logging Ne Demek?
 
 ```text
 responseTime değeri yüksek kayıtları bul
 ```
 
-## Örnek 64
-
-şeklinde logları daha kolay filtreleyebiliriz.
-
-Yani log artık yalnızca okunacak bir cümle değil, alanlarına göre işlenebilecek bir veri hâline gelir.
-
----
-
-## Log Seviyesi Nedir?
-
-Her log aynı önemde değildir.
-
-Örneğin:
+## Örnek 64 — Log Seviyesi Nedir?
 
 ```text
 Server başladı
 ```
 
-## Örnek 65
-
-normal bir bilgidir.
-
-Ama:
+## Örnek 65 — Log Seviyesi Nedir?
 
 ```text
 MongoDB bağlantısı kurulamadı
 ```
 
-## Örnek 66
-
-bir hatadır.
-
-Bu nedenle logger'larda **log seviyeleri** kullanılır.
-
-Başlangıç için şu dört seviyeyi bilmek yeterlidir:
-
-| Seviye | Ne zaman kullanılır? |
-|---|---|
-| `debug` | Geliştirme sırasında ayrıntılı takip bilgisi |
-| `info` | Normal çalışma bilgisi |
-| `warn` | Sistem çalışıyor ama dikkat edilmesi gereken durum |
-| `error` | Bir işlemde hata oluştu |
-
-Örneğin:
+## Örnek 66 — Log Seviyesi Nedir?
 
 ```js
 logger.info(
@@ -905,9 +621,7 @@ logger.info(
 );
 ```
 
-## Örnek 67
-
-normal bir olaydır.
+## Örnek 67 — Log Seviyesi Nedir?
 
 ```js
 logger.error(
@@ -918,11 +632,7 @@ logger.error(
 );
 ```
 
-## Örnek 68
-
-ise hata kaydıdır.
-
-Pino'nun JSON çıktısında seviye sayı olarak görünebilir. Örneğin:
+## Örnek 68 — Log Seviyesi Nedir?
 
 ```text
 level: 30
@@ -930,11 +640,7 @@ level: 30
 info
 ```
 
-## Örnek 69
-
-Kod yazarken bu sayıyı kullanmayız ve ezberlememiz gerekmez.
-
-Biz:
+## Örnek 69 — Log Seviyesi Nedir?
 
 ```js
 logger.info()
@@ -942,37 +648,19 @@ logger.warn()
 logger.error()
 ```
 
-## Örnek 70
-
-gibi anlamlı metot isimlerini kullanırız.
-
----
-
-## Hangi Seviyelerin Yazılacağını Ayarlanabilir Yapalım
-
-Şu anda logger'ı:
+## Örnek 70 — Hangi Seviyelerin Yazılacağını Ayarlanabilir Yapalım
 
 ```js
 export const logger = pino();
 ```
 
-## Örnek 71
-
-şeklinde oluşturuyoruz.
-
-Geliştirme ortamında daha ayrıntılı log, production ortamında ise daha sınırlı log görmek isteyebiliriz.
-
-Bu ayar ortama göre değişebileceği için 63. bölümde kurduğumuz environment config yapısına uygundur.
-
-Önce `.env` dosyasına açıkça şu değeri ekleyelim:
+## Örnek 71 — Hangi Seviyelerin Yazılacağını Ayarlanabilir Yapalım
 
 ```env
 LOG_LEVEL=info
 ```
 
-## Örnek 72
-
-Bu satırın anlamı şudur:
+## Örnek 72 — Hangi Seviyelerin Yazılacağını Ayarlanabilir Yapalım
 
 ```text
 LOG_LEVEL
@@ -984,27 +672,19 @@ info
 bu örnekte seçtiğimiz değer
 ```
 
-## Örnek 73
-
-`process.env` değerlerinin String geldiğini 63. bölümden biliyoruz. Dolayısıyla:
+## Örnek 73 — Hangi Seviyelerin Yazılacağını Ayarlanabilir Yapalım
 
 ```js
 process.env.LOG_LEVEL
 ```
 
-## Örnek 74
-
-şu değeri taşır:
+## Örnek 74 — Hangi Seviyelerin Yazılacağını Ayarlanabilir Yapalım
 
 ```js
 "info"
 ```
 
-## Örnek 75
-
-Şimdi `src/config/env.js` içinde bu değeri kontrol edip `env` nesnesine ekleyelim.
-
-Önce izin vereceğimiz değerleri tanımlayalım:
+## Örnek 75 — Hangi Seviyelerin Yazılacağını Ayarlanabilir Yapalım
 
 ```js
 const LOG_LEVELS = [
@@ -1018,9 +698,7 @@ const LOG_LEVELS = [
 ];
 ```
 
-## Örnek 76
-
-Sonra küçük bir dönüştürme ve kontrol fonksiyonu yazalım:
+## Örnek 76 — Hangi Seviyelerin Yazılacağını Ayarlanabilir Yapalım
 
 ```js
 const parseLogLevel = (value) => {
@@ -1039,9 +717,7 @@ const parseLogLevel = (value) => {
 };
 ```
 
-## Örnek 77
-
-Bu fonksiyonun yaptığı iş basittir:
+## Örnek 77 — Hangi Seviyelerin Yazılacağını Ayarlanabilir Yapalım
 
 ```text
 LOG_LEVEL verilmemişse
@@ -1057,9 +733,7 @@ geçerli seviyeler arasında mı kontrol et
 geçerliyse geri döndür
 ```
 
-## Örnek 78
-
-Şimdi `env` nesnesine ekleyebiliriz:
+## Örnek 78 — Hangi Seviyelerin Yazılacağını Ayarlanabilir Yapalım
 
 ```js
 export const env = {
@@ -1067,23 +741,27 @@ export const env = {
     "MONGODB_URL",
   ),
   port: parsePort(process.env.PORT),
+  corsOrigin: getRequiredEnv("CORS_ORIGIN"),
+  rateLimitWindowMs: getPositiveIntegerEnv(
+    "RATE_LIMIT_WINDOW_MS",
+    2147483647,
+  ),
+  rateLimitLimit: getPositiveIntegerEnv(
+    "RATE_LIMIT_LIMIT",
+  ),
   logLevel: parseLogLevel(
     process.env.LOG_LEVEL,
   ),
 };
 ```
 
-## Örnek 79
-
-`.env` dosyamızda:
+## Örnek 79 — Hangi Seviyelerin Yazılacağını Ayarlanabilir Yapalım
 
 ```env
 LOG_LEVEL=info
 ```
 
-## Örnek 80
-
-olduğuna göre zincir artık şöyledir:
+## Örnek 80 — Hangi Seviyelerin Yazılacağını Ayarlanabilir Yapalım
 
 ```text
 .env
@@ -1101,25 +779,13 @@ env.logLevel
 "info"
 ```
 
-## Örnek 81
-
-Yani bu noktada:
+## Örnek 81 — Hangi Seviyelerin Yazılacağını Ayarlanabilir Yapalım
 
 ```js
 env.logLevel === "info";
 ```
 
-## Örnek 82
-
-olur.
-
-`env.logLevel` artık nereden geldiği bilinmeyen bir değer değildir; `.env` içindeki `LOG_LEVEL` değerinin doğrulanmış hâlidir.
-
----
-
-## Logger'ı `env.logLevel` ile Güncelleyelim
-
-`env.logLevel` artık gerçekten var olduğuna göre `logger.js` dosyamızda kullanabiliriz:
+## Örnek 82 — Logger'ı `env.logLevel` ile Güncelleyelim
 
 ```js
 import pino from "pino";
@@ -1131,17 +797,13 @@ export const logger = pino({
 });
 ```
 
-## Örnek 83
-
-Bizim mevcut `.env` değerimiz:
+## Örnek 83 — Logger'ı `env.logLevel` ile Güncelleyelim
 
 ```env
 LOG_LEVEL=info
 ```
 
-## Örnek 84
-
-olduğu için bu kod çalışırken kavramsal olarak şuna dönüşür:
+## Örnek 84 — Logger'ı `env.logLevel` ile Güncelleyelim
 
 ```js
 export const logger = pino({
@@ -1149,9 +811,7 @@ export const logger = pino({
 });
 ```
 
-## Örnek 85
-
-`level: "info"` şu anlama gelir:
+## Örnek 85 — Logger'ı `env.logLevel` ile Güncelleyelim
 
 ```text
 debug
@@ -1166,35 +826,19 @@ fatal
 gösterilir
 ```
 
-## Örnek 86
-
-Yani `level`, **hangi seviyeden itibaren logların yazılacağını** belirler.
-
-Geçici olarak:
+## Örnek 86 — Logger'ı `env.logLevel` ile Güncelleyelim
 
 ```env
 LOG_LEVEL=error
 ```
 
-## Örnek 87
-
-yaparsak `info` kayıtları görünmez; `error` ve daha önemli kayıtlar görünür.
-
-Denemeden sonra tekrar:
+## Örnek 87 — Logger'ı `env.logLevel` ile Güncelleyelim
 
 ```env
 LOG_LEVEL=info
 ```
 
-## Örnek 88
-
-değerine dönebiliriz.
-
----
-
-## Request Body'yi Neden Olduğu Gibi Loglamıyoruz?
-
-`req.log` kullanabildiğimizi gördükten sonra şunu yapmak cazip gelebilir:
+## Örnek 88 — Request Body'yi Neden Olduğu Gibi Loglamıyoruz?
 
 ```js
 req.log.info({
@@ -1202,9 +846,7 @@ req.log.info({
 });
 ```
 
-## Örnek 89
-
-Ancak Request Body ileride şunları içerebilir:
+## Örnek 89 — Request Body'yi Neden Olduğu Gibi Loglamıyoruz?
 
 ```text
 password
@@ -1213,29 +855,65 @@ kişisel bilgi
 özel uygulama verisi
 ```
 
-## Örnek 90
-
-Bu nedenle iyi logging:
+## Örnek 90 — Request Body'yi Neden Olduğu Gibi Loglamıyoruz?
 
 ```text
 mümkün olan her şeyi kaydetmek
 ```
 
-## Örnek 91
+## Örnek 91 — Request Body'yi Neden Olduğu Gibi Loglamıyoruz?
 
-değildir.
+```js
+import pino from "pino";
 
-Daha doğru soru şudur:
+import { env } from "../config/env.js";
 
-> Bu bilgi, problemi daha sonra anlamak için gerçekten gerekli mi?
+export const logger = pino({
+  level: env.logLevel,
+  redact: {
+    paths: [
+      "req.headers.authorization",
+      "req.headers.cookie",
+      'res.headers["set-cookie"]',
+    ],
+    remove: true,
+  },
+});
+```
 
-Gerekli değilse loga eklememek daha güvenlidir.
+## Örnek 92 — Başlangıç ve Bağlantı Hatalarını Aynı Logger ile İzleyelim
 
----
+```js
+import { env } from "./config/env.js";
+import { initMongoConnection } from "./db/initMongoConnection.js";
+import { logger } from "./logging/logger.js";
+import { app } from "./server.js";
 
-## Logging Parçaları Projede Nerede Duruyor?
+const startServer = async () => {
+  try {
+    await initMongoConnection();
 
-Artık proje içindeki parçaların görevlerini biliyoruz:
+    const server = app.listen(env.port, () => {
+      logger.info(
+        { port: env.port },
+        "Server çalışmaya başladı.",
+      );
+    });
+
+    server.on("error", (error) => {
+      logger.fatal({ err: error }, "Server dinlemeye başlayamadı.");
+      process.exit(1);
+    });
+  } catch (error) {
+    logger.fatal({ err: error }, "MongoDB bağlantısı kurulamadı.");
+    process.exit(1);
+  }
+};
+
+startServer();
+```
+
+## Örnek 93 — Logging Parçaları Projede Nerede Duruyor?
 
 ```text
 src
@@ -1253,9 +931,7 @@ src
 └── server.js
 ```
 
-## Örnek 92
-
-Bağlantı şu şekildedir:
+## Örnek 94 — Logging Parçaları Projede Nerede Duruyor?
 
 ```text
 .env
@@ -1269,9 +945,7 @@ logging/logger.js
 logger
 ```
 
-## Örnek 93
-
-Sonra:
+## Örnek 95 — Logging Parçaları Projede Nerede Duruyor?
 
 ```text
 logger
@@ -1285,9 +959,7 @@ requestLogger Middleware'i
 app.use(requestLogger)
 ```
 
-## Örnek 94
-
-Bir HTTP Request geldiğinde ise:
+## Örnek 96 — Logging Parçaları Projede Nerede Duruyor?
 
 ```text
 Request
@@ -1303,33 +975,19 @@ Response tamamlanır
 pino-http HTTP özet logunu yazar
 ```
 
-## Örnek 95
-
-Bu zincir, bölümde oluşturduğumuz bütün parçaları birbirine bağlar.
-
----
-
-## Baştan Sona Bir Request'i Takip Edelim
-
-Postman'den:
+## Örnek 97 — Baştan Sona Bir Request'i Takip Edelim
 
 ```http
 GET /movies
 ```
 
-## Örnek 96
-
-gönderiyoruz.
-
-### 1. Request Express'e gelir
+## Örnek 98 — 1. Request Express'e gelir
 
 ```text
 GET /movies
 ```
 
-## Örnek 97
-
-### 2. `requestLogger` Request'i görür
+## Örnek 99 — 2. `requestLogger` Request'i görür
 
 ```text
 requestLogger
@@ -1337,22 +995,14 @@ requestLogger
 pino-http tarafından oluşturulmuş Middleware
 ```
 
-## Örnek 98
-
-### 3. `req.log` kullanılabilir hâle gelir
-
-Artık Request akışındaki kodlar gerekirse:
+## Örnek 100 — 3. `req.log` kullanılabilir hâle gelir
 
 ```js
 req.log.info(...);
 req.log.error(...);
 ```
 
-## Örnek 99
-
-kullanabilir.
-
-### 4. Normal API akışı devam eder
+## Örnek 101 — 4. Normal API akışı devam eder
 
 ```text
 Rate Limiter
@@ -1361,8 +1011,6 @@ JSON Parser
 ↓
 Router
 ↓
-Validation Middleware
-↓
 Controller
 ↓
 Service
@@ -1370,21 +1018,13 @@ Service
 MongoDB
 ```
 
-## Örnek 100
-
-### 5. Response tamamlanır
-
-Örneğin:
+## Örnek 102 — 5. Response tamamlanır
 
 ```text
 200 OK
 ```
 
-## Örnek 101
-
-### 6. `pino-http` HTTP sonucunu loglar
-
-Örneğin:
+## Örnek 103 — 6. `pino-http` HTTP sonucunu loglar
 
 ```text
 GET /movies
@@ -1394,33 +1034,7 @@ GET /movies
 18 ms
 ```
 
-## Örnek 102
-
-sonuçlandığını da izleyebiliriz.
-
----
-
-## Bölüm Sonu Uygulaması
-
-1. `pino` ve `pino-http` paketlerini kurun.
-2. `src/logging/logger.js` dosyasında önce `pino()` ile temel `logger` nesnesini oluşturun.
-3. `logger.info("Server çalışmaya başladı.")` kullanıp ilk Pino logunu görün.
-4. `requestLogger.js` içindeki eski `console.log()` Middleware'ini `pinoHttp({ logger })` ile değiştirin.
-5. `app.use(requestLogger)` satırını Request akışının başına yakın yerleştirin.
-6. `GET /movies` gönderip `method`, `url`, `statusCode` ve `responseTime` alanlarını bulun.
-7. `req.log` değerinin `pino-http` tarafından eklendiğini doğrulayın.
-8. `errorHandler` içinde `req.log.error({ err: error }, ...)` kullanın.
-9. `.env` ve `example.env` içine `LOG_LEVEL=info` ekleyin.
-10. `config/env.js` içinde değeri doğrulayıp `env.logLevel` oluşturun.
-11. `logger.js` içinde `level: env.logLevel` kullanın.
-12. Geçici olarak `LOG_LEVEL=error` deneyip `info` loglarının filtrelendiğini gözlemleyin; sonra tekrar `info` değerine dönün.
-13. Hassas veya gereksiz Request verilerini loglamadığınızdan emin olun.
-
----
-
-## 🧠 Akılda Kalsın
-
-Bu bölümde dört ismi doğru yere koyabilirsek logging yapısı büyük ölçüde anlaşılmış olur:
+## Örnek 104 — 🧠 Akılda Kalsın
 
 ```text
 pino
@@ -1428,9 +1042,7 @@ pino
 ana logging kütüphanesi
 ```
 
-## Örnek 103
-
-
+## Örnek 105 — 🧠 Akılda Kalsın
 
 ```text
 logger
@@ -1438,9 +1050,7 @@ logger
 pino() ile bizim oluşturduğumuz ana logger nesnesi
 ```
 
-## Örnek 104
-
-
+## Örnek 106 — 🧠 Akılda Kalsın
 
 ```text
 pino-http
@@ -1448,9 +1058,7 @@ pino-http
 HTTP Request / Response akışını izleyen Middleware'i üretir
 ```
 
-## Örnek 105
-
-
+## Örnek 107 — 🧠 Akılda Kalsın
 
 ```text
 req.log
@@ -1458,9 +1066,7 @@ req.log
 pino-http'ın belirli bir Request için kullanılabilir hâle getirdiği logger
 ```
 
-## Örnek 106
-
-Ve config zinciri:
+## Örnek 108 — 🧠 Akılda Kalsın
 
 ```text
 LOG_LEVEL=info
@@ -1472,9 +1078,7 @@ env.logLevel = "info"
 pino({ level: "info" })
 ```
 
-## Örnek 107
-
-Logging'in temel amacı şudur:
+## Örnek 109 — 🧠 Akılda Kalsın
 
 ```text
 bir problem oldu
@@ -1484,13 +1088,7 @@ uygulamada ne yaşandığını tahmin etmek zorunda kalmayalım
 loglardan geriye dönüp inceleyebilelim
 ```
 
-## Örnek 108
-
----
-
-## Sonraki Adım
-
-Artık bir Request'in:
+## Örnek 110 — Sonraki Adım
 
 ```text
 geldiğini

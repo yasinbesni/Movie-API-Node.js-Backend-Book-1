@@ -1,16 +1,8 @@
-# Bölüm 57 — Kitaptaki örnekler
+# Bölüm 57 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Mongoose Virtuals ile Veritabanında Saklanmayan Alanlar Nasıl Oluşturulur?
-
-## Saklanan Veriden Yeni Bir Bilgi Hesaplamak
-
-56. bölümde Movie ile Director arasındaki referansı `populate()` ile kullanmaya başladık.
-
-Artık tek bir filmi getirirken Director bilgisini de Response'a ekleyebiliyoruz:
+## Örnek 1 — Saklanan Veriden Yeni Bir Bilgi Hesaplamak
 
 ```js
 const movieQuery = Movie.findById(movieId)
@@ -25,9 +17,7 @@ const movieQuery = Movie.findById(movieId)
   });
 ```
 
-## Örnek 2
-
-Director sonucumuz kabaca şöyle olabilir:
+## Örnek 2 — Saklanan Veriden Yeni Bir Bilgi Hesaplamak
 
 ```json
 {
@@ -37,21 +27,13 @@ Director sonucumuz kabaca şöyle olabilir:
 }
 ```
 
-## Örnek 3
-
-Burada `birthYear` veritabanında saklanan gerçek bir alandır.
-
-Fakat API'de yönetmenin yaşını da göstermek istediğimizi düşünelim.
-
-Elimizde yalnızca doğum yılı olduğu için şimdilik yıl bazında basit bir hesap yapabiliriz:
+## Örnek 3 — Saklanan Veriden Yeni Bir Bilgi Hesaplamak
 
 ```text
 mevcut yıl - doğum yılı
 ```
 
-## Örnek 4
-
-Örneğin mevcut yılın 2026 olduğunu düşünürsek:
+## Örnek 4 — Saklanan Veriden Yeni Bir Bilgi Hesaplamak
 
 ```text
 2026 - 1970
@@ -59,9 +41,7 @@ mevcut yıl - doğum yılı
 56
 ```
 
-## Örnek 5
-
-Bu değeri doğrudan MongoDB'ye:
+## Örnek 5 — Saklanan Veriden Yeni Bir Bilgi Hesaplamak
 
 ```js
 {
@@ -69,11 +49,7 @@ Bu değeri doğrudan MongoDB'ye:
 }
 ```
 
-## Örnek 6
-
-şeklinde kaydetmek ilk bakışta kolay görünebilir.
-
-Ama bir yıl sonra hesap:
+## Örnek 6 — Saklanan Veriden Yeni Bir Bilgi Hesaplamak
 
 ```text
 2027 - 1970
@@ -81,25 +57,13 @@ Ama bir yıl sonra hesap:
 57
 ```
 
-## Örnek 7
-
-olacaktır.
-
-MongoDB'deki:
+## Örnek 7 — Saklanan Veriden Yeni Bir Bilgi Hesaplamak
 
 ```text
 age: 56
 ```
 
-## Örnek 8
-
-ise kendiliğinden `57` olmaz.
-
-Bu durumda her yıl bütün Director Document'larındaki `age` alanını ayrıca güncellememiz gerekirdi.
-
-Aslında buna ihtiyacımız yok.
-
-Çünkü yaş bilgisini hesaplamak için gerekli kaynak bilgi zaten elimizde:
+## Örnek 8 — Saklanan Veriden Yeni Bir Bilgi Hesaplamak
 
 ```text
 birthYear
@@ -107,25 +71,7 @@ birthYear
 1970
 ```
 
-## Örnek 9
-
-Yeni problemimiz şu:
-
-> Veritabanında yalnızca kaynak bilgiyi saklayıp, ondan hesaplanan başka bir değeri Mongoose Document'ı üzerinde normal bir alan gibi kullanabilir miyiz?
-
-Evet.
-
-Mongoose'ta bu tür alanlar için **Virtual** kullanabiliriz.
-
----
-
-## Önce Kaynak Bilgi ile Türetilmiş Bilgiyi Ayıralım
-
-Bu bölümün en önemli fikri Virtual'ın sözdizimi değildir.
-
-Önce hangi bilgiyi veritabanında saklamamız gerektiğini anlamalıyız.
-
-Bizim örneğimizde:
+## Örnek 9 — Önce Kaynak Bilgi ile Türetilmiş Bilgiyi Ayıralım
 
 ```text
 birthYear
@@ -135,9 +81,7 @@ Director'ın kaynak bilgisi
 MongoDB'de saklanır
 ```
 
-## Örnek 10
-
-Ama:
+## Örnek 10 — Önce Kaynak Bilgi ile Türetilmiş Bilgiyi Ayıralım
 
 ```text
 age
@@ -147,11 +91,7 @@ birthYear + mevcut yıldan hesaplanabilir
 her yıl değişebilir
 ```
 
-## Örnek 11
-
-Bu nedenle `age` ayrı bir MongoDB alanı olmak zorunda değildir.
-
-Bunu şöyle düşünebiliriz:
+## Örnek 11 — Önce Kaynak Bilgi ile Türetilmiş Bilgiyi Ayıralım
 
 ```text
 MongoDB
@@ -167,19 +107,7 @@ hesapla
 age: 56
 ```
 
-## Örnek 12
-
-Buradaki `age`, saklanan değil **hesaplanan** bir değerdir.
-
-> Not: Elimizde yalnızca `birthYear` bulunduğu için burada hesapladığımız değer yaklaşık, yıl bazlı bir yaştır. Gün ve ay bilgisine göre kesin yaş hesaplamak isteseydik yalnızca doğum yılı yerine doğum tarihi gibi daha ayrıntılı bir kaynak bilgi saklamamız gerekirdi.
-
----
-
-## Virtual Nedir?
-
-Mongoose Virtual, MongoDB'de doğrudan saklanmayan fakat Mongoose Document'ı üzerinden bir özellik gibi okunabilen değerdir.
-
-Örneğin gerçek Director Document'ımız MongoDB'de şöyle olabilir:
+## Örnek 12 — Virtual Nedir?
 
 ```json
 {
@@ -190,29 +118,19 @@ Mongoose Virtual, MongoDB'de doğrudan saklanmayan fakat Mongoose Document'ı ü
 }
 ```
 
-## Örnek 13
-
-Burada:
+## Örnek 13 — Virtual Nedir?
 
 ```text
 age
 ```
 
-## Örnek 14
-
-alanı yoktur.
-
-Ama Mongoose tarafında bir Virtual tanımlarsak:
+## Örnek 14 — Virtual Nedir?
 
 ```js
 director.age
 ```
 
-## Örnek 15
-
-şeklinde bir değer okuyabiliriz.
-
-Kısa fikir:
+## Örnek 15 — Virtual Nedir?
 
 ```text
 MongoDB'de saklanan alan
@@ -224,25 +142,13 @@ Mongoose'un hesapladığı Virtual
 age
 ```
 
-## Örnek 16
-
-Virtual, MongoDB'ye yeni bir alan eklemez.
-
-Mongoose Document'ına hesaplanan bir özellik kazandırır.
-
----
-
-## İlk Virtual'ımızı Oluşturalım
-
-Çalıştığımız dosya:
+## Örnek 16 — İlk Virtual'ımızı Oluşturalım
 
 ```text
 src/db/models/director.js
 ```
 
-## Örnek 17
-
-55. bölümde Director Schema'mızı şöyle oluşturmuştuk:
+## Örnek 17 — İlk Virtual'ımızı Oluşturalım
 
 ```js
 import mongoose from "mongoose";
@@ -269,9 +175,7 @@ const directorSchema = new mongoose.Schema(
 );
 ```
 
-## Örnek 18
-
-Şimdi Schema oluşturulduktan sonra, Model oluşturulmadan önce şu Virtual'ı ekleyelim:
+## Örnek 18 — İlk Virtual'ımızı Oluşturalım
 
 ```js
 directorSchema.virtual("age").get(function () {
@@ -288,19 +192,13 @@ directorSchema.virtual("age").get(function () {
 });
 ```
 
-## Örnek 19
-
-Kodun tamamını bir anda okumayalım.
-
-Önce:
+## Örnek 19 — İlk Virtual'ımızı Oluşturalım
 
 ```js
 directorSchema.virtual("age")
 ```
 
-## Örnek 20
-
-kısmı şunu söyler:
+## Örnek 20 — İlk Virtual'ımızı Oluşturalım
 
 ```text
 Director Document'larında
@@ -308,9 +206,7 @@ Director Document'larında
 age adında bir Virtual tanımla
 ```
 
-## Örnek 21
-
-Ardından:
+## Örnek 21 — İlk Virtual'ımızı Oluşturalım
 
 ```js
 .get(function () {
@@ -318,37 +214,19 @@ Ardından:
 })
 ```
 
-## Örnek 22
-
-ile bu değer **okunduğunda** ne hesaplanacağını belirliyoruz.
-
-Yani:
+## Örnek 22 — İlk Virtual'ımızı Oluşturalım
 
 ```js
 director.age
 ```
 
-## Örnek 23
-
-okununca Mongoose Virtual'ın getter fonksiyonunu çalıştırır.
-
----
-
-### Virtual İçindeki `this` Neyi Gösterir?
-
-Virtual getter içinde:
+## Örnek 23 — Virtual İçindeki `this` Neyi Gösterir?
 
 ```js
 this.birthYear
 ```
 
-## Örnek 24
-
-kullanıyoruz.
-
-Buradaki `this`, ilgili Director Document'ını temsil eder.
-
-Örneğin Document:
+## Örnek 24 — Virtual İçindeki `this` Neyi Gösterir?
 
 ```js
 {
@@ -357,45 +235,31 @@ Buradaki `this`, ilgili Director Document'ını temsil eder.
 }
 ```
 
-## Örnek 25
-
-ise Virtual içindeki:
+## Örnek 25 — Virtual İçindeki `this` Neyi Gösterir?
 
 ```js
 this.birthYear
 ```
 
-## Örnek 26
-
-şu değeri verir:
+## Örnek 26 — Virtual İçindeki `this` Neyi Gösterir?
 
 ```text
 1970
 ```
 
-## Örnek 27
-
-Ardından:
+## Örnek 27 — Virtual İçindeki `this` Neyi Gösterir?
 
 ```js
 const currentYear = new Date().getFullYear();
 ```
 
-## Örnek 28
-
-mevcut yılı alır.
-
-Son olarak:
+## Örnek 28 — Virtual İçindeki `this` Neyi Gösterir?
 
 ```js
 return currentYear - this.birthYear;
 ```
 
-## Örnek 29
-
-ile yıl bazlı yaş değerini döndürürüz.
-
-Akış:
+## Örnek 29 — Virtual İçindeki `this` Neyi Gösterir?
 
 ```text
 director.age okunur
@@ -411,51 +275,25 @@ ikisi çıkarılır
 hesaplanan değer döner
 ```
 
-## Örnek 30
-
-### Neden Normal `function` Kullandık?
-
-54. bölümde Query Helper ve Query Middleware yazarken `this` değerini kullanabilmek için normal `function` kullandığımızı görmüştük.
-
-Virtual getter'da da aynı ihtiyaç vardır.
-
-Bu nedenle:
+## Örnek 30 — Neden Normal `function` Kullandık?
 
 ```js
 function () {
 ```
 
-## Örnek 31
-
-kullanıyoruz.
-
-Şunu kullanmıyoruz:
+## Örnek 31 — Neden Normal `function` Kullandık?
 
 ```js
 () => {
 ```
 
-## Örnek 32
-
-Çünkü Virtual'ın üzerinde çalıştığı Director Document'ına `this` üzerinden ulaşmak istiyoruz.
-
----
-
-### `birthYear` Yoksa Ne Olacak?
-
-Schema'mızda `birthYear` şu anda zorunlu değildir.
-
-Yani bazı Director Document'larında:
+## Örnek 32 — `birthYear` Yoksa Ne Olacak?
 
 ```js
 birthYear
 ```
 
-## Örnek 33
-
-bulunmayabilir.
-
-Bu nedenle Virtual'ın başında `birthYear` değerinin eksik olup olmadığını kontrol ediyoruz:
+## Örnek 33 — `birthYear` Yoksa Ne Olacak?
 
 ```js
 if (
@@ -466,39 +304,19 @@ if (
 }
 ```
 
-## Örnek 34
-
-Böylece hem `undefined` hem de `null` durumunda hesaplamayı durduruyoruz.
-
-Böylece eksik bir değerde:
+## Örnek 34 — `birthYear` Yoksa Ne Olacak?
 
 ```text
 mevcut yıl - undefined
 ```
 
-## Örnek 35
-
-gibi anlamsız bir hesap yapmak yerine:
+## Örnek 35 — `birthYear` Yoksa Ne Olacak?
 
 ```js
 age: null
 ```
 
-## Örnek 36
-
-mantığına ulaşabiliriz.
-
-Bu bölümde amacımız `birthYear` alanını zorunlu hâle getirmek değildir.
-
-Amacımız Virtual'ın mevcut Document verisinden nasıl hesaplandığını görmek.
-
----
-
-## Virtual Gerçekten Çalışıyor mu?
-
-Bunu önce Response'tan bağımsız olarak görelim.
-
-Bir Director Document'ını aldığımızı düşünelim:
+## Örnek 36 — Virtual Gerçekten Çalışıyor mu?
 
 ```js
 const director = await Director.findById(
@@ -506,31 +324,21 @@ const director = await Director.findById(
 ).exec();
 ```
 
-## Örnek 37
-
-Ardından:
+## Örnek 37 — Virtual Gerçekten Çalışıyor mu?
 
 ```js
 console.log(director.birthYear);
 console.log(director.age);
 ```
 
-## Örnek 38
-
-çalıştırabiliriz.
-
-Örneğin mevcut yıl 2026 ise terminalde yaklaşık olarak:
+## Örnek 38 — Virtual Gerçekten Çalışıyor mu?
 
 ```text
 1970
 56
 ```
 
-## Örnek 39
-
-görebiliriz.
-
-Buradaki önemli nokta şudur:
+## Örnek 39 — Virtual Gerçekten Çalışıyor mu?
 
 ```text
 birthYear
@@ -544,9 +352,7 @@ MongoDB'den gelmedi
 Mongoose Virtual tarafından hesaplandı
 ```
 
-## Örnek 40
-
-MongoDB Compass veya Atlas'ta Director Document'ına baktığımızda hâlâ:
+## Örnek 40 — Virtual Gerçekten Çalışıyor mu?
 
 ```json
 {
@@ -556,47 +362,25 @@ MongoDB Compass veya Atlas'ta Director Document'ına baktığımızda hâlâ:
 }
 ```
 
-## Örnek 41
-
-görürüz.
-
-Şöyle bir alan oluşmaz:
+## Örnek 41 — Virtual Gerçekten Çalışıyor mu?
 
 ```js
 age: 56
 ```
 
-## Örnek 42
-
-Çünkü Virtual veritabanına kaydedilmez.
-
----
-
-## Virtual'ı Response'ta Nasıl Gösteririz?
-
-Artık Director Document'ı üzerinden:
+## Örnek 42 — Virtual'ı Response'ta Nasıl Gösteririz?
 
 ```js
 director.age
 ```
 
-## Örnek 43
-
-değerine ulaşabiliyoruz.
-
-Örneğin:
+## Örnek 43 — Virtual'ı Response'ta Nasıl Gösteririz?
 
 ```js
 console.log(director.age);
 ```
 
-## Örnek 44
-
-ile hesaplanan yaş değerini görebiliriz.
-
-Movie API'mizde ise bu bilgiyi yalnızca kod içinde kullanmak istemiyoruz.
-
-Director bilgisi Response'a gönderildiğinde `age` alanının da görünmesini istiyoruz:
+## Örnek 44 — Virtual'ı Response'ta Nasıl Gösteririz?
 
 ```json
 {
@@ -606,11 +390,7 @@ Director bilgisi Response'a gönderildiğinde `age` alanının da görünmesini 
 }
 ```
 
-## Örnek 45
-
-Bunun için Director Schema'nın JSON çıktısına Virtual alanları da dahil etmesini söylememiz gerekir.
-
-Schema options bölümünü şöyle güncelleyelim:
+## Örnek 45 — Virtual'ı Response'ta Nasıl Gösteririz?
 
 ```js
 {
@@ -622,9 +402,7 @@ Schema options bölümünü şöyle güncelleyelim:
 }
 ```
 
-## Örnek 46
-
-Buradaki yeni bölüm:
+## Örnek 46 — Virtual'ı Response'ta Nasıl Gösteririz?
 
 ```js
 toJSON: {
@@ -632,9 +410,7 @@ toJSON: {
 }
 ```
 
-## Örnek 47
-
-şunu söyler:
+## Örnek 47 — Virtual'ı Response'ta Nasıl Gösteririz?
 
 ```text
 Director Document'ı
@@ -644,9 +420,7 @@ JSON çıktısına dönüştürülürken
 Virtual alanları da dahil et
 ```
 
-## Örnek 48
-
-Böylece Director Document'ı:
+## Örnek 48 — Virtual'ı Response'ta Nasıl Gösteririz?
 
 ```js
 res.status(200).json({
@@ -654,11 +428,7 @@ res.status(200).json({
 });
 ```
 
-## Örnek 49
-
-ile Response'a gönderildiğinde `age` Virtual'ı da JSON çıktısında yer alabilir.
-
-Önemli ayrım şudur:
+## Örnek 49 — Virtual'ı Response'ta Nasıl Gösteririz?
 
 ```text
 MongoDB'de saklanan
@@ -674,19 +444,7 @@ Response hazırlanırken
 age hesaplanır ve JSON çıktısına eklenir
 ```
 
-## Örnek 50
-
-Yani `age` hâlâ veritabanında saklanan gerçek bir alan değildir.
-
-Director Document'ındaki mevcut bilgilerden hesaplanır ve ihtiyaç duyduğumuz çıktıda gösterilir.
-
-> **Kısa not:** Mongoose, Schema'lara varsayılan olarak `_id` değerinin String karşılığını veren `id` adlı hazır bir Virtual ekler. `toJSON: { virtuals: true }` kullandığımızda bu Virtual da JSON çıktısında görünebilir. Response'u sade tutmak için `id: false` kullanıyoruz. Bu ayar MongoDB'deki gerçek `_id` alanını kaldırmaz; yalnızca Mongoose'un hazır `id` Virtual'ını kapatır.
-
----
-
-## Populate Edilen Director'da Virtual'ı Görelim
-
-Bölümün başında 56. bölümden devraldığımız populate Query'sini görmüştük. Burada kritik ayrıntı, Director projection'ında `birthYear` alanının seçili olmasıdır:
+## Örnek 50 — Populate Edilen Director'da Virtual'ı Görelim
 
 ```js
 .populate({
@@ -700,21 +458,13 @@ Bölümün başında 56. bölümden devraldığımız populate Query'sini görm�
 })
 ```
 
-## Örnek 51
-
-Burada `birthYear` özellikle önemlidir.
-
-Çünkü `age` Virtual'ı şu bilgiyi kullanıyor:
+## Örnek 51 — Populate Edilen Director'da Virtual'ı Görelim
 
 ```js
 this.birthYear
 ```
 
-## Örnek 52
-
-Populate edilen Director sonucunda `birthYear` varsa Virtual hesaplanabilir.
-
-`toJSON.virtuals` seçeneğini de açtıktan sonra Response kabaca şöyle olabilir:
+## Örnek 52 — Populate Edilen Director'da Virtual'ı Görelim
 
 ```json
 {
@@ -733,9 +483,7 @@ Populate edilen Director sonucunda `birthYear` varsa Virtual hesaplanabilir.
 }
 ```
 
-## Örnek 53
-
-Burada:
+## Örnek 53 — Populate Edilen Director'da Virtual'ı Görelim
 
 ```text
 name
@@ -745,9 +493,7 @@ country
 Director Document'ının gerçek alanları
 ```
 
-## Örnek 54
-
-ama:
+## Örnek 54 — Populate Edilen Director'da Virtual'ı Görelim
 
 ```text
 age
@@ -757,27 +503,13 @@ Virtual
 Response hazırlanırken hesaplanan değer
 ```
 
-## Örnek 55
-
-şeklinde düşünmeliyiz.
-
----
-
-### Virtual İçin Gerekli Alanı Projection'dan Çıkarmayalım
-
-Burada 52 ve 56. bölümlerle önemli bir bağlantı vardır.
-
-Virtual:
+## Örnek 55 — Virtual İçin Gerekli Alanı Projection'dan Çıkarmayalım
 
 ```js
 this.birthYear
 ```
 
-## Örnek 56
-
-üzerinden hesap yapıyor.
-
-Eğer populate sırasında yalnızca:
+## Örnek 56 — Virtual İçin Gerekli Alanı Projection'dan Çıkarmayalım
 
 ```js
 select: {
@@ -786,13 +518,7 @@ select: {
 }
 ```
 
-## Örnek 57
-
-alırsak `birthYear` Director sonucunda bulunmaz.
-
-Bu durumda Virtual'ın hesaplamak için kullandığı bilgi de yoktur.
-
-Bu nedenle `age` göstermek istediğimiz Response'ta:
+## Örnek 57 — Virtual İçin Gerekli Alanı Projection'dan Çıkarmayalım
 
 ```js
 select: {
@@ -802,11 +528,7 @@ select: {
 }
 ```
 
-## Örnek 58
-
-gibi Virtual'ın ihtiyaç duyduğu kaynak alanı da seçmeliyiz.
-
-Buradaki genel düşünce:
+## Örnek 58 — Virtual İçin Gerekli Alanı Projection'dan Çıkarmayalım
 
 ```text
 Virtual başka bir alandan hesaplanıyor
@@ -814,17 +536,7 @@ Virtual başka bir alandan hesaplanıyor
 o alan Query sonucunda mevcut olmalı
 ```
 
-## Örnek 59
-
-olmalıdır.
-
----
-
-## Virtual ile `lean()` Birlikte Nasıl Davranır?
-
-52. bölümde `lean()` kullanmanın Query sonucunu nasıl değiştirdiğini görmüştük.
-
-Normal bir Mongoose Query:
+## Örnek 59 — Virtual ile `lean()` Birlikte Nasıl Davranır?
 
 ```text
 Query
@@ -832,9 +544,7 @@ Query
 Mongoose Document
 ```
 
-## Örnek 60
-
-döndürürken, `lean()` kullandığımızda:
+## Örnek 60 — Virtual ile `lean()` Birlikte Nasıl Davranır?
 
 ```text
 Query
@@ -842,13 +552,7 @@ Query
 sade JavaScript object
 ```
 
-## Örnek 61
-
-elde ediyorduk.
-
-Şimdi bunun Virtual'lar açısından önemli bir sonucu olduğunu görelim.
-
-Önce Director'ı normal şekilde getirelim:
+## Örnek 61 — Virtual ile `lean()` Birlikte Nasıl Davranır?
 
 ```js
 const director = await Director.findById(
@@ -858,23 +562,13 @@ const director = await Director.findById(
 console.log(director.age);
 ```
 
-## Örnek 62
-
-Burada `director` bir Mongoose Document'ıdır.
-
-Bu nedenle Schema üzerinde tanımladığımız `age` Virtual'ına ulaşabiliriz.
-
-Örneğin 2026 yılında terminalde:
+## Örnek 62 — Virtual ile `lean()` Birlikte Nasıl Davranır?
 
 ```text
 56
 ```
 
-## Örnek 63
-
-gibi yıl bazlı hesaplanmış bir değer görebiliriz.
-
-Şimdi aynı Query'ye `lean()` ekleyelim:
+## Örnek 63 — Virtual ile `lean()` Birlikte Nasıl Davranır?
 
 ```js
 const director = await Director.findById(
@@ -886,23 +580,13 @@ const director = await Director.findById(
 console.log(director.age);
 ```
 
-## Örnek 64
-
-Bu kez sonuç farklıdır.
-
-`lean()` bize Mongoose Document yerine sade bir JavaScript object verdiği için Schema üzerinde tanımladığımız `age` Virtual'ı bu object üzerinde bulunmaz.
-
-Bu nedenle:
+## Örnek 64 — Virtual ile `lean()` Birlikte Nasıl Davranır?
 
 ```text
 undefined
 ```
 
-## Örnek 65
-
-görebiliriz.
-
-İki durumu yan yana koyalım:
+## Örnek 65 — Virtual ile `lean()` Birlikte Nasıl Davranır?
 
 ```text
 Normal Query
@@ -916,9 +600,7 @@ director.age
 56
 ```
 
-## Örnek 66
-
-
+## Örnek 66 — Virtual ile `lean()` Birlikte Nasıl Davranır?
 
 ```text
 lean() kullanılan Query
@@ -932,15 +614,7 @@ director.age
 undefined
 ```
 
-## Örnek 67
-
-Buradaki önemli nokta şudur:
-
-`lean()` Virtual'ı veritabanından silmez.
-
-Zaten `age` veritabanında saklanan bir alan değildir.
-
-Asıl fark Query sonucunun türüdür:
+## Örnek 67 — Virtual ile `lean()` Birlikte Nasıl Davranır?
 
 ```text
 Mongoose Document
@@ -952,25 +626,7 @@ sade JavaScript object
 normal Mongoose Virtual'ı bulunmaz
 ```
 
-## Örnek 68
-
-Bu yüzden `lean()` kullanmak yanlış değildir.
-
-Yalnızca Query sonucunda Mongoose Document özelliklerine ihtiyacımız olup olmadığını bilmemiz gerekir.
-
-Artık bir Query tasarlarken yalnızca:
-
-> Hangi veriyi getireceğim?
-
-sorusunu değil, gerektiğinde:
-
-> Getirdiğim sonuç üzerinde Mongoose Document davranışlarına ihtiyacım var mı?
-
-sorusunu da düşünebiliriz.
-
-### 56'daki Liste Query'miz Ne Olacak?
-
-56. bölümde `GET /movies` tarafında şu yapıyı kullanmıştık:
+## Örnek 68 — 56'daki Liste Query'miz Ne Olacak?
 
 ```js
 const moviesQuery = Movie.find(filter)
@@ -987,52 +643,7 @@ const moviesQuery = Movie.find(filter)
   .lean();
 ```
 
-## Örnek 69
-
-Buradaki `lean()` populate edilen sonuçlara da etki eder.
-
-Bu nedenle Director Schema'da `age` Virtual'ımız olsa bile bu liste Query'sinde `age` otomatik görünmez.
-
-Şimdilik bunu değiştirmeyeceğiz.
-
-Buradaki önemli ayrım şu: Virtual normal Mongoose Document üzerinde kullanılabilir; `lean()` kullanılan liste Query'sinde ise sonuçlar plain JavaScript object olarak döndüğü için aynı Virtual otomatik olarak görünmez.
-
-Bu farkı net görmek için tek Movie getiren ve `lean()` kullanmayan:
-
-```http
-GET /movies/:movieId
-```
-
-## Örnek 70
-
-Route'unda Virtual'ı gösterebiliriz.
-
-Liste Route'unda ise mevcut `lean()` kararımızı koruyabiliriz.
-
-İleride gerçekten:
-
-```text
-hem lean()
-hem Virtual
-```
-
-## Örnek 71
-
-aynı sonuçta gerekli olursa bunun için farklı çözümler değerlendirilebilir.
-
-Bu bölümde yeni bir paket veya ek soyutlama eklemeyeceğiz.
-
----
-
-## Virtual ile MongoDB'de Arama Yapabilir miyiz?
-
-Hayır.
-
-Bu sınır çok önemlidir.
-
-`age` MongoDB'de saklanan gerçek bir alan değildir.
-
-Bu nedenle şöyle bir sorguyu:
+## Örnek 69 — Virtual ile MongoDB'de Arama Yapabilir miyiz?
 
 ```js
 Director.find({
@@ -1040,33 +651,19 @@ Director.find({
 });
 ```
 
-## Örnek 72
-
-normal bir MongoDB alanı sorgusu gibi düşünmemeliyiz.
-
-MongoDB Document'ında:
+## Örnek 70 — Virtual ile MongoDB'de Arama Yapabilir miyiz?
 
 ```text
 age
 ```
 
-## Örnek 73
-
-alanı yoktur.
-
-Yalnızca:
+## Örnek 71 — Virtual ile MongoDB'de Arama Yapabilir miyiz?
 
 ```text
 birthYear
 ```
 
-## Örnek 74
-
-vardır.
-
-Virtual daha sonra Mongoose Document'ı üzerinde hesaplanır.
-
-Akış:
+## Örnek 72 — Virtual ile MongoDB'de Arama Yapabilir miyiz?
 
 ```text
 MongoDB Query
@@ -1078,23 +675,13 @@ Mongoose Virtual
 Document elde edildikten sonra hesaplanır
 ```
 
-## Örnek 75
-
-Dolayısıyla Virtual'ı:
+## Örnek 73 — Virtual ile MongoDB'de Arama Yapabilir miyiz?
 
 ```text
 veritabanında yeni bir alan oluşturdum
 ```
 
-## Örnek 76
-
-gibi düşünmemeliyiz.
-
----
-
-## Virtual Hangi Durumlarda Anlamlıdır?
-
-Bizim örneğimiz:
+## Örnek 74 — Virtual Hangi Durumlarda Anlamlıdır?
 
 ```text
 birthYear
@@ -1102,51 +689,33 @@ birthYear
 age
 ```
 
-## Örnek 77
-
-idi.
-
-Başka örnekler de düşünülebilir.
-
-Bir kullanıcının:
+## Örnek 75 — Virtual Hangi Durumlarda Anlamlıdır?
 
 ```text
 firstName
 lastName
 ```
 
-## Örnek 78
-
-alanlarından:
+## Örnek 76 — Virtual Hangi Durumlarda Anlamlıdır?
 
 ```text
 fullName
 ```
 
-## Örnek 79
-
-hesaplanabilir.
-
-Bir ürünün:
+## Örnek 77 — Virtual Hangi Durumlarda Anlamlıdır?
 
 ```text
 price
 vatRate
 ```
 
-## Örnek 80
-
-alanlarından:
+## Örnek 78 — Virtual Hangi Durumlarda Anlamlıdır?
 
 ```text
 priceWithVat
 ```
 
-## Örnek 81
-
-türetilmek istenebilir.
-
-Burada ortak fikir şudur:
+## Örnek 79 — Virtual Hangi Durumlarda Anlamlıdır?
 
 ```text
 kaynak alanlar zaten var
@@ -1156,13 +725,7 @@ yeni değer bu alanlardan hesaplanabiliyor
 yeni değeri ayrıca saklamak zorunda değiliz
 ```
 
-## Örnek 82
-
-Fakat her hesaplanan değer mutlaka Virtual olmak zorunda değildir.
-
-Eğer değer yalnızca tek Controller'da, tek bir durumda kullanılacaksa doğrudan o noktada hesaplamak daha basit olabilir.
-
-Virtual özellikle:
+## Örnek 80 — Virtual Hangi Durumlarda Anlamlıdır?
 
 ```text
 Document'a ait anlamlı bir özellik gibi davranan
@@ -1170,15 +733,7 @@ ve tekrar kullanılabilecek
 hesaplanmış değerlerde
 ```
 
-## Örnek 83
-
-anlamlıdır.
-
----
-
-## `director.js` Dosyasının Güncel Hâli
-
-Bu bölümde eklediğimiz parçalarla Director Model dosyamız şöyle olabilir:
+## Örnek 81 — `director.js` Dosyasının Güncel Hâli
 
 ```js
 import mongoose from "mongoose";
@@ -1226,9 +781,7 @@ export const Director =
   mongoose.model("Director", directorSchema);
 ```
 
-## Örnek 84
-
-Dosyadaki sorumlulukları ayıralım:
+## Örnek 82 — `director.js` Dosyasının Güncel Hâli
 
 ```text
 Schema alanları
@@ -1248,25 +801,13 @@ Model
 Director
 ```
 
-## Örnek 85
-
----
-
-## Postman ile Sonucu Görelim
-
-Aynı `GET /movies/:movieId` Request'ini yeniden gönderelim. Query'de Director için `birthYear` seçili ve Director Schema'sında `toJSON.virtuals` açık olduğu için artık Response'ta `age` değerini de görebiliriz.
-
-Postman'de:
+## Örnek 83 — Postman ile Sonucu Görelim
 
 ```http
 GET http://localhost:3000/movies/MOVIE_ID
 ```
 
-## Örnek 86
-
-Request'ini gönderelim.
-
-Response'taki Director bölümünde kabaca:
+## Örnek 84 — Postman ile Sonucu Görelim
 
 ```json
 {
@@ -1277,13 +818,7 @@ Response'taki Director bölümünde kabaca:
 }
 ```
 
-## Örnek 87
-
-görebiliriz.
-
-Ardından MongoDB Atlas veya Compass'taki Director Document'ını kontrol edelim.
-
-Orada hâlâ:
+## Örnek 85 — Postman ile Sonucu Görelim
 
 ```json
 {
@@ -1293,13 +828,7 @@ Orada hâlâ:
 }
 ```
 
-## Örnek 88
-
-vardır.
-
-`age` yoktur.
-
-Bu karşılaştırma Virtual'ın temel fikrini gösterir:
+## Örnek 86 — Postman ile Sonucu Görelim
 
 ```text
 Response'ta var
@@ -1309,17 +838,7 @@ MongoDB'de yok
 Mongoose hesapladı
 ```
 
-## Örnek 89
-
----
-
-## Bölüm Sonu Uygulaması
-
-Bu bölümü yalnızca okuyarak geçmeyin.
-
-### 1. `age` Virtual'ını Ekleyin
-
-`director.js` içine:
+## Örnek 87 — 1. `age` Virtual'ını Ekleyin
 
 ```js
 directorSchema.virtual("age").get(function () {
@@ -1336,26 +855,14 @@ directorSchema.virtual("age").get(function () {
 });
 ```
 
-## Örnek 90
-
-ekleyin.
-
-### 2. Önce Document Üzerinde Test Edin
-
-Geçici olarak bir Director Document'ını alın ve:
+## Örnek 88 — 2. Önce Document Üzerinde Test Edin
 
 ```js
 console.log(director.birthYear);
 console.log(director.age);
 ```
 
-## Örnek 91
-
-ile saklanan ve hesaplanan değeri yan yana görün.
-
-### 3. Virtual'ı Response'a Ekleyin
-
-Director Schema options içine:
+## Örnek 89 — 3. Virtual'ı Response'a Ekleyin
 
 ```js
 id: false,
@@ -1364,19 +871,7 @@ toJSON: {
 },
 ```
 
-## Örnek 92
-
-ekleyin.
-
-Ardından `GET /movies/:movieId` Request'ini gönderin.
-
-Populate edilen Director içinde `age` alanının geldiğini doğrulayın.
-
-### 4. MongoDB'de `age` Olmadığını Kontrol Edin
-
-Atlas veya Compass üzerinden aynı Director Document'ına bakın.
-
-Şu alanların saklandığını:
+## Örnek 90 — 4. MongoDB'de `age` Olmadığını Kontrol Edin
 
 ```text
 name
@@ -1384,23 +879,13 @@ birthYear
 country
 ```
 
-## Örnek 93
-
-görün.
-
-Ama:
+## Örnek 91 — 4. MongoDB'de `age` Olmadığını Kontrol Edin
 
 ```text
 age
 ```
 
-## Örnek 94
-
-alanının saklanmadığını doğrulayın.
-
-### 5. `lean()` Farkını Deneyin
-
-Geçici olarak bir Director Query'sini:
+## Örnek 92 — 5. `lean()` Farkını Deneyin
 
 ```js
 const director = await Director.findById(
@@ -1410,21 +895,13 @@ const director = await Director.findById(
   .exec();
 ```
 
-## Örnek 95
-
-şeklinde çalıştırın.
-
-Ardından:
+## Örnek 93 — 5. `lean()` Farkını Deneyin
 
 ```js
 console.log(director.age);
 ```
 
-## Örnek 96
-
-sonucunu gözlemleyin.
-
-Virtual'ın neden görünmediğini şu cümleyle açıklayabiliyor olmalısınız:
+## Örnek 94 — 5. `lean()` Farkını Deneyin
 
 ```text
 lean()
@@ -1434,11 +911,7 @@ Mongoose Document yerine sade object
 Mongoose Document Virtual'ı çalışmaz
 ```
 
-## Örnek 97
-
-### 6. Virtual ile Query Yazmayı Denemeyin, Nedenini Açıklayın
-
-Şu kodun neden doğru bir yaklaşım olmadığını kendi kelimelerinizle açıklayın:
+## Örnek 95 — 6. Virtual ile Sorgulanabilen Alanı Ayırt Edin
 
 ```js
 Director.find({
@@ -1446,23 +919,13 @@ Director.find({
 });
 ```
 
-## Örnek 98
-
-Ana neden:
+## Örnek 96 — 6. Virtual ile Sorgulanabilen Alanı Ayırt Edin
 
 ```text
 age MongoDB'de saklanan alan değildir
 ```
 
-## Örnek 99
-
-olmalıdır.
-
----
-
-## 🧠 Akılda Kalsın
-
-Virtual:
+## Örnek 97 — 🧠 Akılda Kalsın
 
 ```text
 MongoDB'de saklanmayan
@@ -1472,11 +935,7 @@ Mongoose Document üzerinde hesaplanan
 bir özellik
 ```
 
-## Örnek 100
-
-olarak düşünülebilir.
-
-Bu bölümde:
+## Örnek 98 — 🧠 Akılda Kalsın
 
 ```text
 birthYear
@@ -1488,11 +947,7 @@ age
 hesaplanan Virtual
 ```
 
-## Örnek 101
-
-ayrımını yaptık.
-
-Virtual tanımı:
+## Örnek 99 — 🧠 Akılda Kalsın
 
 ```js
 directorSchema.virtual("age").get(function () {
@@ -1500,21 +955,13 @@ directorSchema.virtual("age").get(function () {
 });
 ```
 
-## Örnek 102
-
-şeklindedir.
-
-Virtual getter içindeki:
+## Örnek 100 — 🧠 Akılda Kalsın
 
 ```js
 this
 ```
 
-## Örnek 103
-
-ilgili Mongoose Document'ını temsil eder.
-
-Virtual'ın Express Response'unda görünmesi için Schema'da:
+## Örnek 101 — 🧠 Akılda Kalsın
 
 ```js
 toJSON: {
@@ -1522,11 +969,7 @@ toJSON: {
 }
 ```
 
-## Örnek 104
-
-kullanabiliriz.
-
-Ama Virtual:
+## Örnek 102 — 🧠 Akılda Kalsın
 
 ```text
 MongoDB'ye kaydedilmez
@@ -1534,9 +977,7 @@ MongoDB alanı gibi sorgulanamaz
 normal lean() sonucunda gelmez
 ```
 
-## Örnek 105
-
-En önemli düşünce:
+## Örnek 103 — 🧠 Akılda Kalsın
 
 ```text
 kaynak bilgiyi sakla
@@ -1544,45 +985,25 @@ kaynak bilgiyi sakla
 gerektiğinde türetilmiş bilgiyi hesapla
 ```
 
-## Örnek 106
-
-olmalıdır.
-
----
-
-## Sonraki Adım
-
-Bu bölümde bir Mongoose Document'ına **hesaplanan bir özellik** ekledik:
+## Örnek 104 — Sonraki Adım
 
 ```js
 director.age;
 ```
 
-## Örnek 107
-
-Burada `age` bir metot değildir. `birthYear` değerinden hesaplanan ve özellik gibi okunan bir Virtual'dır.
-
-Şimdi farklı bir ihtiyaca geçelim.
-
-Bir Movie Document'ının kendi verisine bakıp şu soruyu cevaplamasını istediğimizi düşünelim:
+## Örnek 105 — Sonraki Adım
 
 ```js
 movie.isHighRated();
 ```
 
-## Örnek 108
-
-Bu kez istediğimiz şey hesaplanan bir alan değil, **çağrılabilen bir davranıştır**.
-
-Başka bir durumda soru tek bir Movie'ye değil, bütün Movie Model'ına ait olabilir:
+## Örnek 106 — Sonraki Adım
 
 ```js
 Movie.countHighRated();
 ```
 
-## Örnek 109
-
-Bu iki çağrının çalıştığı seviye farklıdır:
+## Örnek 107 — Sonraki Adım
 
 ```text
 movie.isHighRated()

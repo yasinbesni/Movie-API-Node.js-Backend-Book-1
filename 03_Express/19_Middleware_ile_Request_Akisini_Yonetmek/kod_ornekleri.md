@@ -1,36 +1,20 @@
-# Bölüm 19 — Kitaptaki örnekler
+# Bölüm 19 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Middleware ile Request Akışını Yönetmek
-
-## Request Route'a Ulaşmadan Önce Ne Olur?
-
-Önceki bölümde şu satırı kullandık:
+## Örnek 1 — Request Route'a Ulaşmadan Önce Ne Olur?
 
 ```js
 app.use(express.json());
 ```
 
-## Örnek 2
-
-Bu satır sayesinde
-
-Request Body içinde gönderilen
-
-JSON verisine:
+## Örnek 2 — Request Route'a Ulaşmadan Önce Ne Olur?
 
 ```js
 req.body
 ```
 
-## Örnek 3
-
-üzerinden ulaşabildik.
-
-Akışımız şöyleydi:
+## Örnek 3 — Request Route'a Ulaşmadan Önce Ne Olur?
 
 ```text
 Postman
@@ -46,53 +30,19 @@ Route
 Response
 ```
 
-## Örnek 4
-
-Burada önemli bir ayrıntı vardır.
-
-Request,
-
-eşleşen Route'un koduna ulaşmadan önce
-
-başka bir işlemden geçti.
-
-Bu işlem:
+## Örnek 4 — Request Route'a Ulaşmadan Önce Ne Olur?
 
 ```js
 express.json()
 ```
 
-## Örnek 5
-
-tarafından gerçekleştirildi.
-
-Peki Route'tan önce
-
-çalışabilen bu yapı nedir?
-
-Express'te bu tür yapılara:
+## Örnek 5 — Request Route'a Ulaşmadan Önce Ne Olur?
 
 ```text
 middleware
 ```
 
-## Örnek 6
-
-denir.
-
-## Middleware Nedir?
-
-Middleware,
-
-bir Request'in
-
-uygulamadaki yolculuğu sırasında
-
-çalışabilen bir fonksiyondur.
-
-Başlangıç düzeyinde
-
-şöyle düşünebiliriz:
+## Örnek 6 — Middleware Nedir?
 
 ```text
 Request gelir.
@@ -108,9 +58,7 @@ Route çalışır.
 Response gönderilir.
 ```
 
-## Örnek 7
-
-Bir middleware:
+## Örnek 7 — Middleware Nedir?
 
 ```text
 Request hakkında bilgi okuyabilir,
@@ -124,15 +72,7 @@ Response gönderebilir,
 veya akışı sonraki adıma bırakabilir.
 ```
 
-## Örnek 8
-
-Middleware kavramını
-
-bir sinemanın girişindeki
-
-ara kontrol noktaları gibi düşünebiliriz.
-
-İzleyici doğrudan salona gitmeden önce:
+## Örnek 8 — Middleware Nedir?
 
 ```text
 bilet kontrolünden,
@@ -142,21 +82,7 @@ güvenlik kontrolünden,
 ve yönlendirme noktasından
 ```
 
-## Örnek 9
-
-geçebilir.
-
-Request de
-
-Route'a ulaşmadan önce
-
-bir veya daha fazla middleware'den geçebilir.
-
-Ancak bu benzetmede
-
-önemli olan kontrolün kendisi değil,
-
-**akışın sırasıdır**:
+## Örnek 9 — Middleware Nedir?
 
 ```text
 Request
@@ -170,23 +96,7 @@ Route
 Response
 ```
 
-## Örnek 10
-
-🧠 Akılda Kalsın
-
-> Middleware,
-> Request ile Response arasındaki akışta
-> çalışabilen ara fonksiyonlardan biridir.
-
-![Express middleware istek akışı](images/19-middleware-akisi-baski.svg)
-
-## İlk Middleware'imizi Oluşturalım
-
-Şimdi kendi middleware'imizi yazalım.
-
-`index.js` dosyamızda
-
-Route'lardan önce şu kodu ekleyelim:
+## Örnek 10 — İlk Middleware'imizi Oluşturalım
 
 ```js
 app.use((req, res, next) => {
@@ -196,11 +106,7 @@ app.use((req, res, next) => {
 });
 ```
 
-## Örnek 11
-
-Dosyamızın ilgili bölümü
-
-şuna benzer görünebilir:
+## Örnek 11 — İlk Middleware'imizi Oluşturalım
 
 ```js
 import express from "express";
@@ -209,12 +115,46 @@ const app = express();
 
 app.use((req, res, next) => {
   console.log("Yeni bir Request geldi.");
-
   next();
 });
 
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("Merhaba Express!");
+});
+
 app.get("/movies", (req, res) => {
-  res.send("Filmler");
+  res.send("Filmler görüntüleniyor.");
+});
+
+app.get("/about", (req, res) => {
+  res.send("Uygulama hakkında bilgiler");
+});
+
+app.get("/contact", (req, res) => {
+  res.send("İletişim bilgileri");
+});
+
+app.post("/movies", (req, res) => {
+  const movie = req.body;
+
+  res.json({
+    message: "Film bilgileri alındı.",
+    data: movie,
+  });
+});
+
+app.put("/movies/42", (req, res) => {
+  res.send("Filmi değiştirme isteği alındı.");
+});
+
+app.patch("/movies/42", (req, res) => {
+  res.send("Kısmi güncelleme isteği alındı.");
+});
+
+app.delete("/movies/42", (req, res) => {
+  res.send("Film silme isteği alındı.");
 });
 
 app.listen(3000, () => {
@@ -222,51 +162,31 @@ app.listen(3000, () => {
 });
 ```
 
-## Örnek 12
-
-Uygulamayı:
+## Örnek 12 — İlk Middleware'imizi Oluşturalım
 
 ```bash
-npm start
+npm run dev
 ```
 
-## Örnek 13
-
-ile çalıştıralım.
-
-Ardından tarayıcıdan:
+## Örnek 13 — İlk Middleware'imizi Oluşturalım
 
 ```text
 http://localhost:3000/movies
 ```
 
-## Örnek 14
-
-adresine gidelim.
-
-Terminalde:
+## Örnek 14 — İlk Middleware'imizi Oluşturalım
 
 ```text
 Yeni bir Request geldi.
 ```
 
-## Örnek 15
-
-mesajını görürüz.
-
-Tarayıcıda ise:
+## Örnek 15 — İlk Middleware'imizi Oluşturalım
 
 ```text
-Filmler
+Filmler görüntüleniyor.
 ```
 
-## Örnek 16
-
-Response'u görürüz.
-
-Demek ki aynı Request sırasında
-
-iki farklı işlem gerçekleşti:
+## Örnek 16 — İlk Middleware'imizi Oluşturalım
 
 ```text
 Request
@@ -280,23 +200,13 @@ Route çalıştı.
 Response gönderildi.
 ```
 
-## Örnek 17
-
-Buradaki yeni parça:
+## Örnek 17 — İlk Middleware'imizi Oluşturalım
 
 ```js
 next
 ```
 
-## Örnek 18
-
-parametresidir.
-
-Şimdi onun görevini inceleyelim.
-
-## next() Ne İşe Yarar?
-
-Middleware fonksiyonumuz:
+## Örnek 18 — next() Ne İşe Yarar?
 
 ```js
 (req, res, next) => {
@@ -306,51 +216,31 @@ Middleware fonksiyonumuz:
 }
 ```
 
-## Örnek 19
-
-şeklindeydi.
-
-Burada:
+## Örnek 19 — next() Ne İşe Yarar?
 
 ```js
 req
 ```
 
-## Örnek 20
-
-Request'i,
+## Örnek 20 — next() Ne İşe Yarar?
 
 ```js
 res
 ```
 
-## Örnek 21
-
-Response'u temsil eder.
-
-Üçüncü parametre olan:
+## Örnek 21 — next() Ne İşe Yarar?
 
 ```js
 next
 ```
 
-## Örnek 22
-
-ise Express'in
-
-akışı bir sonraki uygun adıma
-
-devam ettirmesini sağlayan
-
-bir fonksiyondur.
+## Örnek 22 — next() Ne İşe Yarar?
 
 ```js
 next();
 ```
 
-## Örnek 23
-
-çalıştığında Express:
+## Örnek 23 — next() Ne İşe Yarar?
 
 ```text
 Bu middleware'in işi tamamlandı.
@@ -358,11 +248,7 @@ Bu middleware'in işi tamamlandı.
 Akışa devam et.
 ```
 
-## Örnek 24
-
-mantığıyla ilerler.
-
-Bir sonraki adım:
+## Örnek 24 — next() Ne İşe Yarar?
 
 ```text
 başka bir middleware
@@ -372,11 +258,7 @@ veya
 eşleşen Route
 ```
 
-## Örnek 25
-
-olabilir.
-
-Örneğimizde:
+## Örnek 25 — next() Ne İşe Yarar?
 
 ```text
 GET /movies
@@ -390,32 +272,7 @@ app.get("/movies")
 Response
 ```
 
-## Örnek 26
-
-akışı oluşur.
-
-Bu nedenle `next()`:
-
-> Her zaman doğrudan Route'a git
-
-anlamına gelmez.
-
-Daha doğru ifade şudur:
-
-> Uygulamadaki sıraya göre
-> bir sonraki uygun middleware veya Route handler'a geç.
-
-Bu ayrım,
-
-birden fazla middleware kullandığımızda
-
-daha anlamlı hâle gelecektir.
-
-## next() Çağrılmazsa Ne Olur?
-
-Şimdi middleware'imizi
-
-şöyle yazdığımızı düşünelim:
+## Örnek 26 — next() Çağrılmazsa Ne Olur?
 
 ```js
 app.use((req, res, next) => {
@@ -423,31 +280,19 @@ app.use((req, res, next) => {
 });
 ```
 
-## Örnek 27
-
-Dikkat edersek:
+## Örnek 27 — next() Çağrılmazsa Ne Olur?
 
 ```js
 next();
 ```
 
-## Örnek 28
-
-yok.
-
-Middleware ayrıca:
+## Örnek 28 — next() Çağrılmazsa Ne Olur?
 
 ```js
 res.send()
 ```
 
-## Örnek 29
-
-gibi bir yöntemle
-
-Response da göndermiyor.
-
-Bu durumda Request:
+## Örnek 29 — next() Çağrılmazsa Ne Olur?
 
 ```text
 Request
@@ -457,21 +302,7 @@ Middleware
 Akış burada kalır.
 ```
 
-## Örnek 30
-
-Route'a devam edemez.
-
-İstemci de
-
-beklediği Response'u alamaz
-
-ve Request beklemede kalabilir.
-
-Bu nedenle bir middleware
-
-genellikle iki yoldan biriyle
-
-işini tamamlar:
+## Örnek 30 — next() Çağrılmazsa Ne Olur?
 
 ```text
 1
@@ -487,11 +318,7 @@ Response gönder.
 Request'i burada sonuçlandır.
 ```
 
-## Örnek 31
-
-Örneğin middleware'in kendisi
-
-Response gönderebilir:
+## Örnek 31 — next() Çağrılmazsa Ne Olur?
 
 ```js
 app.use((req, res, next) => {
@@ -499,21 +326,13 @@ app.use((req, res, next) => {
 });
 ```
 
-## Örnek 32
-
-Bu durumda:
+## Örnek 32 — next() Çağrılmazsa Ne Olur?
 
 ```js
 next();
 ```
 
-## Örnek 33
-
-çağırmamamız normaldir.
-
-Çünkü Response zaten gönderilmiştir.
-
-🧠 Akılda Kalsın
+## Örnek 33 — next() Çağrılmazsa Ne Olur?
 
 ```text
 Middleware
@@ -523,9 +342,7 @@ next()
 Akış devam eder.
 ```
 
-## Örnek 34
-
-veya:
+## Örnek 34 — next() Çağrılmazsa Ne Olur?
 
 ```text
 Middleware
@@ -535,9 +352,7 @@ Response gönderir.
 Akış burada sonuçlanır.
 ```
 
-## Örnek 35
-
-Fakat middleware:
+## Örnek 35 — next() Çağrılmazsa Ne Olur?
 
 ```text
 ne next() çağırır
@@ -545,21 +360,7 @@ ne next() çağırır
 ne de Response gönderirse
 ```
 
-## Örnek 36
-
-Request'in yolculuğu tamamlanmayabilir.
-
-## Middleware'lerin Sırası Neden Önemlidir?
-
-Express uygulamasında
-
-middleware ve Route'ları
-
-belirli bir sırayla yazarız.
-
-Bu sıra önemlidir.
-
-Örneğin:
+## Örnek 36 — Middleware'lerin Sırası Neden Önemlidir?
 
 ```js
 app.use((req, res, next) => {
@@ -568,17 +369,11 @@ app.use((req, res, next) => {
 });
 
 app.get("/movies", (req, res) => {
-  res.send("Filmler");
+  res.send("Filmler görüntüleniyor.");
 });
 ```
 
-## Örnek 37
-
-kodunda middleware
-
-Route'tan önce tanımlanmıştır.
-
-Bu nedenle:
+## Örnek 37 — Middleware'lerin Sırası Neden Önemlidir?
 
 ```text
 Request
@@ -590,15 +385,11 @@ Route
 Response
 ```
 
-## Örnek 38
-
-akışı oluşur.
-
-Peki sıralamayı değiştirirsek?
+## Örnek 38 — Middleware'lerin Sırası Neden Önemlidir?
 
 ```js
 app.get("/movies", (req, res) => {
-  res.send("Filmler");
+  res.send("Filmler görüntüleniyor.");
 });
 
 app.use((req, res, next) => {
@@ -607,29 +398,13 @@ app.use((req, res, next) => {
 });
 ```
 
-## Örnek 39
-
-`GET /movies` Request'i geldiğinde
-
-ilk Route eşleşir
-
-ve:
+## Örnek 39 — Middleware'lerin Sırası Neden Önemlidir?
 
 ```js
-res.send("Filmler");
+res.send("Filmler görüntüleniyor.");
 ```
 
-## Örnek 40
-
-ile Response'u gönderir.
-
-Bu Route akışı
-
-sonraki adıma bırakmadığı için
-
-alttaki middleware
-
-bu Request için çalışmaz.
+## Örnek 40 — Middleware'lerin Sırası Neden Önemlidir?
 
 ```text
 Kod sırası
@@ -638,33 +413,13 @@ Request'in hangi yapılardan
 geçeceğini etkileyebilir.
 ```
 
-## Örnek 41
-
-Bu konu özellikle
-
-`express.json()` için önemlidir.
-
-JSON Body'yi Route içinde
-
-kullanmak istiyorsak:
+## Örnek 41 — Middleware'lerin Sırası Neden Önemlidir?
 
 ```js
 app.use(express.json());
 ```
 
-## Örnek 42
-
-satırını
-
-ilgili Route'lardan önce
-
-tanımlamalıyız.
-
-## Bir Middleware Bütün Request'lerde Çalışabilir mi?
-
-Evet.
-
-Şu kullanım:
+## Örnek 42 — Bir Middleware Bütün Request'lerde Çalışabilir mi?
 
 ```js
 app.use((req, res, next) => {
@@ -674,15 +429,7 @@ app.use((req, res, next) => {
 });
 ```
 
-## Örnek 43
-
-uygun Request'lerde
-
-genel bir middleware olarak
-
-akışa katılır.
-
-Örneğin:
+## Örnek 43 — Bir Middleware Bütün Request'lerde Çalışabilir mi?
 
 ```text
 GET /movies
@@ -690,11 +437,7 @@ POST /movies
 GET /about
 ```
 
-## Örnek 44
-
-Request'leri geldiğinde
-
-terminalde şuna benzer çıktılar görebiliriz:
+## Örnek 44 — Bir Middleware Bütün Request'lerde Çalışabilir mi?
 
 ```text
 GET /movies
@@ -702,31 +445,21 @@ POST /movies
 GET /about
 ```
 
-## Örnek 45
-
-Bu sayede aynı kodu
-
-her Route'un içine
-
-tekrar tekrar yazmamıza gerek kalmaz.
-
-Şöyle bir tekrar yerine:
+## Örnek 45 — Bir Middleware Bütün Request'lerde Çalışabilir mi?
 
 ```js
 app.get("/movies", (req, res) => {
   console.log("Request geldi.");
-  res.send("Filmler");
+  res.send("Filmler görüntüleniyor.");
 });
 
 app.get("/about", (req, res) => {
   console.log("Request geldi.");
-  res.send("Hakkında");
+  res.send("Uygulama hakkında bilgiler");
 });
 ```
 
-## Örnek 46
-
-ortak işlemi middleware'e taşıyabiliriz:
+## Örnek 46 — Bir Middleware Bütün Request'lerde Çalışabilir mi?
 
 ```js
 app.use((req, res, next) => {
@@ -735,43 +468,19 @@ app.use((req, res, next) => {
 });
 ```
 
-## Örnek 47
-
-Ardından Route'larımız
-
-yalnızca kendi görevlerine odaklanabilir:
+## Örnek 47 — Bir Middleware Bütün Request'lerde Çalışabilir mi?
 
 ```js
 app.get("/movies", (req, res) => {
-  res.send("Filmler");
+  res.send("Filmler görüntüleniyor.");
 });
 
 app.get("/about", (req, res) => {
-  res.send("Hakkında");
+  res.send("Uygulama hakkında bilgiler");
 });
 ```
 
-## Örnek 48
-
-Bu yaklaşım,
-
-uygulama büyüdükçe
-
-tekrarı azaltmamıza yardımcı olur.
-
-## Middleware'i Belirli Bir Route'ta Kullanabilir miyiz?
-
-Evet.
-
-Bir middleware'in
-
-bütün Request'lerde çalışması
-
-zorunlu değildir.
-
-Önce middleware fonksiyonumuzu
-
-bir değişkende oluşturalım:
+## Örnek 48 — Middleware'i Belirli Bir Route'ta Kullanabilir miyiz?
 
 ```js
 const logMovieRequest = (req, res, next) => {
@@ -781,25 +490,19 @@ const logMovieRequest = (req, res, next) => {
 };
 ```
 
-## Örnek 49
-
-Ardından onu
-
-yalnızca belirli bir Route'ta kullanabiliriz:
+## Örnek 49 — Middleware'i Belirli Bir Route'ta Kullanabilir miyiz?
 
 ```js
 app.get(
   "/movies",
   logMovieRequest,
   (req, res) => {
-    res.send("Filmler");
+    res.send("Filmler görüntüleniyor.");
   },
 );
 ```
 
-## Örnek 50
-
-Bu Request geldiğinde:
+## Örnek 50 — Middleware'i Belirli Bir Route'ta Kullanabilir miyiz?
 
 ```text
 GET /movies
@@ -813,29 +516,15 @@ Route handler
 Response
 ```
 
-## Örnek 51
-
-akışı gerçekleşir.
-
-Başka bir Route:
+## Örnek 51 — Middleware'i Belirli Bir Route'ta Kullanabilir miyiz?
 
 ```js
 app.get("/about", (req, res) => {
-  res.send("Hakkında");
+  res.send("Uygulama hakkında bilgiler");
 });
 ```
 
-## Örnek 52
-
-bu middleware'i kullanmadığı için
-
-`logMovieRequest`
-
-bu Route için çalışmaz.
-
-Şimdilik iki temel kullanım biçimini
-
-ayırt etmemiz yeterlidir:
+## Örnek 52 — Middleware'i Belirli Bir Route'ta Kullanabilir miyiz?
 
 ```text
 app.use(middleware)
@@ -847,59 +536,25 @@ Route içinde middleware
 Belirli bir Route'un akışına eklenebilir.
 ```
 
-## Örnek 53
-
-İlerleyen bölümlerde
-
-authentication,
-
-validation
-
-ve hata yönetimi gibi konularda
-
-middleware yapılarını
-
-çok daha fazla kullanacağız.
-
-## express.json() Neden Bir Middleware'dir?
-
-Artık önceki bölümde kullandığımız:
+## Örnek 53 — express.json() Neden Bir Middleware'dir?
 
 ```js
 app.use(express.json());
 ```
 
-## Örnek 54
-
-satırını daha iyi anlayabiliriz.
-
-Buradaki:
+## Örnek 54 — express.json() Neden Bir Middleware'dir?
 
 ```js
 express.json()
 ```
 
-## Örnek 55
-
-Express'in bize sunduğu
-
-hazır bir middleware'dir.
-
-Uygun JSON içeriği taşıyan
-
-Request'lerin Body bölümünü işler
-
-ve ayrıştırılan veriyi:
+## Örnek 55 — express.json() Neden Bir Middleware'dir?
 
 ```js
 req.body
 ```
 
-## Örnek 56
-
-üzerinden kullanabilmemizi sağlar.
-
-Akış şöyle gerçekleşir:
+## Örnek 56 — express.json() Neden Bir Middleware'dir?
 
 ```text
 JSON Body içeren Request
@@ -915,9 +570,7 @@ next adım
 Route
 ```
 
-## Örnek 57
-
-Bu nedenle:
+## Örnek 57 — express.json() Neden Bir Middleware'dir?
 
 ```js
 app.use(express.json());
@@ -932,39 +585,13 @@ app.post("/movies", (req, res) => {
 });
 ```
 
-## Örnek 58
-
-sıralaması anlamlıdır.
-
-`express.json()`:
-
-```text
-Route'un işi değildir.
-```
-
-## Örnek 59
-
-Request Route'a ulaşmadan önce
-
-Body üzerinde yapılması gereken
-
-ortak bir işlemdir.
-
-Bu nedenle middleware olarak
-
-akışa eklenir.
-
-Şimdi 18. bölümde kullandığımız satırı
-
-daha doğru okuyabiliriz:
+## Örnek 58 — express.json() Neden Bir Middleware'dir?
 
 ```js
 app.use(express.json());
 ```
 
-## Örnek 60
-
-
+## Örnek 59 — express.json() Neden Bir Middleware'dir?
 
 ```text
 app.use(...)
@@ -976,9 +603,7 @@ express.json()
 JSON Body'yi işleyen hazır middleware.
 ```
 
-## Örnek 61
-
-🧠 Akılda Kalsın
+## Örnek 60 — express.json() Neden Bir Middleware'dir?
 
 ```text
 Request
@@ -990,9 +615,7 @@ Route
 Response
 ```
 
-## Örnek 62
-
-Middleware:
+## Örnek 61 — express.json() Neden Bir Middleware'dir?
 
 ```text
 Request üzerinde işlem yapabilir,
@@ -1003,19 +626,68 @@ veya gerektiğinde Response göndererek
 akışı sonlandırabilir.
 ```
 
-## Örnek 63
+## Örnek 62 — Birlikte Deneyelim
 
-## Bölüm Özeti
+```js
+import express from "express";
 
-Bu bölümde
+const app = express();
 
-middleware'in
+app.use((req, res, next) => {
+  console.log(`${req.method} ${req.path}`);
+  next();
+});
 
-Request akışında çalışan
+app.use(express.json());
 
-ara fonksiyonlardan biri olduğunu öğrendik.
+const logMovieRequest = (req, res, next) => {
+  console.log("Movies Route'una Request geldi.");
+  next();
+};
 
-İlk middleware'imizi:
+app.get("/", (req, res) => {
+  res.send("Merhaba Express!");
+});
+
+app.get("/movies", logMovieRequest, (req, res) => {
+  res.send("Filmler görüntüleniyor.");
+});
+
+app.get("/about", (req, res) => {
+  res.send("Uygulama hakkında bilgiler");
+});
+
+app.get("/contact", (req, res) => {
+  res.send("İletişim bilgileri");
+});
+
+app.post("/movies", (req, res) => {
+  const movie = req.body;
+
+  res.json({
+    message: "Film bilgileri alındı.",
+    data: movie,
+  });
+});
+
+app.put("/movies/42", (req, res) => {
+  res.send("Filmi değiştirme isteği alındı.");
+});
+
+app.patch("/movies/42", (req, res) => {
+  res.send("Kısmi güncelleme isteği alındı.");
+});
+
+app.delete("/movies/42", (req, res) => {
+  res.send("Film silme isteği alındı.");
+});
+
+app.listen(3000, () => {
+  console.log("Server 3000 portunda çalışıyor.");
+});
+```
+
+## Örnek 63 — Bölüm Özeti
 
 ```js
 app.use((req, res, next) => {
@@ -1025,11 +697,7 @@ app.use((req, res, next) => {
 });
 ```
 
-## Örnek 64
-
-şeklinde oluşturduk.
-
-`next()` fonksiyonunun:
+## Örnek 64 — Bölüm Özeti
 
 ```text
 Akışı bir sonraki uygun
@@ -1037,11 +705,7 @@ middleware veya Route handler'a
 devam ettirdiğini
 ```
 
-## Örnek 65
-
-gördük.
-
-Middleware'in:
+## Örnek 65 — Bölüm Özeti
 
 ```text
 next() çağırabileceğini
@@ -1052,13 +716,7 @@ Response göndererek
 Request'i sonuçlandırabileceğini
 ```
 
-## Örnek 66
-
-ayırt ettik.
-
-Ayrıca kod sırasının
-
-Request akışını etkileyebildiğini gördük.
+## Örnek 66 — Bölüm Özeti
 
 ```text
 Request
@@ -1070,47 +728,25 @@ Sonraki uygun yapı
 Response
 ```
 
-## Örnek 67
-
-Genel middleware kullanımını:
+## Örnek 67 — Bölüm Özeti
 
 ```js
 app.use(middleware);
 ```
 
-## Örnek 68
-
-ve belirli bir Route'a middleware eklemeyi
-
-uygulamalı olarak inceledik.
-
-Son olarak:
+## Örnek 68 — Bölüm Özeti
 
 ```js
 express.json()
 ```
 
-## Örnek 69
-
-yapısının
-
-Express'in hazır middleware'lerinden biri olduğunu
-
-ve JSON Body'yi işleyerek:
+## Örnek 69 — Bölüm Özeti
 
 ```js
 req.body
 ```
 
-## Örnek 70
-
-üzerinden kullanılabilir hâle getirdiğini gördük.
-
-## Sonraki Adım
-
-Artık Express uygulamamızın
-
-Request akışını daha iyi anlayabiliyoruz.
+## Örnek 70 — Sonraki Adım
 
 ```text
 Request
@@ -1122,19 +758,7 @@ Route
 Response
 ```
 
-## Örnek 71
-
-Fakat uygulamamızda
-
-hâlâ önemli bir eksik var.
-
-Şu ana kadar film bilgilerimizi
-
-ya kodun içine yazdık
-
-ya da Request Body üzerinden aldık.
-
-Örneğin bir kullanıcı bize:
+## Örnek 71 — Sonraki Adım
 
 ```json
 {
@@ -1143,21 +767,7 @@ ya da Request Body üzerinden aldık.
 }
 ```
 
-## Örnek 72
-
-verisini gönderdiğinde
-
-bu bilgiye `req.body` üzerinden ulaşabiliyoruz.
-
-Ama Request bittikten sonra
-
-bu filmi kalıcı olarak nerede tutacağız?
-
-Sunucuyu kapatıp yeniden açtığımızda
-
-verilerimizin kaybolmamasını
-
-nasıl sağlayacağız?
+## Örnek 72 — Sonraki Adım
 
 ```text
 Request ile veri gelir.
@@ -1169,9 +779,7 @@ Backend veriyi işler.
 Veri daha sonra tekrar kullanılabilmeli.
 ```
 
-## Örnek 73
-
-Eksik olan parça:
+## Örnek 73 — Sonraki Adım
 
 ```text
 Veritabanı

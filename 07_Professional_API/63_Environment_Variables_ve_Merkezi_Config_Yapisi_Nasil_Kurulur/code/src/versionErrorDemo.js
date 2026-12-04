@@ -1,4 +1,4 @@
-import { env } from "./config/env.js";
+import "dotenv/config";
 import mongoose from "mongoose";
 
 const demoSchema = new mongoose.Schema(
@@ -18,7 +18,7 @@ const run = async () => {
   let demoId;
 
   try {
-    await mongoose.connect(env.mongodbUrl);
+    await mongoose.connect(process.env.MONGODB_URL);
 
     const created = await VersionDemo.create({
       genres: [

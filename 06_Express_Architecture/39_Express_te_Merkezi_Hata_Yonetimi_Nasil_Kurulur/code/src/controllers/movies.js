@@ -35,6 +35,12 @@ export const getMovieById = async (req, res) => {
 };
 
 export const createMovie = async (req, res) => {
+  if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+    return res.status(400).json({
+      message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
+    });
+  }
+
   const {
     title,
     releaseYear,
@@ -61,6 +67,12 @@ export const updateMovieById = async (req, res) => {
   if (!mongoose.isObjectIdOrHexString(movieId)) {
     return res.status(400).json({
       message: "Geçersiz film kimliği.",
+    });
+  }
+
+  if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+    return res.status(400).json({
+      message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
     });
   }
 

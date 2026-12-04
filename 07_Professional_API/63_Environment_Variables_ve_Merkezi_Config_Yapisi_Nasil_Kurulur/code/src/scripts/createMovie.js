@@ -1,3 +1,4 @@
+import "dotenv/config";
 import mongoose from "mongoose";
 
 import { initMongoConnection } from "../db/initMongoConnection.js";
@@ -21,6 +22,7 @@ const createMovie = async () => {
     console.log("Film başarıyla MongoDB'ye kaydedildi.");
   } catch (error) {
     console.error("Film kaydedilemedi:", error.message);
+    process.exitCode = 1;
   } finally {
     await mongoose.disconnect();
   }

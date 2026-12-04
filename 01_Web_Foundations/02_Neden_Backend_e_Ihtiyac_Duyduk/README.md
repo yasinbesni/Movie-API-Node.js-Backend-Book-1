@@ -1,7 +1,7 @@
-# 2. Bölüm — Neden Backend'e İhtiyaç Duyduk?
+# 02. Bölüm — Neden Backend'e İhtiyaç Duyduk?
 
-Bu klasör, kitabın **2. bölümünü** takip eder.
+Backend ihtiyacını kitaptaki örneklerle inceleyin. Uygulamaya ait işlemlerin hangilerinin sunucuda yürütüldüğüne dikkat ederek sonraki bölümlere geçin.
 
-Bu bölümde kalıcı proje koduna yeni bir dosya veya bölüm sonu değişikliği eklenmediği için ayrıca `code/` klasörü bulunmaz.
+---
 
-Bölümü kitaptaki anlatım ve uygulamalar üzerinden takip etmeniz yeterlidir.
+[← 1. bölüm](../01_Bir_Web_Uygulamasi_Nasil_Calisir/README.md) · [Kitapla birlikte kullanım](../../README.md) · [3. bölüm →](../03_HTTP_ile_Ilk_Yolculuk/README.md)

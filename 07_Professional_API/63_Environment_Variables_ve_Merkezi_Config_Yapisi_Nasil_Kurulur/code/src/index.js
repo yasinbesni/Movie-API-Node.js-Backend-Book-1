@@ -12,7 +12,12 @@ const startServer = async () => {
       );
     });
   } catch (error) {
-    console.error("Uygulama başlatılamadı.");
+    console.error(
+      "Uygulama başlatılamadı:",
+      error.message,
+    );
+
+    process.exitCode = 1;
   }
 };
 

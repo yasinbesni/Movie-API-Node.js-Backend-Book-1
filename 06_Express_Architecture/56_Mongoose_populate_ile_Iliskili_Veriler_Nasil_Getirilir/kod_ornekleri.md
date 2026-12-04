@@ -1,16 +1,8 @@
-# Bölüm 56 — Kitaptaki örnekler
+# Bölüm 56 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Mongoose `populate()` ile İlişkili Veriler Nasıl Getirilir?
-
-## Filmdeki Yönetmen Kimliğinden Adına Ulaşmak
-
-55. bölümde Movie ile Director verisini aynı Document'ın içine gömmek yerine iki ayrı Model olarak tutmaya karar verdik.
-
-Director Model'ımızda örneğin şöyle bir Document bulunabilir:
+## Örnek 1 — Yönetmenin `_id` Değerinden Bilgilerine Ulaşmak
 
 ```json
 {
@@ -21,9 +13,7 @@ Director Model'ımızda örneğin şöyle bir Document bulunabilir:
 }
 ```
 
-## Örnek 2
-
-Movie Document'ımız ise bütün Director bilgisini tekrar saklamak yerine yalnızca Director'ın `_id` değerini tutar:
+## Örnek 2 — Yönetmenin `_id` Değerinden Bilgilerine Ulaşmak
 
 ```json
 {
@@ -34,9 +24,7 @@ Movie Document'ımız ise bütün Director bilgisini tekrar saklamak yerine yaln
 }
 ```
 
-## Örnek 3
-
-55. bölümde Movie ile Director arasındaki referansı da kurmuştuk:
+## Örnek 3 — Yönetmenin `_id` Değerinden Bilgilerine Ulaşmak
 
 ```js
 director: {
@@ -45,9 +33,7 @@ director: {
 },
 ```
 
-## Örnek 4
-
-Orada önemli bir noktada durmuştuk:
+## Örnek 4 — Yönetmenin `_id` Değerinden Bilgilerine Ulaşmak
 
 ```text
 Movie Director'a referans veriyor
@@ -55,35 +41,19 @@ Movie Director'a referans veriyor
 ama Director bilgileri henüz Movie sonucuna gelmiyor
 ```
 
-## Örnek 5
-
-Yani ilişkiyi modelledik.
-
-Şimdi bu ilişkiyi Query sonucunda nasıl kullanacağımızı görelim.
-
----
-
-## Önce `populate()` Kullanmadan Sonuca Bakalım
-
-55. bölümün uygulamasında bir Director Document'ı oluşturup onun `_id` değerini Interstellar Movie Document'ının `director` alanına verdiğimizi düşünelim.
-
-Şimdi tek bir filmi getiren Query'miz şöyle olsun:
+## Örnek 5 — Önce `populate()` Kullanmadan Sonuca Bakalım
 
 ```js
 const movie = await Movie.findById(movieId).exec();
 ```
 
-## Örnek 6
-
-Postman'de:
+## Örnek 6 — Önce `populate()` Kullanmadan Sonuca Bakalım
 
 ```http
 GET http://localhost:3000/movies/MOVIE_ID
 ```
 
-## Örnek 7
-
-Request'ini gönderdiğimizde Response kabaca şöyle görünebilir:
+## Örnek 7 — Önce `populate()` Kullanmadan Sonuca Bakalım
 
 ```json
 {
@@ -98,11 +68,7 @@ Request'ini gönderdiğimizde Response kabaca şöyle görünebilir:
 }
 ```
 
-## Örnek 8
-
-Burada ilişki aslında kurulmuştur.
-
-Movie bize şu bilgiyi veriyor:
+## Örnek 8 — Önce `populate()` Kullanmadan Sonuca Bakalım
 
 ```text
 director
@@ -110,11 +76,7 @@ director
 68c4f1a2b3c4d5e6f7890123
 ```
 
-## Örnek 9
-
-Ama kullanıcı açısından bu değer çok anlamlı değildir.
-
-Kullanıcı büyük ihtimalle şunu görmek ister:
+## Örnek 9 — Önce `populate()` Kullanmadan Sonuca Bakalım
 
 ```json
 {
@@ -127,9 +89,7 @@ Kullanıcı büyük ihtimalle şunu görmek ister:
 }
 ```
 
-## Örnek 10
-
-Yani yeni ihtiyacımız şudur:
+## Örnek 10 — Önce `populate()` Kullanmadan Sonuca Bakalım
 
 ```text
 Movie'yi bul
@@ -141,33 +101,19 @@ ObjectId'nin işaret ettiği Director Document'ını bul
 Movie sonucunda Director bilgilerini de göster
 ```
 
-## Örnek 11
-
-Mongoose'ta bu işlem için `populate()` kullanabiliriz.
-
----
-
-## İlk `populate()` Kullanımımızı Yapalım
-
-Mevcut Query'miz:
+## Örnek 11 — İlk `populate()` Kullanımımızı Yapalım
 
 ```js
 const movie = await Movie.findById(movieId).exec();
 ```
 
-## Örnek 12
-
-idi.
-
-Şimdi Query zincirine:
+## Örnek 12 — İlk `populate()` Kullanımımızı Yapalım
 
 ```js
 .populate("director")
 ```
 
-## Örnek 13
-
-ekleyelim:
+## Örnek 13 — İlk `populate()` Kullanımımızı Yapalım
 
 ```js
 const movie = await Movie.findById(movieId)
@@ -175,11 +121,7 @@ const movie = await Movie.findById(movieId)
   .exec();
 ```
 
-## Örnek 14
-
-Tek değişiklik budur.
-
-Akışı şöyle okuyabiliriz:
+## Örnek 14 — İlk `populate()` Kullanımımızı Yapalım
 
 ```text
 findById(movieId)
@@ -197,9 +139,7 @@ exec()
 Query'yi çalıştır
 ```
 
-## Örnek 15
-
-Artık Response'taki `director` alanı yalnızca ObjectId olmak yerine Director bilgilerini içerebilir:
+## Örnek 15 — İlk `populate()` Kullanımımızı Yapalım
 
 ```json
 {
@@ -222,9 +162,7 @@ Artık Response'taki `director` alanı yalnızca ObjectId olmak yerine Director 
 }
 ```
 
-## Örnek 16
-
-İşte `populate()`ın temel görevi budur.
+## Örnek 16 — İlk `populate()` Kullanımımızı Yapalım
 
 ```text
 önce
@@ -236,31 +174,19 @@ populate() sonrası
 director: Director bilgileri
 ```
 
-## Örnek 17
-
----
-
-## `populate("director")` Director Model'ını Nereden Biliyor?
-
-Şu kullanımda:
+## Örnek 17 — `populate("director")` Director Model'ını Nereden Biliyor?
 
 ```js
 .populate("director")
 ```
 
-## Örnek 18
-
-biz ayrıca:
+## Örnek 18 — `populate("director")` Director Model'ını Nereden Biliyor?
 
 ```js
 Director
 ```
 
-## Örnek 19
-
-Model'ını parametre olarak vermedik.
-
-Mongoose bunu Movie Schema'daki şu tanımdan bilir:
+## Örnek 19 — `populate("director")` Director Model'ını Nereden Biliyor?
 
 ```js
 director: {
@@ -269,17 +195,13 @@ director: {
 },
 ```
 
-## Örnek 20
-
-Özellikle:
+## Örnek 20 — `populate("director")` Director Model'ını Nereden Biliyor?
 
 ```js
 ref: "Director"
 ```
 
-## Örnek 21
-
-şunu söyler:
+## Örnek 21 — `populate("director")` Director Model'ını Nereden Biliyor?
 
 ```text
 director alanı populate edilirse
@@ -289,31 +211,19 @@ hangi Model'a bakılacak?
 Director
 ```
 
-## Örnek 22
-
-Bunu adım adım düşünelim.
-
-Movie Document'ında:
+## Örnek 22 — `populate("director")` Director Model'ını Nereden Biliyor?
 
 ```text
 director = 68c4f1a2b3c4d5e6f7890123
 ```
 
-## Örnek 23
-
-var.
-
-Schema'da:
+## Örnek 23 — `populate("director")` Director Model'ını Nereden Biliyor?
 
 ```text
 ref = Director
 ```
 
-## Örnek 24
-
-var.
-
-Mongoose bu iki bilgiyi birlikte kullanır:
+## Örnek 24 — `populate("director")` Director Model'ını Nereden Biliyor?
 
 ```text
 Director Model'ına bak
@@ -323,19 +233,7 @@ _id = 68c4f1a2b3c4d5e6f7890123 olan Document'ı bul
 director alanının sonucuna yerleştir
 ```
 
-## Örnek 25
-
-55. bölümde `ref` tanımlamamızın nedeni şimdi daha görünür hâle geldi.
-
----
-
-## `populate()` Veritabanındaki Movie Document'ını Değiştirir mi?
-
-Hayır.
-
-Bu ayrım çok önemlidir.
-
-MongoDB'deki Movie Document'ı hâlâ şuna benzer:
+## Örnek 25 — `populate()` Veritabanındaki Movie Document'ını Değiştirir mi?
 
 ```json
 {
@@ -344,9 +242,7 @@ MongoDB'deki Movie Document'ı hâlâ şuna benzer:
 }
 ```
 
-## Örnek 26
-
-Yani veritabanında:
+## Örnek 26 — `populate()` Veritabanındaki Movie Document'ını Değiştirir mi?
 
 ```text
 Movie
@@ -354,13 +250,7 @@ Movie
 Director ObjectId
 ```
 
-## Örnek 27
-
-yapısı korunur.
-
-`populate()` çalıştığında Mongoose Query sonucunu hazırlarken ilişkili Director verisini getirir.
-
-Bunu şöyle düşünmeyelim:
+## Örnek 27 — `populate()` Veritabanındaki Movie Document'ını Değiştirir mi?
 
 ```text
 populate()
@@ -368,9 +258,7 @@ populate()
 Director verisini Movie'nin içine kaydet
 ```
 
-## Örnek 28
-
-Doğru düşünce:
+## Örnek 28 — `populate()` Veritabanındaki Movie Document'ını Değiştirir mi?
 
 ```text
 MongoDB'de Movie
@@ -384,25 +272,13 @@ ObjectId'nin işaret ettiği Director'ı getir
 Response hazırlanırken Director bilgisini göster
 ```
 
-## Örnek 29
-
-Dolayısıyla 55. bölümde seçtiğimiz **referencing** modeli değişmedi.
-
-`populate()` yalnızca bu referansı Query sonucunda kullanmamızı kolaylaştırır.
-
----
-
-## Director'ın Bütün Alanlarını Döndürmek Zorunda mıyız?
-
-İlk örnekte:
+## Örnek 29 — Director'ın Bütün Alanlarını Döndürmek Zorunda mıyız?
 
 ```js
 .populate("director")
 ```
 
-## Örnek 30
-
-kullandığımız için Director Document'ındaki birçok alan sonucu gelebilir:
+## Örnek 30 — Director'ın Bütün Alanlarını Döndürmek Zorunda mıyız?
 
 ```text
 _id
@@ -414,11 +290,7 @@ updatedAt
 __v
 ```
 
-## Örnek 31
-
-Fakat Movie Response'unda bunların tamamına ihtiyacımız olmayabilir.
-
-52. bölümde projection mantığını öğrenmiştik:
+## Örnek 31 — Director'ın Bütün Alanlarını Döndürmek Zorunda mıyız?
 
 ```text
 hangi Document?
@@ -430,20 +302,14 @@ Document'ın hangi alanları?
 projection
 ```
 
-## Örnek 32
-
-Aynı düşünceyi populate edilen Director için de kullanabiliriz.
-
-Örneğin yalnızca:
+## Örnek 32 — Director'ın Bütün Alanlarını Döndürmek Zorunda mıyız?
 
 ```text
 name
 birthYear
 ```
 
-## Örnek 33
-
-alanlarını istiyorsak:
+## Örnek 33 — Director'ın Bütün Alanlarını Döndürmek Zorunda mıyız?
 
 ```js
 const movie = await Movie.findById(movieId)
@@ -457,17 +323,13 @@ const movie = await Movie.findById(movieId)
   .exec();
 ```
 
-## Örnek 34
-
-Buradaki:
+## Örnek 34 — Director'ın Bütün Alanlarını Döndürmek Zorunda mıyız?
 
 ```js
 path: "director"
 ```
 
-## Örnek 35
-
-şunu söyler:
+## Örnek 35 — Director'ın Bütün Alanlarını Döndürmek Zorunda mıyız?
 
 ```text
 hangi referans alanı populate edilecek?
@@ -475,9 +337,7 @@ hangi referans alanı populate edilecek?
 director
 ```
 
-## Örnek 36
-
-`select` ise:
+## Örnek 36 — Director'ın Bütün Alanlarını Döndürmek Zorunda mıyız?
 
 ```js
 select: {
@@ -486,9 +346,7 @@ select: {
 }
 ```
 
-## Örnek 37
-
-şunu söyler:
+## Örnek 37 — Director'ın Bütün Alanlarını Döndürmek Zorunda mıyız?
 
 ```text
 Director'dan hangi alanlar alınacak?
@@ -496,9 +354,7 @@ Director'dan hangi alanlar alınacak?
 name + birthYear
 ```
 
-## Örnek 38
-
-Response artık kabaca şöyle olabilir:
+## Örnek 38 — Director'ın Bütün Alanlarını Döndürmek Zorunda mıyız?
 
 ```json
 {
@@ -511,11 +367,7 @@ Response artık kabaca şöyle olabilir:
 }
 ```
 
-## Örnek 39
-
-52. bölümde projection içinde `_id` alanını nasıl hariç tutacağımızı zaten öğrenmiştik.
-
-Bu bilgiyi burada yeniden kullanabiliriz:
+## Örnek 39 — Director'ın Bütün Alanlarını Döndürmek Zorunda mıyız?
 
 ```js
 .populate({
@@ -528,13 +380,7 @@ Bu bilgiyi burada yeniden kullanabiliriz:
 })
 ```
 
-## Örnek 40
-
-Buradaki yeni nokta `_id: 0` değildir.
-
-Yeni olan, projection'ın artık populate edilen **Director sonucu** üzerinde uygulanmasıdır.
-
-Bu nedenle iki farklı projection olduğunu fark edin:
+## Örnek 40 — Director'ın Bütün Alanlarını Döndürmek Zorunda mıyız?
 
 ```text
 Movie için select()
@@ -546,23 +392,13 @@ populate içindeki select
 Director alanlarını belirler
 ```
 
-## Örnek 41
-
-Bu ayrım önemlidir.
-
----
-
-## `getMovieById` Controller'ını Güncelleyelim
-
-Çalıştığımız dosya:
+## Örnek 41 — `getMovieById` Controller'ını Güncelleyelim
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 42
-
-Tek film getiren Controller'ımızdaki ana Query artık şöyle olabilir:
+## Örnek 42 — `getMovieById` Controller'ını Güncelleyelim
 
 ```js
 const movieQuery = Movie.findById(movieId)
@@ -579,9 +415,7 @@ const movieQuery = Movie.findById(movieId)
 const movie = await movieQuery.exec();
 ```
 
-## Örnek 43
-
-Controller'ın ilgili bölümü bir bütün olarak:
+## Örnek 43 — `getMovieById` Controller'ını Güncelleyelim
 
 ```js
 export const getMovieById = async (
@@ -622,9 +456,7 @@ export const getMovieById = async (
 };
 ```
 
-## Örnek 44
-
-Burada 34. bölümden beri kullandığımız temel Route davranışı değişmedi:
+## Örnek 44 — `getMovieById` Controller'ını Güncelleyelim
 
 ```text
 movieId geçerli mi?
@@ -636,9 +468,7 @@ bulunamadıysa 404
 bulunduysa Response gönder
 ```
 
-## Örnek 45
-
-Yeni eklenen tek davranış:
+## Örnek 45 — `getMovieById` Controller'ını Güncelleyelim
 
 ```text
 Movie bulunduğunda
@@ -646,27 +476,13 @@ Movie bulunduğunda
 director referansını da getir
 ```
 
-## Örnek 46
-
-oldu.
-
----
-
-## Referans Verilen Director Bulunamazsa Ne Olur?
-
-55. bölümde önemli bir ayrım yapmıştık:
+## Örnek 46 — Referans Verilen Director Bulunamazsa Ne Olur?
 
 ```js
 ref: "Director"
 ```
 
-## Örnek 47
-
-yazmak, Movie içindeki ObjectId'nin gerçekten var olan bir Director Document'ına ait olduğunu otomatik olarak garanti etmez.
-
-Şimdi bunun `populate()` tarafındaki sonucunu görelim.
-
-Movie Document'ında:
+## Örnek 47 — Referans Verilen Director Bulunamazsa Ne Olur?
 
 ```json
 {
@@ -675,22 +491,14 @@ Movie Document'ında:
 }
 ```
 
-## Örnek 48
-
-bulunduğunu düşünelim.
-
-Ama Director collection'ında bu `_id` değerine sahip Document artık yoksa:
+## Örnek 48 — Referans Verilen Director Bulunamazsa Ne Olur?
 
 ```js
 Movie.findById(movieId)
   .populate("director")
 ```
 
-## Örnek 49
-
-sonucunda Movie yine bulunabilir.
-
-Fakat tekil `director` referansı için değer:
+## Örnek 49 — Referans Verilen Director Bulunamazsa Ne Olur?
 
 ```json
 {
@@ -699,11 +507,7 @@ Fakat tekil `director` referansı için değer:
 }
 ```
 
-## Örnek 50
-
-olabilir.
-
-Burada iki ayrı durumu karıştırmayalım:
+## Örnek 50 — Referans Verilen Director Bulunamazsa Ne Olur?
 
 ```text
 Movie bulunamadı
@@ -713,9 +517,7 @@ movie === null
 404 Film bulunamadı
 ```
 
-## Örnek 51
-
-ve:
+## Örnek 51 — Referans Verilen Director Bulunamazsa Ne Olur?
 
 ```text
 Movie bulundu
@@ -727,11 +529,7 @@ ama o Director Document'ı yok
 director: null
 ```
 
-## Örnek 52
-
-aynı şey değildir.
-
-Bu bağlantı 55. bölümde öğrendiğimiz şu düşünceyi tamamlar:
+## Örnek 52 — Referans Verilen Director Bulunamazsa Ne Olur?
 
 ```text
 referans tanımlamak
@@ -739,15 +537,7 @@ referans tanımlamak
 referansın her zaman geçerli olduğunu garanti etmek
 ```
 
-## Örnek 53
-
----
-
-## Liste Query'sinde de `populate()` Kullanabilir miyiz?
-
-Evet.
-
-54. bölümden sonra `GET /movies` Query'miz şu yapıya gelmişti:
+## Örnek 53 — Liste Query'sinde de `populate()` Kullanabilir miyiz?
 
 ```js
 const moviesQuery = Movie.find(filter)
@@ -757,9 +547,7 @@ const moviesQuery = Movie.find(filter)
   .lean();
 ```
 
-## Örnek 54
-
-Buraya da populate ekleyebiliriz:
+## Örnek 54 — Liste Query'sinde de `populate()` Kullanabilir miyiz?
 
 ```js
 const moviesQuery = Movie.find(filter)
@@ -776,12 +564,11 @@ const moviesQuery = Movie.find(filter)
   .lean();
 ```
 
-## Örnek 55
-
-Bu durumda her Movie sonucunda:
+## Örnek 55 — Liste Query'sinde de `populate()` Kullanabilir miyiz?
 
 ```json
 {
+  "_id": "MOVIE_ID",
   "title": "Interstellar",
   "releaseYear": 2014,
   "voteAverage": 8.7,
@@ -791,13 +578,7 @@ Bu durumda her Movie sonucunda:
 }
 ```
 
-## Örnek 56
-
-gibi bir yapı görebiliriz.
-
-Burada 54. bölümde oluşturduğumuz Query Helper'ı hemen değiştirmedik.
-
-`populate()` yeni öğrendiğimiz bir davranış olduğu için şimdilik Query zincirinde açıkça görünür bırakıyoruz:
+## Örnek 56 — Liste Query'sinde de `populate()` Kullanabilir miyiz?
 
 ```text
 find(filter)
@@ -813,15 +594,7 @@ lean
 exec
 ```
 
-## Örnek 57
-
-Böylece `director` bilgisinin sonuçlara `populate("director")` adımında eklendiği Query zinciri üzerinde açıkça görülür.
-
----
-
-## Movie ve Director Alanlarını Ayrı Ayrı Seçelim
-
-54. bölümde `forMovieList()` helper'ımız içinde şu projection vardı:
+## Örnek 57 — Movie ve Director Alanlarını Ayrı Ayrı Seçelim
 
 ```js
 movieSchema.query.forMovieList = function () {
@@ -839,9 +612,7 @@ movieSchema.query.forMovieList = function () {
 };
 ```
 
-## Örnek 58
-
-Şimdi liste Response'unda Director ilişkisini de açıkça göstermek istediğimiz için helper'daki Movie projection'ına `director` alanını ekleyelim:
+## Örnek 58 — Movie ve Director Alanlarını Ayrı Ayrı Seçelim
 
 ```js
 movieSchema.query.forMovieList = function () {
@@ -860,11 +631,7 @@ movieSchema.query.forMovieList = function () {
 };
 ```
 
-## Örnek 59
-
-Şimdi iki ayrı katmanı net okuyabiliriz.
-
-Birinci projection:
+## Örnek 59 — Movie ve Director Alanlarını Ayrı Ayrı Seçelim
 
 ```js
 .select({
@@ -875,11 +642,7 @@ Birinci projection:
 })
 ```
 
-## Örnek 60
-
-Movie'den hangi alanların geleceğini belirler.
-
-İkinci projection:
+## Örnek 60 — Movie ve Director Alanlarını Ayrı Ayrı Seçelim
 
 ```js
 .populate({
@@ -891,11 +654,7 @@ Movie'den hangi alanların geleceğini belirler.
 })
 ```
 
-## Örnek 61
-
-populate edilen Director'dan hangi alanların geleceğini belirler.
-
-Kısaca:
+## Örnek 61 — Movie ve Director Alanlarını Ayrı Ayrı Seçelim
 
 ```text
 Movie select()
@@ -907,21 +666,7 @@ Director populate select
 Director alanları
 ```
 
-## Örnek 62
-
-Böylece projection mantığını iki farklı seviyede bilinçli kullanmış oluyoruz.
-
----
-
-## `populate()` ile `lean()` Birlikte Çalışır mı?
-
-Evet.
-
-52. bölümde `lean()` ile liste sonucunda tam Mongoose Document'ları yerine sade JavaScript object'leri almak istediğimizi öğrenmiştik.
-
-Liste Query'mizde `lean()` zaten vardı. Aynı zincire `populate()` eklediğimiz için iki metodu birlikte kullanabiliriz.
-
-En küçük örnekle:
+## Örnek 62 — `populate()` ile `lean()` Birlikte Çalışır mı?
 
 ```js
 Movie.find(filter)
@@ -929,13 +674,7 @@ Movie.find(filter)
   .lean();
 ```
 
-## Örnek 63
-
-Bu kullanım geçerlidir.
-
-`lean()` kullanıldığında sade object davranışı populate edilen Director sonucuna da uygulanır.
-
-Yani liste Route'umuzdaki düşünce korunur:
+## Örnek 63 — `populate()` ile `lean()` Birlikte Çalışır mı?
 
 ```text
 Movie sonuçları
@@ -947,21 +686,7 @@ populate edilen Director sonuçları
 sade object
 ```
 
-## Örnek 64
-
-Bu bizim `GET /movies` gibi yalnızca veri okuyup Response döndüren bir Route için uygundur.
-
-Fakat tek bir Movie'yi daha sonra Document metotlarıyla değiştirmek istiyorsak `lean()` kullanıp kullanmama kararını yine o Query'nin ihtiyacına göre vermeliyiz.
-
----
-
-## `populate()` Her Query'ye Otomatik Eklenmeli mi?
-
-Hayır.
-
-Şu anda elimizde iki farklı ihtiyaç olabilir.
-
-Bir ekran yalnızca:
+## Örnek 64 — `populate()` Her Query'ye Otomatik Eklenmeli mi?
 
 ```text
 film adı
@@ -969,22 +694,14 @@ yıl
 puan
 ```
 
-## Örnek 65
-
-istiyorsa Director bilgisini ayrıca getirmek gereksiz olabilir.
-
-Başka bir ekran:
+## Örnek 65 — `populate()` Her Query'ye Otomatik Eklenmeli mi?
 
 ```text
 film adı
 yönetmen adı
 ```
 
-## Örnek 66
-
-istiyorsa populate anlamlıdır.
-
-Dolayısıyla:
+## Örnek 66 — `populate()` Her Query'ye Otomatik Eklenmeli mi?
 
 ```text
 ref tanımladım
@@ -992,13 +709,7 @@ ref tanımladım
 her Query'de populate kullanmalıyım
 ```
 
-## Örnek 67
-
-şeklinde bir kural yoktur.
-
-`populate()` ilişkili veriye gerçekten ihtiyaç duyduğumuz Query'lerde kullanılmalıdır.
-
-Bunun bir nedeni de şudur:
+## Örnek 67 — `populate()` Her Query'ye Otomatik Eklenmeli mi?
 
 ```text
 populate()
@@ -1006,74 +717,13 @@ populate()
 ilgili veriyi almak için ek veritabanı çalışması gerekir
 ```
 
-## Örnek 68
-
-Yani populate kolaylık sağlar ama bedelsiz bir işlem değildir.
-
-Bu aşamada ayrıntılı performans hesabına girmeyeceğiz.
-
-Şimdilik şu soru yeterlidir:
-
-> Bu Response'ta ilişkili Director bilgisine gerçekten ihtiyacım var mı?
-
-Cevap evetse populate kullanmak anlamlı olabilir.
-
----
-
-## `populate()` ile Ne Yapmadık?
-
-Bu bölümde sınırı bilinçli tutalım.
-
-Şunları yaptık:
-
-```text
-ObjectId referansını takip ettik
-↓
-Director Document'ını getirdik
-↓
-Director alanlarını projection ile sınırladık
-↓
-populate + lean birlikte kullandık
-```
-
-## Örnek 69
-
-Ama şunları henüz yapmadık:
-
-```text
-virtual populate
-çok katmanlı populate
-populate match
-birden fazla ilişkiyi karmaşık şekilde populate etme
-```
-
-## Örnek 70
-
-Bir sonraki bölümde zaten **Virtuals** konusuna geçeceğiz.
-
-Bu nedenle burada `populate()`ın temel kullanımını sağlamlaştırmak daha önemlidir.
-
----
-
-## Bölüm Sonu Uygulaması
-
-Bu bölümü yalnızca okuyarak geçmeyin.
-
-55. bölümün sonunda oluşturduğunuz Director referansını kullanarak aşağıdaki adımları uygulayın.
-
-### 1. Önce `populate()` Olmadan Deneyin
-
-Tek film Query'sini:
+## Örnek 68 — 1. Önce `populate()` Olmadan Deneyin
 
 ```js
 const movie = await Movie.findById(movieId).exec();
 ```
 
-## Örnek 71
-
-şeklinde çalıştırın.
-
-Postman'de Director alanının yalnızca ObjectId olduğunu görün:
+## Örnek 69 — 1. Önce `populate()` Olmadan Deneyin
 
 ```json
 {
@@ -1081,11 +731,7 @@ Postman'de Director alanının yalnızca ObjectId olduğunu görün:
 }
 ```
 
-## Örnek 72
-
-### 2. `populate("director")` Ekleyin
-
-Query'yi:
+## Örnek 70 — 2. `populate("director")` Ekleyin
 
 ```js
 const movie = await Movie.findById(movieId)
@@ -1093,17 +739,7 @@ const movie = await Movie.findById(movieId)
   .exec();
 ```
 
-## Örnek 73
-
-hâline getirin.
-
-Aynı Request'i tekrar gönderin.
-
-Bu kez `director` alanında Director Document'ının geldiğini doğrulayın.
-
-### 3. Director Alanlarını Sadeleştirin
-
-Populate kodunu:
+## Örnek 71 — 3. Director Alanlarını Sadeleştirin
 
 ```js
 .populate({
@@ -1116,34 +752,20 @@ Populate kodunu:
 })
 ```
 
-## Örnek 74
-
-hâline getirin.
-
-Response'ta Director için yalnızca:
+## Örnek 72 — 3. Director Alanlarını Sadeleştirin
 
 ```text
 name
 birthYear
 ```
 
-## Örnek 75
-
-alanlarının kaldığını görün.
-
-### 4. Liste Query'sinde Kullanın
-
-`forMovieList()` helper'ındaki Movie projection'ına:
+## Örnek 73 — 4. Liste Query'sinde Kullanın
 
 ```js
 director: 1,
 ```
 
-## Örnek 76
-
-ekleyin.
-
-Ardından `GET /movies` Query'sine:
+## Örnek 74 — 4. Liste Query'sinde Kullanın
 
 ```js
 .populate({
@@ -1155,17 +777,7 @@ Ardından `GET /movies` Query'sine:
 })
 ```
 
-## Örnek 77
-
-ekleyin.
-
-Pagination, filtering ve searching davranışlarının bozulmadığını kontrol edin.
-
-### 5. Eksik Referans Durumunu Düşünün
-
-Bir Movie'nin `director` alanındaki ObjectId artık hiçbir Director Document'ına karşılık gelmezse populate sonucunda ne beklediğinizi önce tahmin edin.
-
-Sonra şu cümleyi kendi kelimelerinizle açıklayın:
+## Örnek 75 — 5. Eksik Referans Durumunu Düşünün
 
 ```text
 Movie'nin bulunması
@@ -1174,13 +786,7 @@ referans verilen Director'ın bulunması
 aynı şey değildir.
 ```
 
-## Örnek 78
-
----
-
-## 🧠 Akılda Kalsın
-
-55. bölümde Movie içinde yalnızca Director ObjectId'sini saklamıştık:
+## Örnek 76 — 🧠 Akılda Kalsın
 
 ```js
 director: {
@@ -1189,9 +795,7 @@ director: {
 },
 ```
 
-## Örnek 79
-
-`populate()`:
+## Örnek 77 — 🧠 Akılda Kalsın
 
 ```text
 referans alanındaki ObjectId'yi kullanır
@@ -1201,9 +805,7 @@ ilgili Document'ı getirir
 Query sonucunda referans alanının yerine ilişkili veriyi koyar
 ```
 
-## Örnek 80
-
-Temel kullanım:
+## Örnek 78 — 🧠 Akılda Kalsın
 
 ```js
 Movie.findById(movieId)
@@ -1211,9 +813,7 @@ Movie.findById(movieId)
   .exec();
 ```
 
-## Örnek 81
-
-Alan seçimiyle:
+## Örnek 79 — 🧠 Akılda Kalsın
 
 ```js
 .populate({
@@ -1226,27 +826,13 @@ Alan seçimiyle:
 })
 ```
 
-## Örnek 82
-
-`populate()` veritabanındaki Movie Document'ını değiştirmez.
-
-MongoDB'de hâlâ:
+## Örnek 80 — 🧠 Akılda Kalsın
 
 ```text
 director: ObjectId
 ```
 
-## Örnek 83
-
-saklanır.
-
-`ref: "Director"` hangi Model'ın kullanılacağını söyler; hedef Director Document'ının gerçekten var olduğunu garanti etmez.
-
-Tekil bir referansın karşılığı bulunamazsa populate edilen alan `null` olabilir.
-
-`populate()` ve `lean()` birlikte kullanılabilir.
-
-Ve en önemlisi:
+## Örnek 81 — 🧠 Akılda Kalsın
 
 ```text
 referans var
@@ -1254,21 +840,7 @@ referans var
 her Query otomatik populate edilir
 ```
 
-## Örnek 84
-
-diye bir kural yoktur.
-
-Populate, ilişkili veriye gerçekten ihtiyaç duyduğumuz Query'de bilinçli olarak kullanılır.
-
----
-
-## Sonraki Adım
-
-Artık Movie Response'unda yalnızca saklanan alanları değil, ilişkili Director bilgisini de gösterebiliyoruz.
-
-Şimdi Director verisi üzerinden başka bir ihtiyaç düşünelim.
-
-Director Document'ımızda şu bilgi saklanıyor olsun:
+## Örnek 82 — Sonraki Adım
 
 ```json
 {
@@ -1277,11 +849,7 @@ Director Document'ımızda şu bilgi saklanıyor olsun:
 }
 ```
 
-## Örnek 85
-
-`birthYear` değişmeyen bir bilgidir.
-
-Fakat API'de yönetmenin yaşını da göstermek isteyebiliriz. Basitçe yıl üzerinden düşünürsek 2026'da:
+## Örnek 83 — Sonraki Adım
 
 ```text
 2026 - 1970
@@ -1289,13 +857,7 @@ Fakat API'de yönetmenin yaşını da göstermek isteyebiliriz. Basitçe yıl ü
 56
 ```
 
-## Örnek 86
-
-gibi bir değer hesaplanabilir.
-
-Bu `56` değerini doğrudan veritabanına kaydettiğimizi düşünelim.
-
-Bir yıl sonra:
+## Örnek 84 — Sonraki Adım
 
 ```text
 2027 - 1970
@@ -1303,21 +865,13 @@ Bir yıl sonra:
 57
 ```
 
-## Örnek 87
-
-olacaktır.
-
-Ama veritabanındaki:
+## Örnek 85 — Sonraki Adım
 
 ```text
 age: 56
 ```
 
-## Örnek 88
-
-değeri kendiliğinden değişmez. Onu ayrıca güncellememiz gerekir.
-
-Burada iki farklı tür bilgi görüyoruz:
+## Örnek 86 — Sonraki Adım
 
 ```text
 birthYear

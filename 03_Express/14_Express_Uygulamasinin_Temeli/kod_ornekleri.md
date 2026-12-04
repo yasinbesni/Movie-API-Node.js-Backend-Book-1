@@ -1,26 +1,14 @@
-# Bölüm 14 — Kitaptaki örnekler
+# Bölüm 14 — Kitaptaki Kod ve Komut Örnekleri
 
-Örnekler kitaptaki sırayla verilmiştir. Açıklama ve tasarım karşılaştırmalarını kalıcı uygulama dosyalarıyla karıştırmayın.
+Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuzla karşılaştırabilirsiniz. Kodları, terminal komutlarını ve örnek çıktıları kitaptaki açıklamalarıyla birlikte takip edin. Bölüme ait dosyalara ve kullanım adımlarına [bölüm rehberinden](README.md) ulaşabilirsiniz.
 
-## Örnek 1
-
-# Express Uygulamasının Temeli
-
-## index.js Artık Ne Yapacak?
-
-Bir önceki bölümde
-
-Express'i mevcut:
+## Örnek 1 — index.js Artık Ne Yapacak?
 
 ```text
 movie-api
 ```
 
-## Örnek 2
-
-projemize ekledik.
-
-Artık proje klasörümüzde:
+## Örnek 2 — index.js Artık Ne Yapacak?
 
 ```text
 node_modules/
@@ -28,33 +16,7 @@ package.json
 package-lock.json
 ```
 
-## Örnek 3
-
-yapıları bulunuyor
-
-ve `package.json` içinde
-
-Express bir bağımlılık olarak kayıtlı.
-
-Fakat henüz
-
-Express'i kullanan bir uygulama yazmadık.
-
-`index.js` dosyamız ise
-
-Node.js bölümlerinden beri bizimle.
-
-Şimdiye kadar bu dosyada
-
-basit JavaScript kodları çalıştırdık.
-
-Artık aynı dosyayı
-
-Express uygulamamızın başlangıç noktası
-
-hâline getireceğiz.
-
-Mevcut proje yapımız yaklaşık olarak şöyledir:
+## Örnek 3 — index.js Artık Ne Yapacak?
 
 ```text
 movie-api/
@@ -67,31 +29,13 @@ movie-api/
 └── package-lock.json
 ```
 
-## Örnek 4
-
-Modül konusunu öğrenmek için oluşturduğumuz
-
-diğer dosyalar şimdilik projede kalabilir.
-
-Bu bölümde odaklanacağımız dosya:
+## Örnek 4 — index.js Artık Ne Yapacak?
 
 ```text
 index.js
 ```
 
-## Örnek 5
-
-olacak.
-
-`index.js` içindeki
-
-önceki alıştırma kodlarını kaldırıp
-
-ilk Express uygulamamızı yazacağız.
-
-## Kodun Tamamını Önce Görelim
-
-`index.js` dosyasına:
+## Örnek 5 — Kodun Tamamını Önce Görelim
 
 ```js
 import express from "express";
@@ -107,13 +51,7 @@ app.listen(3000, () => {
 });
 ```
 
-## Örnek 6
-
-kodunu yazalım.
-
-İlk bakışta
-
-birkaç yeni parça görüyoruz.
+## Örnek 6 — Kodun Tamamını Önce Görelim
 
 ```text
 import express from "express";
@@ -137,71 +75,31 @@ app.listen(...)
 Uygulamanın Request beklemeye başlamasını sağla.
 ```
 
-## Örnek 7
-
-Bu bölümün amacı
-
-her ayrıntıyı bir anda ezberlemek değildir.
-
-Önce uygulamanın temel iskeletini anlayacağız.
-
-Route yapısını ise
-
-bir sonraki bölümde
-
-çok daha yakından inceleyeceğiz.
-
-## Kurduğumuz Express Paketine Nasıl Ulaşıyoruz?
-
-İlk satır:
+## Örnek 7 — Kurduğumuz Express Paketine Nasıl Ulaşıyoruz?
 
 ```js
 import express from "express";
 ```
 
-## Örnek 8
-
-11. bölümde öğrendiğimiz
-
-`import` bilgisinin
-
-gerçek bir npm paketi üzerindeki kullanımıdır.
-
-Yerel bir dosyada:
+## Örnek 8 — Kurduğumuz Express Paketine Nasıl Ulaşıyoruz?
 
 ```js
 import { movies } from "./movieData.js";
 ```
 
-## Örnek 9
-
-gibi bir yol kullanmıştık.
-
-Burada ise:
+## Örnek 9 — Kurduğumuz Express Paketine Nasıl Ulaşıyoruz?
 
 ```js
 "express"
 ```
 
-## Örnek 10
-
-yazıyoruz.
-
-Başında:
+## Örnek 10 — Kurduğumuz Express Paketine Nasıl Ulaşıyoruz?
 
 ```text
 ./
 ```
 
-## Örnek 11
-
-bulunmuyor.
-
-Çünkü Express,
-
-bizim oluşturduğumuz yerel bir dosya değildir.
-
-npm ile kurduğumuz bir pakettir.
+## Örnek 11 — Kurduğumuz Express Paketine Nasıl Ulaşıyoruz?
 
 ```text
 "./movieData.js"
@@ -213,31 +111,13 @@ Yerel dosya
 Kurulu npm paketi
 ```
 
-## Örnek 12
-
-Bu nedenle:
+## Örnek 12 — Kurduğumuz Express Paketine Nasıl Ulaşıyoruz?
 
 ```js
 import express from "express";
 ```
 
-## Örnek 13
-
-satırıyla
-
-kurduğumuz Express paketini
-
-`index.js` dosyamızda kullanmaya başlarız.
-
-Burada `import` kavramını
-
-yeniden öğrenmiyoruz.
-
-Daha önce öğrendiğimiz modül sistemini
-
-gerçek bir npm paketinde uyguluyoruz.
-
-🧠 Akılda Kalsın
+## Örnek 13 — Kurduğumuz Express Paketine Nasıl Ulaşıyoruz?
 
 ```text
 npm install express
@@ -250,101 +130,49 @@ Kurulu Express paketini
 bu dosyada kullanmamızı sağlar.
 ```
 
-## Örnek 14
-
-## Express Uygulaması Nasıl Oluşuyor?
-
-Express paketine ulaştık.
-
-Şimdi kendi Express uygulamamızı
-
-oluşturmamız gerekir.
-
-Bunu:
+## Örnek 14 — Express Uygulaması Nasıl Oluşuyor?
 
 ```js
 const app = express();
 ```
 
-## Örnek 15
-
-satırıyla yapıyoruz.
-
-Sağ taraftan başlayalım:
+## Örnek 15 — Express Uygulaması Nasıl Oluşuyor?
 
 ```js
 express()
 ```
 
-## Örnek 16
-
-Buradaki parantezler,
-
-`express` fonksiyonunu çağırdığımızı gösterir.
-
-Bu çağrı sonucunda
-
-bir Express uygulaması elde ederiz.
-
-Oluşan uygulamaya
-
-daha sonra tekrar ulaşabilmek için
-
-onu bir değişkende saklarız:
+## Örnek 16 — Express Uygulaması Nasıl Oluşuyor?
 
 ```js
 const app = express();
 ```
 
-## Örnek 17
-
-Buradaki:
+## Örnek 17 — Express Uygulaması Nasıl Oluşuyor?
 
 ```text
 app
 ```
 
-## Örnek 18
-
-adı,
-
-İngilizcedeki:
+## Örnek 18 — Express Uygulaması Nasıl Oluşuyor?
 
 ```text
 application
 ```
 
-## Örnek 19
-
-yani:
+## Örnek 19 — Express Uygulaması Nasıl Oluşuyor?
 
 ```text
 uygulama
 ```
 
-## Örnek 20
-
-kelimesinin yaygın bir kısaltmasıdır.
-
-Değişkenin adının teknik olarak
-
-mutlaka `app` olması gerekmez.
-
-Fakat Express projelerinde
-
-bu kullanım çok yaygındır.
-
-Bu kitapta da:
+## Örnek 20 — Express Uygulaması Nasıl Oluşuyor?
 
 ```js
 const app = express();
 ```
 
-## Örnek 21
-
-kullanacağız.
-
-Şu üç parçayı birbirinden ayıralım:
+## Örnek 21 — Express Uygulaması Nasıl Oluşuyor?
 
 ```text
 express
@@ -362,23 +190,7 @@ Oluşturulan uygulamaya
 ulaştığımız değişken
 ```
 
-## Örnek 22
-
-Bundan sonraki birçok Express işlemini
-
-`app` üzerinden gerçekleştireceğiz.
-
-## İlk Request Kuralımızı Ekleyelim
-
-Uygulamayı oluşturduk.
-
-Fakat şu anda
-
-bir Request geldiğinde
-
-ne cevap vereceğini bilmiyor.
-
-Kodumuzdaki:
+## Örnek 22 — İlk Request Kuralımızı Ekleyelim
 
 ```js
 app.get("/", (req, res) => {
@@ -386,23 +198,7 @@ app.get("/", (req, res) => {
 });
 ```
 
-## Örnek 23
-
-bölümü,
-
-ilk Request kuralımızdır.
-
-Şimdilik bunu
-
-tek tek bütün ayrıntılarıyla
-
-parçalamayacağız.
-
-Bunun için bir sonraki bölümde
-
-**Route** kavramını öğreneceğiz.
-
-Bu bölümde şu kadarını bilmemiz yeterlidir:
+## Örnek 23 — İlk Request Kuralımızı Ekleyelim
 
 ```text
 GET /
@@ -418,40 +214,26 @@ res.send(...)
 Response gönderilir.
 ```
 
-## Örnek 24
-
-Kodun içindeki:
+## Örnek 24 — İlk Request Kuralımızı Ekleyelim
 
 ```js
 req
 ```
 
-## Örnek 25
-
-gelen Request'i temsil eder.
+## Örnek 25 — İlk Request Kuralımızı Ekleyelim
 
 ```js
 res
 ```
 
-## Örnek 26
-
-ise Response oluştururken
-
-kullandığımız nesnedir.
-
-Yani daha önce öğrendiğimiz:
+## Örnek 26 — İlk Request Kuralımızı Ekleyelim
 
 ```text
 Request
 Response
 ```
 
-## Örnek 27
-
-kavramları artık
-
-gerçek kodun içinde karşımıza çıkıyor.
+## Örnek 27 — İlk Request Kuralımızı Ekleyelim
 
 ```text
 Request
@@ -463,63 +245,25 @@ Response
 res
 ```
 
-## Örnek 28
-
-Bu bölümde `req` içindeki
-
-bütün bilgileri incelemeyeceğiz.
-
-Aynı şekilde
-
-`app.get()` yapısını da
-
-bir sonraki bölümde ayrıntılı olarak öğreneceğiz.
-
-Şimdilik amacımız
-
-ilk çalışan Express uygulamasını kurmaktır.
-
-## İlk Response'umuzu Gönderelim
-
-İlk Request kuralımızın içinde:
+## Örnek 28 — İlk Response'umuzu Gönderelim
 
 ```js
 res.send("Merhaba Express!");
 ```
 
-## Örnek 29
-
-satırı bulunuyor.
-
-Buradaki:
+## Örnek 29 — İlk Response'umuzu Gönderelim
 
 ```js
 res.send()
 ```
 
-## Örnek 30
-
-Express aracılığıyla
-
-bir Response göndermemizi sağlar.
-
-Parantezlerin içindeki:
+## Örnek 30 — İlk Response'umuzu Gönderelim
 
 ```text
 Merhaba Express!
 ```
 
-## Örnek 31
-
-metni,
-
-Response'un Body bölümünde
-
-istemciye gönderilir.
-
-Daha önce öğrendiğimiz kavram
-
-şimdi kod karşılığına kavuştu:
+## Örnek 31 — İlk Response'umuzu Gönderelim
 
 ```text
 Response
@@ -531,19 +275,7 @@ Response Body
 res.send("Merhaba Express!");
 ```
 
-## Örnek 32
-
-Tarayıcı bu Response'u aldığında
-
-Body içindeki metni
-
-ekranda gösterebilir.
-
-## Uygulama Neden Hemen Bitmeyecek?
-
-Node.js ile ilk programımızı çalıştırdığımızda
-
-şöyle bir durum görmüştük:
+## Örnek 32 — Uygulama Neden Hemen Bitmeyecek?
 
 ```text
 Program başlar.
@@ -555,21 +287,7 @@ Kod çalışır.
 Program sona erer.
 ```
 
-## Örnek 33
-
-O bölümde
-
-bir web sunucusunun farklı davranacağını söylemiştik.
-
-İşte şimdi o noktaya geldik.
-
-Bir web uygulamasının
-
-tek bir işlemi yapıp kapanmasını istemeyiz.
-
-Yeni Request'ler gelebilir.
-
-Uygulamamızın:
+## Örnek 33 — Uygulama Neden Hemen Bitmeyecek?
 
 ```text
 Request beklemesi,
@@ -582,11 +300,7 @@ sonra yeni Request'leri
 beklemeye devam etmesi
 ```
 
-## Örnek 34
-
-gerekir.
-
-Bunun için:
+## Örnek 34 — Uygulama Neden Hemen Bitmeyecek?
 
 ```js
 app.listen(3000, () => {
@@ -594,41 +308,19 @@ app.listen(3000, () => {
 });
 ```
 
-## Örnek 35
-
-kodunu kullanıyoruz.
-
-## app.listen() Ne Yapıyor?
-
-Önce şu kısmı ele alalım:
+## Örnek 35 — app.listen() Ne Yapıyor?
 
 ```js
 app.listen(3000)
 ```
 
-## Örnek 36
-
-`app.listen()`,
-
-Express uygulamasının
-
-gelen bağlantıları dinlemeye başlamasını
-
-ve Request beklemesini sağlar.
-
-Parantez içindeki:
+## Örnek 36 — app.listen() Ne Yapıyor?
 
 ```text
 3000
 ```
 
-## Örnek 37
-
-uygulamanın hangi portta
-
-dinleyeceğini belirtir.
-
-Akışı şöyle düşünebiliriz:
+## Örnek 37 — app.listen() Ne Yapıyor?
 
 ```text
 app.listen(3000)
@@ -640,27 +332,19 @@ Uygulama çalışmaya devam eder.
 Yeni Request'leri bekler.
 ```
 
-## Örnek 38
-
-Bu,
-
-Node.js bölümünde gördüğümüz
-
-basit programdan önemli bir farktır.
+## Örnek 38 — app.listen() Ne Yapıyor?
 
 ```text
 Basit program
 ↓
 İşini tamamlayıp sona erebilir.
 
-Web uygulaması
+Backend uygulaması
 ↓
 Yeni Request'leri beklemeye devam eder.
 ```
 
-## Örnek 39
-
-Kodun ikinci bölümü:
+## Örnek 39 — app.listen() Ne Yapıyor?
 
 ```js
 () => {
@@ -668,35 +352,13 @@ Kodun ikinci bölümü:
 }
 ```
 
-## Örnek 40
-
-uygulama dinlemeye başladığında
-
-çalışan callback fonksiyonudur.
-
-Terminalde:
+## Örnek 40 — app.listen() Ne Yapıyor?
 
 ```text
 Server 3000 portunda çalışıyor.
 ```
 
-## Örnek 41
-
-mesajını görürüz.
-
-Bu mesaj,
-
-kullanıcıya gönderilen bir Response değildir.
-
-Yalnızca geliştirici olarak bize
-
-uygulamanın çalışmaya başladığını bildirir.
-
-## Uygulamamızı Nasıl Çalıştıracağız?
-
-10. bölümde
-
-`package.json` içine şu script'i eklemiştik:
+## Örnek 41 — Uygulamamızı Nasıl Çalıştıracağız?
 
 ```json
 {
@@ -706,45 +368,25 @@ uygulamanın çalışmaya başladığını bildirir.
 }
 ```
 
-## Örnek 42
-
-Bu nedenle artık
-
-`node index.js` komutunu
-
-her seferinde doğrudan yazmak zorunda değiliz.
-
-Proje klasöründeki terminalde:
+## Örnek 42 — Uygulamamızı Nasıl Çalıştıracağız?
 
 ```bash
 npm start
 ```
 
-## Örnek 43
-
-komutunu çalıştıralım.
-
-npm,
-
-`package.json` içindeki:
+## Örnek 43 — Uygulamamızı Nasıl Çalıştıracağız?
 
 ```text
 start
 ```
 
-## Örnek 44
-
-script'ini bulur
-
-ve arka planda:
+## Örnek 44 — Uygulamamızı Nasıl Çalıştıracağız?
 
 ```bash
 node index.js
 ```
 
-## Örnek 45
-
-komutunu çalıştırır.
+## Örnek 45 — Uygulamamızı Nasıl Çalıştıracağız?
 
 ```text
 npm start
@@ -756,77 +398,37 @@ package.json
 Node.js index.js dosyasını çalıştırır.
 ```
 
-## Örnek 46
-
-Terminalde:
+## Örnek 46 — Uygulamamızı Nasıl Çalıştıracağız?
 
 ```text
 Server 3000 portunda çalışıyor.
 ```
 
-## Örnek 47
-
-mesajını görmeliyiz.
-
-Bu kez program hemen sona ermez.
-
-Çünkü:
+## Örnek 47 — Uygulamamızı Nasıl Çalıştıracağız?
 
 ```js
 app.listen(3000)
 ```
 
-## Örnek 48
-
-uygulamanın
-
-Request beklemeye devam etmesini sağlar.
-
-## Uygulamaya Tarayıcıdan Ulaşalım
-
-Sunucumuz çalışıyor.
-
-Şimdi tarayıcıyı açalım
-
-ve adres çubuğuna:
+## Örnek 48 — Uygulamaya Tarayıcıdan Ulaşalım
 
 ```text
 http://localhost:3000
 ```
 
-## Örnek 49
-
-yazalım.
-
-Ekranda:
+## Örnek 49 — Uygulamaya Tarayıcıdan Ulaşalım
 
 ```text
 Merhaba Express!
 ```
 
-## Örnek 50
-
-yazısını görmeliyiz.
-
-İlk Express uygulamamız çalıştı.
-
-Peki:
+## Örnek 50 — Uygulamaya Tarayıcıdan Ulaşalım
 
 ```text
 localhost:3000
 ```
 
-## Örnek 51
-
-ne anlama geliyor?
-
-## localhost Nedir?
-
-`localhost`,
-
-bu örnekte
-
-kendi bilgisayarımızı ifade eder.
+## Örnek 51 — localhost Nedir?
 
 ```text
 localhost
@@ -834,61 +436,25 @@ localhost
 Bu bilgisayar
 ```
 
-## Örnek 52
-
-Express uygulamamız
-
-şu anda başka bir uzak sunucuda değil,
-
-kendi bilgisayarımızda çalışıyor.
-
-Tarayıcıya:
+## Örnek 52 — localhost Nedir?
 
 ```text
 http://localhost:3000
 ```
 
-## Örnek 53
-
-yazdığımızda
-
-kendi bilgisayarımızda çalışan
-
-uygulamaya ulaşmaya çalışıyoruz.
-
-## 3000 Nedir?
-
-Bilgisayarımızda
-
-aynı anda birçok uygulama
-
-ağ üzerinden bağlantı bekleyebilir.
-
-Port numarası,
-
-hangi uygulamaya ulaşmak istediğimizi
-
-ayırt etmeye yardımcı olur.
-
-Biz uygulamamızı:
+## Örnek 53 — 3000 Nedir?
 
 ```js
 app.listen(3000)
 ```
 
-## Örnek 54
-
-ile başlattığımız için
-
-tarayıcıdan da:
+## Örnek 54 — 3000 Nedir?
 
 ```text
 http://localhost:3000
 ```
 
-## Örnek 55
-
-adresine gideriz.
+## Örnek 55 — 3000 Nedir?
 
 ```text
 localhost
@@ -900,13 +466,7 @@ Hangi bilgisayar?
 O bilgisayardaki hangi port?
 ```
 
-## Örnek 56
-
-Portu,
-
-başlangıç seviyesinde
-
-bir binadaki kapı numarası gibi düşünebiliriz.
+## Örnek 56 — 3000 Nedir?
 
 ```text
 localhost
@@ -918,15 +478,7 @@ Bina
 Kapı numarası
 ```
 
-## Örnek 57
-
-`3000`,
-
-Express'in zorunlu tuttuğu
-
-özel bir port değildir.
-
-Örneğin:
+## Örnek 57 — 3000 Nedir?
 
 ```js
 app.listen(5000, () => {
@@ -934,57 +486,31 @@ app.listen(5000, () => {
 });
 ```
 
-## Örnek 58
-
-kullansaydık
-
-uygulamaya:
+## Örnek 58 — 3000 Nedir?
 
 ```text
 http://localhost:5000
 ```
 
-## Örnek 59
-
-adresinden ulaşırdık.
-
-Bu kitapta şimdilik:
+## Örnek 59 — 3000 Nedir?
 
 ```text
 3000
 ```
 
-## Örnek 60
-
-portunu kullanmaya devam edeceğiz.
-
-## Tarayıcıda Adresi Açınca Ne Oldu?
-
-Şimdi gerçekleşen yolculuğu
-
-baştan sona takip edelim.
-
-Tarayıcı:
+## Örnek 60 — Tarayıcı İlk İsteği Nasıl Gönderdi?
 
 ```text
 http://localhost:3000
 ```
 
-## Örnek 61
-
-adresine gitti.
-
-Ana yol için:
+## Örnek 61 — Tarayıcı İlk İsteği Nasıl Gönderdi?
 
 ```text
 /
 ```
 
-## Örnek 62
-
-bir GET Request'i gönderdi.
-
-Express uygulamamızda:
+## Örnek 62 — Tarayıcı İlk İsteği Nasıl Gönderdi?
 
 ```js
 app.get("/", (req, res) => {
@@ -992,25 +518,13 @@ app.get("/", (req, res) => {
 });
 ```
 
-## Örnek 63
-
-kodu bulunuyordu.
-
-Bu kod Request'i karşıladı
-
-ve:
+## Örnek 63 — Tarayıcı İlk İsteği Nasıl Gönderdi?
 
 ```text
 Merhaba Express!
 ```
 
-## Örnek 64
-
-Response'unu gönderdi.
-
-Tarayıcı da
-
-gelen Response'u ekranda gösterdi.
+## Örnek 64 — Tarayıcı İlk İsteği Nasıl Gönderdi?
 
 ```text
 Tarayıcı
@@ -1028,11 +542,7 @@ Response
 Tarayıcı
 ```
 
-## Örnek 65
-
-İlk bölümlerde
-
-teorik olarak takip ettiğimiz:
+## Örnek 65 — Tarayıcı İlk İsteği Nasıl Gönderdi?
 
 ```text
 Request
@@ -1042,51 +552,66 @@ Backend
 Response
 ```
 
-## Örnek 66
+## Örnek 66 — Kodu Kaydettik, Peki Yanıt Neden Değişmedi?
 
-yolculuğu artık
+```js
+res.send("İlk değişikliğimiz hazır!");
+```
 
-kendi bilgisayarımızda gerçekten çalışıyor.
+## Örnek 67 — Kodu Kaydettik, Peki Yanıt Neden Değişmedi?
 
-## Bölüm Özeti
+```bash
+npm start
+```
 
-Bu bölümde
+## Örnek 68 — nodemon ile Değişiklikleri Daha Kolay Deneyelim
 
-daha önce oluşturduğumuz:
+```bash
+npm install --save-dev nodemon
+```
+
+## Örnek 69 — nodemon ile Değişiklikleri Daha Kolay Deneyelim
+
+```json
+{
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  }
+}
+```
+
+## Örnek 70 — nodemon ile Değişiklikleri Daha Kolay Deneyelim
+
+```bash
+npm run dev
+```
+
+## Örnek 71 — Aynı Değişikliği Bu Kez Otomatik Yeniden Başlatmayla Görelim
+
+```js
+res.send("Bu kez nodemon ile yenilendi!");
+```
+
+## Örnek 72 — Bölüm Özeti
 
 ```text
 index.js
 ```
 
-## Örnek 67
-
-dosyasını
-
-ilk Express uygulamamızın
-
-başlangıç noktası hâline getirdik.
-
-Express'i:
+## Örnek 73 — Bölüm Özeti
 
 ```js
 import express from "express";
 ```
 
-## Örnek 68
-
-ile dosyamıza aldık.
-
-Ardından:
+## Örnek 74 — Bölüm Özeti
 
 ```js
 const app = express();
 ```
 
-## Örnek 69
-
-ile Express uygulamamızı oluşturduk.
-
-İlk Request kuralımızı:
+## Örnek 75 — Bölüm Özeti
 
 ```js
 app.get("/", (req, res) => {
@@ -1094,53 +619,25 @@ app.get("/", (req, res) => {
 });
 ```
 
-## Örnek 70
-
-şeklinde yazdık.
-
-`req` değerinin Request'i,
-
-`res` değerinin ise Response tarafını
-
-temsil ettiğini gördük.
-
-Uygulamamızın
-
-Request beklemeye başlaması için:
+## Örnek 76 — Bölüm Özeti
 
 ```js
 app.listen(3000)
 ```
 
-## Örnek 71
-
-kullandık.
-
-Ve 10. bölümde oluşturduğumuz:
+## Örnek 77 — Bölüm Özeti
 
 ```bash
 npm start
 ```
 
-## Örnek 72
-
-komutuyla
-
-uygulamamızı çalıştırdık.
-
-Son olarak tarayıcıdan:
+## Örnek 78 — Bölüm Özeti
 
 ```text
 http://localhost:3000
 ```
 
-## Örnek 73
-
-adresine giderek
-
-ilk Response'umuzu gördük.
-
-🧠 Akılda Kalsın
+## Örnek 79 — Bölüm Özeti
 
 ```text
 import express from "express"
@@ -1173,25 +670,13 @@ npm start
 index.js dosyasını çalıştır.
 ```
 
-## Örnek 74
-
-## Sonraki Adım
-
-Uygulamamız artık çalışıyor.
-
-Fakat şu anda yalnızca:
+## Örnek 80 — Sonraki Adım
 
 ```text
 /
 ```
 
-## Örnek 75
-
-yoluna gelen Request için
-
-bir işlem tanımladık.
-
-Gerçek bir web uygulamasında ise:
+## Örnek 81 — Sonraki Adım
 
 ```text
 /movies
