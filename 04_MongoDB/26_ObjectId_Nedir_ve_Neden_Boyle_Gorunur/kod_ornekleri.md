@@ -293,9 +293,9 @@ Arrival
 ## Örnek 39 — Üçüncü Bileşen: Sayaç
 
 ```text
-zaman bilgisi aynı olabilir.
+zaman bilgisi aynıdır.
 
-rastgele değer aynı olabilir.
+rastgele değer aynıdır.
 ```
 
 ## Örnek 40 — Üçüncü Bileşen: Sayaç

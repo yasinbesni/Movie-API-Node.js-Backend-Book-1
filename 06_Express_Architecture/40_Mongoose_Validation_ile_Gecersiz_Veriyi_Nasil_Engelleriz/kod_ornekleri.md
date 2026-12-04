@@ -1107,7 +1107,7 @@ validation otomatik çalışır
 
 doğrudan update sorgusu
 ↓
-update validator'ları ayrıca etkinleştirmek gerekebilir
+update validator'ları varsayılan olarak kapalıdır
 ```
 
 ## Örnek 119 — required Her Alan İçin Zorunlu mu?
