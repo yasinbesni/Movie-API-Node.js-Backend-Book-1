@@ -42,10 +42,16 @@ Mongoose validation
 MongoDB
 ```
 
-## Örnek 4 — Mongoose'un Kabul Edebildiği Ama API'de İstemeyebileceğimiz Değerler
+## Örnek 4 — İstek Gövdesinin Tamamını Kontrol Etmek
 
 ```js
 export const createMovie = async (req, res) => {
+  if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+    return res.status(400).json({
+      message: "Film bilgilerini bir JSON nesnesi olarak gönderin.",
+    });
+  }
+
   const {
     title,
     releaseYear,
@@ -67,7 +73,17 @@ export const createMovie = async (req, res) => {
 };
 ```
 
-## Örnek 5 — Mongoose'un Kabul Edebildiği Ama API'de İstemeyebileceğimiz Değerler
+## Örnek 5 — İstek Gövdesinin Tamamını Kontrol Etmek
+
+```json
+{
+  "title": "Dune",
+  "releaseYear": 2021,
+  "voteAvarage": 8.3
+}
+```
+
+## Örnek 6 — Movie API'nin Alan Kuralları
 
 ```json
 {
@@ -77,7 +93,7 @@ export const createMovie = async (req, res) => {
 }
 ```
 
-## Örnek 6 — `title: "   "`
+## Örnek 7 — Film Adında Yalnızca Boşluk Bulunması
 
 ```json
 {
@@ -85,7 +101,7 @@ export const createMovie = async (req, res) => {
 }
 ```
 
-## Örnek 7 — `title: "   "`
+## Örnek 8 — Film Adında Yalnızca Boşluk Bulunması
 
 ```json
 {
@@ -93,7 +109,7 @@ export const createMovie = async (req, res) => {
 }
 ```
 
-## Örnek 8 — `title: "   "`
+## Örnek 9 — Film Adında Yalnızca Boşluk Bulunması
 
 ```text
 title
@@ -103,7 +119,7 @@ yalnızca gönderilmiş olmak yetmez
 en az bir gerçek karakter içermeli
 ```
 
-## Örnek 9 — `releaseYear: "2014"`
+## Örnek 10 — Yılın JSON Number Olarak Gönderilmesi
 
 ```text
 "2014"
@@ -113,7 +129,7 @@ Mongoose casting
 2014
 ```
 
-## Örnek 10 — `releaseYear: "2014"`
+## Örnek 11 — Yılın JSON Number Olarak Gönderilmesi
 
 ```text
 releaseYear
@@ -121,19 +137,19 @@ releaseYear
 JSON Body içinde gerçekten Number olarak gönderilmeli
 ```
 
-## Örnek 11 — `releaseYear: "2014"`
+## Örnek 12 — Yılın JSON Number Olarak Gönderilmesi
 
 ```json
 { "releaseYear": 2014 }
 ```
 
-## Örnek 12 — `releaseYear: "2014"`
+## Örnek 13 — Yılın JSON Number Olarak Gönderilmesi
 
 ```json
 { "releaseYear": "2014" }
 ```
 
-## Örnek 13 — `releaseYear: "2014"`
+## Örnek 14 — Yılın JSON Number Olarak Gönderilmesi
 
 ```text
 Mongoose
@@ -145,7 +161,7 @@ Request validation
 İstemci endpoint'in beklediği veri biçimini gönderdi mi?
 ```
 
-## Örnek 14 — Önce Aynı Kontrolü `if` ile Yapalım
+## Örnek 15 — Önce Aynı Kontrolü `if` ile Yapalım
 
 ```text
 title
@@ -167,9 +183,25 @@ gönderildiyse Number olmalı
 0–10 arasında olmalı
 ```
 
-## Örnek 15 — Önce Aynı Kontrolü `if` ile Yapalım
+## Örnek 16 — Önce Aynı Kontrolü `if` ile Yapalım
 
 ```js
+const allowedFields = [
+  "title",
+  "releaseYear",
+  "voteAverage",
+];
+
+const unknownField = Object.keys(req.body).find(
+  (field) => !allowedFields.includes(field),
+);
+
+if (unknownField !== undefined) {
+  return res.status(400).json({
+    message: `Desteklenmeyen alan: ${unknownField}`,
+  });
+}
+
 const {
   title,
   releaseYear,
@@ -213,7 +245,7 @@ if (
 }
 ```
 
-## Örnek 16 — Önce Aynı Kontrolü `if` ile Yapalım
+## Örnek 17 — Önce Aynı Kontrolü `if` ile Yapalım
 
 ```text
 Request geldi
@@ -225,7 +257,7 @@ hata varsa 400 döndür
 geçerliyse kayıt işlemine devam et
 ```
 
-## Örnek 17 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
+## Örnek 18 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
 
 ```js
 if (voteAverage !== undefined) {
@@ -242,7 +274,7 @@ if (voteAverage !== undefined) {
 }
 ```
 
-## Örnek 18 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
+## Örnek 19 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
 
 ```text
 POST /movies
@@ -258,20 +290,20 @@ releaseYear kontrolü
 voteAverage kontrolü
 ```
 
-## Örnek 19 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
+## Örnek 20 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
 
 ```text
 film oluştur
 film güncelle
 ```
 
-## Örnek 20 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
+## Örnek 21 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
 
 ```text
 title en fazla 120 karakter olsun
 ```
 
-## Örnek 21 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
+## Örnek 22 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
 
 ```text
 Request Body kuralları
@@ -285,7 +317,7 @@ aynı kurallar tekrar kullanılabilsin
 validation sonucu düzenli biçimde alınabilsin
 ```
 
-## Örnek 22 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
+## Örnek 23 — `if` Kontrolleri Büyümeye Başladığında Ne Olur?
 
 ```text
 createMovieSchema
@@ -295,7 +327,7 @@ releaseYear nasıl olmalı?
 voteAverage nasıl olmalı?
 ```
 
-## Örnek 23 — Request Doğrulaması Akışta Nereye Oturacak?
+## Örnek 24 — Request Doğrulaması Akışta Nereye Oturacak?
 
 ```text
 HTTP Request
@@ -311,7 +343,7 @@ Mongoose validation
 MongoDB
 ```
 
-## Örnek 24 — Joi Geldiğinde Mongoose Validation Neden Hâlâ Kalıyor?
+## Örnek 25 — Joi Geldiğinde Mongoose Validation Neden Hâlâ Kalıyor?
 
 ```text
 HTTP Request
@@ -327,32 +359,32 @@ Movie Document'ın Schema kuralları
 MongoDB
 ```
 
-## Örnek 25 — Joi'yi Projeye Ekleyelim
+## Örnek 26 — Joi'yi Projeye Ekleyelim
 
 ```bash
 npm install joi
 ```
 
-## Örnek 26 — Joi'yi Projeye Ekleyelim
+## Örnek 27 — Joi'yi Projeye Ekleyelim
 
 ```js
 import Joi from "joi";
 ```
 
-## Örnek 27 — Joi'yi Projeye Ekleyelim
+## Örnek 28 — Joi'yi Projeye Ekleyelim
 
 ```text
 package.json
 package-lock.json
 ```
 
-## Örnek 28 — İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
+## Örnek 29 — İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
 
 ```text
 src/validation/movieSchemas.js
 ```
 
-## Örnek 29 — İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
+## Örnek 30 — İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
 
 ```js
 import Joi from "joi";
@@ -372,7 +404,7 @@ export const createMovieSchema = Joi.object({
 }).required();
 ```
 
-## Örnek 30 — İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
+## Örnek 31 — İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
 
 ```js
 Joi.object({
@@ -380,7 +412,7 @@ Joi.object({
 })
 ```
 
-## Örnek 31 — İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
+## Örnek 32 — İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
 
 ```text
 doğrulayacağımız değer
@@ -390,7 +422,7 @@ bir object olmalı
 object içindeki alanların kuralları burada tanımlanacak
 ```
 
-## Örnek 32 — İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
+## Örnek 33 — İlk Joi Schema'mızı Doğrudan Movie Üzerinden Yazalım
 
 ```text
 title
@@ -398,7 +430,7 @@ releaseYear
 voteAverage
 ```
 
-## Örnek 33 — `title`
+## Örnek 34 — `title`
 
 ```js
 title: Joi.string()
@@ -406,7 +438,7 @@ title: Joi.string()
   .required(),
 ```
 
-## Örnek 34 — `title`
+## Örnek 35 — `title`
 
 ```text
 title
@@ -418,25 +450,25 @@ içinde en az bir boşluk olmayan karakter bulunmalı
 alan mutlaka gönderilmeli
 ```
 
-## Örnek 35 — `title`
+## Örnek 36 — `title`
 
 ```js
 .pattern(/\S/)
 ```
 
-## Örnek 36 — `title`
+## Örnek 37 — `title`
 
 ```js
 /\S/
 ```
 
-## Örnek 37 — `title`
+## Örnek 38 — `title`
 
 ```text
 \S
 ```
 
-## Örnek 38 — `title`
+## Örnek 39 — `title`
 
 ```text
 title içinde
@@ -444,7 +476,7 @@ title içinde
 en az bir whitespace olmayan karakter var mı?
 ```
 
-## Örnek 39 — `title`
+## Örnek 40 — `title`
 
 ```text
 "   "
@@ -454,7 +486,7 @@ sadece whitespace
 pattern eşleşmez
 ```
 
-## Örnek 40 — `title`
+## Örnek 41 — `title`
 
 ```text
 "Dune"
@@ -464,7 +496,7 @@ D, u, n, e whitespace değildir
 pattern eşleşir
 ```
 
-## Örnek 41 — `title`
+## Örnek 42 — `title`
 
 ```json
 {
@@ -472,7 +504,7 @@ pattern eşleşir
 }
 ```
 
-## Örnek 42 — `title`
+## Örnek 43 — `title`
 
 ```json
 {
@@ -480,7 +512,7 @@ pattern eşleşir
 }
 ```
 
-## Örnek 43 — `releaseYear`
+## Örnek 44 — `releaseYear`
 
 ```js
 releaseYear: Joi.number()
@@ -488,7 +520,7 @@ releaseYear: Joi.number()
   .min(1888),
 ```
 
-## Örnek 44 — `releaseYear`
+## Örnek 45 — `releaseYear`
 
 ```text
 Number
@@ -498,7 +530,7 @@ tam sayı
 1888 veya daha büyük
 ```
 
-## Örnek 45 — `voteAverage`
+## Örnek 46 — `voteAverage`
 
 ```js
 voteAverage: Joi.number()
@@ -506,13 +538,13 @@ voteAverage: Joi.number()
   .max(10),
 ```
 
-## Örnek 46 — `voteAverage`
+## Örnek 47 — `voteAverage`
 
 ```text
 0 <= voteAverage <= 10
 ```
 
-## Örnek 47 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
+## Örnek 48 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```js
 const body = {
@@ -522,7 +554,7 @@ const body = {
 };
 ```
 
-## Örnek 48 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
+## Örnek 49 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```js
 const result = createMovieSchema.validate(
@@ -534,13 +566,13 @@ const result = createMovieSchema.validate(
 );
 ```
 
-## Örnek 49 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
+## Örnek 50 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```text
 true / false
 ```
 
-## Örnek 50 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
+## Örnek 51 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```js
 const {
@@ -555,7 +587,7 @@ const {
 );
 ```
 
-## Örnek 51 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
+## Örnek 52 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```text
 error
@@ -563,7 +595,7 @@ error
 validation başarısızsa hata bilgisi
 ```
 
-## Örnek 52 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
+## Örnek 53 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```text
 value
@@ -571,7 +603,7 @@ value
 validation sonucundaki kullanılabilir değer
 ```
 
-## Örnek 53 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
+## Örnek 54 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```text
 title = "   "
@@ -585,7 +617,7 @@ String
 Number bekleniyor
 ```
 
-## Örnek 54 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
+## Örnek 55 — Az Önceki Hatalı Body'yi Joi ile Deneyelim
 
 ```text
 Request
@@ -595,19 +627,19 @@ Controller'ın asıl işine geçmeden önce
 API sözleşmesine göre kontrol edildi
 ```
 
-## Örnek 55 — `convert: false` Neden Özellikle Önemli?
+## Örnek 56 — `convert: false` Neden Özellikle Önemli?
 
 ```text
 "2014"
 ```
 
-## Örnek 56 — `convert: false` Neden Özellikle Önemli?
+## Örnek 57 — `convert: false` Neden Özellikle Önemli?
 
 ```js
 convert: false
 ```
 
-## Örnek 57 — `convert: false` Neden Özellikle Önemli?
+## Örnek 58 — `convert: false` Neden Özellikle Önemli?
 
 ```json
 {
@@ -615,7 +647,7 @@ convert: false
 }
 ```
 
-## Örnek 58 — `convert: false` Neden Özellikle Önemli?
+## Örnek 59 — `convert: false` Neden Özellikle Önemli?
 
 ```json
 {
@@ -623,7 +655,7 @@ convert: false
 }
 ```
 
-## Örnek 59 — `abortEarly: false` Neden Kullanıyoruz?
+## Örnek 60 — `abortEarly: false` Neden Kullanıyoruz?
 
 ```json
 {
@@ -633,13 +665,13 @@ convert: false
 }
 ```
 
-## Örnek 60 — `abortEarly: false` Neden Kullanıyoruz?
+## Örnek 61 — `abortEarly: false` Neden Kullanıyoruz?
 
 ```js
 abortEarly: false
 ```
 
-## Örnek 61 — `abortEarly: false` Neden Kullanıyoruz?
+## Örnek 62 — `abortEarly: false` Neden Kullanıyoruz?
 
 ```text
 ilk hata
@@ -651,7 +683,7 @@ diğer alanları da kontrol et
 bulunan validation hatalarını birlikte döndür
 ```
 
-## Örnek 62 — API'nin Tanımadığı Bir Alan Gönderilirse Ne Olacak?
+## Örnek 63 — API'nin Tanımadığı Bir Alan Gönderilirse Ne Olacak?
 
 ```json
 {
@@ -662,13 +694,13 @@ bulunan validation hatalarını birlikte döndür
 }
 ```
 
-## Örnek 63 — API'nin Tanımadığı Bir Alan Gönderilirse Ne Olacak?
+## Örnek 64 — API'nin Tanımadığı Bir Alan Gönderilirse Ne Olacak?
 
 ```text
 isAdmin
 ```
 
-## Örnek 64 — API'nin Tanımadığı Bir Alan Gönderilirse Ne Olacak?
+## Örnek 65 — API'nin Tanımadığı Bir Alan Gönderilirse Ne Olacak?
 
 ```text
 Request Body
@@ -676,25 +708,25 @@ Request Body
 yalnızca endpoint'in bildiği alanlar
 ```
 
-## Örnek 65 — Joi Hata Mesajlarını Nereden Getiriyor?
+## Örnek 66 — Joi Hata Mesajlarını Nereden Getiriyor?
 
 ```text
 hata var
 ```
 
-## Örnek 66 — Joi Hata Mesajlarını Nereden Getiriyor?
+## Örnek 67 — Joi Hata Mesajlarını Nereden Getiriyor?
 
 ```json
 {}
 ```
 
-## Örnek 67 — Joi Hata Mesajlarını Nereden Getiriyor?
+## Örnek 68 — Joi Hata Mesajlarını Nereden Getiriyor?
 
 ```text
 "title" is required
 ```
 
-## Örnek 68 — Joi Hata Mesajlarını Nereden Getiriyor?
+## Örnek 69 — Joi Hata Mesajlarını Nereden Getiriyor?
 
 ```json
 {
@@ -703,31 +735,31 @@ hata var
 }
 ```
 
-## Örnek 69 — Joi Hata Mesajlarını Nereden Getiriyor?
+## Örnek 70 — Joi Hata Mesajlarını Nereden Getiriyor?
 
 ```text
 "releaseYear" must be a number
 ```
 
-## Örnek 70 — Joi Hata Mesajlarını Nereden Getiriyor?
+## Örnek 71 — Joi Hata Mesajlarını Nereden Getiriyor?
 
 ```text
 "voteAverage" must be less than or equal to 10
 ```
 
-## Örnek 71 — Joi Hangi Kuralın Hata Verdiğini de Söyler
+## Örnek 72 — Joi Hangi Kuralın Hata Verdiğini de Söyler
 
 ```text
 type
 ```
 
-## Örnek 72 — Joi Hangi Kuralın Hata Verdiğini de Söyler
+## Örnek 73 — Joi Hangi Kuralın Hata Verdiğini de Söyler
 
 ```js
 .pattern(/\S/)
 ```
 
-## Örnek 73 — Joi Hangi Kuralın Hata Verdiğini de Söyler
+## Örnek 74 — Joi Hangi Kuralın Hata Verdiğini de Söyler
 
 ```js
 {
@@ -737,13 +769,13 @@ type
 }
 ```
 
-## Örnek 74 — Joi Hangi Kuralın Hata Verdiğini de Söyler
+## Örnek 75 — Joi Hangi Kuralın Hata Verdiğini de Söyler
 
 ```text
 string.pattern.base
 ```
 
-## Örnek 75 — Joi Hangi Kuralın Hata Verdiğini de Söyler
+## Örnek 76 — Joi Hangi Kuralın Hata Verdiğini de Söyler
 
 ```text
 any.required
@@ -771,7 +803,7 @@ object.unknown
 Schema'da tanımlanmayan bir alan gönderildi
 ```
 
-## Örnek 76 — Kendi Hata Mesajımızı Yazabilir miyiz?
+## Örnek 77 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```js
 .messages({
@@ -779,7 +811,7 @@ Schema'da tanımlanmayan bir alan gönderildi
 })
 ```
 
-## Örnek 77 — Kendi Hata Mesajımızı Yazabilir miyiz?
+## Örnek 78 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```js
 title: Joi.string()
@@ -797,7 +829,7 @@ title: Joi.string()
   }),
 ```
 
-## Örnek 78 — Kendi Hata Mesajımızı Yazabilir miyiz?
+## Örnek 79 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```text
 string.base hatası oluşursa
@@ -813,19 +845,19 @@ any.required hatası oluşursa
 "title zorunludur."
 ```
 
-## Örnek 79 — Kendi Hata Mesajımızı Yazabilir miyiz?
+## Örnek 80 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```text
 hangi veri geçerli?
 ```
 
-## Örnek 80 — Kendi Hata Mesajımızı Yazabilir miyiz?
+## Örnek 81 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```text
 kural başarısız olduğunda hangi mesaj gösterilecek?
 ```
 
-## Örnek 81 — Kendi Hata Mesajımızı Yazabilir miyiz?
+## Örnek 82 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```js
 releaseYear: Joi.number()
@@ -853,7 +885,7 @@ voteAverage: Joi.number()
   }),
 ```
 
-## Örnek 82 — Kendi Hata Mesajımızı Yazabilir miyiz?
+## Örnek 83 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```text
 Joi default mesajları
@@ -865,7 +897,7 @@ kendi .messages() tanımlarımız
 API dilimize ve sözleşmemize göre özelleştirilebilir
 ```
 
-## Örnek 83 — Kendi Hata Mesajımızı Yazabilir miyiz?
+## Örnek 84 — Kendi Hata Mesajımızı Yazabilir miyiz?
 
 ```js
 export const createMovieSchema = Joi.object({
@@ -909,13 +941,13 @@ export const createMovieSchema = Joi.object({
 }).required();
 ```
 
-## Örnek 84 — Şimdi Joi'yi Gerçek `createMovie` Controller'ında Kullanalım
+## Örnek 85 — Şimdi Joi'yi Gerçek `createMovie` Controller'ında Kullanalım
 
 ```text
 src/controllers/movies.js
 ```
 
-## Örnek 85 — Şimdi Joi'yi Gerçek `createMovie` Controller'ında Kullanalım
+## Örnek 86 — Şimdi Joi'yi Gerçek `createMovie` Controller'ında Kullanalım
 
 ```js
 import {
@@ -923,7 +955,7 @@ import {
 } from "../validation/movieSchemas.js";
 ```
 
-## Örnek 86 — Şimdi Joi'yi Gerçek `createMovie` Controller'ında Kullanalım
+## Örnek 87 — Şimdi Joi'yi Gerçek `createMovie` Controller'ında Kullanalım
 
 ```js
 export const createMovie = async (req, res) => {
@@ -968,7 +1000,7 @@ export const createMovie = async (req, res) => {
 };
 ```
 
-## Örnek 87 — `error.details.map(...)` Ne Yapıyor?
+## Örnek 88 — `error.details.map(...)` Ne Yapıyor?
 
 ```js
 errors: error.details.map(
@@ -976,7 +1008,7 @@ errors: error.details.map(
 ),
 ```
 
-## Örnek 88 — `error.details.map(...)` Ne Yapıyor?
+## Örnek 89 — `error.details.map(...)` Ne Yapıyor?
 
 ```text
 error.details
@@ -988,13 +1020,13 @@ error.details
 ]
 ```
 
-## Örnek 89 — `error.details.map(...)` Ne Yapıyor?
+## Örnek 90 — `error.details.map(...)` Ne Yapıyor?
 
 ```text
 message
 ```
 
-## Örnek 90 — `error.details.map(...)` Ne Yapıyor?
+## Örnek 91 — `error.details.map(...)` Ne Yapıyor?
 
 ```js
 error.details.map(
@@ -1002,7 +1034,7 @@ error.details.map(
 )
 ```
 
-## Örnek 91 — `error.details.map(...)` Ne Yapıyor?
+## Örnek 92 — `error.details.map(...)` Ne Yapıyor?
 
 ```text
 her validation hatasını al
@@ -1012,7 +1044,7 @@ onun message değerini seç
 yalnızca mesajlardan oluşan yeni listeyi oluştur
 ```
 
-## Örnek 92 — `error.details.map(...)` Ne Yapıyor?
+## Örnek 93 — `error.details.map(...)` Ne Yapıyor?
 
 ```text
 req.body
@@ -1026,13 +1058,13 @@ error var mı?
              Movie oluştur
 ```
 
-## Örnek 93 — Neden `req.body` Yerine `value` Kullanıyoruz?
+## Örnek 94 — Neden `req.body` Yerine `value` Kullanıyoruz?
 
 ```js
 value
 ```
 
-## Örnek 94 — Neden `req.body` Yerine `value` Kullanıyoruz?
+## Örnek 95 — Neden `req.body` Yerine `value` Kullanıyoruz?
 
 ```text
 Controller'ın asıl işi
@@ -1040,13 +1072,13 @@ Controller'ın asıl işi
 validation'dan geçmiş veriyle devam et
 ```
 
-## Örnek 95 — 1. Geçerli Request
+## Örnek 96 — 1. Geçerli Request
 
 ```http
 POST http://localhost:3000/movies
 ```
 
-## Örnek 96 — 1. Geçerli Request
+## Örnek 97 — 1. Geçerli Request
 
 ```json
 {
@@ -1056,7 +1088,7 @@ POST http://localhost:3000/movies
 }
 ```
 
-## Örnek 97 — 1. Geçerli Request
+## Örnek 98 — 1. Geçerli Request
 
 ```text
 Joi geçer
@@ -1070,7 +1102,7 @@ film kaydedilir
 201 Created
 ```
 
-## Örnek 98 — 2. `releaseYear` String Gönderelim
+## Örnek 99 — 2. `releaseYear` String Gönderelim
 
 ```json
 {
@@ -1080,7 +1112,7 @@ film kaydedilir
 }
 ```
 
-## Örnek 99 — 2. `releaseYear` String Gönderelim
+## Örnek 100 — 2. `releaseYear` String Gönderelim
 
 ```text
 convert: false
@@ -1092,7 +1124,7 @@ Joi Number bekler
 400 Bad Request
 ```
 
-## Örnek 100 — 3. Birden Fazla Hata Gönderelim
+## Örnek 101 — 3. Birden Fazla Hata Gönderelim
 
 ```json
 {
@@ -1102,7 +1134,7 @@ Joi Number bekler
 }
 ```
 
-## Örnek 101 — 4. Tanımadığımız Alanı Gönderelim
+## Örnek 102 — 4. Tanımadığımız Alanı Gönderelim
 
 ```json
 {
@@ -1111,13 +1143,13 @@ Joi Number bekler
 }
 ```
 
-## Örnek 102 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
+## Örnek 103 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
 
 ```http
 PATCH /movies/:movieId
 ```
 
-## Örnek 103 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
+## Örnek 104 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
 
 ```json
 {
@@ -1125,7 +1157,7 @@ PATCH /movies/:movieId
 }
 ```
 
-## Örnek 104 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
+## Örnek 105 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
 
 ```js
 export const updateMovieSchema = Joi.object({
@@ -1172,25 +1204,25 @@ export const updateMovieSchema = Joi.object({
   });
 ```
 
-## Örnek 105 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
+## Örnek 106 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
 
 ```json
 {}
 ```
 
-## Örnek 106 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
+## Örnek 107 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
 
 ```js
 .min(1)
 ```
 
-## Örnek 107 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
+## Örnek 108 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
 
 ```text
 "en az bir desteklenen alan gönder"
 ```
 
-## Örnek 108 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
+## Örnek 109 — PATCH Aynı Sözleşmeyi Kullanabilir mi?
 
 ```text
 .min(1)
@@ -1202,7 +1234,7 @@ Joi Schema
 tanımadığımız key'leri reddet
 ```
 
-## Örnek 109 — PATCH Controller'da Ne Değişiyor?
+## Örnek 110 — PATCH Controller'da Ne Değişiyor?
 
 ```js
 const {
@@ -1226,7 +1258,7 @@ if (error !== undefined) {
 }
 ```
 
-## Örnek 110 — PATCH Controller'da Ne Değişiyor?
+## Örnek 111 — PATCH Controller'da Ne Değişiyor?
 
 ```js
 const {
@@ -1236,7 +1268,7 @@ const {
 } = value;
 ```
 
-## Örnek 111 — PATCH Controller'da Ne Değişiyor?
+## Örnek 112 — PATCH Controller'da Ne Değişiyor?
 
 ```js
 const hasUpdate =
@@ -1245,13 +1277,13 @@ const hasUpdate =
   voteAverage !== undefined;
 ```
 
-## Örnek 112 — PATCH Controller'da Ne Değişiyor?
+## Örnek 113 — PATCH Controller'da Ne Değişiyor?
 
 ```js
 .min(1)
 ```
 
-## Örnek 113 — PATCH Controller'da Ne Değişiyor?
+## Örnek 114 — PATCH Controller'da Ne Değişiyor?
 
 ```js
 const fieldsToSet = {};
@@ -1269,7 +1301,7 @@ if (voteAverage !== undefined) {
 }
 ```
 
-## Örnek 114 — PATCH Controller'da Ne Değişiyor?
+## Örnek 115 — PATCH Controller'da Ne Değişiyor?
 
 ```text
 Joi
@@ -1281,7 +1313,7 @@ fieldsToSet
 veritabanı update işlemine hangi alanlar gidecek?
 ```
 
-## Örnek 115 — PATCH Doğrulamasını Mevcut Model Kuralıyla Birleştirelim
+## Örnek 116 — PATCH Doğrulamasını Mevcut Model Kuralıyla Birleştirelim
 
 ```text
 HTTP Request
@@ -1295,7 +1327,7 @@ Mongoose
 MongoDB
 ```
 
-## Örnek 116 — PATCH Doğrulamasını Mevcut Model Kuralıyla Birleştirelim
+## Örnek 117 — PATCH Doğrulamasını Mevcut Model Kuralıyla Birleştirelim
 
 ```text
 Request validation var
@@ -1303,7 +1335,7 @@ Request validation var
 Mongoose validation gereksiz
 ```
 
-## Örnek 117 — PATCH Doğrulamasını Mevcut Model Kuralıyla Birleştirelim
+## Örnek 118 — PATCH Doğrulamasını Mevcut Model Kuralıyla Birleştirelim
 
 ```text
 Joi
@@ -1315,7 +1347,7 @@ Mongoose
 veritabanına yazılan Document
 ```
 
-## Örnek 118 — 🧠 Akılda Kalsın
+## Örnek 119 — 🧠 Akılda Kalsın
 
 ```text
 HTTP Request
@@ -1325,7 +1357,7 @@ veritabanı işlemine geçmeden önce
 API'nin kabul ettiği veri biçimine uyuyor mu?
 ```
 
-## Örnek 119 — 🧠 Akılda Kalsın
+## Örnek 120 — 🧠 Akılda Kalsın
 
 ```text
 Request sözleşmesi
@@ -1333,7 +1365,7 @@ Request sözleşmesi
 kodla görünür hâle gelir
 ```
 
-## Örnek 120 — 🧠 Akılda Kalsın
+## Örnek 121 — 🧠 Akılda Kalsın
 
 ```js
 .messages({
@@ -1341,7 +1373,7 @@ kodla görünür hâle gelir
 })
 ```
 
-## Örnek 121 — 🧠 Akılda Kalsın
+## Örnek 122 — 🧠 Akılda Kalsın
 
 ```text
 Document kuralları
@@ -1349,13 +1381,13 @@ Document kuralları
 korunmaya devam eder
 ```
 
-## Örnek 122 — 🧠 Akılda Kalsın
+## Örnek 123 — 🧠 Akılda Kalsın
 
 ```text
 Joi ≠ Mongoose validation'ın yerine geçen şey
 ```
 
-## Örnek 123 — 🧠 Akılda Kalsın
+## Örnek 124 — 🧠 Akılda Kalsın
 
 ```text
 Joi
@@ -1365,7 +1397,7 @@ Mongoose validation
 farklı katmanlarda iki koruma
 ```
 
-## Örnek 124 — 🧠 Akılda Kalsın
+## Örnek 125 — 🧠 Akılda Kalsın
 
 ```json
 {
@@ -1375,7 +1407,7 @@ farklı katmanlarda iki koruma
 }
 ```
 
-## Örnek 125 — Sonraki Adım
+## Örnek 126 — Sonraki Adım
 
 ```text
 schema.validate(req.body)
@@ -1385,7 +1417,7 @@ error kontrolü
 400 Response
 ```
 
-## Örnek 126 — Sonraki Adım
+## Örnek 127 — Sonraki Adım
 
 ```text
 Request
