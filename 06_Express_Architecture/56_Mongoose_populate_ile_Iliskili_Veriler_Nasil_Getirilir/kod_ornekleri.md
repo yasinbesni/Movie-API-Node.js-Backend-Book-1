@@ -852,23 +852,23 @@ her Query otomatik populate edilir
 ## Örnek 83 — Sonraki Adım
 
 ```text
-2026 - 1970
-↓
-56
-```
-
-## Örnek 84 — Sonraki Adım
-
-```text
 2027 - 1970
 ↓
 57
 ```
 
+## Örnek 84 — Sonraki Adım
+
+```text
+2028 - 1970
+↓
+58
+```
+
 ## Örnek 85 — Sonraki Adım
 
 ```text
-age: 56
+age: 57
 ```
 
 ## Örnek 86 — Sonraki Adım

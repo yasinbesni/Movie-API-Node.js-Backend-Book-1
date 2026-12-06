@@ -77,7 +77,7 @@ updatedAt
 ```text
 createdAt
 ↓
-2026-09-02T05:30:00.000Z
+2027-09-02T05:30:00.000Z
 ```
 
 ## Örnek 12 — updatedAt
@@ -85,7 +85,7 @@ createdAt
 ```text
 updatedAt
 ↓
-2026-09-02T08:15:00.000Z
+2027-09-02T08:15:00.000Z
 ```
 
 ## Örnek 13 — updatedAt
@@ -257,8 +257,8 @@ updatedAt yok
   "title": "Dune",
   "releaseYear": 2021,
   "voteAverage": 8.3,
-  "createdAt": "2026-09-02T05:30:00.000Z",
-  "updatedAt": "2026-09-02T05:30:00.000Z"
+  "createdAt": "2027-09-02T05:30:00.000Z",
+  "updatedAt": "2027-09-02T05:30:00.000Z"
 }
 ```
 
@@ -440,14 +440,14 @@ movie.updatedAt = new Date();
 
 ```json
 {
-  "createdAt": "2026-09-02T05:30:00.000Z"
+  "createdAt": "2027-09-02T05:30:00.000Z"
 }
 ```
 
 ## Örnek 48 — Tarih Gösterimindeki UTC Bilgisi
 
 ```text
-2026-09-02T05:30:00.000Z
+2027-09-02T05:30:00.000Z
 ```
 
 ## Örnek 49 — Tarih Gösterimindeki UTC Bilgisi
@@ -682,8 +682,8 @@ updatedAt: new Date()
   "title": "Dune",
   "releaseYear": 2021,
   "voteAverage": 8.3,
-  "createdAt": "2026-09-02T05:30:00.000Z",
-  "updatedAt": "2026-09-02T05:30:00.000Z"
+  "createdAt": "2027-09-02T05:30:00.000Z",
+  "updatedAt": "2027-09-02T05:30:00.000Z"
 }
 ```
 

@@ -36,31 +36,31 @@ mevcut yıl - doğum yılı
 ## Örnek 4 — Saklanan Veriden Yeni Bir Bilgi Hesaplamak
 
 ```text
-2026 - 1970
+2027 - 1970
 ↓
-56
+57
 ```
 
 ## Örnek 5 — Saklanan Veriden Yeni Bir Bilgi Hesaplamak
 
 ```js
 {
-  age: 56,
+  age: 57,
 }
 ```
 
 ## Örnek 6 — Saklanan Veriden Yeni Bir Bilgi Hesaplamak
 
 ```text
-2027 - 1970
+2028 - 1970
 ↓
-57
+58
 ```
 
 ## Örnek 7 — Saklanan Veriden Yeni Bir Bilgi Hesaplamak
 
 ```text
-age: 56
+age: 57
 ```
 
 ## Örnek 8 — Saklanan Veriden Yeni Bir Bilgi Hesaplamak
@@ -104,7 +104,7 @@ birthYear: 1970
 ↓
 hesapla
 ↓
-age: 56
+age: 57
 ```
 
 ## Örnek 12 — Virtual Nedir?
@@ -335,7 +335,7 @@ console.log(director.age);
 
 ```text
 1970
-56
+57
 ```
 
 ## Örnek 39 — Virtual Gerçekten Çalışıyor mu?
@@ -365,7 +365,7 @@ Mongoose Virtual tarafından hesaplandı
 ## Örnek 41 — Virtual Gerçekten Çalışıyor mu?
 
 ```js
-age: 56
+age: 57
 ```
 
 ## Örnek 42 — Virtual'ı Response'ta Nasıl Gösteririz?
@@ -386,7 +386,7 @@ console.log(director.age);
 {
   "name": "Christopher Nolan",
   "birthYear": 1970,
-  "age": 56
+  "age": 57
 }
 ```
 
@@ -477,7 +477,7 @@ this.birthYear
       "name": "Christopher Nolan",
       "birthYear": 1970,
       "country": "United Kingdom",
-      "age": 56
+      "age": 57
     }
   }
 }
@@ -565,7 +565,7 @@ console.log(director.age);
 ## Örnek 62 — Virtual ile `lean()` Birlikte Nasıl Davranır?
 
 ```text
-56
+57
 ```
 
 ## Örnek 63 — Virtual ile `lean()` Birlikte Nasıl Davranır?
@@ -597,7 +597,7 @@ Schema üzerindeki Virtual kullanılabilir
 ↓
 director.age
 ↓
-56
+57
 ```
 
 ## Örnek 66 — Virtual ile `lean()` Birlikte Nasıl Davranır?
@@ -647,7 +647,7 @@ const moviesQuery = Movie.find(filter)
 
 ```js
 Director.find({
-  age: 56,
+  age: 57,
 });
 ```
 
@@ -814,7 +814,7 @@ GET http://localhost:3000/movies/MOVIE_ID
   "name": "Christopher Nolan",
   "birthYear": 1970,
   "country": "United Kingdom",
-  "age": 56
+  "age": 57
 }
 ```
 
@@ -915,7 +915,7 @@ Mongoose Document Virtual'ı çalışmaz
 
 ```js
 Director.find({
-  age: 56,
+  age: 57,
 });
 ```
 

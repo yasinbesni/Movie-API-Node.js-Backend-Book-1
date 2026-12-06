@@ -10,8 +10,8 @@ Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuz
   "title": "Dune",
   "releaseYear": 2021,
   "voteAverage": 8.3,
-  "createdAt": "2026-09-02T05:30:00.000Z",
-  "updatedAt": "2026-09-02T08:15:00.000Z",
+  "createdAt": "2027-09-02T05:30:00.000Z",
+  "updatedAt": "2027-09-02T08:15:00.000Z",
   "__v": 0
 }
 ```
@@ -341,8 +341,8 @@ GET http://localhost:3000/movies?q=Dune&page=1&limit=5
   "title": "Dune",
   "releaseYear": 2021,
   "voteAverage": 8.3,
-  "createdAt": "2026-09-02T05:30:00.000Z",
-  "updatedAt": "2026-09-02T08:15:00.000Z",
+  "createdAt": "2027-09-02T05:30:00.000Z",
+  "updatedAt": "2027-09-02T08:15:00.000Z",
   "__v": 0
 }
 ```

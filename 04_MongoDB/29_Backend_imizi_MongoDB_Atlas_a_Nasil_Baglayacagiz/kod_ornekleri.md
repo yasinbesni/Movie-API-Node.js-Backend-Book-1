@@ -11,8 +11,8 @@ mongodb+srv://<db_username>:<db_password>@bookcluster.xxxxx.mongodb.net/?retryWr
 ## Örnek 2 — Parolada özel karakter bulunması
 
 ```js
-encodeURIComponent("Ornek@Parola:2026");
-// "Ornek%40Parola%3A2026"
+encodeURIComponent("Ornek@Parola:2027");
+// "Ornek%40Parola%3A2027"
 ```
 
 ## Örnek 3 — Veritabanı adı

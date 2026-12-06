@@ -10,8 +10,8 @@ Kitapta okuduğunuz başlığı aşağıda bularak ilgili örneği kendi kodunuz
   "title": "Dune",
   "releaseYear": 2021,
   "voteAverage": 8.3,
-  "createdAt": "2026-09-02T05:30:00.000Z",
-  "updatedAt": "2026-09-02T05:30:00.000Z",
+  "createdAt": "2027-09-02T05:30:00.000Z",
+  "updatedAt": "2027-09-02T05:30:00.000Z",
   "__v": 0
 }
 ```
