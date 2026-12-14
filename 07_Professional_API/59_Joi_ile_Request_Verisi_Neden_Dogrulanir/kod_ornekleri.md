@@ -42,7 +42,7 @@ Mongoose validation
 MongoDB
 ```
 
-## Örnek 4 — İstek Gövdesinin Tamamını Kontrol Etmek
+## Örnek 4 — Request Body’nin Tamamını Kontrol Etmek
 
 ```js
 export const createMovie = async (req, res) => {
@@ -73,7 +73,7 @@ export const createMovie = async (req, res) => {
 };
 ```
 
-## Örnek 5 — İstek Gövdesinin Tamamını Kontrol Etmek
+## Örnek 5 — Request Body’nin Tamamını Kontrol Etmek
 
 ```json
 {

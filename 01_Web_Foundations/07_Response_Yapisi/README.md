@@ -1,6 +1,6 @@
 # 07. Bölüm — Response Yapısı
 
-Kitaptaki Response örneklerini aşağıdaki dosyadan açabilirsiniz. Durum kodunu, header alanlarını ve yanıt gövdesini kitapta açıklanan görevleriyle birlikte inceleyin.
+Kitaptaki Response örneklerini aşağıdaki dosyadan açabilirsiniz. Durum kodunu, header alanlarını ve yanıt gövdesini (Response Body) kitapta açıklanan görevleriyle birlikte inceleyin.
 
 ## Bölüm örnekleri
 

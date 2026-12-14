@@ -136,7 +136,7 @@ Sunucu çalışırken terminal yeni komut beklemiyorsa önce `Ctrl+C` ile sunucu
 | Dosyada `scripts` metnini ara | `grep -n 'scripts' package.json` | `Select-String -Path package.json -Pattern 'scripts'` | `findstr /n scripts package.json` |
 | Yerel API'ye GET isteği gönder | `curl -i http://localhost:3000/movies` | `Invoke-WebRequest -Uri http://localhost:3000/movies` | `curl.exe -i http://localhost:3000/movies` |
 
-Arama komutlarında çıktı satır numarasıyla birlikte gösterilir. `curl` veya `curl.exe` ayrıca kurulu olmalıdır; PowerShell'de açık komut adı kullanmamız sürümler arasındaki `curl` takma adı farkını önler. API örneğinde sunucunun ilgili portta çalışması ve `/movies` yolunun tanımlanmış olması gerekir. İstek gövdesi ve farklı HTTP yöntemleri için kitabın Postman örneklerinden yararlanabilirsiniz.
+Arama komutlarında çıktı satır numarasıyla birlikte gösterilir. `curl` veya `curl.exe` ayrıca kurulu olmalıdır; PowerShell'de açık komut adı kullanmamız sürümler arasındaki `curl` takma adı farkını önler. API örneğinde sunucunun ilgili portta çalışması ve `/movies` yolunun tanımlanmış olması gerekir. İstek gövdesi (Request Body) ve farklı HTTP yöntemleri için kitabın Postman örneklerinden yararlanabilirsiniz.
 
 ## 7. Sık Kullanılan Git Komutları
 

@@ -293,13 +293,13 @@ movie.save()
 MongoDB güncellendi
 ```
 
-## Örnek 37 — Yeni Değeri İstek Gövdesinden Almak
+## Örnek 37 — Yeni Puanı Request Body’den Almak
 
 ```js
 movie.voteAverage = 8.3;
 ```
 
-## Örnek 38 — Yeni Değeri İstek Gövdesinden Almak
+## Örnek 38 — Yeni Puanı Request Body’den Almak
 
 ```json
 {
@@ -307,7 +307,7 @@ movie.voteAverage = 8.3;
 }
 ```
 
-## Örnek 39 — Yeni Değeri İstek Gövdesinden Almak
+## Örnek 39 — Yeni Puanı Request Body’den Almak
 
 ```js
 req.body.voteAverage
@@ -357,7 +357,7 @@ voteAverage
 güncelle
 ```
 
-## Örnek 44 — İstek Gövdesini Okumadan Önce Kontrol Edelim
+## Örnek 44 — Alanları Okumadan Önce `req.body` Değerini Kontrol Edelim
 
 ```js
 if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {

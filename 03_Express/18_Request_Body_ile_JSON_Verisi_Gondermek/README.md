@@ -1,6 +1,6 @@
 # 18. Bölüm — Request Body ile JSON Verisi Göndermek
 
-JSON gövdesini okuma adımlarını kendi uygulamanızda tamamlayın. `express.json()` kullanımını ve Route içindeki `req.body` erişimini aşağıdaki `index.js` dosyasından kontrol edin.
+Postman’de **Body → raw → JSON** seçip kitaptaki film bilgilerini gönderin. Aşağıdaki `index.js` dosyasında `express.json()` satırının konumunu ve Route içinde `req.body` ile verilere nasıl erişildiğini kendi kodunuzla karşılaştırın.
 
 ## Çalıştırma
 

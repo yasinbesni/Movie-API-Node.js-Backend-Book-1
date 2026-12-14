@@ -392,19 +392,19 @@ silme işlemi başarılı
 silinen kaydın bilgisini JSON olarak gönder
 ```
 
-## Örnek 52 — Gövdesiz Başarılı Yanıt: 204 No Content
+## Örnek 52 — Silme İşleminde 204 No Content Yanıtı
 
 ```text
 204 No Content
 ```
 
-## Örnek 53 — Gövdesiz Başarılı Yanıt: 204 No Content
+## Örnek 53 — Silme İşleminde 204 No Content Yanıtı
 
 ```js
 res.status(204).send();
 ```
 
-## Örnek 54 — Gövdesiz Başarılı Yanıt: 204 No Content
+## Örnek 54 — Silme İşleminde 204 No Content Yanıtı
 
 ```text
 204 No Content
@@ -412,13 +412,13 @@ res.status(204).send();
 Response Body yok
 ```
 
-## Örnek 55 — Gövdesiz Başarılı Yanıt: 204 No Content
+## Örnek 55 — Silme İşleminde 204 No Content Yanıtı
 
 ```text
 200 OK
 ```
 
-## Örnek 56 — Gövdesiz Başarılı Yanıt: 204 No Content
+## Örnek 56 — Silme İşleminde 204 No Content Yanıtı
 
 ```text
 200 OK

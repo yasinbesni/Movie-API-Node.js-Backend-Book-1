@@ -67,7 +67,7 @@ Yayımlama ayarlarını, özellikle `TRUST_PROXY_HOPS` değerini belirlerken kit
 | `GET /health` | Sunucunun HTTP yanıtını kontrol etme. |
 | `GET /docs` | Swagger UI ile API dokümantasyonunu açma. |
 
-`:movieId` yerine işlem yapacağınız filmin `_id` değerini yazın. Listeleme isteğinde `page`, `limit`, `year`, `minVoteAverage` ve `q` parametrelerini kullanabilirsiniz. Parametre ve gövde örnekleri `/docs` sayfasında ve kitabın ilgili bölümlerinde yer alır.
+`:movieId` yerine işlem yapacağınız filmin `_id` değerini yazın. Listeleme isteğinde `page`, `limit`, `year`, `minVoteAverage` ve `q` parametrelerini kullanabilirsiniz. Query parametreleri ve Request Body için örnekler `/docs` sayfasında ve kitabın ilgili bölümlerinde yer alır.
 
 ## Postman ile kontrol
 
